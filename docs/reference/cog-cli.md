@@ -9,7 +9,7 @@ Run it from the repo root (PowerShell):
 ```
 
 - `--json` goes **before** the group, and gives machine-readable output.
-- It reads `DATABASE_URL` from the gitignored `.env`.
+- It reads `DATABASE_URL` (and the optional `COG_PG_CONTAINER`, `COG_BACKUP_DIR` and `YT_TOKEN_PATH`) from the gitignored `.env`, made from [`.env.example`](../../.env.example). Real environment variables win.
 - Exit codes:
   - `0`: OK.
   - `1`: usage, connection or refusal error.

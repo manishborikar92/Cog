@@ -67,11 +67,12 @@ $pw = python -c "import secrets; print(secrets.token_urlsafe(24))"
 docker exec local-postgres psql -U postgres -c "CREATE ROLE cogandcode_app LOGIN PASSWORD '$pw' NOSUPERUSER NOCREATEDB NOCREATEROLE;"
 docker exec local-postgres psql -U postgres -c "CREATE DATABASE cogandcode OWNER cogandcode_app;"
 docker exec local-postgres psql -U postgres -d cogandcode -c "CREATE EXTENSION IF NOT EXISTS pg_trgm; CREATE EXTENSION IF NOT EXISTS pgcrypto; CREATE EXTENSION IF NOT EXISTS citext; REVOKE ALL ON DATABASE cogandcode FROM PUBLIC; ALTER SCHEMA public OWNER TO cogandcode_app;"
-"DATABASE_URL=postgresql://cogandcode_app:$pw@127.0.0.1:5432/cogandcode?sslmode=disable" | Set-Content -Encoding ascii .env
+Copy-Item .env.example .env
+(Get-Content .env) -replace "CHANGE_ME", $pw | Set-Content -Encoding ascii .env
 .venv\Scripts\python.exe scripts\cog.py db migrate
 ```
 
-The app never uses the `postgres` superuser. `cog db backup` and `restore-test` reach the database through `docker exec` as the app role.
+`.env` starts from [`.env.example`](../.env.example), which lists every setting `cog.py` reads (the connection string, plus the optional container name, backup folder and token path) with placeholders only. The app never uses the `postgres` superuser. `cog db backup` and `restore-test` reach the database through `docker exec` as the app role.
 
 **Backups:**
 
@@ -85,12 +86,14 @@ The app never uses the `postgres` superuser. `cog db backup` and `restore-test` 
 
 | Secret | Where it lives | Never |
 | --- | --- | --- |
-| Database URL | `.env` in the repo root (gitignored) | committed, pasted in chat |
+| Database URL (and optional `cog` settings) | `.env` in the repo root (gitignored), made from `.env.example` | committed, pasted in chat |
 | YouTube OAuth client and token | `%USERPROFILE%\.config\cog-and-code\client_secret.json`, `token.json` | in the repo |
 | ElevenLabs key | `%USERPROFILE%\.config\cog-and-code\elevenlabs_api_key`, or `$env:ELEVENLABS_API_KEY` | in the repo |
 | Antigravity sign-in | managed by agy (`%USERPROFILE%\.gemini\`) | |
 
-`.gitignore` blocks `.env*`, `client_secret*.json`, `token.json`, `*.key` and `credentials/`.
+`.gitignore` blocks `.env` and `.env.*` (except the placeholder-only `.env.example`), `client_secret*.json`, `token.json`, `*.key` and `credentials/`.
+
+**Environment variables:** [`.env.example`](../.env.example) documents all of them. `cog.py` reads `DATABASE_URL`, `COG_PG_CONTAINER`, `COG_BACKUP_DIR` and `YT_TOKEN_PATH` from `.env`. `ELEVENLABS_API_KEY`, `ELEVENLABS_KEY_PATH`, `YT_CLIENT_SECRETS`, `YT_TOKEN_PATH` and `AGY_MODEL` are read only from the real environment, and are optional because each tool falls back to its file in `%USERPROFILE%\.config\cog-and-code\` or its config.
 
 **To rotate the database password:** run `ALTER ROLE cogandcode_app PASSWORD '…'` through `docker exec … -U postgres`, then update `.env`.
 

@@ -19,8 +19,8 @@ Open Claude Code in the repo (`C:\Users\manis\Projects\Cog&Code`) and type a pro
 | `Make a Short about …, animatic first.` | It builds a silent-voice animatic on the beat timings before any credit is spent. |
 | `Make a Short about …, use Antigravity for research and script.` | Stages 3–4 run in Antigravity; everything else stays in Claude Code. |
 | `Make a Short about …, no review needed, publish tomorrow 6 pm.` | No pauses at the script lock or the final approval. A private upload is scheduled for 18:00 IST, which is 12:30 UTC. |
-| `Continue the seatbelt Short.` or `Where were we?` | It resumes from the database (`cog episode resume`). |
-| `Redo the script for the seatbelt Short; the hook is weak.` | It reopens stage 4 with a note. Later stages must re-validate. |
+| `Continue the door closer Short.` or `Where were we?` | It resumes from the database (`cog episode resume`). |
+| `Redo the script for the door closer Short; the hook is weak.` | It reopens stage 4 with a note. Later stages must re-validate. |
 
 Every control phrase, plus recovery and maintenance prompts, is in the [prompt book](PROMPT_BOOK.md).
 
@@ -99,22 +99,18 @@ Each stage follows the same three steps: `cog stage start <id> <n>`, then the wo
 | `.agents\skills\` | One skill per role: conductor, analyst, researcher, writer, audio-producer, animator, qa-reviewer, publisher, retro-analyst |
 | `db\migrations\` | The schema |
 | `tests\` | `run_all.py`, plus the regression tests and their fixtures |
+| `.env` (from `.env.example`) | The database connection string and optional `cog` settings. Gitignored; `.env.example` lists every environment variable with placeholders. |
 | `%USERPROFILE%\.config\cog-and-code\` | Keys and OAuth tokens. They never go in git or chat. |
 
-## 4. The first Short (system test)
+## 4. Resuming a paused Short
 
-Episode `2026-12-08-ep001-hidden-mechanism`, "Why your seatbelt locks when you yank it", was made from prompt #2 ("… Stop before audio."):
+A run that stopped (at a stop point or a gate) waits in the database. `cog episode list` shows it. To carry on:
 
-- **Stages 1–4:** validated. The topic is pillar A, scored 82.5. The 7 claims rest on a federal standard and independent explainers. The script is 48 s and 121 words, and the 0-credit preflight passed.
-- **Style brief:** Blueprint Cutaway, navy, a "two-path split" signature shot. It passed the visual check.
-- **Animatic:** built with the stand-in voice at `06_animation\animatic\animatic.mp4`. It passes `hyperframes check` and the draft spec.
-- **Where it stops:** at `script_lock`. It waits for you before any ElevenLabs credit is spent.
+1. **Approve what it is waiting for.** At `script_lock`, read `04_script\script.md` and approve it in chat, or run `cog gate pass <id> script_lock`.
+2. **Clear the stop point,** if the prompt set one: `cog episode set <id> --options "{\"stop_after\": null}"`.
+3. **Tell Claude Code** *"Continue the <topic> Short."* It runs `cog episode resume <id>` and picks up at the next stage.
 
-To continue it:
-
-1. Read `04_script\script.md` and approve it in chat, or run `cog gate pass 2026-12-08-ep001-hidden-mechanism script_lock`.
-2. Clear the stop point: `cog episode set 2026-12-08-ep001-hidden-mechanism --options "{\"stop_after\": null}"`.
-3. Tell Claude Code: *"Continue the seatbelt Short."*
+To throw away an episode, take `cog db backup`, set `cog episode set <id> --status abandoned`, then `cog episode delete <id> --yes`, and remove its folder.
 
 ## 5. Keeping it healthy
 

@@ -78,7 +78,7 @@ Then follow [docs/SETUP.md](docs/SETUP.md) for PostgreSQL, secrets, the YouTube 
 .venv\Scripts\python.exe tests\run_all.py
 ```
 
-Secrets live in `.env` and `%USERPROFILE%\.config\cog-and-code\`. Both stay out of git.
+Configuration starts from [`.env.example`](.env.example): copy it to `.env` and set the database connection string (setup section 3 does this for you). It lists every environment variable the system reads, with placeholders only. Secrets live in `.env` and `%USERPROFILE%\.config\cog-and-code\`, and both stay out of git.
 
 ## Usage
 
@@ -92,7 +92,7 @@ Open Claude Code in the repository and give it a prompt:
 | `Make a pillar B Short about why progress bars lie, 45 seconds, show me the topics.` | Pins the pillar and duration, and pauses for you to pick the topic |
 | `Make a Short about …, use Antigravity for research and script.` | Delegates stages 3–4 to Antigravity |
 | `Make a Short about …, no review needed, publish tomorrow 6 pm.` | No approval pauses; a private upload scheduled for 18:00 IST |
-| `Continue the seatbelt Short.` | Resumes from the database |
+| `Continue the door closer Short.` | Resumes from the database |
 
 All control phrases are in [docs/PROMPT_BOOK.md](docs/PROMPT_BOOK.md). The underlying commands are in [docs/reference/cog-cli.md](docs/reference/cog-cli.md). Useful ones:
 

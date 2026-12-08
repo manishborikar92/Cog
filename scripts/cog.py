@@ -25,6 +25,20 @@ ROOT = Path(__file__).resolve().parent.parent
 MIGRATIONS = ROOT / "db" / "migrations"
 EPISODES = ROOT / "episodes"
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30), "IST")
+
+
+def load_env() -> None:
+    """Read the repo's .env (KEY=value lines; see .env.example). Real environment variables win."""
+    env = ROOT / ".env"
+    if env.exists():
+        for line in env.read_text(encoding="utf-8").splitlines():
+            line = line.strip()
+            if line and not line.startswith("#") and "=" in line:
+                k, v = line.split("=", 1)
+                os.environ.setdefault(k.strip(), v.strip())
+
+
+load_env()  # before the settings below, so .env can override them
 CONTAINER = os.environ.get("COG_PG_CONTAINER", "local-postgres")
 BACKUP_DIR = Path(os.environ.get("COG_BACKUP_DIR", Path.home() / "Backups" / "cogandcode"))
 
@@ -43,16 +57,6 @@ PILLAR_TARGET = {"A": 0.40, "B": 0.25, "C": 0.20, "D": 0.15}
 # ============================================================================ plumbing
 class CogError(Exception):
     pass
-
-
-def load_env() -> None:
-    env = ROOT / ".env"
-    if env.exists():
-        for line in env.read_text(encoding="utf-8").splitlines():
-            line = line.strip()
-            if line and not line.startswith("#") and "=" in line:
-                k, v = line.split("=", 1)
-                os.environ.setdefault(k.strip(), v.strip())
 
 
 def connect():

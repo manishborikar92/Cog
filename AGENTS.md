@@ -23,7 +23,7 @@ Start here, whichever agent you are: Claude Code, Antigravity, or any other. Thi
    - If a prompt asks Antigravity to do audio, VFX, animation or QA, decline those stages in one line and have Claude do them.
 7. **No git writes.** Never run `git add`, `git commit` or `git push` unless the owner explicitly asks for that operation in the current turn.
 8. **Facts.** Every factual line in a script maps to a claim with at least one source in the database. The episode as a whole needs at least two independent sources. Never invent a source.
-9. **Secrets.** `.env` and `%USERPROFILE%\.config\cog-and-code\` stay out of git and out of chat.
+9. **Secrets.** `.env` and `%USERPROFILE%\.config\cog-and-code\` stay out of git and out of chat. Only the placeholder template `.env.example` is committed, and it never holds a real value.
 10. **Stay in your stage folder.** Write files only in the current stage's folder of the episode.
 
 ## How a Short is made
