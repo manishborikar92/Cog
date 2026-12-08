@@ -1,0 +1,94 @@
+# `cog`: episode and database CLI reference
+
+`scripts/cog.py` is the **only** write path to PostgreSQL. Claude Code and Antigravity both call it, and agents never run raw SQL. It also owns the stage contracts (`cog validate`).
+
+Run it from the repo root (PowerShell):
+
+```powershell
+.venv\Scripts\python.exe scripts\cog.py [--json] <group> <command> [options]
+```
+
+- `--json` goes **before** the group, and gives machine-readable output.
+- It reads `DATABASE_URL` from the gitignored `.env`.
+- Exit codes:
+  - `0`: OK.
+  - `1`: usage, connection or refusal error.
+  - `2`: a contract validation failed.
+
+## Database
+
+| Command | What it does |
+| --- | --- |
+| `db migrate [--no-backup]` | Applies new files in `db/migrations/` in order, tracked in `schema_migrations`. It takes a backup first when an earlier version exists. A second run is a no-op. |
+| `db backup [--label X]` | Runs `pg_dump -Fc` inside the `local-postgres` container and writes `%USERPROFILE%\Backups\cogandcode\cogandcode_<time>_<label>.dump`. |
+| `db restore-test` | Restores the newest backup into the scratch database `cogandcode_restore_test`, compares exact row counts for every table, then drops the scratch database. |
+| `db status` | Schema version, row counts, open episodes, last backup. |
+| `db export` | Writes a plain-SQL audit dump to `db/exports/` (gitignored). |
+| `preflight` | Checks Docker, PostgreSQL, FFmpeg (libx264), Node, agy and its models, YouTube token age (< 6 days) and the schema version. |
+
+## Episodes and stages
+
+| Command | What it does |
+| --- | --- |
+| `episode new --slug S [--kind short\|trial\|style_test\|dry_run] [--prompt P] [--options JSON] [--duration N] [--pillar A-D]` | Creates the database row and `episodes/<YYYY-MM-DD-epNNN-slug>/`, with the stage folders, `render/` and a README contract table. The gate modes come from options: `pick_topic` makes `topic_pick` pause; `no_review` makes `script_lock` and `final_approval` auto. |
+| `episode status <id>` / `episode list` | State, stages, gates, next action. |
+| `episode resume <id>` | Everything an agent needs to continue: folder, current stage, last runs, gates, options. |
+| `episode set <id> [--pillar] [--duration] [--options JSON] [--status]` | Updates fields. Options are merged, not replaced. |
+| `stage start <id> <1-9> [--runner claude\|antigravity] [--conversation C] [--notes] [--force]` | Opens a stage run. It refuses Antigravity for stages 5–7, refuses to skip ahead, and refuses if the gate before the stage has not passed. `--force` redoes an earlier stage. |
+| `stage finish <id> <1-9> [--failed] [--notes] [--tokens JSON] [--cost N] [--conversation C]` | Runs the stage contract. If it is valid, the episode moves to the next stage, and becomes `awaiting_gate` when the next gate pauses. If it is invalid, it exits 2 with the errors. |
+| `validate <id> <1-9>` | Checks the stage contract without changing anything. |
+
+**Stage contracts** (the same table is written into each episode README):
+
+| Stage | Must exist |
+| --- | --- |
+| 1 analysis | `01_analysis/channel_brief.md` |
+| 2 pillar | `02_pillar/pillar_decision.md`, and the episode's pillar is set |
+| 3 research | `topic_candidates.md`, `research_dossier.md`, a selected topic, ≥ 3 claims each with a source, ≥ 2 distinct sources |
+| 4 script | `story.md`, `script.md`, `storyboard.json` (each beat has id, speaker, text, duration_s, visual), `duration_target_s`, and a script-lock hash that matches `script.md` once the lock passes |
+| 5 audio | `script_lock` passed and its hash still matches `script.md`; `05_audio/mix/mix.wav`; at least one audio asset registered. Unless the episode is wordless: `voice/voice_timeline.json`, `voice/captions.srt` and a `voice_generations` row |
+| 6 animation | `style_brief.md`, `scenes/index.html`, `render/draft.mp4`, and an `episode_visuals` row |
+| 7 QA | `qa_report.md`, `checks.json`, a passing latest `qa_runs` row with no open blocker or major finding, and `render/final.mp4` |
+| 8 publish | `metadata.json` (title 1–55 characters with no `#`, `made_for_kids: false`, `synthetic_media` set), `final_approval` passed, and a `videos` row unless publish is `none` |
+| 9 retro | `retro.md` |
+
+## Gates
+
+`gate pass|reject|status <id> [topic_pick|script_lock|final_approval] [--by user|auto] [--note]`
+
+- `--by auto` is refused on a gate in pause mode, so only you can pass those.
+- `script_lock` stores the SHA-256 of `script.md`. Stage 4 validation and voice generation check it.
+
+## Research, topics and decisions
+
+| Command | What it does |
+| --- | --- |
+| `brief` | The stage 1 context from `v_channel_brief`: pillar mix, last 10 Shorts, performance, learnings, recent topics and visuals. |
+| `pillar suggest [--episode <id>]` | The stage 2 pick: deficit against 40/25/20/15 over the last 20 committed Shorts (in production counts), a performance multiplier (0.7–1.3, only when n ≥ 5), and the run rules. `--episode` excludes the episode being planned. |
+| `topic add --title T --summary S [--pillar] [--scores JSON] [--episode]` | Adds a candidate. The scores are the 7 rubric criteria, each 0–10. |
+| `topic list <episode>` | That episode's candidates with ids, status and totals. |
+| `topic score <topic_id> --scores JSON` | Stores the scores and the weighted total (0–100). |
+| `topic similar "<text>" [--episode] [--limit]` | Compares the text with the last 60 real Shorts' topics (dry runs, trials and abandoned episodes excluded) using trigram and OR full-text similarity. It marks matches `too_close` (trigram ≥ 0.40 or FTS ≥ 0.04) or `read_manually` (≥ 0.20 or ≥ 0.015). The thresholds are calibrated by `tests/test_topic_similarity.py`. |
+| `topic select <topic_id> <episode> [--override --note]` | Attaches the topic. It refuses a `too_close` match without `--override`, and auto-passes `topic_pick` when that gate is in auto mode. |
+| `claim add <episode> --text T --source URL [--source URL…] [--publisher] [--source-title] [--confidence high\|medium\|low] [--beat]` | A fact and its sources, which QA's fact check uses. |
+| `claim list <episode>` | The claims table. |
+| `claim drop <episode> <claim_id> --reason R` | Removes a wrongly recorded claim, logging the reason in the episode history. Re-add it correctly with `claim add`. |
+| `visual check <episode> --family F --palette P --signature S` | The anti-repetition check: the same family at most twice in a row, and the palette and signature shot must differ from the last 5. |
+| `visual set <episode> --family F --palette P --signature S --motif M --novelty N [--secondary] [--characters …]` | Stores the visual fingerprint. It refuses anything that fails the check. |
+| `learning list\|add\|update` | Playbook heuristics. Status `rule` needs n ≥ 5. |
+
+## Production records
+
+| Command | What it does |
+| --- | --- |
+| `asset add <path> --kind K --origin code\|cc0_stem\|elevenlabs\|font_ofl --licence L [--episode]` | Registers the file's provenance (SHA-256). |
+| `voice list` / `voice add --role narrator\|character --name N --voice-id V [--model] [--settings JSON] [--dictionary]` | The voice cast. Only one narrator can be active. |
+| `voice record-generation --episode E --voice-db-id N --characters C --credits C --lock-hash H [--reason]` | Records a paid generation. |
+| `qa record <episode> --verdict pass\|fail\|escalated [--checks checks.json] [--findings findings.json]` | Stores a QA run and its findings. |
+| `video add <episode> --youtube-id ID --title T [--publish-at UTC] [--privacy] [--receipt JSON]` | Registers an upload, sets the retro dates for 48 h and 7 d, and moves the episode to stage 9. |
+| `metrics pull [--video ID] [--window 48h\|7d\|28d] [--force]` | Pulls YouTube Analytics through `yt_cli.py` for every due window. |
+| `metrics manual <video> --stayed PCT [--note]` | Stores the Studio-only "stayed to watch" figure. |
+
+## Tests
+
+`.venv\Scripts\python.exe tests\run_all.py` runs the rule tests (pillar rules, topic similarity, script lock). Each one works in a rolled-back transaction, so the database is left untouched.

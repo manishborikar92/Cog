@@ -1,0 +1,70 @@
+# Metadata and publishing standard (stage 8)
+
+**Status:** binding. The [publisher skill](../../.agents/skills/publisher/SKILL.md) writes `08_publish/metadata.json`, and `scripts/publish.py` turns it into the approval packet and the upload.
+**Related:** [channel strategy](../strategy/channel.md) · [yt_cli reference](../reference/yt-cli.md) · [QA standard](qa-standard.md)
+
+## `08_publish/metadata.json`
+
+```json
+{
+  "title": "Why the pump clicks off by itself",
+  "description": "A tiny tube inside the nozzle does all the thinking.\n\nSources:\n- …",
+  "hashtags": ["#Shorts", "#engineering"],
+  "tags": ["gas pump", "venturi", "how it works"],
+  "category_id": "28",
+  "language": "en-US",
+  "made_for_kids": false,
+  "synthetic_media": false,
+  "publish_at_ist": "2026-12-20 18:00",
+  "captions": "05_audio/voice/captions.srt",
+  "caption_lang": "en",
+  "notify_subscribers": true,
+  "playlist_id": null
+}
+```
+
+| Field | Rule |
+| --- | --- |
+| `title` | 1–55 characters, no hashtags. It states the mystery or the payoff in plain words, with no clickbait the video doesn't deliver. It doesn't repeat the first caption word for word. |
+| `description` | The first line is a one-sentence hook. Then a short summary (2–3 lines), then a `Sources:` list taken from the episode's claims (`cog claim list <id>`). No links to stock or AI tools. |
+| `hashtags` | 1–3 tags, `#Shorts` first. They are appended to the description. |
+| `tags` | Search phrases, 500 characters or fewer in total |
+| `category_id` | `28` (Science & Technology) unless the topic is clearly another category |
+| `language` | `en-US`. Narration, titles, descriptions and captions use neutral global English. |
+| `made_for_kids` | Always `false` |
+| `synthetic_media` | YouTube's "altered or synthetic content" flag. See the next section. |
+| `publish_at_ist` | The slot in IST (`YYYY-MM-DD HH:MM`). A time in the prompt wins. Without one, `publish.py` proposes the next day with no scheduled Short at **18:00 IST**, and the owner confirms or changes it in the approval packet. |
+| `captions` | The clean English `captions.srt` from the cast run, uploaded with the video. Wordless pieces may omit it. |
+
+`cog validate <id> 8` re-checks the title, hashtags, `made_for_kids` and the presence of `synthetic_media`. `publish.py` also checks the description, hashtags, tags, the captions file and `render/final.mp4`.
+
+## The synthetic-media flag
+
+YouTube requires the disclosure for **realistic** synthetic or altered content: a real person's cloned voice, altered real footage, or realistic invented events.
+
+Every Cog & Code Short is clearly animated in code, and Cog's voice is an original designed narrator that imitates no real person. So the default is **`false`**.
+
+Set it to **`true`** if a Short ever includes:
+
+- a realistic depiction someone could mistake for real footage;
+- a voice resembling a real person;
+- AI music as a focus. This should never happen, because music is procedural.
+
+The approval packet shows the flag, so the owner decides. Disclosure does not reduce reach.
+
+## Time zone and scheduling
+
+- Times without a zone are **IST (Asia/Kolkata, UTC+05:30)**. YouTube receives UTC: `18:00 IST` = `12:30Z` the same day, and `02:00 IST` = `20:30Z` the previous day.
+- Every upload is **private with `publishAt`**. YouTube makes it public at that time. Nothing is ever uploaded public directly.
+- Cadence: one Short per day, with a buffer of 1–2 finished Shorts.
+
+## Flow and the approval gate
+
+1. Write `metadata.json`, then run `.venv\Scripts\python.exe scripts\publish.py plan <id>`. This writes `08_publish/approval_packet.md`, `upload_plan.json` and `description.txt`, and lists any problems.
+2. Run `publish.py dry-run <id>`. It runs `yt_cli.py videos upload --dry-run` and checks that the payload is private, carries the UTC `publishAt` and is not made for kids. It makes **no API write**. `tests/test_publish_dry_run.py` proves the conversion and the no-write guarantee.
+3. **Gate (public): `final_approval`.**
+   - In **pause** mode, show the packet and wait for the owner's clear yes in chat. Then run `cog gate pass <id> final_approval --by user`.
+   - In **no-review** mode, the Conductor passes it after a clean QA round.
+   - An episode with the option `"publish": "none"` never uploads.
+4. Run `publish.py upload <id> --yes`. It refuses unless `final_approval` has passed. It uploads (with captions), saves `08_publish/upload_receipt.json`, verifies the video with `yt_cli videos get` (private, with the right `publishAt`), and registers it with `cog video add`, which also sets the 48 h and 7 d retro due times.
+5. Run `cog stage finish <id> 8`.

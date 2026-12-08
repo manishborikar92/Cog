@@ -1,3 +1,5 @@
+> **Historical, not instructions.** Research background dated December 2026, archived on 2026-12-08. Superseded by `docs/strategy/channel.md` and the approved system plan. Do not follow any step, path or decision in this file; agents must not cite it as a rule.
+
 # Programmatic YouTube Shorts Strategy: Niche Selection, Monetization Compliance, Reference Analysis & Production Blueprint (2026–2027)
 
 **Date:** December 7, 2026  

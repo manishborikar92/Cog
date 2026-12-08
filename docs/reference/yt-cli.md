@@ -1,0 +1,60 @@
+# `yt_cli.py`: YouTube CLI reference (PowerShell)
+
+`scripts/yt_cli.py` covers uploads, scheduling, metadata, captions, playlists and Shorts analytics. It uses the YouTube Data API v3 and Analytics API v2. The one-time OAuth setup is in [SETUP.md](../SETUP.md#youtube-api).
+
+```powershell
+.venv\Scripts\python.exe scripts\yt_cli.py [--json] [--client-secrets PATH] [--token PATH] <group> <command> …
+```
+
+- Credentials are kept outside the repo, in `%USERPROFILE%\.config\cog-and-code\`: `client_secret.json` and `token.json`. The environment variables `YT_CLIENT_SECRETS` and `YT_TOKEN_PATH` override these paths.
+- `--json` gives machine-readable output. Every write or delete command accepts `--dry-run`.
+- **Privacy defaults to `unlisted`**, because the API makes an upload public when privacy is omitted. Scheduled uploads (`--publish-at`) are private until their publish time.
+
+## In the pipeline
+
+The Publisher (stage 8) drives `yt_cli.py` through `scripts/publish.py`, which builds the exact command from `08_publish/metadata.json` (see the [metadata standard](../standards/metadata.md)):
+
+1. `publish.py plan <id>` writes the approval packet and `upload_plan.json` (the full `yt_cli` argument list).
+2. `publish.py dry-run <id>` runs `yt_cli.py videos upload … --privacy private --publish-at <UTC> --dry-run` and checks the payload. No API call is made.
+3. Only after the `final_approval` gate passes, `publish.py upload <id> --yes` runs the same command without `--dry-run`. It then verifies the video with `videos get` and registers it with `cog video add`.
+
+The underlying command, for reference:
+
+```powershell
+.venv\Scripts\python.exe scripts\yt_cli.py videos upload --file episodes\<id>\render\final.mp4 `
+  --title "<title>" --description-file episodes\<id>\08_publish\description.txt `
+  --tags "<tags>" --privacy private --publish-at "<UTC ISO, e.g. 2026-12-20T13:00:00Z>" `
+  --captions episodes\<id>\05_audio\voice\captions.srt --no-synthetic-media --no-made-for-kids --dry-run
+```
+
+IST times are converted to UTC by subtracting 5 h 30 min. For example, 18:30 IST is 13:00Z.
+
+Check the flags with `videos upload --help` before each first use in a session. The CLI is the source of truth for flag names.
+
+## Commands
+
+| Group | Commands | Notes |
+| --- | --- | --- |
+| `auth` | `login [--force]`, `status [--verify]`, `revoke` | At the account picker, choose the **Cog & Code** Brand Account. In Testing mode the token expires every 7 days, so re-run `auth login --force` when it does. |
+| `channel` | `info`, `update --description-file --keywords --country` | |
+| `videos` | `upload`, `list [--limit --privacy --query]`, `get ID`, `update ID`, `schedule ID --publish-at`, `thumbnail ID --file`, `caption ID --file --lang`, `delete ID --yes` | A custom thumbnail waits for `processingStatus == succeeded`, and needs Intermediate (phone) verification. `delete` is permanent and always needs your explicit approval. |
+| `playlists` | `list`, `create`, `update`, `delete`, `items`, `add-video`, `remove-video` | |
+| `analytics` | `summary [--days --by-day]`, `videos [--days --start-date --end-date --sort --limit --video-id]`, `countries [--days]` | The default filter is `creatorContentType==SHORTS` over 28 days. `cog metrics pull` calls `analytics videos --video-id … --start-date … --end-date …`. |
+
+## Quotas (free tier, reset at midnight Pacific)
+
+- **Uploads (`videos.insert`):** 100 per day, in their own bucket.
+- **`search.list`:** 100 per day. The CLI never calls it.
+- **General pool:** 10,000 units per day.
+  - Most reads cost 1 unit.
+  - Updates, deletes, thumbnails and playlist changes cost 50.
+  - `captions.insert` costs 400.
+
+## Troubleshooting
+
+| Symptom | Fix |
+| --- | --- |
+| `invalid_grant` or expired token | Run `auth login --force`. Testing-mode tokens last 7 days. `cog preflight` warns once the token is 6 days old. |
+| `access_denied` at login | Add the managing Google account under OAuth consent screen → Test users. |
+| Wrong channel in `channel info` | Run `auth login --force` and pick the Cog & Code Brand Account. |
+| Thumbnail `forbidden` | Complete phone verification in Studio. The image must be JPEG or PNG, ≤ 2 MB. |
