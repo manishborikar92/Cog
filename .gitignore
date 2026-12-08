@@ -48,3 +48,8 @@ audio_kit/voice_design/**/*.mp3
 
 # Database audit exports (commit deliberately if you want them in the YPP audit trail)
 db/exports/
+
+# Claude Code: .claude/skills is a junction to .agents/skills (git cannot store junctions; docs/SETUP.md
+# recreates it), and per-user local settings
+.claude/skills/
+.claude/settings.local.json
