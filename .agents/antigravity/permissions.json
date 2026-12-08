@@ -1,0 +1,31 @@
+{
+  "_doc": "Project permission grants for Antigravity, installed with `scripts/agy_run.py install-permissions`. Text stages and publishing only: the database write path (cog.py), YouTube publishing (yt_cli.py, publish.py), and reading this repo. Audio, animation, VFX, QA tools and git writes are denied. Never --dangerously-skip-permissions.",
+  "allow": [
+    "command(.venv\\Scripts\\python.exe scripts\\cog.py)",
+    "command(.venv/Scripts/python.exe scripts/cog.py)",
+    "command(.venv\\Scripts\\python.exe scripts\\yt_cli.py)",
+    "command(.venv/Scripts/python.exe scripts/yt_cli.py)",
+    "command(.venv/Scripts/python.exe scripts/publish.py)",
+    "command(.venv\\Scripts\\python.exe scripts\\publish.py)",
+    "command(git status)",
+    "command(git diff)",
+    "read_file(C:\\Users\\manis\\Projects\\Cog&Code\\)",
+    "command(.venv\\Scripts\\python.exe scripts\\cogscript.py)",
+    "command(.venv/Scripts/python.exe scripts/cogscript.py)"
+  ],
+  "deny": [
+    "command(npx hyperframes)",
+    "command(npm run render)",
+    "command(ffmpeg)",
+    "command(.venv\\Scripts\\python.exe audio_kit)",
+    "command(.venv/Scripts/python.exe audio_kit)",
+    "command(.venv\\Scripts\\python.exe scripts\\elevenlabs_cli.py)",
+    "command(.venv/Scripts/python.exe scripts/elevenlabs_cli.py)",
+    "command(.venv\\Scripts\\python.exe scripts\\qa)",
+    "command(.venv/Scripts/python.exe scripts/scenes.py)",
+    "command(.venv\\Scripts\\python.exe scripts\\scenes.py)",
+    "command(git add)",
+    "command(git commit)",
+    "command(git push)"
+  ]
+}

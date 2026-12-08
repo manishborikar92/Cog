@@ -1,0 +1,6 @@
+{
+  "_doc": "Antigravity CLI defaults for agy_run.py. Set default_model to a slug printed by `agy models` (docs/SETUP.md, Antigravity).",
+  "default_model": null,
+  "allowed_stages": [1, 2, 3, 4, 8, 9],
+  "print_timeout": "30m"
+}
