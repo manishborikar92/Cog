@@ -1,0 +1,29 @@
+<!-- B08 · loop · 5.0 s  (animatic placeholder: the animator replaces this scene)
+     VISUAL: pull back to the hand resting on the webbing beside the housing, framed exactly like the first shot, ready to yank again -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b1120; }
+    #b08-bg { position: absolute; inset: 0; background: #0f1a33; }
+    #b08-tag { position: absolute; left: 60px; top: 230px; font: 700 34px var(--font-mono); color: var(--slate); }
+    #b08-vis { position: absolute; left: 60px; width: 880px; top: 420px; font: 400 40px/1.35 var(--font-mono);
+      color: var(--slate); opacity: 0.85; }
+    #b08-ost { position: absolute; left: 60px; width: 880px; top: 840px; text-align: center; }
+    #b08-bar { position: absolute; left: 60px; top: 300px; width: 880px; height: 6px; background: var(--brass);
+      transform-origin: 0 50%; }
+  </style>
+  <div id="root" data-composition-id="b08" data-width="1080" data-height="1920">
+    <div id="b08-bg"></div>
+    <div id="b08-tag" data-layout-ignore>B08 · LOOP</div>
+    <div id="b08-bar"></div>
+    <div id="b08-vis" data-layout-ignore>pull back to the hand resting on the webbing beside the housing, framed exactly like the first shot, ready to yank again</div>
+    <div id="b08-ost" class="cc-title">go on. yank it.</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#b08-bar", { scaleX: 0 }, { scaleX: 1, duration: 5.0, ease: "none" }, 0);
+      if (document.querySelector("#b08-ost").textContent.trim()) CC.labelIn(tl, document.querySelector("#b08-ost"), 0.2);
+      CC.register("b08", tl);
+    })();
+  </script>
+</template>

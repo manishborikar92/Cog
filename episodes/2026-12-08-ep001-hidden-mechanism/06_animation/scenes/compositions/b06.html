@@ -1,0 +1,29 @@
+<!-- B06 · payoff · 9.0 s  (animatic placeholder: the animator replaces this scene)
+     VISUAL: the whole retractor jolts as if the car brakes; the steel ball rolls up the side of its cone-shaped cup, lifts a brass pawl, and the pawl drops into a ratchet tooth; the tooth flashes emerald -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b1120; }
+    #b06-bg { position: absolute; inset: 0; background: #0f1a33; }
+    #b06-tag { position: absolute; left: 60px; top: 230px; font: 700 34px var(--font-mono); color: var(--slate); }
+    #b06-vis { position: absolute; left: 60px; width: 880px; top: 420px; font: 400 40px/1.35 var(--font-mono);
+      color: var(--slate); opacity: 0.85; }
+    #b06-ost { position: absolute; left: 60px; width: 880px; top: 840px; text-align: center; }
+    #b06-bar { position: absolute; left: 60px; top: 300px; width: 880px; height: 6px; background: var(--brass);
+      transform-origin: 0 50%; }
+  </style>
+  <div id="root" data-composition-id="b06" data-width="1080" data-height="1920">
+    <div id="b06-bg"></div>
+    <div id="b06-tag" data-layout-ignore>B06 · PAYOFF</div>
+    <div id="b06-bar"></div>
+    <div id="b06-vis" data-layout-ignore>the whole retractor jolts as if the car brakes; the steel ball rolls up the side of its cone-shaped cup, lifts a brass pawl, and the pawl drops into a ratchet tooth; the tooth flashes emerald</div>
+    <div id="b06-ost" class="cc-title">sensor 2 · the car</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#b06-bar", { scaleX: 0 }, { scaleX: 1, duration: 9.0, ease: "none" }, 0);
+      if (document.querySelector("#b06-ost").textContent.trim()) CC.labelIn(tl, document.querySelector("#b06-ost"), 0.2);
+      CC.register("b06", tl);
+    })();
+  </script>
+</template>

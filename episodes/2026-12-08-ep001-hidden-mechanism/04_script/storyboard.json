@@ -1,0 +1,164 @@
+{
+ "episode": "2026-12-08-ep001-hidden-mechanism",
+ "duration_target_s": 48,
+ "fps": 60,
+ "beats": [
+  {
+   "id": "B01",
+   "arc": "hook",
+   "speaker": "NARRATOR",
+   "text": "Yank your seatbelt. It locks.",
+   "duration_s": 2.0,
+   "visual": "blueprint cutaway of a seatbelt retractor beside a hand; the hand yanks the webbing and the spool stops dead with a hard click",
+   "on_screen_text": "yank = lock",
+   "characters": [],
+   "sfx": [
+    "whoosh",
+    "latch_click"
+   ],
+   "family_hint": "blueprint-cutaway",
+   "claims": [
+    11,
+    12
+   ],
+   "start_s": null
+  },
+  {
+   "id": "B02",
+   "arc": "stakes",
+   "speaker": "NARRATOR",
+   "text": "Pull it slowly, and it glides right out. So what inside can tell the difference?",
+   "duration_s": 6.0,
+   "visual": "the same hand draws the webbing out slowly; the spool turns smoothly and the spiral spring winds tighter; a chalk question mark floats over the housing",
+   "on_screen_text": "slow = free",
+   "characters": [],
+   "sfx": [
+    "rustle",
+    "creak"
+   ],
+   "family_hint": "blueprint-cutaway",
+   "claims": [
+    13
+   ],
+   "start_s": null
+  },
+  {
+   "id": "B03",
+   "arc": "obstacle",
+   "speaker": "NARRATOR",
+   "text": "The lock has no chip. No battery. Just a spool, a spring, and a toothed wheel.",
+   "duration_s": 6.0,
+   "visual": "the housing's cover lifts away; three parts are labelled as the pen draws them on: spool, spring, ratchet wheel; a crossed-out chip and battery fade out",
+   "on_screen_text": "no chip · no battery",
+   "characters": [],
+   "sfx": [
+    "metal_click"
+   ],
+   "family_hint": "blueprint-cutaway",
+   "claims": [
+    11,
+    12,
+    13
+   ],
+   "start_s": null
+  },
+  {
+   "id": "B04",
+   "arc": "twist",
+   "speaker": "NARRATOR",
+   "text": "Here's the trick. It has two tiny sensors, and neither one is electronic.",
+   "duration_s": 6.0,
+   "visual": "gear-iris transition into a closer section view; two small parts glow: a weighted lever on the spool face and a steel ball in a cup below the ratchet",
+   "on_screen_text": "2 sensors · 0 electronics",
+   "characters": [],
+   "sfx": [
+    "riser",
+    "glass_tink"
+   ],
+   "family_hint": "blueprint-cutaway",
+   "claims": [
+    11,
+    12
+   ],
+   "start_s": null
+  },
+  {
+   "id": "B05",
+   "arc": "payoff",
+   "speaker": "NARRATOR",
+   "text": "Sensor one feels the belt. Yank it, the spool spins fast, and a weighted lever flings outward and catches a tooth.",
+   "duration_s": 8.0,
+   "visual": "the spool spins up with cyan speed lines; the weighted lever swings out against its hair spring and snaps into a ratchet tooth; the spool freezes and the tooth flashes emerald",
+   "on_screen_text": "sensor 1 · the belt",
+   "characters": [],
+   "sfx": [
+    "motor_whir",
+    "gear_ratchet",
+    "latch_click"
+   ],
+   "family_hint": "blueprint-cutaway",
+   "claims": [
+    12
+   ],
+   "start_s": null
+  },
+  {
+   "id": "B06",
+   "arc": "payoff",
+   "speaker": "NARRATOR",
+   "text": "Sensor two feels the car. Brake hard, and a steel ball rolls forward in its cup and tips a pawl into the teeth.",
+   "duration_s": 9.0,
+   "visual": "the whole retractor jolts as if the car brakes; the steel ball rolls up the side of its cone-shaped cup, lifts a brass pawl, and the pawl drops into a ratchet tooth; the tooth flashes emerald",
+   "on_screen_text": "sensor 2 · the car",
+   "characters": [],
+   "sfx": [
+    "thud",
+    "clock_tick",
+    "latch_click"
+   ],
+   "family_hint": "blueprint-cutaway",
+   "claims": [
+    11
+   ],
+   "start_s": null
+  },
+  {
+   "id": "B07",
+   "arc": "payoff",
+   "speaker": "NARRATOR",
+   "text": "Under American safety rules, it must lock before one inch of belt slips out.",
+   "duration_s": 6.0,
+   "visual": "a ruler slides in beside the webbing; the webbing creeps out and stops short of the one-inch mark as the pawl locks; both sensors point at the same tooth",
+   "on_screen_text": "< 1 inch (25 mm)",
+   "characters": [],
+   "sfx": [
+    "clock_tick",
+    "piston_thunk"
+   ],
+   "family_hint": "blueprint-cutaway",
+   "claims": [
+    14
+   ],
+   "start_s": null
+  },
+  {
+   "id": "B08",
+   "arc": "loop",
+   "speaker": "NARRATOR",
+   "text": "So next time it grabs you, you tripped a sensor. Go on. Yank it.",
+   "duration_s": 5.0,
+   "visual": "pull back to the hand resting on the webbing beside the housing, framed exactly like the first shot, ready to yank again",
+   "on_screen_text": "go on. yank it.",
+   "characters": [],
+   "sfx": [
+    "whoosh_fall"
+   ],
+   "family_hint": "blueprint-cutaway",
+   "claims": [
+    11,
+    12
+   ],
+   "start_s": null
+  }
+ ]
+}

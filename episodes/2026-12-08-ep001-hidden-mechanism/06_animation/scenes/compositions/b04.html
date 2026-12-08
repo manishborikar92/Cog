@@ -1,0 +1,29 @@
+<!-- B04 · twist · 6.0 s  (animatic placeholder: the animator replaces this scene)
+     VISUAL: gear-iris transition into a closer section view; two small parts glow: a weighted lever on the spool face and a steel ball in a cup below the ratchet -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b1120; }
+    #b04-bg { position: absolute; inset: 0; background: #0f1a33; }
+    #b04-tag { position: absolute; left: 60px; top: 230px; font: 700 34px var(--font-mono); color: var(--slate); }
+    #b04-vis { position: absolute; left: 60px; width: 880px; top: 420px; font: 400 40px/1.35 var(--font-mono);
+      color: var(--slate); opacity: 0.85; }
+    #b04-ost { position: absolute; left: 60px; width: 880px; top: 840px; text-align: center; }
+    #b04-bar { position: absolute; left: 60px; top: 300px; width: 880px; height: 6px; background: var(--brass);
+      transform-origin: 0 50%; }
+  </style>
+  <div id="root" data-composition-id="b04" data-width="1080" data-height="1920">
+    <div id="b04-bg"></div>
+    <div id="b04-tag" data-layout-ignore>B04 · TWIST</div>
+    <div id="b04-bar"></div>
+    <div id="b04-vis" data-layout-ignore>gear-iris transition into a closer section view; two small parts glow: a weighted lever on the spool face and a steel ball in a cup below the ratchet</div>
+    <div id="b04-ost" class="cc-title">2 sensors · 0 electronics</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#b04-bar", { scaleX: 0 }, { scaleX: 1, duration: 6.0, ease: "none" }, 0);
+      if (document.querySelector("#b04-ost").textContent.trim()) CC.labelIn(tl, document.querySelector("#b04-ost"), 0.2);
+      CC.register("b04", tl);
+    })();
+  </script>
+</template>

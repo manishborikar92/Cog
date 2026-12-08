@@ -1,0 +1,30 @@
+<!-- B05 · twist · 6.0 s  (animatic placeholder: the animator replaces this scene)
+     VISUAL: camera tracks down the spout to a pinhole on its underside; cyan air particles drift in and race up a hair-thin tube to a chamber over a round diaphragm -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0b1120; }
+    #b05-bg { position: absolute; inset: 0; background: #0f1a33; }
+    #b05-tag { position: absolute; left: 60px; top: 230px; font: 700 34px var(--font-mono); color: var(--slate); }
+    #b05-vis { position: absolute; left: 60px; width: 880px; top: 420px; font: 400 40px/1.35 var(--font-mono);
+      color: var(--slate); opacity: 0.85; }
+    #b05-ost { position: absolute; left: 60px; width: 880px; top: 840px; text-align: center; }
+    #b05-bar { position: absolute; left: 60px; top: 300px; width: 880px; height: 6px; background: var(--brass);
+      transform-origin: 0 50%; }
+  </style>
+  <div id="root" data-composition-id="b05" data-width="1080" data-height="1920">
+    <div id="b05-bg"></div>
+    <div id="b05-tag" data-layout-ignore>B05 · TWIST</div>
+    <div id="b05-bar"></div>
+    <div id="b05-vis" data-layout-ignore>camera tracks down the spout to a pinhole on its underside; cyan air particles drift in and race up a hair-thin tube to a chamber over a round diaphragm</div>
+    <div id="b05-ost" class="cc-title">pinhole + tube</div>
+  </div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo("#b05-bar", { scaleX: 0 }, { scaleX: 1, duration: 6.0, ease: "none" }, 0);
+      if (document.querySelector("#b05-ost").textContent.trim()) CC.labelIn(tl, document.querySelector("#b05-ost"), 0.2);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["b05"] = tl;
+    })();
+  </script>
+</template>
