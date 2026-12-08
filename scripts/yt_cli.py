@@ -517,7 +517,7 @@ def upload_caption_for_video(
 # Command Handlers: AUTH
 # ---------------------------------------------------------------------------
 
-def cmd_auth_login(args: argparse.Namespace) -> None:
+def auth_login(args: argparse.Namespace) -> None:
     secrets_path, token_path = resolve_auth_paths(args)
     creds = load_credentials(
         secrets_path,
@@ -550,7 +550,7 @@ def cmd_auth_login(args: argparse.Namespace) -> None:
     _emit(result, args.json, _fmt)
 
 
-def cmd_auth_status(args: argparse.Namespace) -> None:
+def auth_status(args: argparse.Namespace) -> None:
     secrets_path, token_path = resolve_auth_paths(args)
     status: Dict[str, Any] = {
         "client_secrets_exists": secrets_path.is_file(),
@@ -593,7 +593,7 @@ def cmd_auth_status(args: argparse.Namespace) -> None:
     _emit(status, args.json, _fmt)
 
 
-def cmd_auth_revoke(args: argparse.Namespace) -> None:
+def auth_revoke(args: argparse.Namespace) -> None:
     _, token_path = resolve_auth_paths(args)
     revoked_remote = False
     removed_local = False
@@ -651,7 +651,7 @@ def _get_my_channel(youtube, parts: str = "snippet,statistics,contentDetails,bra
     return items[0]
 
 
-def cmd_channel_info(args: argparse.Namespace) -> None:
+def channel_info(args: argparse.Namespace) -> None:
     youtube = build_youtube_client(args)
     ch = _get_my_channel(youtube)
     snippet = ch.get("snippet", {})
@@ -688,7 +688,7 @@ def cmd_channel_info(args: argparse.Namespace) -> None:
     _emit(result, args.json, _fmt)
 
 
-def cmd_channel_update(args: argparse.Namespace) -> None:
+def channel_update(args: argparse.Namespace) -> None:
     description = read_text_arg(args.description, args.description_file, "description")
     if description is None and args.keywords is None and args.country is None:
         raise CLIError("Specify at least one field to update: --description, --description-file, --keywords, or --country.")
@@ -741,7 +741,7 @@ def cmd_channel_update(args: argparse.Namespace) -> None:
 # Command Handlers: VIDEOS
 # ---------------------------------------------------------------------------
 
-def cmd_videos_list(args: argparse.Namespace) -> None:
+def videos_list(args: argparse.Namespace) -> None:
     if args.limit <= 0:
         raise CLIError("--limit must be a positive integer.")
     youtube = build_youtube_client(args)
@@ -826,7 +826,7 @@ def cmd_videos_list(args: argparse.Namespace) -> None:
     _emit(videos, args.json, _fmt)
 
 
-def cmd_videos_get(args: argparse.Namespace) -> None:
+def videos_get(args: argparse.Namespace) -> None:
     youtube = build_youtube_client(args)
     resp = youtube.videos().list(
         part="snippet,status,statistics,contentDetails,processingDetails",
@@ -878,7 +878,7 @@ def cmd_videos_get(args: argparse.Namespace) -> None:
     _emit(result, args.json, _fmt)
 
 
-def cmd_videos_upload(args: argparse.Namespace) -> None:
+def videos_upload(args: argparse.Namespace) -> None:
     video_path = validate_video_file(args.file)
     description = read_text_arg(args.description, args.description_file, "description") or ""
     tags = parse_tags(args.tags)
@@ -997,7 +997,7 @@ def cmd_videos_upload(args: argparse.Namespace) -> None:
     _emit(result, args.json, _fmt)
 
 
-def cmd_videos_update(args: argparse.Namespace) -> None:
+def videos_update(args: argparse.Namespace) -> None:
     description = read_text_arg(args.description, args.description_file, "description")
     tags = parse_tags(args.tags)
 
@@ -1082,7 +1082,7 @@ def cmd_videos_update(args: argparse.Namespace) -> None:
     _emit(result, args.json, lambda d: print(f"Updated video {d['id']} ({', '.join(d['updated_parts'])})."))
 
 
-def cmd_videos_schedule(args: argparse.Namespace) -> None:
+def videos_schedule(args: argparse.Namespace) -> None:
     publish_at_utc = parse_rfc3339_utc(args.publish_at, require_future=True)
     if args.dry_run:
         preview = {
@@ -1114,7 +1114,7 @@ def cmd_videos_schedule(args: argparse.Namespace) -> None:
     _emit(result, args.json, lambda d: print(f"Scheduled video {d['id']} for {d['publish_at']} (privacy: {d['privacy']})."))
 
 
-def cmd_videos_thumbnail(args: argparse.Namespace) -> None:
+def videos_thumbnail(args: argparse.Namespace) -> None:
     thumb_path = validate_thumbnail_file(args.file)
     if args.dry_run:
         preview = {
@@ -1140,7 +1140,7 @@ def cmd_videos_thumbnail(args: argparse.Namespace) -> None:
     _emit(result, args.json, lambda d: print(f"Thumbnail applied to video {d['video_id']}."))
 
 
-def cmd_videos_caption(args: argparse.Namespace) -> None:
+def videos_caption(args: argparse.Namespace) -> None:
     caption_path = validate_caption_file(args.file)
     if args.dry_run:
         preview = {
@@ -1182,7 +1182,7 @@ def _confirm_destructive(prompt_text: str, force_yes: bool) -> None:
         raise CLIError("Aborted by user.")
 
 
-def cmd_videos_delete(args: argparse.Namespace) -> None:
+def videos_delete(args: argparse.Namespace) -> None:
     if args.dry_run:
         _emit({"dry_run": True, "delete_video_id": args.video_id}, args.json, lambda d: print(f"[DRY RUN] Would permanently delete video {d['delete_video_id']}."))
         return
@@ -1196,7 +1196,7 @@ def cmd_videos_delete(args: argparse.Namespace) -> None:
 # Command Handlers: PLAYLISTS
 # ---------------------------------------------------------------------------
 
-def cmd_playlists_list(args: argparse.Namespace) -> None:
+def playlists_list(args: argparse.Namespace) -> None:
     youtube = build_youtube_client(args)
     playlists: List[Dict[str, Any]] = []
     page_token = None
@@ -1232,7 +1232,7 @@ def cmd_playlists_list(args: argparse.Namespace) -> None:
     _emit(playlists, args.json, _fmt)
 
 
-def cmd_playlists_create(args: argparse.Namespace) -> None:
+def playlists_create(args: argparse.Namespace) -> None:
     description = read_text_arg(args.description, args.description_file, "description") or ""
     body = {
         "snippet": {"title": args.title.strip(), "description": description},
@@ -1253,7 +1253,7 @@ def cmd_playlists_create(args: argparse.Namespace) -> None:
     _emit(result, args.json, lambda d: print(f"Created playlist '{d['title']}' ({d['privacy']}): {d['url']}"))
 
 
-def cmd_playlists_update(args: argparse.Namespace) -> None:
+def playlists_update(args: argparse.Namespace) -> None:
     description = read_text_arg(args.description, args.description_file, "description")
     if args.title is None and description is None and args.privacy is None:
         raise CLIError("Specify at least one field to update: --title, --description, --description-file, or --privacy.")
@@ -1289,7 +1289,7 @@ def cmd_playlists_update(args: argparse.Namespace) -> None:
     _emit(result, args.json, lambda d: print(f"Updated playlist {d['id']} ('{d['title']}', {d['privacy']})."))
 
 
-def cmd_playlists_delete(args: argparse.Namespace) -> None:
+def playlists_delete(args: argparse.Namespace) -> None:
     if args.dry_run:
         _emit({"dry_run": True, "delete_playlist_id": args.playlist_id}, args.json, lambda d: print(f"[DRY RUN] Would delete playlist {d['delete_playlist_id']}."))
         return
@@ -1299,7 +1299,7 @@ def cmd_playlists_delete(args: argparse.Namespace) -> None:
     _emit({"deleted": True, "playlist_id": args.playlist_id}, args.json, lambda d: print(f"Deleted playlist {d['playlist_id']}."))
 
 
-def cmd_playlists_items(args: argparse.Namespace) -> None:
+def playlists_items(args: argparse.Namespace) -> None:
     youtube = build_youtube_client(args)
     items: List[Dict[str, Any]] = []
     page_token = None
@@ -1335,7 +1335,7 @@ def cmd_playlists_items(args: argparse.Namespace) -> None:
     _emit(items, args.json, _fmt)
 
 
-def cmd_playlists_add_video(args: argparse.Namespace) -> None:
+def playlists_add_video(args: argparse.Namespace) -> None:
     snippet: Dict[str, Any] = {
         "playlistId": args.playlist_id,
         "resourceId": {"kind": "youtube#video", "videoId": args.video_id},
@@ -1357,7 +1357,7 @@ def cmd_playlists_add_video(args: argparse.Namespace) -> None:
     _emit(result, args.json, lambda d: print(f"Added video {d['video_id']} to playlist {d['playlist_id']} (item ID: {d['playlist_item_id']})."))
 
 
-def cmd_playlists_remove_video(args: argparse.Namespace) -> None:
+def playlists_remove_video(args: argparse.Namespace) -> None:
     if not args.playlist_item_id and not args.video_id:
         raise CLIError("Provide either --playlist-item-id or --video-id.")
     if args.dry_run:
@@ -1414,7 +1414,7 @@ def _rows_to_dicts(resp: Dict[str, Any]) -> List[Dict[str, Any]]:
     return [dict(zip(headers, row)) for row in resp.get("rows", [])]
 
 
-def cmd_analytics_summary(args: argparse.Namespace) -> None:
+def analytics_summary(args: argparse.Namespace) -> None:
     start_date, end_date = resolve_date_range(args.start_date, args.end_date, args.days)
     analytics = build_analytics_client(args)
     query_kwargs: Dict[str, Any] = {
@@ -1470,7 +1470,7 @@ def cmd_analytics_summary(args: argparse.Namespace) -> None:
     _emit(result, args.json, _fmt)
 
 
-def cmd_analytics_videos(args: argparse.Namespace) -> None:
+def analytics_videos(args: argparse.Namespace) -> None:
     start_date, end_date = resolve_date_range(args.start_date, args.end_date, args.days)
     analytics = build_analytics_client(args)
     query_kwargs: Dict[str, Any] = {
@@ -1530,7 +1530,7 @@ def cmd_analytics_videos(args: argparse.Namespace) -> None:
     _emit(result, args.json, _fmt)
 
 
-def cmd_analytics_countries(args: argparse.Namespace) -> None:
+def analytics_countries(args: argparse.Namespace) -> None:
     start_date, end_date = resolve_date_range(args.start_date, args.end_date, args.days)
     analytics = build_analytics_client(args)
     query_kwargs: Dict[str, Any] = {
@@ -1613,21 +1613,21 @@ def build_parser() -> argparse.ArgumentParser:
     p_auth_login = sp_auth.add_parser("login", help="Authenticate with Google OAuth and save token.")
     p_auth_login.add_argument("--force", action="store_true", help="Force new browser login (e.g., to switch Brand Account).")
     p_auth_login.add_argument("--no-browser", action="store_true", help="Print the auth URL instead of opening a browser automatically.")
-    p_auth_login.set_defaults(func=cmd_auth_login)
+    p_auth_login.set_defaults(func=auth_login)
 
     p_auth_status = sp_auth.add_parser("status", help="Show local OAuth status and optionally verify active channel.")
     p_auth_status.add_argument("--verify", action="store_true", help="Call YouTube API to verify the connected channel.")
-    p_auth_status.set_defaults(func=cmd_auth_status)
+    p_auth_status.set_defaults(func=auth_status)
 
     p_auth_revoke = sp_auth.add_parser("revoke", help="Revoke and delete the local OAuth token.")
-    p_auth_revoke.set_defaults(func=cmd_auth_revoke)
+    p_auth_revoke.set_defaults(func=auth_revoke)
 
     # --- channel ---
     p_ch = subparsers.add_parser("channel", help="Inspect or update channel details.")
     sp_ch = p_ch.add_subparsers(dest="action", required=True)
 
     p_ch_info = sp_ch.add_parser("info", help="Fetch channel metadata, handle, and statistics.")
-    p_ch_info.set_defaults(func=cmd_channel_info)
+    p_ch_info.set_defaults(func=channel_info)
 
     p_ch_upd = sp_ch.add_parser("update", help="Update channel description, keywords, or country.")
     p_ch_upd.add_argument("--description", help="New channel description text.")
@@ -1635,7 +1635,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_ch_upd.add_argument("--keywords", help="Space-separated channel keywords (quote multi-word phrases).")
     p_ch_upd.add_argument("--country", help="2-letter ISO country code (e.g., US, GB, IN).")
     p_ch_upd.add_argument("--dry-run", action="store_true", help="Validate and preview changes without calling the API.")
-    p_ch_upd.set_defaults(func=cmd_channel_update)
+    p_ch_upd.set_defaults(func=channel_update)
 
     # --- videos ---
     p_vid = subparsers.add_parser("videos", help="Upload, schedule, inspect, update, or delete videos & Shorts.")
@@ -1645,11 +1645,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_vid_list.add_argument("--limit", type=int, default=25, help="Maximum videos to display (default: 25).")
     p_vid_list.add_argument("--privacy", choices=VALID_PRIVACY_STATUSES, help="Filter by privacy status.")
     p_vid_list.add_argument("--query", help="Filter locally by substring in title or description.")
-    p_vid_list.set_defaults(func=cmd_videos_list)
+    p_vid_list.set_defaults(func=videos_list)
 
     p_vid_get = sp_vid.add_parser("get", help="Show full metadata and processing status for a video.")
     p_vid_get.add_argument("video_id", help="YouTube video ID.")
-    p_vid_get.set_defaults(func=cmd_videos_get)
+    p_vid_get.set_defaults(func=videos_get)
 
     p_vid_up = sp_vid.add_parser("upload", help="Upload a video or YouTube Short with optional schedule, thumbnail, and captions.")
     p_vid_up.add_argument("--file", required=True, help="Path to video file (.mp4, .mov, .webm, etc.).")
@@ -1673,7 +1673,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_vid_up.add_argument("--playlist", help="Optional playlist ID to add the uploaded video to.")
     p_vid_up.add_argument("--chunk-size-mb", type=int, default=8, help="Resumable upload chunk size in MB (default: 8).")
     p_vid_up.add_argument("--dry-run", action="store_true", help="Validate files and preview request payload without uploading.")
-    p_vid_up.set_defaults(func=cmd_videos_upload)
+    p_vid_up.set_defaults(func=videos_upload)
 
     p_vid_upd = sp_vid.add_parser("update", help="Update metadata or status of an existing video.")
     p_vid_upd.add_argument("video_id", help="YouTube video ID.")
@@ -1687,13 +1687,13 @@ def build_parser() -> argparse.ArgumentParser:
     p_vid_upd.add_argument("--made-for-kids", action=argparse.BooleanOptionalAction, default=None, help="Set selfDeclaredMadeForKids flag.")
     p_vid_upd.add_argument("--synthetic-media", action=argparse.BooleanOptionalAction, default=None, help="Set containsSyntheticMedia flag.")
     p_vid_upd.add_argument("--dry-run", action="store_true", help="Validate and preview changes without calling the API.")
-    p_vid_upd.set_defaults(func=cmd_videos_update)
+    p_vid_upd.set_defaults(func=videos_update)
 
     p_vid_sched = sp_vid.add_parser("schedule", help="Schedule a video's publication time (sets privacy to private).")
     p_vid_sched.add_argument("video_id", help="YouTube video ID.")
     p_vid_sched.add_argument("--publish-at", required=True, help="Future RFC 3339 timestamp (e.g., 2026-12-20T15:00:00Z).")
     p_vid_sched.add_argument("--dry-run", action="store_true", help="Validate timestamp and preview payload.")
-    p_vid_sched.set_defaults(func=cmd_videos_schedule)
+    p_vid_sched.set_defaults(func=videos_schedule)
 
     p_vid_thumb = sp_vid.add_parser("thumbnail", help="Set a custom thumbnail (polls processing status for Shorts safety).")
     p_vid_thumb.add_argument("video_id", help="YouTube video ID.")
@@ -1702,7 +1702,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_vid_thumb.add_argument("--processing-timeout", type=int, default=300, help="Seconds to wait for processing (default: 300).")
     p_vid_thumb.add_argument("--poll-interval", type=int, default=5, help="Seconds between processing status checks (default: 5).")
     p_vid_thumb.add_argument("--dry-run", action="store_true", help="Validate image without calling the API.")
-    p_vid_thumb.set_defaults(func=cmd_videos_thumbnail)
+    p_vid_thumb.set_defaults(func=videos_thumbnail)
 
     p_vid_cap = sp_vid.add_parser("caption", help="Upload an .srt/.vtt/.sbv caption track to a video.")
     p_vid_cap.add_argument("video_id", help="YouTube video ID.")
@@ -1711,13 +1711,13 @@ def build_parser() -> argparse.ArgumentParser:
     p_vid_cap.add_argument("--name", default="English", help="Caption track display name (default: English).")
     p_vid_cap.add_argument("--draft", action="store_true", help="Upload caption track as a draft.")
     p_vid_cap.add_argument("--dry-run", action="store_true", help="Validate caption file without calling the API.")
-    p_vid_cap.set_defaults(func=cmd_videos_caption)
+    p_vid_cap.set_defaults(func=videos_caption)
 
     p_vid_del = sp_vid.add_parser("delete", help="Permanently delete a video.")
     p_vid_del.add_argument("video_id", help="YouTube video ID.")
     p_vid_del.add_argument("--yes", action="store_true", help="Skip interactive confirmation prompt.")
     p_vid_del.add_argument("--dry-run", action="store_true", help="Preview deletion without calling the API.")
-    p_vid_del.set_defaults(func=cmd_videos_delete)
+    p_vid_del.set_defaults(func=videos_delete)
 
     # --- playlists ---
     p_pl = subparsers.add_parser("playlists", help="Create, manage, and populate YouTube playlists.")
@@ -1725,7 +1725,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_pl_list = sp_pl.add_parser("list", help="List channel playlists.")
     p_pl_list.add_argument("--limit", type=int, default=25, help="Maximum playlists to display (default: 25).")
-    p_pl_list.set_defaults(func=cmd_playlists_list)
+    p_pl_list.set_defaults(func=playlists_list)
 
     p_pl_create = sp_pl.add_parser("create", help="Create a new playlist.")
     p_pl_create.add_argument("--title", required=True, help="Playlist title.")
@@ -1733,7 +1733,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_pl_create.add_argument("--description-file", help="Path to a text file for playlist description.")
     p_pl_create.add_argument("--privacy", choices=VALID_PRIVACY_STATUSES, default="public", help="Privacy status (default: public).")
     p_pl_create.add_argument("--dry-run", action="store_true", help="Preview playlist creation without calling the API.")
-    p_pl_create.set_defaults(func=cmd_playlists_create)
+    p_pl_create.set_defaults(func=playlists_create)
 
     p_pl_upd = sp_pl.add_parser("update", help="Update a playlist's title, description, or privacy.")
     p_pl_upd.add_argument("playlist_id", help="YouTube playlist ID.")
@@ -1742,32 +1742,32 @@ def build_parser() -> argparse.ArgumentParser:
     p_pl_upd.add_argument("--description-file", help="Path to a text file for playlist description.")
     p_pl_upd.add_argument("--privacy", choices=VALID_PRIVACY_STATUSES, help="New privacy status.")
     p_pl_upd.add_argument("--dry-run", action="store_true", help="Preview playlist update without calling the API.")
-    p_pl_upd.set_defaults(func=cmd_playlists_update)
+    p_pl_upd.set_defaults(func=playlists_update)
 
     p_pl_del = sp_pl.add_parser("delete", help="Delete a playlist (keeps videos intact).")
     p_pl_del.add_argument("playlist_id", help="YouTube playlist ID.")
     p_pl_del.add_argument("--yes", action="store_true", help="Skip interactive confirmation prompt.")
     p_pl_del.add_argument("--dry-run", action="store_true", help="Preview playlist deletion without calling the API.")
-    p_pl_del.set_defaults(func=cmd_playlists_delete)
+    p_pl_del.set_defaults(func=playlists_delete)
 
     p_pl_items = sp_pl.add_parser("items", help="List videos inside a playlist.")
     p_pl_items.add_argument("playlist_id", help="YouTube playlist ID.")
     p_pl_items.add_argument("--limit", type=int, default=50, help="Maximum items to display (default: 50).")
-    p_pl_items.set_defaults(func=cmd_playlists_items)
+    p_pl_items.set_defaults(func=playlists_items)
 
     p_pl_add = sp_pl.add_parser("add-video", help="Add a video to a playlist.")
     p_pl_add.add_argument("playlist_id", help="YouTube playlist ID.")
     p_pl_add.add_argument("--video-id", required=True, help="YouTube video ID to add.")
     p_pl_add.add_argument("--position", type=int, help="Optional 0-based position in the playlist.")
     p_pl_add.add_argument("--dry-run", action="store_true", help="Preview action without calling the API.")
-    p_pl_add.set_defaults(func=cmd_playlists_add_video)
+    p_pl_add.set_defaults(func=playlists_add_video)
 
     p_pl_rem = sp_pl.add_parser("remove-video", help="Remove a video from a playlist.")
     p_pl_rem.add_argument("playlist_id", help="YouTube playlist ID.")
     p_pl_rem.add_argument("--video-id", help="YouTube video ID to locate and remove.")
     p_pl_rem.add_argument("--playlist-item-id", help="Exact playlistItem ID (skips lookup).")
     p_pl_rem.add_argument("--dry-run", action="store_true", help="Preview action without calling the API.")
-    p_pl_rem.set_defaults(func=cmd_playlists_remove_video)
+    p_pl_rem.set_defaults(func=playlists_remove_video)
 
     # --- analytics ---
     p_an = subparsers.add_parser("analytics", help="Fetch Shorts-aware YouTube Analytics reports.")
@@ -1787,18 +1787,18 @@ def build_parser() -> argparse.ArgumentParser:
     p_an_sum = sp_an.add_parser("summary", help="Channel totals (or daily breakdown) including Engaged Views.")
     _add_analytics_common(p_an_sum)
     p_an_sum.add_argument("--by-day", action="store_true", help="Show day-by-day rows instead of period totals.")
-    p_an_sum.set_defaults(func=cmd_analytics_summary)
+    p_an_sum.set_defaults(func=analytics_summary)
 
     p_an_vid = sp_an.add_parser("videos", help="Per-video performance leaderboard.")
     _add_analytics_common(p_an_vid)
     p_an_vid.add_argument("--sort", choices=("engagedViews", "views", "estimatedMinutesWatched", "subscribersGained"), default="engagedViews", help="Sort metric descending (default: engagedViews).")
     p_an_vid.add_argument("--limit", type=int, default=20, help="Maximum videos to show (default: 20).")
-    p_an_vid.set_defaults(func=cmd_analytics_videos)
+    p_an_vid.set_defaults(func=analytics_videos)
 
     p_an_geo = sp_an.add_parser("countries", help="Audience breakdown by country with Tier-1 share calculation.")
     _add_analytics_common(p_an_geo)
     p_an_geo.add_argument("--limit", type=int, default=25, help="Maximum countries to show (default: 25).")
-    p_an_geo.set_defaults(func=cmd_analytics_countries)
+    p_an_geo.set_defaults(func=analytics_countries)
 
     return parser
 
