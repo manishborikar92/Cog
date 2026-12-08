@@ -117,6 +117,7 @@ cog-and-code/
 │       └── cog_and_code_banner_2560x1440.png     # Final YouTube channel banner — Cog mascot & lockup (2560x1440 px)
 ├── docs/
 │   ├── audio_and_asset_production_rules.md       # Authoritative ElevenLabs & programmatic asset rules for devs/AI agents
+│   ├── cog_and_code_claude_code_toolchain.md     # Claude Code animation toolchain, skills, guardrails & install guide
 │   ├── cog_and_code_final_decisions.md           # Definitive single source of truth (this document)
 │   ├── cog_and_code_launch_plan.md               # Ordered step-by-step setup, branding, settings & publishing playbook
 │   ├── elevenlabs_cli_setup_and_usage_guide.md   # ElevenLabs API key setup, Eleven v4 preflight, timestamps & CLI guide
