@@ -7,6 +7,7 @@ token.json
 *.key
 .env
 .env.*
+!.env.example
 
 # Python caches & virtual environments
 __pycache__/
@@ -25,3 +26,25 @@ dist/
 # OS metadata
 .DS_Store
 Thumbs.db
+
+# Episodes: renders and heavy intermediates (stems, timelines, scripts and scene code stay tracked)
+episodes/**/render/
+episodes/**/06_animation/animatic/*.mp4
+episodes/**/07_qa/frames/
+# WAV masters and assembled stems are rebuildable; the MP3 voice lines stay tracked
+episodes/**/*.wav
+
+# Render project and audio kit build output. Every HyperFrames project gets a copy of the render kit in kit/
+# (scripts/scenes.py kit|sync|styletest recreates it); an episode keeps only kit/KIT.json, which records the
+# git revision and digest the kit was copied from
+render/node_modules/
+render/**/out/
+render/**/kit/
+**/.hyperframes/
+episodes/**/06_animation/scenes/kit/*
+!episodes/**/06_animation/scenes/kit/KIT.json
+audio_kit/out/
+audio_kit/voice_design/**/*.mp3
+
+# Database audit exports (commit deliberately if you want them in the YPP audit trail)
+db/exports/
