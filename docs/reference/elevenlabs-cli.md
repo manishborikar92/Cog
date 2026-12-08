@@ -26,7 +26,7 @@ The key lives in `%USERPROFILE%\.config\cog-and-code\elevenlabs_api_key`, or in 
 
 | Command | Use |
 | --- | --- |
-| `voices design --description "…" (--text "…" \| --text-file F \| --auto-text) --out-dir audio_kit\voice_design\narrator [--model eleven_ttv_v3] [--seed N]` | **Checkpoint C only.** ElevenLabs Voice Design: three previews from a description. Preview text must be 100–1000 characters. It writes `preview_N.mp3` (gitignored) and `previews.json` with each `generated_voice_id`. |
+| `voices design --description "…" (--text "…" \| --text-file F \| --auto-text) --out-dir audio_kit\voice_design\narrator [--model eleven_ttv_v3] [--seed N]` | **Narrator setup only (paid, owner-approved).** ElevenLabs Voice Design: three previews from a description. Preview text must be 100–1000 characters. It writes `preview_N.mp3` (gitignored) and `previews.json` with each `generated_voice_id`. |
 | `voices save-design --generated-voice-id ID --name "Cog" --description "…" [--not-selected id2,id3]` | Keeps the chosen preview as a library voice and prints its `voice_id`. Then register it with `cog voice add --role narrator --name Cog --voice-id <id> --model <model>`. |
 | `cast --script episodes\<id>\04_script\script.md --cast episodes\<id>\05_audio\cast.json --out-dir episodes\<id>\05_audio\voice` | **The standard path, after the script lock.** One locked run that voices every segment with its speaker's voice (see below). It refuses to run when `metadata.json` exists. |
 | `cast … --allow-regenerate --only-lines S003,S007 --reason "<root cause>"` | A corrective pass. It regenerates only the named segments and reuses the rest (their text must be unchanged). |

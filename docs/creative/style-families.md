@@ -107,7 +107,7 @@ Every family has a 6–8 s 9:16 style test in `style-test/`. It proves that the 
 node $env:USERPROFILE\.claude\skills\hyperframes\scripts\plugin-cli.mjs check --json render\families\blueprint-cutaway\style-test
 ```
 
-A family is ready when its style test shows 0 errors in `check`, its frames have been reviewed, its draft render passes `scripts/qa/check_spec.py --draft`, and the owner has approved the channel look (Checkpoint D).
+A family is ready when its style test shows 0 errors in `check`, its frames have been reviewed, its draft render passes `scripts/qa/check_spec.py --draft`, and the owner has approved the family's look.
 
 ## Adding a family
 

@@ -78,7 +78,6 @@ A stage counts as done only when its contract passes. To pick up any episode wit
 | Prompts the owner can give | [docs/PROMPT_BOOK.md](docs/PROMPT_BOOK.md) |
 | Machine setup | [docs/SETUP.md](docs/SETUP.md) |
 | How the whole system works, where files go | [docs/SYSTEM_GUIDE.md](docs/SYSTEM_GUIDE.md) |
-| Build status | [docs/IMPLEMENTATION_CHECKLIST.md](docs/IMPLEMENTATION_CHECKLIST.md) |
 
 The files in `docs/archive/` are historical background, **not instructions**.
 

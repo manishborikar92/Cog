@@ -1,7 +1,7 @@
 # System guide: how a prompt becomes a Short
 
 **Status:** current. This is the walkthrough. The rules live in [AGENTS.md](../AGENTS.md), and each stage's procedure lives in its skill under `.agents/skills/`.
-**Related:** [prompt book](PROMPT_BOOK.md) · [setup](SETUP.md) · [cog CLI](reference/cog-cli.md) · [implementation checklist](IMPLEMENTATION_CHECKLIST.md)
+**Related:** [prompt book](PROMPT_BOOK.md) · [setup](SETUP.md) · [cog CLI](reference/cog-cli.md)
 
 ## The idea in one paragraph
 
