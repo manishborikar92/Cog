@@ -59,8 +59,8 @@
 
 - **Format Exclusivity:** **YouTube Shorts only** (no long-form video production).
 - **Duration:** **40–58 seconds** for standard episodes (strictly <60s during launch to maximize Average Percentage Viewed); selective **90–120 second** Shorts only for deep paradoxes/stories with zero copyrighted music.
-- **100% Programmatic Code-Rendered Visuals:** All motion graphics, cutaways, physics simulations, UI mockups, and 3D scenes are generated strictly through code. **Zero AI-generated video footage and zero AI-generated images inside videos.**
-- **Modular Originality Architecture:** Build reusable visual primitives (camera rig, cutaway diagram helpers, particle/physics canvas, UI mockup kit, 3D Three.js stage, kinetic captions) while authoring bespoke scene choreography per episode to ensure full compliance with YouTube's **Inauthentic Content** policy.
+- **100% Programmatic Visual, VFX, SFX & Music Production:** All motion graphics, cutaways, physics simulations, UI mockups, 3D scenes, transitions, VFX, SFX, and background music beds are created programmatically with local tools/libraries. **Zero AI-generated images, video, music, SFX, or VFX.** See `docs/audio_and_asset_production_rules.md` for binding developer and AI agent rules.
+- **Modular Originality Architecture:** Build reusable visual and audio primitives (camera rig, cutaway diagram helpers, particle/physics canvas, UI mockup kit, 3D Three.js stage, procedural SFX library, kinetic captions) while authoring bespoke scene choreography per episode to ensure full compliance with YouTube's **Inauthentic Content** policy.
 - **Audit Trail:** Track every episode in a structured Git repository (`cog-and-code-shorts/episodes/epXX-.../`) containing `script.md`, scene source code, audio stems, and `.srt` captions as verifiable human creative-direction documentation for YPP review.
 
 ### Mandatory Technical Export Specifications
@@ -80,8 +80,8 @@
 | :--- | :--- | :--- |
 | **Primary Rendering Engine** | **HyperFrames** (HTML/CSS/GSAP + SVG + Three.js, **Apache 2.0**) — *or* **Remotion + Three.js** if standardizing on a React/TypeScript component library | Deterministic 1080×1920 @ 60fps headless Chromium → FFmpeg rendering with \$0 local render cost. |
 | **Specialist Math / Geometry Engine** | **Manim Community Edition** (Python, **MIT License**) | Used selectively for equation-heavy or geometric-proof sequences composited into the main renderer. |
-| **Voiceover & Sound Effects** | **ElevenLabs** — Paid **Starter (\$6/mo)** or **Creator (\$22/mo)** plan | Mandatory paid tier for commercial YouTube rights; neutral global English narration + bespoke synchronized SFX. |
-| **Music Policy** | **Zero copyrighted commercial music** | Use original synthesized SFX/beds or royalty-free tracks only to prevent global copyright blocks on >60s Shorts. |
+| **Voiceover Narration ONLY** | **ElevenLabs** — Latest suitable model on paid **Starter (\$6/mo)** or **Creator (\$22/mo)** plan | Strictly voiceover narration only (one-time generation per episode after researching latest model docs and locking the script; see `docs/audio_and_asset_production_rules.md`). |
+| **Music, SFX & Mixing** | **Local Programmatic Synthesis & FFmpeg** (`numpy`/`scipy`/`pydub`, Web Audio API/Tone.js, FFmpeg filtergraphs) | Zero AI music/SFX APIs and zero copyrighted commercial music; reusable procedural sound library with `-14 LUFS` normalization. |
 
 ## 7. Channel Settings, Monetization Readiness & KPIs
 
@@ -115,6 +115,7 @@ cog-and-code/
 │       ├── cog_and_code_profile_800x800.png      # Final YouTube profile picture — Cog mascot (800x800 px)
 │       └── cog_and_code_banner_2560x1440.png     # Final YouTube channel banner — Cog mascot & lockup (2560x1440 px)
 └── docs/
+    ├── audio_and_asset_production_rules.md       # Authoritative ElevenLabs & programmatic asset rules for devs/AI agents
     ├── cog_and_code_final_decisions.md           # Definitive single source of truth (this document)
     ├── cog_and_code_launch_plan.md               # Ordered step-by-step setup, branding, settings & publishing playbook
     ├── youtube_shorts_channel_launch_strategy.md # @sutradharchronicles audit, rebrand vs. new evaluation & naming analysis
