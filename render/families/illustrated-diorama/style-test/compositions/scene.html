@@ -1,0 +1,111 @@
+<!-- Illustrated Diorama style test (7 s): cut-paper planes at night, parallax push-in with depth of field,
+     the emerald vending machine as the one hero colour mass, a paper-puppet kid, a can that lands sideways. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0a0f1d; }
+    #dr-kick, #dr-cam, .dr-plane { position: absolute; inset: 0; }
+    .dr-plane svg { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: visible; }
+    #dr-p-sky { filter: blur(2.5px); }
+    #dr-p-far { filter: blur(2px); }
+    #dr-p-mid { filter: blur(1.2px); }
+    #dr-p-near { filter: blur(6px); }
+  </style>
+  <div id="root" data-composition-id="scene" data-width="1080" data-height="1920">
+    <div id="dr-kick"><div id="dr-cam">
+      <div class="dr-plane" id="dr-p-sky"><svg viewBox="0 0 1080 1920">
+        <rect x="-300" y="-300" width="1680" height="800" fill="#0a0f1d" />
+        <rect x="-300" y="500" width="1680" height="300" fill="#0d1527" />
+        <rect x="-300" y="800" width="1680" height="700" fill="#111b31" />
+        <g filter="url(#cc-paper)"><circle cx="820" cy="380" r="50" fill="#e9edf4" /></g>
+      </svg></div>
+      <div class="dr-plane" id="dr-p-far"><svg viewBox="0 0 1080 1920">
+        <g filter="url(#cc-paper)" fill="#15233f">
+          <path d="M-200 1060V700h160v-80h120v80h90v120h150V640h130v420z" />
+          <path d="M610 1060V760h120v-60h160v120h120v-50h200v290z" />
+        </g>
+        <g fill="#fbbf24" opacity="0.55"><rect x="40" y="740" width="22" height="30" /><rect x="96" y="700" width="22" height="30" />
+          <rect x="300" y="700" width="22" height="30" /><rect x="760" y="820" width="22" height="30" /><rect x="950" y="860" width="22" height="30" /></g>
+      </svg></div>
+      <div class="dr-plane" id="dr-p-mid"><svg viewBox="0 0 1080 1920">
+        <rect x="-300" y="1060" width="1680" height="900" fill="#1e3354" />
+        <rect x="-300" y="1060" width="1680" height="10" fill="#2a4670" />
+        <g filter="url(#cc-paper)">
+          <rect x="166" y="420" width="16" height="640" fill="#24375a" />
+          <path d="M150 430 h80 l-12 26 h-56z" fill="#24375a" />
+        </g>
+        <circle cx="190" cy="466" r="14" fill="#fbbf24" class="cc-emissive" style="color: #fbbf24" />
+        <ellipse cx="200" cy="1075" rx="190" ry="26" fill="#fbbf24" opacity="0.16" />
+      </svg></div>
+      <div class="dr-plane" id="dr-p-hero"><svg viewBox="0 0 1080 1920">
+        <!-- vending machine: the hero colour mass -->
+        <g filter="url(#cc-hero)">
+          <rect x="520" y="520" width="290" height="545" rx="18" fill="#10b981" />
+          <rect x="556" y="572" width="200" height="320" rx="8" fill="#0b1f2e" />
+          <rect x="770" y="600" width="24" height="120" rx="6" fill="#0e7a5a" />
+          <rect x="580" y="955" width="160" height="62" rx="8" fill="#063a2b" />
+        </g>
+        <g id="dr-cans" fill="#f59e0b">
+          <rect x="576" y="600" width="38" height="58" rx="6" /><rect x="636" y="600" width="38" height="58" rx="6" fill="#38bdf8" />
+          <rect x="696" y="600" width="38" height="58" rx="6" />
+          <rect x="576" y="690" width="38" height="58" rx="6" fill="#38bdf8" /><rect x="636" y="690" width="38" height="58" rx="6" />
+          <rect x="696" y="690" width="38" height="58" rx="6" fill="#38bdf8" />
+          <rect x="576" y="780" width="38" height="58" rx="6" /><rect x="696" y="780" width="38" height="58" rx="6" />
+        </g>
+        <rect id="dr-glass" x="556" y="572" width="200" height="320" rx="8" fill="#7dd3fc" opacity="0.08" />
+        <rect id="dr-can" x="636" y="780" width="38" height="58" rx="6" fill="#f59e0b" filter="url(#cc-part)" />
+        <!-- paper-puppet kid -->
+        <g id="dr-kid" class="cc-char" filter="url(#cc-hero)">
+          <g class="b-leg"><rect x="342" y="930" width="26" height="128" rx="10" fill="#24375a" /><rect x="378" y="930" width="26" height="128" rx="10" fill="#24375a" /></g>
+          <g class="b-torso"><rect x="326" y="800" width="96" height="150" rx="30" fill="#4b6178" /></g>
+          <g class="b-arm-r" data-pivot="410 820"><rect x="404" y="812" width="24" height="112" rx="12" fill="#4b6178" filter="url(#cc-part)" /><circle cx="416" cy="928" r="13" fill="#b07850" /></g>
+          <g class="b-head" data-pivot="374 800">
+            <circle cx="374" cy="740" r="62" fill="#b07850" />
+            <path d="M314 728 q8 -66 66 -64 q52 4 56 58 q-28 -26 -66 -24 q-34 2 -56 30z" fill="#1b1a24" />
+            <g class="eye"><ellipse cx="398" cy="748" rx="7" ry="10" fill="#f8fafc" /><circle class="pupil" cx="400" cy="750" r="4.5" fill="#0b1120" /></g>
+            <g class="eye"><ellipse cx="420" cy="748" rx="6" ry="9" fill="#f8fafc" /><circle class="pupil" cx="421" cy="750" r="4" fill="#0b1120" /></g>
+            <g class="mouth"><path class="m-rest" d="M398 778 q10 5 18 0" stroke="#5a3422" stroke-width="3" fill="none" />
+              <ellipse class="m-open" cx="408" cy="780" rx="8" ry="9" fill="#3a1d14" opacity="0" /></g>
+          </g>
+        </g>
+      </svg></div>
+      <div class="dr-plane" id="dr-p-near"><svg viewBox="0 0 1080 1920">
+        <g fill="#070b14"><rect x="-100" y="1180" width="1300" height="40" /><rect x="40" y="1100" width="30" height="300" />
+          <rect x="980" y="1100" width="30" height="300" /></g>
+      </svg></div>
+    </div></div>
+  </div>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="scene"]');
+      const $ = (s) => root.querySelector(s);
+      CC.paperDefs(root, { prefix: "cc", seed: 11 });
+      const tl = gsap.timeline({ paused: true });
+      CC.parallax(tl, [
+        { el: $("#dr-p-sky"), depth: 0.2 }, { el: $("#dr-p-far"), depth: 0.4 }, { el: $("#dr-p-mid"), depth: 0.75 },
+        { el: $("#dr-p-hero"), depth: 1 }, { el: $("#dr-p-near"), depth: 1.4 },
+      ], [{ t: 0, x: 30, s: 1, origin: "55% 45%" }, { t: 3.2, x: -10, s: 1.08, ease: "sine.inOut", origin: "55% 45%" },
+          { t: 7, x: -30, s: 1.14, ease: "sine.inOut", origin: "55% 45%" }]);
+      const kid = CC.rig($("#dr-kid"));
+      kid.autoBlink(tl, 0, 7, 4).breathe(tl, 0, 6.9);
+      kid.look(tl, 3, -3, 0.6, 0.3).pose(tl, { ".b-head": 6 }, 0.6, 0.4);
+      // reach and press the button
+      kid.pose(tl, { ".b-arm-r": -95 }, 1.5, 0.35, "back.out(1.6)");
+      tl.to("#dr-glass", { opacity: 0.22, duration: 0.08, yoyo: true, repeat: 1 }, 1.85);
+      kid.pose(tl, { ".b-arm-r": 0 }, 2.15, 0.4);
+      // the can drops inside and lands on its side in the tray
+      tl.to("#dr-can", { y: 200, duration: 0.42, ease: "power2.in" }, 2.3);
+      tl.to("#dr-can", { rotation: 90, svgOrigin: "655 1010", x: 10, duration: 0.18, ease: "power1.out" }, 2.72);
+      CC.kick(tl, $("#dr-kick"), 2.72, { amp: 10, dur: 0.38, seed: 3 });
+      kid.squash(tl, 2.74, { amt: 0.1, dur: 0.4 });
+      kid.look(tl, 4, 6, 2.9, 0.2).pose(tl, { ".b-head": 14 }, 2.9, 0.3);
+      tl.set($("#dr-kid .m-rest"), { opacity: 0 }, 3.0);
+      tl.set($("#dr-kid .m-open"), { opacity: 1 }, 3.0);
+      kid.hop(tl, 4.4, { height: 30, dur: 0.4 });
+      tl.set($("#dr-kid .m-open"), { opacity: 0 }, 5.0);
+      tl.set($("#dr-kid .m-rest"), { opacity: 1 }, 5.0);
+      kid.pose(tl, { ".b-head": -4 }, 5.4, 0.5).look(tl, -2, 0, 5.4, 0.3);
+      tl.set({}, {}, 7);
+      CC.register("scene", tl);
+    })();
+  </script>
+</template>

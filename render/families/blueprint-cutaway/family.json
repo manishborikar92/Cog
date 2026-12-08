@@ -1,0 +1,40 @@
+{
+ "name": "blueprint-cutaway",
+ "title": "Blueprint Cutaway",
+ "version": "1.0",
+ "bgm_preset": "blueprint_pulse",
+ "best_for": "Pillar A mechanisms: how a device works inside",
+ "medium": "An engineer's drawing that comes alive: chalk linework on deep navy drafting film with a faint grid, parts drawn on with the pen, then cut open. Cut faces are hatched. Moving parts are filled with the accent that names their job (brass for force and energy, cyan for air and signal, emerald for 'it works').",
+ "palette": {
+  "base": ["#0b1120", "#0f1a33", "#13233f"],
+  "grid": "rgba(56, 189, 248, 0.10)",
+  "line": "#e2e8f0",
+  "line_secondary": "rgba(203, 213, 225, 0.55)",
+  "cut_face": "#1d3a5f",
+  "accents": ["var(--brass)", "var(--code-cyan)", "var(--frog-emerald)"],
+  "variants": {"navy": "default", "white-print": "base #eef2f7, line #0b1120, grid rgba(11,17,32,0.08) (for daylight topics)"}
+ },
+ "materials": [
+  "chalk line: stroke #e2e8f0 3 px, round caps, ink filter (CC.paperDefs: ink) for a slight hand wobble",
+  "hatching: the hatch pattern in navy tones (hatchA #1d3a5f, hatchB #2b4f7d) on every cut face",
+  "drafting grid: 60 px major / 12 px minor lines in the grid colour",
+  "dimension lines and callouts in JetBrains Mono with slate leaders"
+ ],
+ "camera": {
+  "grammar": "orthographic and precise: straight push-ins, lateral tracks along a mechanism, a cut-away slice that opens like a drawer; no rotation except a planned 90-degree section swap",
+  "moves": ["draw-on then push-in", "track along a flow path", "section reveal: the outer shell slides away to expose the cut"]
+ },
+ "transitions": ["redraw: lines retract and redraw as the next part", "section slide", "gear-iris at the twist (brand core)"],
+ "character": {
+  "look": "a technical-figure person: chalk outline, single-weight line, a flat cyan or brass fill on one garment; simple circle eyes with pupils; used to show scale and the human action (pressing, pulling, waiting)",
+  "acting": "economical: a clear action pose per beat, blink and look-at to point attention at the part that matters"
+ },
+ "type": {"display": "Space Grotesk 700, chalk", "labels": "JetBrains Mono 34 px, slate leaders that draw on with CC.callout", "numbers": "counters in Space Grotesk tabular figures"},
+ "caption_plate": "none",
+ "finish": {"grain": 0.03, "vignette": 0.14, "grade": "rgba(56, 189, 248, 0.03)"},
+ "rules": {
+  "do": ["draw before you move: parts appear by the pen", "colour only what moves or matters", "show forces as arrows and flows, never as text"],
+  "dont": ["photoreal shading or gradients", "more than three accent colours in a shot", "decorative particles", "a logo or mascot"]
+ },
+ "needs_three": false
+}

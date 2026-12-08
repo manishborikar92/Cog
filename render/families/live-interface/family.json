@@ -1,0 +1,38 @@
+{
+ "name": "live-interface",
+ "title": "Live Interface",
+ "version": "1.0",
+ "bgm_preset": "interface_glide",
+ "best_for": "Pillar B apps and algorithms: what an interface does behind the screen (feeds that rank, maps that route, a search that autocompletes, a queue that schedules)",
+ "medium": "An invented, generic interface that comes alive at poster scale. Flat UI surfaces with soft depth (one shadow, 2 px borders), data that counts and re-sorts itself, a cursor or finger that acts, and a flat-vector person who uses it. The interface is always original: never a real app's layout, logo, icons or colours.",
+ "palette": {
+  "base": ["#0b1120", "#111a2e", "#18233b"],
+  "surface": ["#16213a", "#1d2a47"],
+  "border": "#2b3b5e",
+  "accents": ["var(--code-cyan)", "var(--brass)", "var(--frog-emerald)"],
+  "variants": {"night-ui": "default", "daylight-ui": "base #e8edf5 / #dbe3ef, surfaces #ffffff, ink #0f172a, the same accents (for bright, friendly topics)"}
+ },
+ "materials": [
+  "surface: flat fill, a 2 px border in the border colour, radius 22-28 px, one soft shadow (0 18px 40px rgba(0,0,0,0.35))",
+  "data: tabular numbers in Space Grotesk; labels in JetBrains Mono at 28 px or larger; placeholder text as rounded bars, never lorem ipsum",
+  "state glow: an accent outline that fades in when a value matters (emerald for 'wins', brass for 'activity', cyan for 'signal')",
+  "cursor or fingertip: an original arrow or a round touch dot with a ripple on tap"
+ ],
+ "camera": {
+  "grammar": "UI-native motion: springs on every move (CC.springEase), staggered reveals, gentle push-ins on the element that changes; the camera never tilts a flat UI into fake 3D",
+  "moves": ["reveal: panel rises 40 px and fades in, children stagger 60-80 ms", "re-sort: items swap with a spring, the winner gets the glow", "push-in on the changing element (s up to 1.12)"]
+ },
+ "transitions": ["panel swap (the next screen slides over the last one)", "zoom-through a UI element into its inner logic (a card opens into its ranking formula)", "gear-iris at the twist (brand core)"],
+ "character": {
+  "look": "flat-vector person shown from the waist up beside the interface: simple shapes, no outlines, a cyan or brass top, big readable eyes with pupils; scale is human next to a poster-size screen",
+  "acting": "follows the interface with their eyes, points at what changes, a small reaction (mouth open, head tilt) on the reveal; blink every 2.5-4 s"
+ },
+ "type": {"display": "Space Grotesk 700 for numbers and headings in the UI", "labels": "JetBrains Mono, uppercase, letter-spaced", "captions": "brand captions with the glass plate"},
+ "caption_plate": "glass",
+ "finish": {"grain": 0.025, "vignette": 0.14, "grade": "rgba(56, 189, 248, 0.025)"},
+ "rules": {
+  "do": ["show the algorithm's effect as motion (a re-sort, a route redraw), not as a paragraph", "one changing element per beat, and it gets the glow", "numbers that count, with units"],
+  "dont": ["a real app's UI, logo, icon set or brand colours", "screenshots or stock UI kits", "HUD frames and sci-fi chrome", "more than one glowing element at once", "a logo or mascot"]
+ },
+ "needs_three": false
+}

@@ -1,0 +1,27 @@
+{
+ "generated_by": "render/tools/vendor.mjs",
+ "versions": {
+  "@fontsource/inter": "5.3.1",
+  "@fontsource/jetbrains-mono": "5.3.1",
+  "@fontsource/space-grotesk": "5.3.1",
+  "gsap": "3.15.0",
+  "three": "0.187.0"
+ },
+ "files": [
+  "vendor/gsap.min.js",
+  "vendor/three/three.module.js",
+  "vendor/three/three.core.js",
+  "vendor/three/LICENSE",
+  "brand/fonts/space-grotesk-400.woff2",
+  "brand/fonts/space-grotesk-500.woff2",
+  "brand/fonts/space-grotesk-700.woff2",
+  "brand/fonts/space-grotesk-OFL.txt",
+  "brand/fonts/inter-400.woff2",
+  "brand/fonts/inter-600.woff2",
+  "brand/fonts/inter-700.woff2",
+  "brand/fonts/inter-OFL.txt",
+  "brand/fonts/jetbrains-mono-400.woff2",
+  "brand/fonts/jetbrains-mono-700.woff2",
+  "brand/fonts/jetbrains-mono-OFL.txt"
+ ]
+}

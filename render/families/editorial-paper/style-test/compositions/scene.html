@@ -1,0 +1,113 @@
+<!-- Editorial Paper style test (7 s): a moving magazine page. Newsprint with grain, a two-colour halftone
+     cut-out operator on a torn paper edge, a paper-strip date label, a big printed numeral that counts,
+     and an ink cable drawn across the page with a cyan signal travelling along it. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #efe6d2; }
+    #ed-cam { position: absolute; inset: 0; }
+    #ed-cam svg { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: visible; }
+    .ed-strip { position: absolute; background: #fbf8f0; color: #1b1a17; padding: 10px 22px 12px;
+      box-shadow: 0 6px 12px rgba(27, 26, 23, 0.22); font: 700 40px var(--font-mono); letter-spacing: 0.04em; }
+    #ed-date { left: 110px; top: 300px; transform: rotate(-2deg); }
+    #ed-num { position: absolute; left: 520px; top: 300px; width: 420px; text-align: right; color: #1b1a17;
+      font: 700 300px/0.9 var(--font-display); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+    #ed-unit { left: 700px; top: 590px; transform: rotate(1.5deg); background: #f59e0b; }
+    #ed-place { left: 500px; top: 920px; transform: rotate(-1deg); font-size: 28px; white-space: nowrap; }
+  </style>
+  <div id="root" data-composition-id="scene" data-width="1080" data-height="1920">
+    <div id="ed-cam">
+      <svg viewBox="0 0 1080 1920">
+        <defs>
+          <pattern id="ed-dots" width="9" height="9" patternUnits="userSpaceOnUse">
+            <circle cx="4.5" cy="4.5" r="2.1" fill="#1b1a17" />
+          </pattern>
+          <pattern id="ed-dots-fine" width="7" height="7" patternUnits="userSpaceOnUse">
+            <circle cx="3.5" cy="3.5" r="1.1" fill="#1b1a17" opacity="0.55" />
+          </pattern>
+        </defs>
+        <rect x="-100" y="-100" width="1280" height="2120" fill="#efe6d2" filter="url(#cc-grain)" />
+        <!-- column rules and body-text texture -->
+        <g opacity="0.16" fill="#1b1a17">
+          <rect x="60" y="1460" width="400" height="8" /><rect x="60" y="1484" width="380" height="8" /><rect x="60" y="1508" width="396" height="8" />
+          <rect x="520" y="1460" width="400" height="8" /><rect x="520" y="1484" width="360" height="8" />
+        </g>
+        <rect x="60" y="250" width="880" height="4" fill="#1b1a17" />
+        <!-- the cable: ink line across the page, signal dot travels along it -->
+        <path id="ed-cable" d="M-20 860 C 140 790, 260 930, 420 860 S 700 780, 860 870 S 1020 900, 1100 850"
+          fill="none" stroke="#1b1a17" stroke-width="7" stroke-linecap="round" filter="url(#cc-ink)" />
+        <circle class="ed-sig" r="13" fill="#38bdf8" /><circle class="ed-sig" r="9" fill="#38bdf8" opacity="0.6" />
+        <circle class="ed-sig" r="6" fill="#38bdf8" opacity="0.35" />
+        <!-- the operator: a torn paper cut-out, two-colour print (ink + brass spot) -->
+        <g id="ed-op" class="cc-char">
+          <path id="ed-torn" fill="#fbf8f0" style="filter: drop-shadow(0 8px 10px rgba(27,26,23,0.28))" />
+          <rect x="120" y="1000" width="300" height="26" fill="#1b1a17" />
+          <rect x="300" y="975" width="70" height="26" rx="6" fill="#1b1a17" />
+          <g class="b-torso">
+            <path d="M190 760 q60 -26 120 0 l18 240 h-156z" fill="#f59e0b" />
+            <path d="M190 760 q60 -26 120 0 l18 240 h-156z" fill="url(#ed-dots-fine)" />
+            <path d="M232 744 l18 70 l18 -70" fill="none" stroke="#1b1a17" stroke-width="5" />
+          </g>
+          <g class="b-arm-r" data-pivot="306 780">
+            <path d="M296 770 l70 120 l-22 14 l-64 -112z" fill="#1b1a17" />
+            <circle cx="358" cy="902" r="16" fill="#fbf8f0" stroke="#1b1a17" stroke-width="5" />
+          </g>
+          <g class="b-head" data-pivot="250 744">
+            <circle cx="250" cy="690" r="56" fill="#fbf8f0" stroke="#1b1a17" stroke-width="6" />
+            <path d="M200 690 a50 50 0 0 1 100 0 z" fill="url(#ed-dots)" opacity="0.5" />
+            <path d="M188 662 q62 -64 124 0 l6 -12 q-68 -40 -136 0z" fill="#1b1a17" />
+            <rect x="186" y="650" width="128" height="14" rx="4" fill="#1b1a17" />
+            <g class="eye"><circle cx="272" cy="692" r="7" fill="#1b1a17" /></g>
+            <g class="eye"><circle cx="296" cy="692" r="6" fill="#1b1a17" /></g>
+            <path d="M262 722 q20 8 34 -2" fill="none" stroke="#1b1a17" stroke-width="5" stroke-linecap="round" />
+          </g>
+        </g>
+      </svg>
+      <div id="ed-date" class="ed-strip">ATLANTIC · 1858</div>
+      <div id="ed-num">0</div>
+      <div id="ed-unit" class="ed-strip">HOURS</div>
+      <div id="ed-place" class="ed-strip">IRELAND → NEWFOUNDLAND</div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="scene"]');
+      const $ = (s) => root.querySelector(s);
+      CC.paperDefs(root, { prefix: "cc", seed: 21 });
+      // a seeded torn edge around the operator cut-out
+      const r = CC.rand(1858), pts = [];
+      const box = [[110, 600], [430, 600], [430, 1050], [110, 1050]];
+      for (let s = 0; s < 4; s++) {
+        const [x0, y0] = box[s], [x1, y1] = box[(s + 1) % 4];
+        for (let i = 0; i < 14; i++) {
+          const u = i / 14, j = r.range(-7, 7);
+          pts.push([x0 + (x1 - x0) * u + (y1 === y0 ? 0 : j), y0 + (y1 - y0) * u + (x1 === x0 ? 0 : j)]);
+        }
+      }
+      $("#ed-torn").setAttribute("d", "M" + pts.map((p) => p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" L") + "Z");
+      const tl = gsap.timeline({ paused: true });
+      CC.camera(tl, $("#ed-cam"), [{ t: 0, y: 40, s: 1.02, r: -0.6 }, { t: 7, y: -30, s: 1.06, r: 0.4, ease: "sine.inOut" }]);
+      // the page assembles
+      tl.from("#ed-date", { x: -420, rotation: -8, duration: 0.45, ease: "back.out(1.4)" }, 0.15);
+      tl.from("#ed-op", { x: -520, duration: 0.5, ease: "power3.out" }, 0.35);
+      const op = CC.rig($("#ed-op"));
+      op.squash(tl, 0.82, { amt: 0.08, dur: 0.35 }).autoBlink(tl, 0.9, 7, 18).breathe(tl, 1, 6.9, { amp: 0.01 });
+      CC.drawOn(tl, $("#ed-cable"), 0.7, 1.4, "power2.inOut");
+      // tapping the key: three dots and a dash
+      [1.9, 2.25, 2.6, 2.95].forEach((t, i) => {
+        op.pose(tl, { ".b-arm-r": 9 }, t, 0.07, "power2.in");
+        op.pose(tl, { ".b-arm-r": 0 }, t + (i === 3 ? 0.32 : 0.12), 0.09, "power2.out");
+      });
+      const sig = Array.from(root.querySelectorAll(".ed-sig"));
+      tl.from(sig, { opacity: 0, duration: 0.2 }, 1.9);
+      CC.flowAlong(tl, $("#ed-cable"), sig, 1.9, 4.6, { loops: 1, stagger: 0.012, ease: "sine.inOut" });
+      CC.counter(tl, $("#ed-num"), { from: 0, to: 16, at: 2.0, dur: 3.6, ease: "power1.inOut" });
+      tl.from("#ed-num", { opacity: 0, y: 30, duration: 0.3 }, 1.9);
+      tl.from("#ed-unit", { y: 60, opacity: 0, rotation: 6, duration: 0.35, ease: "back.out(1.6)" }, 2.3);
+      tl.from("#ed-place", { x: 360, opacity: 0, duration: 0.4, ease: "power3.out" }, 3.1);
+      op.look(tl, 3, 0, 3.0, 0.2).pose(tl, { ".b-head": 8 }, 5.7, 0.4);
+      tl.to("#ed-num", { scale: 1.06, transformOrigin: "100% 50%", duration: 0.12, yoyo: true, repeat: 1 }, 5.6);
+      tl.set({}, {}, 7);
+      CC.register("scene", tl);
+    })();
+  </script>
+</template>

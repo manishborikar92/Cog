@@ -1,0 +1,10 @@
+{
+  "name": "style-test-live-interface",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "preview": "npx --yes hyperframes@0.10.23 preview",
+    "check": "npx --yes hyperframes@0.10.23 check",
+    "render": "npx --yes hyperframes@0.10.23 render"
+  }
+}

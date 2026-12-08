@@ -1,0 +1,81 @@
+/* Cog & Code brand core: colour tokens, self-hosted OFL fonts, type ramp, safe zones.
+   Spec: docs/creative/brand-core.md. Identical on every Short; families may change the base palette only. */
+
+@font-face { font-family: "Space Grotesk"; font-weight: 400; src: url("fonts/space-grotesk-400.woff2") format("woff2"); }
+@font-face { font-family: "Space Grotesk"; font-weight: 500; src: url("fonts/space-grotesk-500.woff2") format("woff2"); }
+@font-face { font-family: "Space Grotesk"; font-weight: 700; src: url("fonts/space-grotesk-700.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 400; src: url("fonts/inter-400.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 600; src: url("fonts/inter-600.woff2") format("woff2"); }
+@font-face { font-family: "Inter"; font-weight: 700 900; src: url("fonts/inter-700.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 400; src: url("fonts/jetbrains-mono-400.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-weight: 700; src: url("fonts/jetbrains-mono-700.woff2") format("woff2"); }
+
+:root {
+  /* accents: on every Short */
+  --frog-emerald: #22c55e;
+  --frog-emerald-deep: #10b981;
+  --brass: #fbbf24;
+  --brass-deep: #f59e0b;
+  --code-cyan: #38bdf8;
+  --navy: #0b1120;
+  --chalk: #f8fafc;
+  --slate: #cbd5e1;
+  --ink: #070b14;
+
+  /* type */
+  --font-display: "Space Grotesk", "Inter", sans-serif;
+  --font-text: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+  --type-caption: 64px;
+  --type-label: 34px;
+  --type-title: 120px;
+
+  /* safe zones (1080x1920) */
+  --safe-top: 200px;
+  --safe-bottom: 420px;
+  --safe-right: 140px;
+  --safe-left: 60px;
+  --caption-center-y: 1250px; /* the caption block's centre sits between y 1100 and 1400 */
+
+  /* text legibility shadow (never a box or pill) */
+  --text-shadow: 0 6px 24px rgba(4, 8, 18, 0.65);
+}
+
+.cc-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: var(--type-title);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--chalk);
+  text-shadow: var(--text-shadow);
+}
+.cc-label {
+  font-family: var(--font-mono);
+  font-size: var(--type-label);
+  color: var(--chalk);
+  text-shadow: var(--text-shadow);
+}
+/* caption backing plates: the only caption property a family may change */
+.cc-plate-paper > div,
+.cc-plate-glass > div {
+  display: table;
+  margin: 0 auto 8px;
+  padding: 2px 20px 6px;
+}
+.cc-plate-paper > div {
+  background: #1b1a17;
+  box-shadow: 0 6px 14px rgba(27, 26, 23, 0.35);
+  transform: rotate(-1deg);
+}
+.cc-plate-paper > div:nth-child(2) { transform: rotate(0.8deg); }
+.cc-plate-glass > div {
+  background: rgba(11, 17, 32, 0.42);
+  border-radius: 14px;
+}
+
+.cc-num {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}

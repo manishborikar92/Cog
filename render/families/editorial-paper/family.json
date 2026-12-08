@@ -1,0 +1,38 @@
+{
+ "name": "editorial-paper",
+ "title": "Editorial Paper",
+ "version": "1.0",
+ "bgm_preset": "editorial_tick",
+ "best_for": "Pillar D history, loopholes, inventions and the people behind them",
+ "medium": "A printed magazine spread that moves: halftone figures, flat spot colours on warm newsprint, torn-paper edges and paper-strip labels. Figures are two-colour prints (ink plus one spot colour) cut out and animated like puppets on the page.",
+ "palette": {
+  "base": ["#efe6d2", "#e6dbc2", "#d8cbb0"],
+  "ink": "#1b1a17",
+  "spot": ["var(--brass-deep)", "var(--code-cyan)", "#d9483b"],
+  "accents": ["var(--brass)", "var(--code-cyan)"],
+  "variants": {"newsprint": "default", "night-edition": "base #1f2430 / #283042, ink #efe6d2 (for dark stories)"}
+ },
+ "materials": [
+  "newsprint: base fill with the grain filter (CC.paperDefs: grain) at low strength",
+  "halftone: an SVG dot pattern (8 px cell) in ink for shading on figures",
+  "torn edge: a seeded jagged polygon edge on cut-outs (CC.rand)",
+  "paper strip labels: chalk-white strips with ink text, slightly rotated (-2 to 2 degrees)"
+ ],
+ "camera": {
+  "grammar": "a reader's eye over a page: vertical scroll-tracks, slight tilts (<= 3 degrees), cut-outs slide in from the page edge; no 3D",
+  "moves": ["scroll down the page", "cut-out slides in and lands with a small squash", "zoom to a detail (s up to 1.4)"]
+ },
+ "transitions": ["page turn (a paper edge sweeps across)", "strip wipe (a paper strip crosses the frame)", "gear-iris at the twist (brand core)"],
+ "character": {
+  "look": "two-colour printed cut-outs: ink linework with halftone shading and one spot colour; period clothing when the story is historical; never a real person's likeness",
+  "acting": "puppet-like: limbs pivot at visible paper joints, small hops and squash on landings, blink and look-at"
+ },
+ "type": {"display": "Space Grotesk 700 in ink on paper strips", "labels": "JetBrains Mono on strips", "captions": "brand captions with the paper plate"},
+ "caption_plate": "paper",
+ "finish": {"grain": 0.045, "vignette": 0.12, "grade": "rgba(120, 90, 40, 0.04)"},
+ "rules": {
+  "do": ["one spot colour per figure", "everything sits on the page plane with a small shadow", "dates and numbers as big printed numerals"],
+  "dont": ["the cream-paper-serif cliche without halftone and spot colour", "glossy gradients", "real portraits or photos", "a logo or mascot"]
+ },
+ "needs_three": false
+}
