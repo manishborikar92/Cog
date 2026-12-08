@@ -205,6 +205,15 @@ def cmd_db_restore_test(args):
         sys.exit(1)
 
 
+def cmd_db_prune(args):
+    """Remove sources that no claim cites any more (left behind when an episode is deleted)."""
+    with connect() as conn, conn.cursor() as cur:
+        cur.execute("DELETE FROM sources s WHERE NOT EXISTS (SELECT 1 FROM claim_sources cs WHERE cs.source_id = s.id)")
+        n = cur.rowcount
+        conn.commit()
+    out(args, {"sources_removed": n}, f"pruned {n} unreferenced source(s)")
+
+
 def cmd_db_status(args):
     ready = pg_exec(["pg_isready", "-q"]).returncode == 0
     data = {"pg_isready": ready}
@@ -432,6 +441,31 @@ def cmd_episode_set(args):
             cur.execute(f"UPDATE episodes SET {sets}, updated_at=now() WHERE id=%s", (*fields.values(), args.id))
         conn.commit()
     out(args, {"id": args.id, "set": list(fields) or ["options"]}, f"updated {args.id}")
+
+
+def cmd_episode_delete(args):
+    """Remove an obsolete episode's database rows. Only dry runs, trials, style tests or abandoned episodes, and
+    never one with a registered upload. Gates, stage runs, claims, assets, QA runs and the visual fingerprint
+    cascade; the episode's own topics are removed too; the paid-voice ledger is kept (its episode link is cleared).
+    The episode folder is not touched."""
+    with connect() as conn, conn.cursor() as cur:
+        ep = get_episode(cur, args.id)
+        if ep["kind"] == "short" and ep["status"] != "abandoned":
+            raise CogError(f"{args.id} is a live Short ({ep['status']}); set --status abandoned first if it is really obsolete")
+        cur.execute("SELECT count(*) AS n FROM videos WHERE episode_id=%s", (args.id,))
+        if cur.fetchone()["n"]:
+            raise CogError(f"{args.id} has a registered upload; it is part of the channel's history and is never deleted")
+        cur.execute("SELECT count(*) AS n FROM topics WHERE episode_id=%s", (args.id,))
+        topics = cur.fetchone()["n"]
+        if not args.yes:
+            raise CogError(f"would delete {args.id} ({ep['kind']}, {ep['status']}) and its {topics} topic(s); add --yes")
+        cur.execute("UPDATE episodes SET topic_id = NULL WHERE id=%s", (args.id,))
+        cur.execute("DELETE FROM topics WHERE episode_id=%s", (args.id,))
+        cur.execute("DELETE FROM episodes WHERE id=%s", (args.id,))
+        cur.execute("DELETE FROM sources s WHERE NOT EXISTS (SELECT 1 FROM claim_sources cs WHERE cs.source_id = s.id)")  # sources only its claims cited
+        conn.commit()
+    out(args, {"deleted": args.id, "topics": topics},
+        f"deleted {args.id} and {topics} topic(s); the folder {ep['folder_path']} was left in place")
 
 
 def cmd_episode_resume(args):
@@ -970,7 +1004,7 @@ def cmd_voice(args):
             rows = cur.fetchall()
             return out(args, rows, "\n".join(f"#{r['id']} {r['role']:<9} {r['name']:<20} {r['elevenlabs_voice_id']} "
                                              f"{r['model'] or ''} {'ACTIVE' if r['active'] else ''}" for r in rows)
-                       or "no voices yet (the narrator is designed at Checkpoint C; see docs/SETUP.md, ElevenLabs)")
+                       or "no voices yet (design the narrator first; see docs/SETUP.md, ElevenLabs)")
         if args.action == "add":
             if args.role == "narrator":
                 cur.execute("UPDATE voices SET active=false WHERE role='narrator'")
@@ -1115,6 +1149,7 @@ def build_parser() -> argparse.ArgumentParser:
     p = db.add_parser("restore-test"); p.add_argument("--file"); p.set_defaults(fn=cmd_db_restore_test)
     db.add_parser("status").set_defaults(fn=cmd_db_status)
     db.add_parser("export").set_defaults(fn=cmd_db_export)
+    db.add_parser("prune", help="remove sources no claim cites").set_defaults(fn=cmd_db_prune)
 
     sub.add_parser("preflight", help="Docker, PostgreSQL, FFmpeg, Node, agy, YouTube token").set_defaults(fn=cmd_preflight)
 
@@ -1130,6 +1165,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--duration", type=float); p.add_argument("--options", help="JSON merged into options")
     p.add_argument("--status", choices=["active", "awaiting_gate", "paused", "scheduled", "published", "abandoned"])
     p.set_defaults(fn=cmd_episode_set)
+    p = ep.add_parser("delete", help="remove an obsolete dry run, trial, style test or abandoned episode")
+    p.add_argument("id"); p.add_argument("--yes", action="store_true"); p.set_defaults(fn=cmd_episode_delete)
 
     st = sub.add_parser("stage", help="stage runs").add_subparsers(dest="cmd", required=True)
     p = st.add_parser("start"); p.add_argument("id"); p.add_argument("stage", type=int, choices=range(1, 10))
