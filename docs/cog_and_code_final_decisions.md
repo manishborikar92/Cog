@@ -1,7 +1,7 @@
 # Cog & Code (`@cogandcode`) — Final YouTube Channel Strategy & Decisions
 
 **Document Role:** Single Source of Truth (Finalized Decisions Only)  
-**Date:** December 7, 2026  
+**Date:** December 8, 2026  
 **Scope:** Exclusively YouTube Shorts — Global English, 100% Code-Rendered Programmatic Production
 
 ## 1. Channel Identity & Account Architecture
@@ -14,14 +14,17 @@
 | **Channel Creation Decision** | **Brand-new YouTube channel** created under a dedicated **Google Brand Account** (with 2-Step Verification enabled on the owning Google Account). |
 | **Existing Channel Status** | Keep **`Sutradhar Chronicles` (`@sutradharchronicles`)** completely separate and untouched; do not merge, rebrand, or cross-promote it with Cog & Code. |
 
-## 2. Channel Description & Branding
+## 2. Channel Description & Visual Brand Identity
 
 ### Official Channel Description
 > How everyday machines, algorithms, apps, and physics actually work—told as fast, original code-rendered visual stories. From hidden mechanical tricks to clever software systems, every Short unpacks the logic hiding in plain sight.
 
-### Visual Brand System (Programmatically Rendered SVG → PNG)
-- **Profile Picture:** **800×800 px** PNG (renders at 98×98 px; max 15 MB). Minimalist, high-contrast geometric mark combining an interlocking gear tooth and `< >` angle brackets centered on a solid dark background (`#0B0F17`) for crisp legibility at 40×40 px mobile Shorts scale.
-- **Channel Banner:** **2560×1440 px** PNG (16:9, max 6 MB; no outer borders). Clean dark-blueprint grid background with centered wordmark **`COG & CODE`** and tagline **`Hidden Mechanics. Clever Systems. Animated in Code.`** placed strictly inside the centered safe area (**1235×338 px** at min resolution / **~1546×423 px** at 2560×1440 px).
+### Finalized Mascot & Visual Brand System ("Cog" the Tinkerer Frog)
+- **Brand Mascot:** **"Cog"** — a charismatic, clever emerald-green tree frog (`#22C55E`) wearing a precision-machined warm brass watchmaker's gear-monocle (`#F59E0B`) with a glowing electric-cyan `</>` code reflection (`#38BDF8`) in the lens and a dark-navy utility collar with a brass cog pin. Connects *Cog/Frog* rhyme, *debugging* (frogs eat bugs), and spring-loaded biological mechanics.
+- **Art Style:** Editorial tactile vector-illustration (clean bold silhouettes, subtle matte grain, warm-amber & cool-cyan rim lighting on deep midnight-navy blueprint `#0B1120`).
+- **Color Palette:** Frog Emerald (`#22C55E` / `#10B981`), Machined Brass (`#FBBF24` / `#F59E0B`), Electric Code Cyan (`#38BDF8`), Deep Blueprint Navy (`#0B1120`), Chalk White (`#F8FAFC`), Slate Subtitle (`#CBD5E1`).
+- **Profile Picture (`assets/branding/cog_and_code_profile_800x800.png`):** **800×800 px** PNG (685 KB; circular-crop verified at 220 px, 98 px, and 40 px on both YouTube Dark and Light themes). Centered portrait of Cog framed by a subtle circular blueprint reticle with generous outer margins.
+- **Channel Banner (`assets/branding/cog_and_code_banner_2560x1440.png`):** **2560×1440 px** PNG (16:9). Features Cog paired with crisp `COG & CODE` wordmark (brass `&`), amber-to-cyan divider, `Hidden Mechanics. Clever Systems. Animated in Code.` tagline, and `@cogandcode` badge—all verified **100% inside YouTube's `1546×423 px` mobile safe zone**, flanked on desktop/TV by subtle amber gear schematics (left) and cyan algorithmic spline/node-graph schematics (right).
 - **On-Video Aesthetic:** Clean dark/blueprint vector styling, glowing data/flow paths, crisp geometric cutaways, live browser-rendered UI mockups, and stylized 2D-in-3D Three.js scenes.
 
 ## 3. Selected Niche, Content Pillars & Genres
@@ -56,7 +59,7 @@
 
 - **Format Exclusivity:** **YouTube Shorts only** (no long-form video production).
 - **Duration:** **40–58 seconds** for standard episodes (strictly <60s during launch to maximize Average Percentage Viewed); selective **90–120 second** Shorts only for deep paradoxes/stories with zero copyrighted music.
-- **100% Programmatic Code-Rendered Visuals:** All motion graphics, cutaways, physics simulations, UI mockups, and 3D scenes are generated strictly through code. **Zero AI-generated video footage and zero AI-generated images.**
+- **100% Programmatic Code-Rendered Visuals:** All motion graphics, cutaways, physics simulations, UI mockups, and 3D scenes are generated strictly through code. **Zero AI-generated video footage and zero AI-generated images inside videos.**
 - **Modular Originality Architecture:** Build reusable visual primitives (camera rig, cutaway diagram helpers, particle/physics canvas, UI mockup kit, 3D Three.js stage, kinetic captions) while authoring bespoke scene choreography per episode to ensure full compliance with YouTube's **Inauthentic Content** policy.
 - **Audit Trail:** Track every episode in a structured Git repository (`cog-and-code-shorts/episodes/epXX-.../`) containing `script.md`, scene source code, audio stems, and `.srt` captions as verifiable human creative-direction documentation for YPP review.
 
@@ -103,12 +106,17 @@
   3. **Engaged Views:** Track Engaged Views (not public view counts) for YPP and revenue forecasting.
   4. **Top Geographies:** Monitor for **40%+ US/UK/CA/AU/EU** viewer share.
 
-## 8. Project Documentation Structure
+## 8. Project Structure
 
 ```text
-docs/
-├── cog_and_code_final_decisions.md           # Definitive single source of truth (this document)
-├── cog_and_code_launch_plan.md               # Ordered step-by-step setup, branding, settings & publishing playbook
-├── youtube_shorts_channel_launch_strategy.md # @sutradharchronicles audit, rebrand vs. new evaluation & naming analysis
-└── youtube_shorts_programmatic_strategy.md   # Deep niche research, YPP 2027 audit, reference Shorts & tech comparison
+cog-and-code/
+├── assets/
+│   └── branding/
+│       ├── cog_and_code_profile_800x800.png      # Final YouTube profile picture — Cog mascot (800x800 px)
+│       └── cog_and_code_banner_2560x1440.png     # Final YouTube channel banner — Cog mascot & lockup (2560x1440 px)
+└── docs/
+    ├── cog_and_code_final_decisions.md           # Definitive single source of truth (this document)
+    ├── cog_and_code_launch_plan.md               # Ordered step-by-step setup, branding, settings & publishing playbook
+    ├── youtube_shorts_channel_launch_strategy.md # @sutradharchronicles audit, rebrand vs. new evaluation & naming analysis
+    └── youtube_shorts_programmatic_strategy.md   # Deep niche research, YPP 2027 audit, reference Shorts & tech comparison
 ```
