@@ -1482,9 +1482,13 @@ def analytics_videos(args: argparse.Namespace) -> None:
         "sort": f"-{args.sort}",
         "maxResults": args.limit,
     }
-    flt = _analytics_filter(args.content_type)
-    if flt:
-        query_kwargs["filters"] = flt
+    filters = [f for f in (_analytics_filter(args.content_type),) if f]
+    video_ids = [v.strip() for chunk in (args.video_id or []) for v in chunk.split(",") if v.strip()]
+    if video_ids:
+        # Restrict the report to specific videos (used by scripts/cog.py metrics pull).
+        filters.append("video==" + ",".join(video_ids))
+    if filters:
+        query_kwargs["filters"] = ";".join(filters)
 
     resp = analytics.reports().query(**query_kwargs).execute()
     rows = _rows_to_dicts(resp)
@@ -1793,6 +1797,7 @@ def build_parser() -> argparse.ArgumentParser:
     _add_analytics_common(p_an_vid)
     p_an_vid.add_argument("--sort", choices=("engagedViews", "views", "estimatedMinutesWatched", "subscribersGained"), default="engagedViews", help="Sort metric descending (default: engagedViews).")
     p_an_vid.add_argument("--limit", type=int, default=20, help="Maximum videos to show (default: 20).")
+    p_an_vid.add_argument("--video-id", action="append", help="Only these video IDs (repeatable or comma-separated).")
     p_an_vid.set_defaults(func=analytics_videos)
 
     p_an_geo = sp_an.add_parser("countries", help="Audience breakdown by country with Tier-1 share calculation.")
