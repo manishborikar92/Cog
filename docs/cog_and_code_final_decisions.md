@@ -110,7 +110,7 @@
 
 ```text
 cog-and-code/
-├── .gitignore                                    # Protects OAuth credentials, tokens, .env, caches & build artifacts
+├── .gitignore                                    # Protects OAuth credentials, API keys, tokens, .env & caches
 ├── assets/
 │   └── branding/
 │       ├── cog_and_code_profile_800x800.png      # Final YouTube profile picture — Cog mascot (800x800 px)
@@ -119,10 +119,12 @@ cog-and-code/
 │   ├── audio_and_asset_production_rules.md       # Authoritative ElevenLabs & programmatic asset rules for devs/AI agents
 │   ├── cog_and_code_final_decisions.md           # Definitive single source of truth (this document)
 │   ├── cog_and_code_launch_plan.md               # Ordered step-by-step setup, branding, settings & publishing playbook
+│   ├── elevenlabs_cli_setup_and_usage_guide.md   # ElevenLabs API key setup, Eleven v4 preflight, timestamps & CLI guide
 │   ├── youtube_cli_setup_and_usage_guide.md      # Google Cloud OAuth setup, CLI command reference & 2026 API limits
 │   ├── youtube_shorts_channel_launch_strategy.md # @sutradharchronicles audit, rebrand vs. new evaluation & naming analysis
 │   └── youtube_shorts_programmatic_strategy.md   # Deep niche research, YPP 2027 audit, reference Shorts & tech comparison
 └── scripts/
+    ├── elevenlabs_cli.py                         # Zero-dependency ElevenLabs voiceover CLI (eleven_v4, timestamps, lock)
     ├── requirements.txt                          # Official Google YouTube Data & Analytics API Python dependencies
     └── yt_cli.py                                 # Production YouTube CLI (auth, channel, videos, playlists, analytics)
 ```

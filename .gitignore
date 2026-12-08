@@ -1,8 +1,10 @@
-# OAuth credentials, tokens, and environment secrets — NEVER commit
+# OAuth credentials, API keys, tokens, and environment secrets — NEVER commit
 credentials/
 *.secret*.json
 client_secret*.json
 token.json
+*elevenlabs*key*
+*.key
 .env
 .env.*
 
