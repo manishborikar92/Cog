@@ -1,0 +1,156 @@
+{
+ "episode": "2026-12-08-dry002-phase2-text-stages",
+ "duration_target_s": 44,
+ "fps": 60,
+ "beats": [
+  {
+   "id": "B01",
+   "arc": "hook",
+   "speaker": "NARRATOR",
+   "text": "No sensor. No battery.",
+   "duration_s": 2.0,
+   "visual": "macro cutaway of a fuel nozzle seated in a car's filler neck, amber fuel already moving through it",
+   "on_screen_text": "no sensor?",
+   "characters": [],
+   "sfx": [
+    "fuel rush bed",
+    "soft metallic tick on \"battery\""
+   ],
+   "family_hint": "blueprint-cutaway",
+   "claims": [
+    6
+   ],
+   "start_s": null
+  },
+  {
+   "id": "B02",
+   "arc": "stakes",
+   "speaker": "NARRATOR",
+   "text": "Yet this nozzle clicks off the instant your tank is full.",
+   "duration_s": 4.5,
+   "visual": "fuel level rising in a cutaway tank; the trigger snaps open the moment the level reaches the spout",
+   "on_screen_text": "click",
+   "characters": [],
+   "sfx": [
+    "rising gurgle",
+    "crisp latch click"
+   ],
+   "family_hint": "blueprint-cutaway",
+   "claims": [],
+   "start_s": null
+  },
+  {
+   "id": "B03",
+   "arc": "obstacle",
+   "speaker": "NARRATOR",
+   "text": "It can't see inside the tank. So how does it know?",
+   "duration_s": 5.0,
+   "visual": "the spout's view from inside the tank: darkness, the fuel surface far below, a question-mark ripple",
+   "on_screen_text": "how?",
+   "characters": [],
+   "sfx": [
+    "low hum",
+    "a hollow drip"
+   ],
+   "family_hint": "blueprint-cutaway",
+   "claims": [],
+   "start_s": null
+  },
+  {
+   "id": "B04",
+   "arc": "twist",
+   "speaker": "NARRATOR",
+   "text": "Here's the trick. Fuel rushes through a narrow throat in the handle, and that speed pulls a gentle suction.",
+   "duration_s": 8.0,
+   "visual": "gear-iris transition into a blueprint cutaway of the handle; flow lines speed up through the venturi throat, a small port pulses cyan",
+   "on_screen_text": "narrow throat = suction",
+   "characters": [],
+   "sfx": [
+    "reveal hit on the iris",
+    "whoosh through the throat"
+   ],
+   "family_hint": "blueprint-cutaway",
+   "claims": [
+    1
+   ],
+   "start_s": null
+  },
+  {
+   "id": "B05",
+   "arc": "twist",
+   "speaker": "NARRATOR",
+   "text": "The suction sips air through a pinhole near the tip, up a hair-thin tube.",
+   "duration_s": 6.0,
+   "visual": "camera tracks down the spout to a pinhole on its underside; cyan air particles drift in and race up a hair-thin tube to a chamber over a round diaphragm",
+   "on_screen_text": "pinhole + tube",
+   "characters": [],
+   "sfx": [
+    "airy hiss",
+    "gentle tick per particle stream"
+   ],
+   "family_hint": "blueprint-cutaway",
+   "claims": [
+    2,
+    3
+   ],
+   "start_s": null
+  },
+  {
+   "id": "B06",
+   "arc": "payoff",
+   "speaker": "NARRATOR",
+   "text": "Then fuel covers the pinhole. No air gets in, the suction jumps, and a little diaphragm gets yanked up.",
+   "duration_s": 8.5,
+   "visual": "amber fuel rises and seals the pinhole; the cyan particles stop; a pressure gauge needle swings; the diaphragm bows upward",
+   "on_screen_text": "no air \u2192 suction jumps",
+   "characters": [],
+   "sfx": [
+    "gurgle cuts to silence",
+    "a rising tone",
+    "a rubbery flex"
+   ],
+   "family_hint": "blueprint-cutaway",
+   "claims": [
+    9
+   ],
+   "start_s": null
+  },
+  {
+   "id": "B07",
+   "arc": "payoff",
+   "speaker": "NARRATOR",
+   "text": "It pulls a latch pin, and a spring snaps the valve shut. Click.",
+   "duration_s": 5.5,
+   "visual": "the latch pin withdraws from between two latch balls; the coil spring drives the poppet valve shut; flow lines stop dead",
+   "on_screen_text": "click.",
+   "characters": [],
+   "sfx": [
+    "metal pin slide",
+    "spring snap",
+    "the big satisfying click"
+   ],
+   "family_hint": "blueprint-cutaway",
+   "claims": [
+    10
+   ],
+   "start_s": null
+  },
+  {
+   "id": "B08",
+   "arc": "loop",
+   "speaker": "NARRATOR",
+   "text": "Just air, a pinhole and a spring. Which is why there's",
+   "duration_s": 4.5,
+   "visual": "pull back out of the handle to the exact macro framing of B01",
+   "on_screen_text": "just air.",
+   "characters": [],
+   "sfx": [
+    "Cog motif on the last half second",
+    "fuel rush bed returns"
+   ],
+   "family_hint": "blueprint-cutaway",
+   "claims": [],
+   "start_s": null
+  }
+ ]
+}
