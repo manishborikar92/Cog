@@ -95,8 +95,3 @@ script.md (locked) → ElevenLabs VO + timestamps (CLI)
 2. Confirm a Three.js scene stays **frame-accurate when seeked** (no wall-clock animation).
 3. Render a Manim clip with a **transparent background** and composite it into a HyperFrames scene.
 4. Confirm no installed skill fetches stock or AI media.
-
-## 8. Also considered
-
-- Manim agent pipelines: [vumichien/manim-skill](https://github.com/vumichien/manim-skill) (4-role plugin), [Yusuke710/manim-skill](https://github.com/Yusuke710/manim-skill) (plan, code, render, iterate). Heavier than needed; start with the best-practices skill.
-- Pure-code motion-design skills that fetch stock music or images (e.g., `claude-motion-design`, `showreel`): conflict with your asset rules.
