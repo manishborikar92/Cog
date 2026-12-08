@@ -642,7 +642,7 @@ def build_tts_request_body(
 # Command Handlers: AUTH
 # ---------------------------------------------------------------------------
 
-def cmd_auth_set_key(args: argparse.Namespace) -> None:
+def auth_set_key(args: argparse.Namespace) -> None:
     key_path = resolve_key_path(args)
     if args.from_stdin:
         key_val = sys.stdin.read().strip()
@@ -659,7 +659,7 @@ def cmd_auth_set_key(args: argparse.Namespace) -> None:
     )
 
 
-def cmd_auth_status(args: argparse.Namespace) -> None:
+def auth_status(args: argparse.Namespace) -> None:
     key_path = resolve_key_path(args)
     env_set = bool(os.environ.get("ELEVENLABS_API_KEY", "").strip())
     file_exists = key_path.is_file()
@@ -691,7 +691,7 @@ def cmd_auth_status(args: argparse.Namespace) -> None:
     _emit(result, args.json, _fmt)
 
 
-def cmd_auth_clear(args: argparse.Namespace) -> None:
+def auth_clear(args: argparse.Namespace) -> None:
     key_path = resolve_key_path(args)
     existed = key_path.is_file()
     if existed:
@@ -707,7 +707,7 @@ def cmd_auth_clear(args: argparse.Namespace) -> None:
 # Command Handlers: ACCOUNT, MODELS, VOICES (0-Credit Discovery)
 # ---------------------------------------------------------------------------
 
-def cmd_account_status(args: argparse.Namespace) -> None:
+def account_status(args: argparse.Namespace) -> None:
     api_key = load_api_key(args)
     sub = api_get_json("/v1/user/subscription", api_key)
     used = int(sub.get("character_count", 0))
@@ -745,7 +745,7 @@ def cmd_account_status(args: argparse.Namespace) -> None:
     _emit(result, args.json, _fmt)
 
 
-def cmd_models_list(args: argparse.Namespace) -> None:
+def models_list(args: argparse.Namespace) -> None:
     api_key = load_api_key(args)
     models_raw = api_get_json("/v1/models", api_key)
     models = []
@@ -773,7 +773,7 @@ def cmd_models_list(args: argparse.Namespace) -> None:
     _emit(models, args.json, _fmt)
 
 
-def cmd_voices_list(args: argparse.Namespace) -> None:
+def voices_list(args: argparse.Namespace) -> None:
     api_key = load_api_key(args)
     resp = api_get_json("/v1/voices", api_key)
     q = args.query.lower() if args.query else None
@@ -821,7 +821,7 @@ def cmd_voices_list(args: argparse.Namespace) -> None:
 # Command Handlers: PREFLIGHT & GENERATE
 # ---------------------------------------------------------------------------
 
-def cmd_preflight(args: argparse.Namespace) -> None:
+def preflight(args: argparse.Namespace) -> None:
     text = load_script_text(args.script, args.text, strip_markdown=args.strip_markdown)
     report = analyze_script_preflight(text, model_id=args.model, output_format=args.output_format)
 
@@ -863,7 +863,7 @@ def cmd_preflight(args: argparse.Namespace) -> None:
         sys.exit(1)
 
 
-def cmd_generate(args: argparse.Namespace) -> None:
+def generate(args: argparse.Namespace) -> None:
     text = load_script_text(args.script, args.text, strip_markdown=args.strip_markdown)
     preflight = analyze_script_preflight(text, model_id=args.model, output_format=args.output_format)
 
@@ -1079,7 +1079,7 @@ def cmd_generate(args: argparse.Namespace) -> None:
 # Command Handlers: HISTORY (0-Credit Recovery)
 # ---------------------------------------------------------------------------
 
-def cmd_history_list(args: argparse.Namespace) -> None:
+def history_list(args: argparse.Namespace) -> None:
     api_key = load_api_key(args)
     resp = api_get_json("/v1/history", api_key, query={"page_size": args.limit})
     items = []
@@ -1107,7 +1107,7 @@ def cmd_history_list(args: argparse.Namespace) -> None:
     _emit(items, args.json, _fmt)
 
 
-def cmd_history_download(args: argparse.Namespace) -> None:
+def history_download(args: argparse.Namespace) -> None:
     api_key = load_api_key(args)
     out_path = Path(args.out).expanduser()
     audio_bytes, _ = api_request(
@@ -1146,7 +1146,7 @@ def _load_rules_json(rules_file: str) -> List[Dict[str, Any]]:
     return rules
 
 
-def cmd_dict_list(args: argparse.Namespace) -> None:
+def dict_list(args: argparse.Namespace) -> None:
     api_key = load_api_key(args)
     resp = api_get_json("/v1/pronunciation-dictionaries", api_key)
     dicts = [
@@ -1171,7 +1171,7 @@ def cmd_dict_list(args: argparse.Namespace) -> None:
     _emit(dicts, args.json, _fmt)
 
 
-def cmd_dict_create(args: argparse.Namespace) -> None:
+def dict_create(args: argparse.Namespace) -> None:
     rules = _load_rules_json(args.rules_file)
     body: Dict[str, Any] = {"name": args.name.strip(), "rules": rules}
     if args.description:
@@ -1191,7 +1191,7 @@ def cmd_dict_create(args: argparse.Namespace) -> None:
     _emit(result, args.json, lambda d: print(f"Created pronunciation dictionary ({d['rules_count']} rules). Use --pronunciation-dict {d['locator']}"))
 
 
-def cmd_dict_add_rules(args: argparse.Namespace) -> None:
+def dict_add_rules(args: argparse.Namespace) -> None:
     rules = _load_rules_json(args.rules_file)
     if args.dry_run:
         _emit({"dry_run": True, "dictionary_id": args.dictionary_id, "rules": rules}, args.json, lambda d: print(f"[DRY RUN] Would add {len(rules)} rule(s) to {args.dictionary_id}."))
@@ -1232,27 +1232,27 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_auth_set = sp_auth.add_parser("set-key", help="Save your ElevenLabs API key securely (chmod 600).")
     p_auth_set.add_argument("--from-stdin", action="store_true", help="Read API key from stdin.")
-    p_auth_set.set_defaults(func=cmd_auth_set_key)
+    p_auth_set.set_defaults(func=auth_set_key)
 
     p_auth_st = sp_auth.add_parser("status", help="Check local API key status (0 credits).")
     p_auth_st.add_argument("--verify", action="store_true", help="Verify key against /v1/user/subscription (0 credits).")
-    p_auth_st.set_defaults(func=cmd_auth_status)
+    p_auth_st.set_defaults(func=auth_status)
 
     p_auth_clr = sp_auth.add_parser("clear", help="Delete the locally stored API key file.")
-    p_auth_clr.set_defaults(func=cmd_auth_clear)
+    p_auth_clr.set_defaults(func=auth_clear)
 
     # --- account ---
     p_acc = subparsers.add_parser("account", help="Inspect ElevenLabs plan tier and remaining credits (0 credits).")
     sp_acc = p_acc.add_subparsers(dest="action", required=True)
     p_acc_st = sp_acc.add_parser("status", help="Show plan tier, credit usage, and reset time.")
-    p_acc_st.set_defaults(func=cmd_account_status)
+    p_acc_st.set_defaults(func=account_status)
 
     # --- models ---
     p_mod = subparsers.add_parser("models", help="Inspect live ElevenLabs TTS models (0 credits).")
     sp_mod = p_mod.add_subparsers(dest="action", required=True)
     p_mod_ls = sp_mod.add_parser("list", help="List available Text-to-Speech models.")
     p_mod_ls.add_argument("--all", action="store_true", help="Include non-TTS models.")
-    p_mod_ls.set_defaults(func=cmd_models_list)
+    p_mod_ls.set_defaults(func=models_list)
 
     # --- voices ---
     p_voc = subparsers.add_parser("voices", help="Search and list available narrator voices (0 credits).")
@@ -1262,7 +1262,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_voc_ls.add_argument("--category", help="Filter by category (e.g., premade, cloned, generated).")
     p_voc_ls.add_argument("--accent", help="Filter by accent label (e.g., american, british).")
     p_voc_ls.add_argument("--limit", type=int, default=30, help="Maximum voices to display (default: 30).")
-    p_voc_ls.set_defaults(func=cmd_voices_list)
+    p_voc_ls.set_defaults(func=voices_list)
 
     # --- preflight ---
     p_pre = subparsers.add_parser("preflight", help="Run 0-credit script, duration, and model-compatibility audit.")
@@ -1272,7 +1272,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_pre.add_argument("--model", default=DEFAULT_MODEL_ID, help=f"Target ElevenLabs model ID (default: {DEFAULT_MODEL_ID}).")
     p_pre.add_argument("--output-format", choices=VALID_OUTPUT_FORMATS, default=DEFAULT_OUTPUT_FORMAT, help=f"Target output format (default: {DEFAULT_OUTPUT_FORMAT}).")
     p_pre.add_argument("--check-quota", action="store_true", help="Also verify remaining ElevenLabs credits via API (0 credits).")
-    p_pre.set_defaults(func=cmd_preflight)
+    p_pre.set_defaults(func=preflight)
 
     # --- generate ---
     p_gen = subparsers.add_parser("generate", help="Generate episode voiceover once with audit lock, timestamps, and .srt.")
@@ -1299,7 +1299,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_gen.add_argument("--reason", help="Documented root cause required when using --allow-regenerate.")
     p_gen.add_argument("--yes", action="store_true", help="Skip interactive confirmation prompt.")
     p_gen.add_argument("--dry-run", action="store_true", help="Validate script & payload and preview outputs without spending credits.")
-    p_gen.set_defaults(func=cmd_generate)
+    p_gen.set_defaults(func=generate)
 
     # --- history ---
     p_his = subparsers.add_parser("history", help="List and re-download past voiceovers at 0 credits.")
@@ -1307,32 +1307,32 @@ def build_parser() -> argparse.ArgumentParser:
 
     p_his_ls = sp_his.add_parser("list", help="List recent ElevenLabs generation history.")
     p_his_ls.add_argument("--limit", type=int, default=20, help="Number of history items to fetch (default: 20).")
-    p_his_ls.set_defaults(func=cmd_history_list)
+    p_his_ls.set_defaults(func=history_list)
 
     p_his_dl = sp_his.add_parser("download", help="Re-download a past generation's audio at 0 credits.")
     p_his_dl.add_argument("history_item_id", help="History item ID from `history list`.")
     p_his_dl.add_argument("--out", required=True, help="Destination file path (e.g., voiceover_recovered.mp3).")
-    p_his_dl.set_defaults(func=cmd_history_download)
+    p_his_dl.set_defaults(func=history_download)
 
     # --- dict ---
     p_dic = subparsers.add_parser("dict", help="Manage reusable technical-term pronunciation dictionaries.")
     sp_dic = p_dic.add_subparsers(dest="action", required=True)
 
     p_dic_ls = sp_dic.add_parser("list", help="List workspace pronunciation dictionaries.")
-    p_dic_ls.set_defaults(func=cmd_dict_list)
+    p_dic_ls.set_defaults(func=dict_list)
 
     p_dic_cr = sp_dic.add_parser("create", help="Create a pronunciation dictionary from a JSON rules file.")
     p_dic_cr.add_argument("--name", required=True, help="Dictionary name (e.g., cog-and-code-tech-terms).")
     p_dic_cr.add_argument("--rules-file", required=True, help="Path to JSON file containing alias/phoneme rules.")
     p_dic_cr.add_argument("--description", help="Optional description.")
     p_dic_cr.add_argument("--dry-run", action="store_true", help="Validate rules file without calling the API.")
-    p_dic_cr.set_defaults(func=cmd_dict_create)
+    p_dic_cr.set_defaults(func=dict_create)
 
     p_dic_add = sp_dic.add_parser("add-rules", help="Add or update rules in an existing pronunciation dictionary.")
     p_dic_add.add_argument("dictionary_id", help="Pronunciation dictionary ID.")
     p_dic_add.add_argument("--rules-file", required=True, help="Path to JSON file containing alias/phoneme rules.")
     p_dic_add.add_argument("--dry-run", action="store_true", help="Validate rules file without calling the API.")
-    p_dic_add.set_defaults(func=cmd_dict_add_rules)
+    p_dic_add.set_defaults(func=dict_add_rules)
 
     return parser
 
