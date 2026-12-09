@@ -1035,7 +1035,7 @@ def cmd_video_add(args):
 
 # ============================================================================ metrics & learnings
 def cmd_metrics_pull(args):
-    """Wraps yt_cli.py analytics for each registered video whose window has elapsed."""
+    """Wraps cog-yt analytics for each registered video whose window has elapsed."""
     windows = {"48h": dt.timedelta(hours=48), "7d": dt.timedelta(days=7), "28d": dt.timedelta(days=28)}
     py = sys.executable
     pulled, skipped = [], []
@@ -1057,7 +1057,7 @@ def cmd_metrics_pull(args):
                         "--start-date", start.date().isoformat(), "--end-date", end.date().isoformat()]
                 p = subprocess.run(argv, capture_output=True, text=True, timeout=120)
                 if p.returncode != 0:
-                    skipped.append(f"{v['youtube_video_id']}:{w} (yt_cli error: {p.stderr.strip()[:160]})")
+                    skipped.append(f"{v['youtube_video_id']}:{w} (cog-yt error: {p.stderr.strip()[:160]})")
                     continue
                 raw = json.loads(p.stdout or "{}")
                 rows = raw.get("videos", []) if isinstance(raw, dict) else []

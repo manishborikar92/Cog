@@ -1,7 +1,7 @@
 # Metadata and publishing standard (stage 8)
 
 **Status:** binding. The [publisher skill](../../.agents/skills/publisher/SKILL.md) writes `08_publish/metadata.json`, and `cog-publish` (`src/cogandcode/cli/publish.py`) turns it into the approval packet and the upload.
-**Related:** [channel strategy](../strategy/channel.md) · [yt_cli reference](../reference/yt-cli.md) · [QA standard](qa-standard.md)
+**Related:** [channel strategy](../strategy/channel.md) · [cog-yt reference](../reference/yt-cli.md) · [QA standard](qa-standard.md)
 
 ## `08_publish/metadata.json`
 
@@ -33,10 +33,10 @@
 | `language` | `en-US`. Narration, titles, descriptions and captions use neutral global English. |
 | `made_for_kids` | Always `false` |
 | `synthetic_media` | YouTube's "altered or synthetic content" flag. See the next section. |
-| `publish_at_ist` | The slot in IST (`YYYY-MM-DD HH:MM`). A time in the prompt wins. Without one, `publish.py` proposes the next day with no scheduled Short at **18:00 IST**, and the owner confirms or changes it in the approval packet. |
+| `publish_at_ist` | The slot in IST (`YYYY-MM-DD HH:MM`). A time in the prompt wins. Without one, `cog-publish` proposes the next day with no scheduled Short at **18:00 IST**, and the owner confirms or changes it in the approval packet. |
 | `captions` | The clean English `captions.srt` from the cast run, uploaded with the video. Wordless pieces may omit it. |
 
-`cog validate <id> 8` re-checks the title, hashtags, `made_for_kids` and the presence of `synthetic_media`. `publish.py` also checks the description, hashtags, tags, the captions file and `render/final.mp4`.
+`cog validate <id> 8` re-checks the title, hashtags, `made_for_kids` and the presence of `synthetic_media`. `cog-publish` also checks the description, hashtags, tags, the captions file and `render/final.mp4`.
 
 ## The synthetic-media flag
 
@@ -66,5 +66,5 @@ The approval packet shows the flag, so the owner decides. Disclosure does not re
    - In **pause** mode, show the packet and wait for the owner's clear yes in chat. Then run `cog gate pass <id> final_approval --by user`.
    - In **no-review** mode, the Conductor passes it after a clean QA round.
    - An episode with the option `"publish": "none"` never uploads.
-4. Run `publish.py upload <id> --yes`. It refuses unless `final_approval` has passed. It uploads (with captions), saves `08_publish/upload_receipt.json`, verifies the video with `yt_cli videos get` (private, with the right `publishAt`), and registers it with `cog video add`, which also sets the 48 h and 7 d retro due times.
+4. Run `cog-publish upload <id> --yes`. It refuses unless `final_approval` has passed. It uploads (with captions), saves `08_publish/upload_receipt.json`, verifies the video with `cog-yt videos get` (private, with the right `publishAt`), and registers it with `cog video add`, which also sets the 48 h and 7 d retro due times.
 5. Run `cog stage finish <id> 8`.

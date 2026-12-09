@@ -84,8 +84,8 @@ Defaults when the prompt doesn't say:
 | Antigravity failed a stage (exit 2) | Nothing to do: the Conductor takes it over in Claude. To retry Antigravity anyway: "re-run stage N with Antigravity". |
 | You rejected a gate | "Redo the script/topic with: …". The stage re-runs from your note. |
 | QA escalated after 3 rounds | Read `07_qa/qa_report.md`, then say what to change. Or accept a minor finding: "accept the QA finding about …". |
-| The voice has a genuine defect | "Fix line S00N". This is one corrective pass (`elevenlabs_cli.py cast --only-lines`), never a full re-cast. |
-| The upload time is wrong | "Reschedule `<id>` to 2026-12-21 18:00". It needs your yes, then runs `yt_cli.py videos schedule` with UTC. |
+| The voice has a genuine defect | "Fix line S00N". This is one corrective pass (`cog-voice cast --only-lines`), never a full re-cast. |
+| The upload time is wrong | "Reschedule `<id>` to 2026-12-21 18:00". It needs your yes, then runs `cog-yt videos schedule` with UTC. |
 | The database is down | `docker start local-postgres`, then `.venv\Scripts\cog.exe preflight` |
 | The YouTube token expired (Testing mode: 7 days) | `.venv\Scripts\cog-yt.exe auth login` `[you]` |
 | A session ended mid-stage | "Resume `<id>`". The stage restarts from its files; nothing is lost. |

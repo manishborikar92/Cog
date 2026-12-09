@@ -92,7 +92,7 @@ An invented, generic interface that comes alive at poster scale:
 | `caption_plate` | `none`, `paper` or `glass`: the only caption setting a family may change |
 | `finish` | Grain, vignette and grade values for the brand finish pass |
 | `rules.do`, `rules.dont` | The family's hard rules. QA's craft test reads them. |
-| `bgm_preset`, `needs_three` | The audio preset, and whether `scenes.py` copies Three.js into the kit |
+| `bgm_preset`, `needs_three` | The audio preset, and whether `cog-scenes` copies Three.js into the kit |
 
 ## Adding a family
 

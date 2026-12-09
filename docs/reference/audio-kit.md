@@ -57,7 +57,7 @@ Each render returns the stems `pad`, `bass`, `pulse`, `perc` and `motif`, plus `
 | --- | --- |
 | `04_script/storyboard.json` | Beats, arcs and planned durations |
 | `05_audio/voice/voice_timeline.json` | When present, its `beats` windows replace the planned timing (the real voice clock) |
-| `05_audio/voice/voice.wav` | The voice stem from `elevenlabs_cli.py cast`. Absent for a wordless piece. |
+| `05_audio/voice/voice.wav` | The voice stem from `cog-voice cast`. Absent for a wordless piece. |
 | `05_audio/cues.json` | The cue sheet, written by the audio producer |
 
 ### `cues.json`

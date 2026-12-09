@@ -1,6 +1,7 @@
 """ElevenLabs cast offline (0 credits): segmenting, dry run, voice assembly and beat windows."""
 from __future__ import annotations
 
+import argparse
 import json
 import subprocess
 import sys
@@ -89,3 +90,35 @@ def test_cast_offline_workflow(root_dir, tmp_path) -> None:
     assert bw["B05"]["start"] == st[-1]["start"]
     srt = el.words_to_srt([w for s in st for w in s["words"]])
     assert "Your kettle" in srt
+
+
+def test_history_list_handles_null_fields(monkeypatch, capsys) -> None:
+    assert el._truncate(None, 42) == ""
+    monkeypatch.setattr(el, "load_api_key", lambda _args: "k")
+    monkeypatch.setattr(
+        el,
+        "api_get_json",
+        lambda _path, _key, query=None: {
+            "history": [
+                {
+                    "history_item_id": "id1",
+                    "date_unix": 1700000000,
+                    "voice_name": None,
+                    "model_id": None,
+                    "text": None,
+                }
+            ]
+        },
+    )
+    el.history_list(argparse.Namespace(limit=5, json=True, key_file=None))
+    rows = json.loads(capsys.readouterr().out)
+    assert rows == [
+        {
+            "history_item_id": "id1",
+            "date_utc": "2023-11-14 22:13",
+            "voice_name": "",
+            "model_id": "",
+            "chars": 0,
+            "text_preview": "",
+        }
+    ]

@@ -105,6 +105,6 @@ All of these must pass before `cog gate pass <id> script_lock`:
 | **Length** | The word count fits the duration budget (±10%). |
 | **Pronunciation** | Numbers, units, acronyms and names are spelled for TTS. Dictionary rules are added where needed. |
 | **Narrator rule** | No beat draws Cog or any mark. Characters only from the cast list. |
-| **Preflight** | `elevenlabs_cli.py preflight --script 04_script/script.md --strip-markdown --model <id> --check-quota` passes. It costs 0 credits; skip it only for a wordless episode. |
+| **Preflight** | `cog-voice preflight --script 04_script/script.md --strip-markdown --model <id> --check-quota` passes. It costs 0 credits; skip it only for a wordless episode. |
 
 The lock stores the SHA-256 of `script.md`. If the file changes after the lock, stage 4 and stage 5 validation fail until it is re-locked, so a credit is never spent on a script nobody approved.

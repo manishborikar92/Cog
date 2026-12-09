@@ -37,7 +37,6 @@ from cogandcode.core.env import load_env
 # Constants & Defaults
 # ---------------------------------------------------------------------------
 
-APP_NAME = "yt_cli"
 DEFAULT_CONFIG_DIR = Path.home() / ".config" / "cog-and-code"
 DEFAULT_CLIENT_SECRETS = DEFAULT_CONFIG_DIR / "client_secret.json"
 DEFAULT_TOKEN_PATH = DEFAULT_CONFIG_DIR / "token.json"
@@ -1604,7 +1603,7 @@ def analytics_countries(args: argparse.Namespace) -> None:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="yt_cli.py",
+        prog="cog-yt",
         description="Cog & Code (@cogandcode) — YouTube Channel Management CLI",
     )
     parser.add_argument("--json", action="store_true", help="Output machine-readable JSON.")

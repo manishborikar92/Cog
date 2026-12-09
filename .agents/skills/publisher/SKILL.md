@@ -10,7 +10,7 @@ description: "Stage 8 of a Cog & Code Short: writes metadata, presents the appro
 **Reads:**
 - `04_script/script.md` and `story.md`, plus the claims (`cog claim list <id>`);
 - `07_qa/qa_report.md`;
-- the [metadata standard](../../../docs/standards/metadata.md), the [channel strategy](../../../docs/strategy/channel.md) and the [yt_cli reference](../../../docs/reference/yt-cli.md).
+- the [metadata standard](../../../docs/standards/metadata.md), the [channel strategy](../../../docs/strategy/channel.md) and the [cog-yt reference](../../../docs/reference/yt-cli.md).
 
 **Writes:** `08_publish/` only, and the database only through `cog`.
 

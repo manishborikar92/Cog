@@ -16,7 +16,7 @@ While the channel has no data, decisions run on strategy and research alone. Per
 | Table or view | Holds | Written by |
 | --- | --- | --- |
 | `episodes`, `topics`, `episode_visuals` | For every Short: pillar, topic, angle, duration, style family, palette variant, signature shot, characters | `cog episode`, `cog topic`, `cog visual` |
-| `metric_snapshots` | Views, engaged views, APV, average duration, likes, subscribers gained, at 48 h, 7 d and 28 d | `cog metrics pull` (wraps `yt_cli.py analytics videos --video-id`) |
+| `metric_snapshots` | Views, engaged views, APV, average duration, likes, subscribers gained, at 48 h, 7 d and 28 d | `cog metrics pull` (wraps `cog-yt analytics videos --video-id`) |
 | `manual_metrics` | "Stayed to watch vs swiped away", which is Studio only | `cog metrics manual` |
 | `learnings` | A heuristic plus its evidence, n and status (`hypothesis`, `rule` or `retired`) | Retro Analyst (`cog learning`) |
 | `v_channel_brief` | All of the above, summarised for ideation | read with `cog brief` |

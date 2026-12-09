@@ -63,7 +63,7 @@ and a digest of what was copied. `cog-scenes` (`src/cogandcode/cli/scenes.py`) m
 
 ## The kit's JavaScript API
 
-All kit scripts are classic scripts that attach to `window.CC`, loaded in the order `scenes.py` writes them.
+All kit scripts are classic scripts that attach to `window.CC`, loaded in the order `cog-scenes` writes them.
 
 | Call | Use |
 | --- | --- |

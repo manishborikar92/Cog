@@ -34,9 +34,9 @@ Every non-code file that reaches a render is registered:
 Credits are finite, and a regeneration wastes budget. Every episode follows these steps:
 
 1. **Research the model first.** Before you format the script for TTS, check the current official ElevenLabs docs for the latest suitable speech model. Confirm the model ID, the supported tags and pause syntax, the pronunciation controls and the character limits. Never assume an older model's conventions still apply.
-2. **Lock the script.** `04_script/script.md` passes the script gates in [storytelling](../creative/storytelling.md#script-gates). Then `elevenlabs_cli.py preflight` passes (length, syntax, quota). Then `cog gate pass <id> script_lock` stores the script's hash.
+2. **Lock the script.** `04_script/script.md` passes the script gates in [storytelling](../creative/storytelling.md#script-gates). Then `cog-voice preflight` passes (length, syntax, quota). Then `cog gate pass <id> script_lock` stores the script's hash.
 3. **Gate.** Generation spends credits, so it is a paid gate. It runs only after the script lock passes. It also needs your approval, unless the prompt said "no review needed" for this episode.
-4. **One run per episode.** `elevenlabs_cli.py cast` generates every line with its assigned voice in one run (always try `--dry-run` first: it costs 0 credits). It writes:
+4. **One run per episode.** `cog-voice cast` generates every line with its assigned voice in one run (always try `--dry-run` first: it costs 0 credits). It writes:
    - `05_audio/voice/segments/` and the assembled `voice.wav`;
    - `voice_timeline.json`, with word times on the global timeline;
    - `captions.srt`;

@@ -188,9 +188,9 @@ For a full dry run, give Claude the prompt: *"Make a Short about <topic>. Stop b
 | `cog stage finish` exits 2 | The contract failed. Read the error list, fix the files or rows, and finish again. |
 | `agy_run` exits 2 with files missing | A soft-denied permission. Re-run `install-permissions`, or let Claude take the stage over. |
 | `agy`: model error | The slug is wrong. Re-run `agy models` and update `default_model`. |
-| `yt_cli`: `invalid_grant` | The token expired. Run `auth login --force`. |
+| `cog-yt`: `invalid_grant` | The token expired. Run `auth login --force`. |
 | Render fails `check` | Fix every error that `hyperframes check --json` lists. Each one has a `Fix:` line. |
 | QA loudness miss | Re-run `.venv\Scripts\python.exe -m cogandcode.audio.build render <id>` (it re-masters to −14 LUFS), then `.venv\Scripts\cog-finalize.exe --episode <id>`. Never normalise in the encode. |
 | A frame differs between renders | Something isn't seeded or was tweened from an unknown value. End every composition with `CC.register(id, tl)`, use `CC.rand`, and run `.venv\Scripts\pytest.exe tests\integration\test_seek_determinism.py`. |
-| Text in a scene loads the wrong font | Fonts resolve only through `kit/brand/tokens.css`. Re-copy the kit with `scenes.py sync <id>`. |
+| Text in a scene loads the wrong font | Fonts resolve only through `kit/brand/tokens.css`. Re-copy the kit with `cog-scenes sync <id>`. |
 | Quota error | Uploads are 100/day; the general pool is 10k units and resets at midnight Pacific. |

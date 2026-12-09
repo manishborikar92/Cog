@@ -1,9 +1,12 @@
 """Conductor routing, control phrases, and 3-layer refusal enforcement."""
 from __future__ import annotations
 
+import argparse
+import json
 import subprocess
 import sys
 
+from cogandcode.cli import agy_run
 from cogandcode.cli.conductor import plan
 
 
@@ -59,3 +62,34 @@ def test_cli_layers_refuse_antigravity_for_claude_only_stages(root_dir) -> None:
             cwd=root_dir,
         )
         assert p.returncode != 0 and "Claude" in (p.stderr + p.stdout)
+
+
+def test_install_permissions_dry_run_and_merge(tmp_path, monkeypatch) -> None:
+    proj_dir = tmp_path / ".gemini" / "config" / "projects"
+    proj_dir.mkdir(parents=True)
+    target = proj_dir / "p.json"
+    fake_root = tmp_path / "repo"
+    fake_root.mkdir()
+    seed = {
+        "projectResources": {"resources": [{"gitFolder": {"folderUri": fake_root.as_uri()}}]},
+        "permissionGrants": {
+            "permissionGrants": {
+                "allow": ["command(git status)"],
+                "deny": ["command(git push)"],
+            }
+        },
+    }
+    target.write_text(json.dumps(seed), encoding="utf-8")
+    monkeypatch.setattr(agy_run, "ROOT", fake_root)
+    monkeypatch.setattr(agy_run.Path, "home", classmethod(lambda cls: tmp_path))
+
+    assert agy_run.cmd_install_permissions(argparse.Namespace(dry_run=True)) == 0
+    assert not target.with_suffix(".json.bak").exists(), "dry-run must not write backup"
+    assert agy_run.cmd_install_permissions(argparse.Namespace(dry_run=False)) == 0
+    assert target.with_suffix(".json.bak").exists()
+
+    written = json.loads(target.read_text(encoding="utf-8"))["permissionGrants"]["permissionGrants"]
+    assert "command(git status)" in written["allow"]
+    assert "command(.venv\\Scripts\\cog.exe)" in written["allow"]
+    assert "command(git push)" in written["deny"]
+    assert "command(.venv\\Scripts\\cog-qa.exe)" in written["deny"]

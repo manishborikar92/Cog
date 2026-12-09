@@ -35,7 +35,6 @@ PY = sys.executable
 COG = cog_cmd()
 CONFIG = agents_dir(ROOT) / "antigravity" / "config.json"
 PERMISSIONS_TEMPLATE = agents_dir(ROOT) / "antigravity" / "permissions.template.json"
-PERMISSIONS_LEGACY = agents_dir(ROOT) / "antigravity" / "permissions.json"
 ALLOWED = {1: ("analysis", "analyst"), 2: ("pillar", "analyst"), 3: ("research", "researcher"),
            4: ("script", "writer"), 8: ("publish", "publisher"), 9: ("retro", "retro-analyst")}
 STAGE_DIRS = {1: "01_analysis", 2: "02_pillar", 3: "03_research", 4: "04_script", 8: "08_publish"}
@@ -172,8 +171,7 @@ def cmd_smoke(a) -> int:
 
 
 def load_permissions_spec() -> dict:
-    src = PERMISSIONS_TEMPLATE if PERMISSIONS_TEMPLATE.is_file() else PERMISSIONS_LEGACY
-    raw = src.read_text(encoding="utf-8")
+    raw = PERMISSIONS_TEMPLATE.read_text(encoding="utf-8")
     root_escaped = str(ROOT).rstrip("\\") + "\\"
     raw = raw.replace("{{REPO_ROOT}}", root_escaped.replace("\\", "\\\\"))
     return json.loads(raw)
@@ -196,9 +194,6 @@ def cmd_install_permissions(a) -> int:
               "then rerun install-permissions.", file=sys.stderr)
         return 1
     f, d = target
-    backup = f.with_suffix(".json.bak")
-    if not backup.exists():
-        shutil.copy2(f, backup)
     pg = d.setdefault("permissionGrants", {})
     grants = pg.setdefault("permissionGrants", {})
     for key in ("allow", "deny"):
@@ -208,6 +203,9 @@ def cmd_install_permissions(a) -> int:
     if a.dry_run:
         print(json.dumps({"file": str(f), "permissionGrants": pg}, indent=1))
         return 0
+    backup = f.with_suffix(".json.bak")
+    if not backup.exists():
+        shutil.copy2(f, backup)
     f.write_text(json.dumps(d, indent=2), encoding="utf-8", newline="\n")
     print(f"agy_run: permissions installed into {f} (backup {backup.name}): "
           f"{len(grants['allow'])} allow, {len(grants.get('deny', []))} deny")

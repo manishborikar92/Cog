@@ -77,7 +77,7 @@ Each stage follows the same three steps: `cog stage start <id> <n>`, then the wo
 | `05_audio\voice\voice.wav`, `sfx\sfx.wav`, `bgm\bgm.wav` and `bgm\stems\`, `mix\mix.wav` | 5 | The assembled stems and the master mix | no: rebuildable `.wav` |
 | `05_audio\mix\mix_report.json` | 5 | Measured loudness, true peak and ducking | yes |
 | `06_animation\style_brief.md` | 6 | The direction and the beat-by-beat shot plan | yes |
-| `06_animation\scenes\` | 6 | The HyperFrames project: `index.html`, `compositions\*.html`, `data\timeline.js`, and `kit\KIT.json` (the kit's source revision; the copied kit is rebuilt by `scenes.py sync`) | yes, except `kit\*` and `.hyperframes\` |
+| `06_animation\scenes\` | 6 | The HyperFrames project: `index.html`, `compositions\*.html`, `data\timeline.js`, and `kit\KIT.json` (the kit's source revision; the copied kit is rebuilt by `cog-scenes sync`) | yes, except `kit\*` and `.hyperframes\` |
 | `06_animation\animatic\animatic.mp4` | 6 (before voice) | The animatic on beat timings with the stand-in voice | no |
 | `07_qa\checks.json`, `auto_findings.json`, `findings.json`, `qa_report.md` | 7 | The automated results and the reviewer's report | yes |
 | `08_publish\metadata.json`, `approval_packet.md`, `upload_plan.json`, `description.txt`, `upload_receipt.json` | 8 | Upload metadata, the packet you approve, the plan and the API receipt | yes |

@@ -150,11 +150,11 @@ def _format_table(headers: Sequence[str], rows: Sequence[Sequence[Any]]) -> str:
     return "\n".join(lines)
 
 
-def _truncate(text: str, max_len: int = 50) -> str:
-    text = text.replace("\n", " ").strip()
-    if len(text) <= max_len:
-        return text
-    return text[: max_len - 1] + "…"
+def _truncate(text: Optional[str], max_len: int = 50) -> str:
+    cleaned = (text or "").replace("\n", " ").strip()
+    if len(cleaned) <= max_len:
+        return cleaned
+    return cleaned[: max_len - 1] + "…"
 
 
 def _file_extension_for_format(output_format: str) -> str:
@@ -1433,10 +1433,10 @@ def history_list(args: argparse.Namespace) -> None:
         items.append({
             "history_item_id": h.get("history_item_id"),
             "date_utc": date_str,
-            "voice_name": h.get("voice_name", ""),
-            "model_id": h.get("model_id", ""),
+            "voice_name": h.get("voice_name") or "",
+            "model_id": h.get("model_id") or "",
             "chars": (h.get("character_count_change_to", 0) or 0) - (h.get("character_count_change_from", 0) or 0),
-            "text_preview": _truncate(h.get("text", ""), 42),
+            "text_preview": _truncate(h.get("text"), 42),
         })
 
     def _fmt(rows):
@@ -1562,7 +1562,7 @@ def dict_add_rules(args: argparse.Namespace) -> None:
 
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
-        prog="elevenlabs_cli.py",
+        prog="cog-voice",
         description="Cog & Code (@cogandcode) — ElevenLabs Voiceover Narration CLI",
     )
     parser.add_argument("--json", action="store_true", help="Output machine-readable JSON.")

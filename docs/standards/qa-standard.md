@@ -44,7 +44,7 @@ It writes `07_qa/checks.json` (every check with its value) and `07_qa/auto_findi
 
 The suite's verdict is **fail** when any blocker or major check fails.
 
-Why caption sync is checked on data: the render is a pure function of `data/timeline.js` (the seek-determinism test proves it), so matching data means the burned-in captions are in sync with the voice. Drift appears when the voice changes and `scenes.py data` was not run.
+Why caption sync is checked on data: the render is a pure function of `data/timeline.js` (the seek-determinism test proves it), so matching data means the burned-in captions are in sync with the voice. Drift appears when the voice changes and `cog-scenes data` was not run.
 
 `tests/integration/test_qa_suite.py` proves the suite works:
 

@@ -130,7 +130,7 @@ def build_plan(eid: str, at: str | None = None) -> dict:
     if md.get("playlist_id"):
         cmd += ["--playlist", md["playlist_id"]]
     plan = {"episode": eid, "slot_ist": slot_ist, "publish_at_utc": utc, "privacy": "private", "errors": errors,
-            "yt_cli": cmd, "title": md.get("title"), "synthetic_media": md.get("synthetic_media"),
+            "cog_yt": cmd, "title": md.get("title"), "synthetic_media": md.get("synthetic_media"),
             "final": str((d / "render" / "final.mp4").relative_to(ROOT))}
     (d / "08_publish" / "upload_plan.json").write_text(json.dumps(plan, indent=1), encoding="utf-8", newline="\n")
     (d / "08_publish" / "approval_packet.md").write_text(packet(ep, st, md, plan), encoding="utf-8", newline="\n")
@@ -172,7 +172,7 @@ Approve in chat to upload. On approval: `cog gate pass {ep['id']} final_approval
 def yt(args: list[str]) -> dict:
     p = subprocess.run([*YT, "--json", *args], capture_output=True, text=True, encoding="utf-8", cwd=ROOT)
     if p.returncode:
-        raise PublishError(f"yt_cli {' '.join(args[:2])} failed: {(p.stderr or p.stdout).strip()[:400]}")
+        raise PublishError(f"cog-yt {' '.join(args[:2])} failed: {(p.stderr or p.stdout).strip()[:400]}")
     return json.loads(p.stdout)
 
 
@@ -180,7 +180,7 @@ def dry_run(eid: str, at: str | None = None) -> dict:
     plan = build_plan(eid, at)
     if plan["errors"]:
         return {"ok": False, "plan": plan}
-    preview = yt(plan["yt_cli"] + ["--dry-run"])
+    preview = yt(plan["cog_yt"] + ["--dry-run"])
     status = preview["body"]["status"]
     ok = (preview.get("dry_run") is True and status.get("publishAt") == plan["publish_at_utc"]
           and status.get("privacyStatus") == "private" and status.get("selfDeclaredMadeForKids") is False)
@@ -195,7 +195,7 @@ def upload(eid: str) -> dict:
     plan = build_plan(eid)
     if plan["errors"]:
         raise PublishError("metadata problems: " + "; ".join(plan["errors"]))
-    receipt = yt(plan["yt_cli"])
+    receipt = yt(plan["cog_yt"])
     d = ROOT / st["episode"]["folder_path"]
     (d / "08_publish" / "upload_receipt.json").write_text(json.dumps(receipt, indent=1), encoding="utf-8", newline="\n")
     vid = receipt.get("id") or receipt.get("video_id")

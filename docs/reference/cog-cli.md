@@ -88,7 +88,7 @@ Run it from the repo root (PowerShell):
 | `voice record-generation --episode E --voice-db-id N --characters C --credits C --lock-hash H [--reason]` | Records a paid generation. |
 | `qa record <episode> --verdict pass\|fail\|escalated [--checks checks.json] [--findings findings.json]` | Stores a QA run and its findings. |
 | `video add <episode> --youtube-id ID --title T [--publish-at UTC] [--privacy] [--receipt JSON]` | Registers an upload, sets the retro dates for 48 h and 7 d, and moves the episode to stage 9. |
-| `metrics pull [--video ID] [--window 48h\|7d\|28d] [--force]` | Pulls YouTube Analytics through `yt_cli.py` for every due window. |
+| `metrics pull [--video ID] [--window 48h\|7d\|28d] [--force]` | Pulls YouTube Analytics through `cog-yt` for every due window. |
 | `metrics manual <video> --stayed PCT [--note]` | Stores the Studio-only "stayed to watch" figure. |
 
 ## Tests
