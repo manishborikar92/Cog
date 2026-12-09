@@ -27,7 +27,7 @@ from pathlib import Path
 from urllib.parse import unquote
 
 from cogandcode.core.env import load_env
-from cogandcode.core.episodes import AGY_STAGES, CLAUDE_ONLY, cog_cmd
+from cogandcode.core.episodes import CLAUDE_ONLY, cog_cmd
 from cogandcode.core.paths import agents_dir, repo_root
 
 ROOT = repo_root()

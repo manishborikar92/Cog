@@ -14,7 +14,7 @@ from typing import Callable
 
 import numpy as np
 
-from .dsp import (SR, bp, env_adsr, env_exp, fade, fm_bell, glide_phase, hp, ks_pluck, lp, norm, rng, tt)
+from .dsp import (SR, bp, env_adsr, env_exp, fade, fm_bell, glide_phase, hp, lp, norm, rng, tt)
 
 
 # ================================================================ mechanical

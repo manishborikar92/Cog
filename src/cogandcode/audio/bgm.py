@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from .dsp import SR, Bus, db, env_adsr, env_exp, fade, hp, ks_pluck, lp, lp_sweep, mtof, norm, reverb, rng, saw_detuned, sub_pulse, tt
+from .dsp import SR, Bus, db, env_adsr, env_exp, fade, hp, ks_pluck, lp, lp_sweep, mtof, reverb, rng, saw_detuned, sub_pulse, tt
 from . import identity, sfx
 
 # Chords are semitone offsets from the preset root; "bass" is the chord root offset.

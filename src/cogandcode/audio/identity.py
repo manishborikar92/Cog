@@ -12,7 +12,7 @@ from __future__ import annotations
 
 import numpy as np
 
-from .dsp import (SR, bp, db, env_adsr, env_exp, fade, fm_bell, glide_phase, hp, lp, norm, reverb, rng, tt,
+from .dsp import (SR, bp, env_adsr, env_exp, fade, fm_bell, glide_phase, hp, norm, reverb, rng, tt,
                   mtof)
 
 MOTIF_INTERVALS = (0, 7, 12, 14)          # root, fifth, octave, ninth

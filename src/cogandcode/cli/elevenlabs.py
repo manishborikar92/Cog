@@ -1395,7 +1395,7 @@ def voices_design(args: argparse.Namespace) -> None:
         "\n".join(f"  preview {p['n']}: {out_dir / p['file']}  generated_voice_id={p['generated_voice_id']}"
                   for p in d["previews"])
         + "\nListen, then keep one with: voices save-design --generated-voice-id <id> --name <name> "
-          f"--description \"...\" --not-selected <other ids>"))
+          "--description \"...\" --not-selected <other ids>"))
 
 
 def voices_save_design(args: argparse.Namespace) -> None:

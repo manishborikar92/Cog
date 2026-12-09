@@ -110,6 +110,8 @@ def cmd_db_migrate(args):
                 cur.execute(f.read_text(encoding="utf-8"))
                 cur.execute("INSERT INTO schema_migrations (version) VALUES (%s)", (f.stem,))
             applied.append(f.stem)
+        if applied and not args.no_backup:
+            do_backup(label=f"post-{applied[-1]}")
     out(args, {"applied": applied, "already": sorted(done)},
         "applied: " + (", ".join(applied) if applied else "nothing (up to date)"))
 
@@ -136,7 +138,6 @@ def cmd_db_backup(args):
 
 
 def table_counts(dbname: str) -> dict:
-    sql = ("SELECT relname, n_live_tup FROM pg_stat_user_tables ORDER BY relname")
     # exact counts (pg_stat may lag right after restore)
     q = ("SELECT string_agg(t || '=' || c, ',') FROM (SELECT table_name t, "
          "(xpath('/row/c/text()', query_to_xml('select count(*) as c from public.' || quote_ident(table_name), "
@@ -361,7 +362,7 @@ def next_action(ep, gates, runs) -> str:
     if need and g[need]["status"] != "passed":
         return f"gate '{need}' must pass before stage {s} ({STAGE_NAMES[s]}): cog gate pass {ep['id']} {need}"
     if s == 8 and g["final_approval"]["status"] != "passed":
-        return f"stage 8 writes metadata, then needs 'final_approval' before upload"
+        return "stage 8 writes metadata, then needs 'final_approval' before upload"
     running = [r for r in runs if r["stage"] == s and r["status"] == "running"]
     if running:
         return f"stage {s} ({STAGE_NAMES[s]}) is running (attempt {running[-1]['attempt']})"
@@ -787,7 +788,7 @@ def cmd_topic_score(args):
 
 def cmd_topic_select(args):
     with connect() as conn, conn.cursor() as cur:
-        ep = get_episode(cur, args.episode)
+        get_episode(cur, args.episode)
         cur.execute("SELECT * FROM topics WHERE id=%s", (args.topic_id,))
         t = cur.fetchone()
         if not t:

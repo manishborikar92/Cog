@@ -377,6 +377,8 @@ def format_http_error(exc: Exception) -> str:
         hint = "\nHint: Ensure you selected the Cog & Code Brand Account during `auth login` and granted all requested scopes."
     elif reason == "uploadLimitExceeded":
         hint = "\nHint: Daily upload limit reached (100 videos/day via API or channel-tier upload cap)."
+    elif status == 400 and "parameters.filters" in message and ("SHORTS" in message or "VIDEO_ON_DEMAND" in message):
+        hint = "\nHint: The channel may have no indexed Shorts/videos yet; retry with `--content-type all`."
     return " ".join(parts) + hint
 
 
