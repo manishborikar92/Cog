@@ -1,0 +1,153 @@
+<!-- B05 · payoff · 9.98 s · SIGNATURE SHOT
+     Inside the fibre ice: the camera rides the crack tip. It hits a fibre (twang), bends along it and stalls.
+     Back-out reveal to the whole block, crack contained; the press comes down, the ice dents and stays whole. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0a0f1d; }
+    .b05-full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  </style>
+  <div id="root" data-composition-id="b05" data-width="1080" data-height="1920">
+    <div id="b05-kick" class="b05-full">
+      <div id="b05-in" class="b05-full"></div>
+      <div id="b05-out" class="b05-full"></div>
+    </div>
+    <div id="b05-ui" class="b05-full"></div>
+  </div>
+  <script>
+    (function () {
+      const D = 9.98, C = EP.C;
+      const tl = gsap.timeline({ paused: true });
+      const inside = document.getElementById("b05-in");
+      const outside = document.getElementById("b05-out");
+      const ui = document.getElementById("b05-ui");
+      CC.paperDefs(inside, { prefix: "b05p", seed: 51 });
+      const r = CC.rand(505);
+
+      /* ---------- inside the ice (macro) ---------- */
+      let facets = "";
+      for (let i = 0; i < 26; i++) {
+        const x = r.range(-300, 1380), y = r.range(-300, 2200), s = r.range(160, 420), a0 = r.range(0, 6.28);
+        const pts = [0, 1, 2].map((k) => [x + s * Math.cos(a0 + k * 2.1 + r.range(-0.3, 0.3)), y + s * Math.sin(a0 + k * 2.1 + r.range(-0.3, 0.3))]);
+        facets += `<polygon points="${EP.P(pts)}" fill="${r() < 0.5 ? C.deep2 : C.deep3}" opacity="${r.range(0.25, 0.55).toFixed(2)}"/>`;
+      }
+      const bg = EP.layer(inside, { depth: 0.3, blur: 2, html: `<rect x="-900" y="-900" width="2880" height="3720" fill="${C.deep1}"/>${facets}` });
+      const fibreLine = (x0, y0, x1, y1, w, col, op, bend) => `<path d="M${x0} ${y0} Q${(x0 + x1) / 2} ${((y0 + y1) / 2 + Number(bend)).toFixed(1)} ${x1} ${y1}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" opacity="${op}"/>`;
+      let farF = "";
+      for (let i = 0; i < 9; i++) { const y = r.range(-200, 2100); farF += fibreLine(r.range(-400, 200), y, r.range(800, 1500), y + r.range(-300, 300), r.range(6, 10).toFixed(1), C.pulpD, 0.5, r.range(-60, 60).toFixed(0)); }
+      const far = EP.layer(inside, { depth: 0.55, blur: 3.5, html: farF });
+      let midF = "";
+      for (let i = 0; i < 14; i++) { const x = r.range(-200, 1280), y = r.range(-200, 2100), s = r.range(90, 200); midF += `<polygon points="${EP.P([[x, y], [x + s, y + s * 0.3], [x + s * 0.4, y + s]])}" fill="none" stroke="#bfe9ff" stroke-opacity=".22" stroke-width="3"/>`; }
+      for (let i = 0; i < 5; i++) { const y = r.range(900, 1900); midF += fibreLine(r.range(-300, 100), y, r.range(900, 1400), y - r.range(100, 400), r.range(10, 14).toFixed(1), C.pulp, 0.75, r.range(-50, 50).toFixed(0)); }
+      const mid = EP.layer(inside, { depth: 0.8, blur: 1.2, html: midF });
+
+      // hero fibre (quadratic) and the crack that meets it
+      const F0 = [150, 820], F1 = [980, 470], FC = [560, 640];
+      const qb = (u, c) => [(1 - u) * (1 - u) * F0[0] + 2 * u * (1 - u) * c[0] + u * u * F1[0], (1 - u) * (1 - u) * F0[1] + 2 * u * (1 - u) * c[1] + u * u * F1[1]];
+      const K = qb(0.4, FC);
+      const tan = [0.92, -0.39], nrm = [0.39, 0.92];
+      const Kc = [K[0] - nrm[0] * 18, K[1] - nrm[1] * 18];
+      const run1 = EP.crackPts(511, [[210, 250], [300, 400], [395, 520], Kc], 22, 5);
+      const run2 = EP.crackPts(512, [Kc, [Kc[0] + tan[0] * 70, Kc[1] + tan[1] * 70 - 6], [Kc[0] + tan[0] * 150, Kc[1] + tan[1] * 150 - 10]], 6, 4);
+      const crack = run1.concat(run2.slice(1));
+      const cum = EP.polyLen(crack), LT = cum[cum.length - 1];
+      const L1 = EP.polyLen(run1).slice(-1)[0];
+      const E = crack[crack.length - 1];
+      const tip1 = [[E[0], E[1]], [E[0] + 16, E[1] - 18]], tip2 = [[E[0], E[1]], [E[0] + 20, E[1] + 6]];
+      const hero = EP.layer(inside, { depth: 1, html: `
+        <path id="b05-hf" fill="none" stroke="${C.pulp}" stroke-width="30" stroke-linecap="round"/>
+        <path id="b05-hfl" fill="none" stroke="${C.pulpL}" stroke-width="8" stroke-linecap="round" opacity=".8"/>
+        <path id="b05-hfb" fill="none" stroke="${C.brass}" stroke-width="34" stroke-linecap="round" opacity="0"/>
+        ${fibreLine(-120, 1250, 1180, 980, 22, C.pulpD, 0.95, 40)}
+        ${EP.crackSvg("b05c", crack, 7)}
+        <polyline id="b05-t1" points="${EP.P(tip1)}" fill="none" stroke="#fff" stroke-width="3" opacity="0"/>
+        <polyline id="b05-t2" points="${EP.P(tip2)}" fill="none" stroke="#fff" stroke-width="3" opacity="0"/>` });
+      const nearF = fibreLine(-200, 300, 1300, 120, 54, C.pulpD, 0.85, 80) + fibreLine(-300, 1500, 1200, 1800, 64, C.pulp, 0.8, -60);
+      const near = EP.layer(inside, { depth: 1.5, blur: 8, html: nearF });
+      const inLayers = [bg, far, mid, hero, near];
+      const hf = hero.svg.querySelector("#b05-hf"), hfl = hero.svg.querySelector("#b05-hfl"), hfb = hero.svg.querySelector("#b05-hfb");
+      const t1 = hero.svg.querySelector("#b05-t1"), t2 = hero.svg.querySelector("#b05-t2");
+
+      // tip position along the crack at local time t
+      function tipLen(t) {
+        if (t < 0.56) return 0;
+        if (t < 1.89) return L1 * EP.ease.in2(EP.seg(t, 0.56, 1.89));
+        if (t < 2.87) return L1 + 6 * EP.seg(t, 1.89, 2.87);
+        return L1 + 6 + (LT - L1 - 6) * EP.ease.out(EP.seg(t, 2.87, 4.0));
+      }
+
+      /* ---------- outside: the whole block ---------- */
+      CC.paperDefs(outside, { prefix: "b05q", seed: 52 });
+      const cx = 540, cy = 520, a = 330;
+      const back = EP.backdrop(outside, "b05q", { seed: 15 });
+      const floor = EP.layer(outside, { depth: 0.92, html: EP.floor(cx, cy + a, 660, "b05q") + EP.cubeShadow(cx, cy, a) });
+      const f = EP.boxPts(cx, cy, a, a);
+      const fx = [EP.quadPt(f.right, 0.12, 0.52), EP.quadPt(f.right, 0.72, 0.44)];
+      const oc = EP.crackPts(521, [EP.quadPt(f.right, 0.22, 0.06), EP.quadPt(f.right, 0.34, 0.26), EP.quadPt(f.right, 0.3, 0.42), EP.quadPt(f.right, 0.46, 0.47)], 8, 3);
+      const dent = [EP.quadPt(f.top, 0.38, 0.38), EP.quadPt(f.top, 0.62, 0.38), EP.quadPt(f.top, 0.62, 0.62), EP.quadPt(f.top, 0.38, 0.62)];
+      const cubeL = EP.layer(outside, { depth: 1, html: `<g id="b05-cube"><g filter="url(#b05q-hero)">${EP.iceCube(cx, cy, a, { fibres: 77, nf: 26 })}
+          <path d="M${fx[0][0].toFixed(1)} ${fx[0][1].toFixed(1)} L${fx[1][0].toFixed(1)} ${fx[1][1].toFixed(1)}" stroke="${C.pulp}" stroke-width="7" stroke-linecap="round"/></g>
+          ${EP.crackSvg("b05o", oc, 4.5)}
+          <g id="b05-dent" opacity="0"><polygon points="${EP.P(dent)}" fill="#a9dcf3"/><polyline points="${EP.P([dent[3], dent[0], dent[1]])}" fill="none" stroke="#5aa9d1" stroke-width="5"/></g></g>` });
+      const press = EP.layer(outside, { depth: 1, html: `<g id="b05-press" transform="translate(0 -1200)">${EP.press(cx, cy, 440)}</g>` });
+      const near2 = EP.nearDrift(outside, 1760);
+      const outLayers = [...back, floor, cubeL, press, near2];
+      const cubeG = cubeL.svg.querySelector("#b05-cube"), dentG = cubeL.svg.querySelector("#b05-dent"), pressG = press.svg.querySelector("#b05-press");
+      const ocCum = EP.polyLen(oc), ocL = ocCum[ocCum.length - 1];
+      EP.crackDraw(cubeL.svg, "b05o", ocL, ocL);
+
+      const lab = EP.label(ui, `crack: <span style="color:#22C55E">blocked</span>`, { y: 236, size: 92, html: true });
+
+      function render(t) {
+        /* inside */
+        const len = tipLen(t);
+        EP.crackDraw(hero.svg, "b05c", LT, len);
+        // fibre: pushed by the crack, then rings like a plucked string
+        const dt = t - 1.89;
+        const push = dt > 0 ? 16 * EP.seg(t, 1.89, 2.87) * (1 - EP.seg(t, 4.0, 5.0)) : 0;
+        const osc = dt > 0 ? 22 * Math.exp(-3.2 * dt) * Math.sin(30 * dt) : 0;
+        const c = [FC[0] + nrm[0] * (push + osc), FC[1] + nrm[1] * (push + osc)];
+        const fd = `M${F0[0]} ${F0[1]} Q${c[0].toFixed(1)} ${c[1].toFixed(1)} ${F1[0]} ${F1[1]}`;
+        hf.setAttribute("d", fd); hfl.setAttribute("d", fd); hfb.setAttribute("d", fd);
+        hfl.setAttribute("transform", "translate(-3 -9)");
+        hfb.setAttribute("opacity", dt > 0 ? (0.85 * (1 - EP.seg(t, 1.89, 2.5))).toFixed(2) : "0");
+        const st = EP.seg(t, 4.0, 4.3);
+        t1.setAttribute("opacity", st > 0 ? "1" : "0"); t2.setAttribute("opacity", st > 0.4 ? "1" : "0");
+        // camera rides the tip (slight lag), then backs out
+        const P = EP.pointAt(crack, cum, tipLen(Math.max(0, t - 0.12)));
+        let s = EP.lerp(1.8, 2.4, EP.ease.out(EP.seg(t, 0, 0.5)));
+        const bo = EP.ease.inOut(EP.seg(t, 4.35, 5.4));
+        s = EP.lerp(s, 0.7, bo);
+        const Tt = [EP.lerp(540, 540, bo), EP.lerp(640, 900, bo)];
+        const cam = EP.follow(P, Tt, s);
+        inLayers.forEach((l) => EP.camSet(l.el, cam.x, cam.y, s, l.depth));
+        inside.style.opacity = (1 - EP.seg(t, 4.85, 5.4)).toFixed(3);
+        /* outside */
+        outside.style.opacity = EP.seg(t, 4.85, 5.4).toFixed(3);
+        // press: drops 7.25 -> 7.85, holds, lifts 8.5 -> 9.3
+        let pdy = -1200;
+        if (t >= 7.25 && t < 7.85) pdy = -1200 * (1 - EP.ease.in(EP.seg(t, 7.25, 7.85)));
+        else if (t >= 7.85 && t < 8.5) pdy = 0;
+        else if (t >= 8.5) pdy = -1200 * EP.ease.in2(EP.seg(t, 8.5, 9.3));
+        // dent + squash on contact, settles but stays whole
+        let sq = 1;
+        if (t >= 7.85) sq = t < 7.95 ? EP.lerp(1, 0.962, EP.seg(t, 7.85, 7.95)) : EP.lerp(0.962, 0.986, EP.ease.out(EP.seg(t, 7.95, 8.4)));
+        const oy = cy + a;
+        cubeG.setAttribute("transform", `translate(0 ${(oy * (1 - sq)).toFixed(2)}) scale(1 ${sq.toFixed(4)})`);
+        dentG.setAttribute("opacity", t >= 7.85 ? "1" : "0");
+        pressG.setAttribute("transform", `translate(0 ${(pdy + a * (1 - sq)).toFixed(1)})`);
+        const so = t < 5.4 ? 1.3 : EP.lerp(1.3, 1.0, EP.ease.out(EP.seg(t, 5.4, 6.6)));
+        const s2 = t < 6.6 ? so : 1 + 0.06 * EP.ease.inOut(EP.seg(t, 6.6, D));
+        outLayers.forEach((l) => EP.camSet(l.el, 0, -20 * EP.seg(t, 5, D), s2, l.depth));
+      }
+      render(0);
+      CC.drive(tl, 0, D, render);
+      CC.kick(tl, document.getElementById("b05-kick"), 1.89, { amp: 6, dur: 0.3, seed: 8 });
+      CC.kick(tl, document.getElementById("b05-kick"), 7.85, { amp: 15, dur: 0.4, seed: 9 });
+      lab.style.opacity = "0";
+      tl.fromTo(lab, { opacity: 0, y: 12, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "power2.out", immediateRender: false }, 4.05);
+      tl.to(lab, { opacity: 0, duration: 0.3, ease: "power1.in" }, 5.0);
+      tl.set({}, {}, D);
+      CC.register("b05", tl);
+    })();
+  </script>
+</template>

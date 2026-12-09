@@ -1,0 +1,90 @@
+<!-- B10 · loop · 4.81 s
+     A pale composite dome on the Arctic ice under an aurora. The camera dives into its dark doorway; out of the
+     dark the opening frame (EP.openingScene: the cube under the raised press) settles in, so the last frame
+     matches B01 frame 0. The Cog motif plays in the last 0.5 s (audio). -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0a0f1d; }
+    .b10-full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  </style>
+  <div id="root" data-composition-id="b10" data-width="1080" data-height="1920">
+    <div id="b10-world" class="b10-full"></div>
+    <div id="b10-dark" class="b10-full" style="background:#0a0f1d;opacity:0"></div>
+    <div id="b10-open" class="b10-full" style="opacity:0"></div>
+    <div id="b10-ui" class="b10-full"></div>
+  </div>
+  <script>
+    (function () {
+      const D = 4.81, C = EP.C;
+      const tl = gsap.timeline({ paused: true });
+      const world = document.getElementById("b10-world");
+      const ui = document.getElementById("b10-ui");
+      const dark = document.getElementById("b10-dark");
+      const open = document.getElementById("b10-open");
+      CC.paperDefs(world, { prefix: "b10p", seed: 101 });
+      const back = EP.backdrop(world, "b10p", { seed: 29, skyExtra: `<g id="b10-aur"></g>` });
+      const aur = back[0].svg.querySelector("#b10-aur");
+      // dome of the ice composite
+      const DX = 540, DY = 980, RX = 300, RY = 250;
+      const r = CC.rand(1010);
+      let flecks = "", panels = "";
+      for (let i = 0; i < 46; i++) {
+        const ang = r.range(Math.PI * 1.05, Math.PI * 1.95), rr = Math.sqrt(r()) * 0.92;
+        const x = DX + Math.cos(ang) * RX * rr, y = DY + Math.sin(ang) * RY * rr, a0 = r.range(0, 6.28), L = r.range(6, 14);
+        flecks += `<line x1="${(x - Math.cos(a0) * L).toFixed(1)}" y1="${(y - Math.sin(a0) * L).toFixed(1)}" x2="${(x + Math.cos(a0) * L).toFixed(1)}" y2="${(y + Math.sin(a0) * L).toFixed(1)}" stroke="${C.pulp}" stroke-width="3" stroke-linecap="round" opacity=".7"/>`;
+      }
+      for (let k = 1; k <= 4; k++) panels += `<path d="M${DX - RX * (k / 5)} ${DY} A ${RX * (k / 5)} ${RY} 0 0 1 ${DX + RX * (k / 5)} ${DY}" fill="none" stroke="#9fc9dd" stroke-width="3"/>`;
+      for (let k = 1; k <= 3; k++) panels += `<path d="M${DX - RX} ${DY - RY * (k / 4) * 0.98} L${DX + RX} ${DY - RY * (k / 4) * 0.98}" stroke="#9fc9dd" stroke-width="3"/>`;
+      const floor = EP.layer(world, { depth: 0.92, html: `<ellipse cx="${DX}" cy="${DY + 26}" rx="${RX + 120}" ry="70" fill="${C.shadow}" opacity=".45"/>
+        <g filter="url(#b10p-paper)">${EP.box(DX, DY + 10, 640, 50, EP.FLOOR)}</g>` });
+      const dome = EP.layer(world, { depth: 1, html: `<defs><clipPath id="b10-dc"><path d="M${DX - RX} ${DY} A ${RX} ${RY} 0 0 1 ${DX + RX} ${DY} Z"/></clipPath></defs>
+        <g filter="url(#b10p-hero)"><path d="M${DX - RX} ${DY} A ${RX} ${RY} 0 0 1 ${DX + RX} ${DY} Z" fill="#cfe9f5"/></g>
+        <g clip-path="url(#b10-dc)">${panels}${flecks}<path d="M${DX + 60} ${DY - RY} A ${RX} ${RY} 0 0 1 ${DX + RX} ${DY} L ${DX + RX} ${DY - RY} Z" fill="#9fcfe6" opacity=".45"/></g>
+        <rect x="${DX - 330}" y="${DY - 6}" width="660" height="22" fill="${C.iceR}"/>
+        <path d="M${DX - 52} ${DY} L${DX - 52} ${DY - 104} Q${DX} ${DY - 150} ${DX + 52} ${DY - 104} L${DX + 52} ${DY} Z" fill="${C.near}"/>
+        <rect class="cc-emissive" x="${DX + 150}" y="${DY - 130}" width="56" height="40" rx="8" fill="${C.key}" style="color:${C.key}"/>` });
+      const near = EP.nearDrift(world, 1760);
+      const layers = [...back, floor, dome, near];
+      const DOOR = [DX, DY - 60];
+
+      const sc = EP.openingScene(open, "b10o");
+      CC.paperDefs(open, { prefix: "b10o", seed: 11 });
+
+      const lab = EP.label(ui, "next: the Arctic", { y: 236, size: 88 });
+
+      function ribbon(y0, amp, th, ph, k) {
+        let top = "", bot = "";
+        for (let x = -400; x <= 1500; x += 40) {
+          const y = y0 + amp * Math.sin(x * k + ph) + 30 * Math.sin(x * k * 2.3 - ph * 0.7);
+          const w = th * (0.6 + 0.4 * Math.sin(x * k * 1.7 + ph * 1.3));
+          top += `${x},${y.toFixed(1)} `;
+          bot = `${x},${(y + w).toFixed(1)} ` + bot;
+        }
+        return top + bot;
+      }
+      function render(t) {
+        aur.innerHTML =
+          `<polygon points="${ribbon(380, 70, 130, t * 0.9, 0.004)}" fill="${C.emerald}" opacity=".26"/>` +
+          `<polygon points="${ribbon(470, 60, 90, t * 1.2 + 1.5, 0.005)}" fill="${C.cyan}" opacity=".2"/>` +
+          `<polygon points="${ribbon(320, 50, 70, -t * 0.7 + 3, 0.0035)}" fill="${C.emerald}" opacity=".16"/>`;
+        // push-in, then dive into the doorway
+        const d = EP.ease.in(EP.seg(t, 2.6, 4.35));
+        const s = EP.lerp(1 + 0.12 * EP.ease.inOut(EP.seg(t, 0, 2.6)), 9, d);
+        const cam = EP.follow(DOOR, [540, EP.lerp(980, 960, d)], s);
+        layers.forEach((l) => EP.camSet(l.el, cam.x * EP.seg(t, 0, 2.6 + 0.0001) * (1 - d) + cam.x * d, cam.y * EP.seg(t, 0, 2.6 + 0.0001) * (1 - d) + cam.y * d, s, l.depth));
+        dark.style.opacity = EP.seg(t, 3.85, 4.3).toFixed(3);
+        // the opening frame settles in from the dark: matches B01 at t = 0 by the last frame
+        const o = EP.ease.inOut(EP.seg(t, 4.25, D - 1 / 60));
+        open.style.opacity = o.toFixed(3);
+        const so = EP.lerp(1.14, 1, o);
+        sc.layers.forEach((l) => EP.camSet(l.el, 0, 0, so, l.depth));
+      }
+      render(0);
+      CC.drive(tl, 0, D, render);
+      CC.labelIn(tl, lab, 0.7);
+      tl.to(lab, { opacity: 0, duration: 0.3, ease: "power1.in" }, 3.4);
+      tl.set({}, {}, D);
+      CC.register("b10", tl);
+    })();
+  </script>
+</template>

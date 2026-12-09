@@ -1,9 +1,9 @@
-# Metadata and publishing standard (stage 8)
+# Metadata and publishing standard (stage 9)
 
-**Status:** binding. The [publisher skill](../../.agents/skills/publisher/SKILL.md) writes `08_publish/metadata.json`, and `cog-publish` (`src/cogandcode/cli/publish.py`) turns it into the approval packet and the upload.
+**Status:** binding. The [publisher skill](../../.agents/skills/publisher/SKILL.md) writes `09_publish/metadata.json`, and `cog-publish` (`src/cogandcode/cli/publish.py`) turns it into the approval packet and the upload.
 **Related:** [channel strategy](../strategy/channel.md) · [cog-yt reference](../reference/yt-cli.md) · [QA standard](qa-standard.md)
 
-## `08_publish/metadata.json`
+## `09_publish/metadata.json`
 
 ```json
 {
@@ -17,6 +17,7 @@
   "synthetic_media": false,
   "publish_at_ist": "2026-12-20 18:00",
   "captions": "05_audio/voice/captions.srt",
+  "thumbnail": "07_thumbnail/thumbnail.jpg",
   "caption_lang": "en",
   "notify_subscribers": true,
   "playlist_id": null
@@ -33,10 +34,11 @@
 | `language` | `en-US`. Narration, titles, descriptions and captions use neutral global English. |
 | `made_for_kids` | Always `false` |
 | `synthetic_media` | YouTube's "altered or synthetic content" flag. See the next section. |
+| `thumbnail` | **Required.** `07_thumbnail/thumbnail.jpg`, made and checked by the [thumbnail standard](thumbnail-standard.md). `cog-publish` refuses a missing file or one without a passing `thumbnail_report.json`. |
 | `publish_at_ist` | The slot in IST (`YYYY-MM-DD HH:MM`). A time in the prompt wins. Without one, `cog-publish` proposes the next day with no scheduled Short at **18:00 IST**, and the owner confirms or changes it in the approval packet. |
 | `captions` | The clean English `captions.srt` from the cast run, uploaded with the video. Wordless pieces may omit it. |
 
-`cog validate <id> 8` re-checks the title, hashtags, `made_for_kids` and the presence of `synthetic_media`. `cog-publish` also checks the description, hashtags, tags, the captions file and `render/final.mp4`.
+`cog validate <id> 9` re-checks the title, hashtags, `made_for_kids` and the presence of `synthetic_media`. `cog-publish` also checks the description, hashtags, tags, the captions file and `render/final.mp4`.
 
 ## The synthetic-media flag
 
@@ -55,16 +57,19 @@ The approval packet shows the flag, so the owner decides. Disclosure does not re
 ## Time zone and scheduling
 
 - Times without a zone are **IST (Asia/Kolkata, UTC+05:30)**. YouTube receives UTC: `18:00 IST` = `12:30Z` the same day, and `02:00 IST` = `20:30Z` the previous day.
-- Every upload is **private with `publishAt`**. YouTube makes it public at that time. Nothing is ever uploaded public directly.
+- Scheduling **is YouTube scheduled publishing**: every upload is **private with `status.publishAt`**, and YouTube itself switches it to **public automatically** at that moment. This is the only way the channel publishes. Nothing is ever uploaded public directly.
+- A slot in the past is refused, because YouTube would publish it immediately. `publishAt` is accepted only while the video is private and has never been published.
+- After the slot, `cog-publish verify <id>` (read-only) confirms the video really went public. Before the slot it confirms the video is still private with the same `publishAt`.
 - Cadence: one Short per day, with a buffer of 1–2 finished Shorts.
 
 ## Flow and the approval gate
 
-1. Write `metadata.json`, then run `.venv\Scripts\cog-publish.exe plan <id>`. This writes `08_publish/approval_packet.md`, `upload_plan.json` and `description.txt`, and lists any problems.
-2. Run `cog-publish dry-run <id>`. It runs `cog-yt videos upload --dry-run` and checks that the payload is private, carries the UTC `publishAt` and is not made for kids. It makes **no API write**. `tests/unit/test_publish_dry_run.py` proves the conversion and the no-write guarantee.
+1. Write `metadata.json`, then run `.venv\Scripts\cog-publish.exe plan <id>`. This writes `09_publish/approval_packet.md`, `upload_plan.json` and `description.txt`, and lists any problems.
+2. Run `cog-publish dry-run <id>`. It runs `cog-yt videos upload --dry-run` and checks that the payload is private, carries the UTC `publishAt` (so it goes public at the slot) and is not made for kids. It also validates the thumbnail file with `cog-yt videos thumbnail --dry-run`. It makes **no API write**. `tests/unit/test_publish_dry_run.py` proves the conversion and the no-write guarantee.
 3. **Gate (public): `final_approval`.**
    - In **pause** mode, show the packet and wait for the owner's clear yes in chat. Then run `cog gate pass <id> final_approval --by user`.
    - In **no-review** mode, the Conductor passes it after a clean QA round.
    - An episode with the option `"publish": "none"` never uploads.
-4. Run `cog-publish upload <id> --yes`. It refuses unless `final_approval` has passed. It uploads (with captions), saves `08_publish/upload_receipt.json`, verifies the video with `cog-yt videos get` (private, with the right `publishAt`), and registers it with `cog video add`, which also sets the 48 h and 7 d retro due times.
-5. Run `cog stage finish <id> 8`.
+4. Run `cog-publish upload <id> --yes`. It refuses unless `final_approval` has passed. It uploads (with captions), saves `09_publish/upload_receipt.json`, verifies the video with `cog-yt videos get` (private, with the right `publishAt`), and registers it with `cog video add`, which also sets the 48 h and 7 d retro due times. **Only then** does it apply the custom thumbnail (`thumbnails.set`, after processing), writing `09_publish/thumbnail_receipt.json`. A thumbnail failure never repeats the upload; the receipt holds the one retry command.
+5. Run `cog stage finish <id> 9`. It needs the metadata (with `thumbnail`), a passing thumbnail report, the gate and the `videos` row.
+6. After the slot, run `cog-publish verify <id>`. The retro runs it too, and a Short that did not go public is reported to the owner at once.

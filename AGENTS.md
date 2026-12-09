@@ -18,8 +18,8 @@ Start here, whichever agent you are: Claude Code, Antigravity, or any other. Thi
    - Paid actions (ElevenLabs generation, Voice Design) and public actions (any YouTube upload, schedule, update or delete) happen only after their gate passes in the database.
    - `script_lock` and `final_approval` pause for the owner, unless the prompt says **"no review needed"**.
 6. **Routing.**
-   - Audio (stage 5), animation and VFX (stage 6) and QA (stage 7) are **Claude Code only**.
-   - Antigravity may run only stages 1–4, 8 and 9 (retro).
+   - Audio (stage 5), animation and VFX (stage 6) and QA (stage 8) are **Claude Code only**.
+   - Antigravity may run only stages 1–4, 7, 9 and 10 (retro).
    - If a prompt asks Antigravity to do audio, VFX, animation or QA, decline those stages in one line and have Claude do them.
 7. **No git writes.** Never run `git add`, `git commit` or `git push` unless the owner explicitly asks for that operation in the current turn.
 8. **Facts.** Every factual line in a script maps to a claim with at least one source in the database. The episode as a whole needs at least two independent sources. Never invent a source.
@@ -40,10 +40,11 @@ The pipeline has eight stages and a retro. State lives in PostgreSQL (`cogandcod
 | — | *gate `script_lock`* | | pauses unless "no review needed" | the script hash is stored |
 | 5 | Audio | [audio-producer](.agents/skills/audio-producer/SKILL.md) | **Claude only** | `05_audio/voice/`, `sfx/`, `bgm/`, `mix/mix.wav` |
 | 6 | Animation and VFX | [animator](.agents/skills/animator/SKILL.md) | **Claude only** | `06_animation/style_brief.md`, `scenes/`, `render/draft.mp4` |
-| 7 | QA | [qa-reviewer](.agents/skills/qa-reviewer/SKILL.md) | **Claude only**, fresh context | `07_qa/checks.json`, `qa_report.md`, `render/final.mp4` |
+| 7 | Thumbnail | [thumbnail-designer](.agents/skills/thumbnail-designer/SKILL.md) + independent [thumbnail-critic](.agents/skills/thumbnail-critic/SKILL.md) | Claude or Antigravity (critic always a fresh context) | `07_thumbnail/brief.md`, `concepts.md`, 3+ `designs/`, `thumbnail.jpg`, `thumbnail_report.json`, `design_review.json` ([standard](docs/standards/thumbnail-standard.md)) |
+| 8 | QA | [qa-reviewer](.agents/skills/qa-reviewer/SKILL.md) | **Claude only**, fresh context | `08_qa/checks.json`, `qa_report.md`, `render/final.mp4` |
 | — | *gate `final_approval`* | | pauses unless "no review needed" | |
-| 8 | Publish | [publisher](.agents/skills/publisher/SKILL.md) | Claude or Antigravity | `08_publish/metadata.json`, plus the upload and a `videos` row |
-| 9 | Retro (48 h, 7 d) | [retro-analyst](.agents/skills/retro-analyst/SKILL.md) | Claude or Antigravity | `retro.md`, plus learnings in the DB |
+| 9 | Publish | [publisher](.agents/skills/publisher/SKILL.md) | Claude or Antigravity | `09_publish/metadata.json`, plus the upload and a `videos` row |
+| 10 | Retro (48 h, 7 d) | [retro-analyst](.agents/skills/retro-analyst/SKILL.md) | Claude or Antigravity | `retro.md`, plus learnings in the DB |
 
 Every stage uses the same commands:
 
@@ -58,7 +59,8 @@ A stage counts as done only when its contract passes. To pick up any episode wit
 - Claude runs every stage. Antigravity is used only when the prompt asks, for example "use Antigravity for research".
 - The topic is picked by the Researcher (`topic_pick` is auto). `script_lock` and `final_approval` pause for the owner.
 - Duration is chosen by the story (40–60 s by default; up to 180 s with a retention plan).
-- Publishing: a private upload scheduled at the time the owner names. A time without a zone means IST (UTC+05:30). With no time named, the Publisher proposes the next free daily slot and waits for approval.
+- Publishing: **YouTube scheduled publishing.** The upload is private with `publishAt` set to the time the owner names, and YouTube itself makes it **public automatically** at that time. Nothing is uploaded public directly, and a time in the past is refused. A time without a zone means IST (UTC+05:30). With no time named, the Publisher proposes the next free daily slot and waits for approval. "Don't publish yet" plus a planned time means: hold at `final_approval`, then schedule. Only "no upload" or "don't upload/schedule" means no upload at all.
+- Every Short gets a professionally designed thumbnail in its own stage, **stage 7** ([thumbnail standard](docs/standards/thumbnail-standard.md)): a brief, 3+ distinct code-drawn concepts (never a frame extracted from the video), automated checks and an independent design review that must pass before QA (8) and publishing (9).
 - The control phrases are in [docs/PROMPT_BOOK.md](docs/PROMPT_BOOK.md).
 
 ## Map
@@ -93,7 +95,7 @@ src/cogandcode/cli/                 cog, conductor, scenes, cogscript, elevenlab
 src/cogandcode/audio/               procedural SFX, BGM engine, Cog motif, mixer
 src/cogandcode/qa/                  check_spec, run_qa, finalize
 render/                             HyperFrames kit: brand/, lib/, families/ (5 style families), vendor/, tools/
-episodes/<YYYY-MM-DD-epNNN-slug>/   one folder per Short (01_analysis … 08_publish, render/, retro.md)
+episodes/<YYYY-MM-DD-epNNN-slug>/   one folder per Short (01_analysis … 09_publish, render/, retro.md)
 db/migrations/                      PostgreSQL schema (applied by cog db migrate)
 tests/                              pytest suite (unit/, integration/, fixtures/)
 assets/                             branding/ (channel art), audio/cc0/, reference/shortlist/

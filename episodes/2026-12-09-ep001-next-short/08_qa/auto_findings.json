@@ -1,0 +1,7 @@
+[
+ {
+  "severity": "minor",
+  "category": "safe_zones",
+  "description": "safe_area_warnings: got ['#b02-ui > div:nth-of-type(1): <div> \"1943\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).', '#b07-ui > div:nth-of-type(1): <div> \"\u221215 \u00b0C or it sags\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top e', '#b08-ui > div:nth-of-type(1): <div> \"2026\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).', '#b09-ui > div:nth-of-type(1): <div> \"plain ice 0\u00d7\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).', '#b10-ui > div:nth-of-type(1): <div> \"next: the Arctic\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top ed'], want no non-caption element outside the platform safe areas"
+ }
+]

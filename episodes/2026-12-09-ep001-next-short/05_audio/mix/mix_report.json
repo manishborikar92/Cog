@@ -1,0 +1,83 @@
+{
+ "levels_db": {
+  "voice": 0.0,
+  "bgm": -9.0,
+  "sfx": -5.0
+ },
+ "inputs": {
+  "voice": "C:\\Users\\manis\\Projects\\Cog&Code\\episodes\\2026-12-09-ep001-next-short\\05_audio\\voice\\voice.wav",
+  "bgm": "C:\\Users\\manis\\Projects\\Cog&Code\\episodes\\2026-12-09-ep001-next-short\\05_audio\\bgm\\bgm.wav",
+  "sfx": "C:\\Users\\manis\\Projects\\Cog&Code\\episodes\\2026-12-09-ep001-next-short\\05_audio\\sfx\\sfx.wav"
+ },
+ "master": {
+  "raw": {
+   "I": -16.93,
+   "TP": -1.04,
+   "LRA": 2.4
+  },
+  "makeup_db": 3.14,
+  "trim_db": 0.04,
+  "final": {
+   "I": -14.01,
+   "TP": -3.12,
+   "LRA": 2.5
+  },
+  "pass": true
+ },
+ "ducking": {
+  "during_voice_db": 8.41,
+  "between_lines_db": 0.38,
+  "voiced_fraction": 0.745
+ },
+ "out": "C:\\Users\\manis\\Projects\\Cog&Code\\episodes\\2026-12-09-ep001-next-short\\05_audio\\mix\\mix.wav",
+ "stand_in_voice": false,
+ "bgm": {
+  "preset": "diorama_night",
+  "bpm": 84,
+  "root_midi": 57,
+  "beat_s": 0.7142857142857143,
+  "bar_s": 2.857142857142857,
+  "sections": [
+   {
+    "start": 0.0,
+    "energy": 0.6
+   },
+   {
+    "start": 2.09,
+    "energy": 0.45
+   },
+   {
+    "start": 8.54,
+    "energy": 0.35
+   },
+   {
+    "start": 14.25,
+    "energy": 0.85
+   },
+   {
+    "start": 18.12,
+    "energy": 0.7
+   },
+   {
+    "start": 28.1,
+    "energy": 0.7
+   },
+   {
+    "start": 32.21,
+    "energy": 0.35
+   },
+   {
+    "start": 36.97,
+    "energy": 0.85
+   },
+   {
+    "start": 45.54,
+    "energy": 0.7
+   },
+   {
+    "start": 50.27,
+    "energy": 0.5
+   }
+  ]
+ }
+}

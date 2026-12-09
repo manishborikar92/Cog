@@ -1,0 +1,127 @@
+{
+ "file": "episodes\\2026-12-09-ep001-next-short\\06_animation\\thumbnail\\thumbnail.jpg",
+ "variant": "a",
+ "verdict": "pass",
+ "checks": [
+  {
+   "id": "format",
+   "category": "thumbnail",
+   "severity": "blocker",
+   "ok": true,
+   "value": "jpeg/png",
+   "want": "JPEG or PNG",
+   "detail": ""
+  },
+  {
+   "id": "aspect_9x16",
+   "category": "thumbnail",
+   "severity": "blocker",
+   "ok": true,
+   "value": "1440x2560",
+   "want": "9:16 (Shorts thumbnails are centre-cropped to 9:16)",
+   "detail": ""
+  },
+  {
+   "id": "resolution",
+   "category": "thumbnail",
+   "severity": "major",
+   "ok": true,
+   "value": 1440,
+   "want": "1080-2160 px wide",
+   "detail": ""
+  },
+  {
+   "id": "file_size",
+   "category": "thumbnail",
+   "severity": "major",
+   "ok": true,
+   "value": "0.21 MiB",
+   "want": "<= 2 MiB",
+   "detail": ""
+  },
+  {
+   "id": "headline_words",
+   "category": "thumbnail",
+   "severity": "major",
+   "ok": true,
+   "value": 5,
+   "want": "1-5 words",
+   "detail": ""
+  },
+  {
+   "id": "headline_lines",
+   "category": "thumbnail",
+   "severity": "major",
+   "ok": true,
+   "value": [
+    9,
+    11
+   ],
+   "want": "<= 2 lines of <= 14 characters",
+   "detail": ""
+  },
+  {
+   "id": "safe_zone",
+   "category": "thumbnail",
+   "severity": "major",
+   "ok": true,
+   "value": "lower",
+   "want": "top, middle or lower band (never the bottom 20 %)",
+   "detail": ""
+  },
+  {
+   "id": "plate_from_video",
+   "category": "thumbnail",
+   "severity": "major",
+   "ok": true,
+   "value": 4.9,
+   "want": "a time inside the video (0-55.08) so the thumbnail shows what the video shows",
+   "detail": ""
+  },
+  {
+   "id": "brightness",
+   "category": "thumbnail",
+   "severity": "major",
+   "ok": true,
+   "value": 0.114,
+   "want": "mean luminance 0.06-0.80",
+   "detail": ""
+  },
+  {
+   "id": "contrast",
+   "category": "thumbnail",
+   "severity": "major",
+   "ok": true,
+   "value": 0.271,
+   "want": "luminance std >= 0.12",
+   "detail": ""
+  },
+  {
+   "id": "colourfulness",
+   "category": "thumbnail",
+   "severity": "minor",
+   "ok": true,
+   "value": 42.5,
+   "want": ">= 25 (Hasler-Suesstrunk)",
+   "detail": ""
+  },
+  {
+   "id": "legible_at_shelf_size",
+   "category": "thumbnail",
+   "severity": "major",
+   "ok": true,
+   "value": 0.282,
+   "want": "headline band luminance std >= 0.18 at 180 px wide",
+   "detail": ""
+  },
+  {
+   "id": "not_repeated",
+   "category": "thumbnail",
+   "severity": "minor",
+   "ok": true,
+   "value": "first",
+   "want": ">= 10 bits from every earlier thumbnail (dHash)",
+   "detail": ""
+  }
+ ]
+}

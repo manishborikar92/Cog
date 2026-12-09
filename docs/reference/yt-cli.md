@@ -8,21 +8,22 @@
 
 - Credentials are kept outside the repo, in `%USERPROFILE%\.config\cog-and-code\`: `client_secret.json` and `token.json`. The environment variables `YT_CLIENT_SECRETS` and `YT_TOKEN_PATH` override these paths.
 - `--json` gives machine-readable output. Every write or delete command accepts `--dry-run`.
-- **Privacy defaults to `unlisted`**, because the API makes an upload public when privacy is omitted. Scheduled uploads (`--publish-at`) are private until their publish time.
+- **Privacy defaults to `unlisted`**, because the API makes an upload public when privacy is omitted. Scheduled uploads (`--publish-at`) use YouTube scheduled publishing: private until the publish time, then YouTube makes them public automatically.
 
 ## In the pipeline
 
-The Publisher (stage 8) drives `cog-yt` through `cog-publish` (`src/cogandcode/cli/publish.py`), which builds the exact command from `08_publish/metadata.json` (see the [metadata standard](../standards/metadata.md)):
+The Publisher (stage 9) drives `cog-yt` through `cog-publish` (`src/cogandcode/cli/publish.py`), which builds the exact command from `09_publish/metadata.json` (see the [metadata standard](../standards/metadata.md)):
 
 1. `cog-publish plan <id>` writes the approval packet and `upload_plan.json` (the full `cog-yt` argument list).
 2. `cog-publish dry-run <id>` runs `cog-yt videos upload … --privacy private --publish-at <UTC> --dry-run` and checks the payload. No API call is made.
-3. Only after the `final_approval` gate passes, `cog-publish upload <id> --yes` runs the same command without `--dry-run`. It then verifies the video with `videos get` and registers it with `cog video add`.
+3. Only after the `final_approval` gate passes, `cog-publish upload <id> --yes` runs the same command without `--dry-run`. It then verifies the video with `videos get`, registers it with `cog video add`, and **only then** applies the custom thumbnail with `videos thumbnail` (which waits for processing). The pipeline never passes `--thumbnail` to `videos upload`: if that step failed, the upload would already exist but be unrecorded.
+4. After the slot, `cog-publish verify <id>` (read-only) confirms that YouTube made the video public.
 
 The underlying command, for reference:
 
 ```powershell
 .venv\Scripts\cog-yt.exe videos upload --file episodes\<id>\render\final.mp4 `
-  --title "<title>" --description-file episodes\<id>\08_publish\description.txt `
+  --title "<title>" --description-file episodes\<id>\09_publish\description.txt `
   --tags "<tags>" --privacy private --publish-at "<UTC ISO, e.g. 2026-12-20T13:00:00Z>" `
   --captions episodes\<id>\05_audio\voice\captions.srt --no-synthetic-media --no-made-for-kids --dry-run
 ```

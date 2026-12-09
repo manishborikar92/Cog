@@ -1,0 +1,4 @@
+{
+ "_note": "Narrator Cog = premade ElevenLabs voice 'Chris' (owner choice 2026-12-09, stand-in until a signature Cog voice is designed)",
+ "NARRATOR": {"voice_id": "iP95p4xoKVk53GoZ742B", "settings": {"stability": 0.5, "similarity_boost": 0.8, "style": 0.3, "speed": 1.0}}
+}

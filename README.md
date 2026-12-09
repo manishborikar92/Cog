@@ -31,9 +31,10 @@ prompt ──► Conductor ──► 1 analysis ─► 2 pillar ─► 3 researc
 | 4 | Story and script | Claude Code or Antigravity | `story.md`, a timed-beat `script.md`, `storyboard.json`, and a 0-credit voice preflight |
 | 5 | Audio | **Claude Code only** | Narrator voice (ElevenLabs), procedural SFX and music, a −14 LUFS master mix |
 | 6 | Animation and VFX | **Claude Code only** | Style brief, HyperFrames scenes on a style family, draft render |
-| 7 | QA | **Claude Code only**, fresh context | Automated spec and craft checks, reviewer tests, delivery encode |
-| 8 | Publish | Claude Code or Antigravity | Metadata, approval packet, private upload scheduled in UTC |
-| 9 | Retro (48 h, 7 d) | Claude Code or Antigravity | Metrics, `retro.md` and new learnings that feed the next brief |
+| 7 | Thumbnail | Claude Code or Antigravity | A brief, 3+ designed concepts (code-drawn, never a video frame), automated checks and an independent design review |
+| 8 | QA | **Claude Code only**, fresh context | Automated spec and craft checks, reviewer tests, delivery encode |
+| 9 | Publish | Claude Code or Antigravity | Metadata, approval packet, upload with YouTube scheduled publishing (public automatically at the slot), custom thumbnail |
+| 10 | Retro (48 h, 7 d) | Claude Code or Antigravity | Metrics, `retro.md` and new learnings that feed the next brief |
 
 Each stage follows the same three steps: `cog stage start`, then the work, then `cog stage finish`. The finish step validates the stage's contract (its files and database rows) before the episode moves on.
 
@@ -116,8 +117,8 @@ Each Short gets a folder, `episodes/<YYYY-MM-DD>-epNNN-<slug>/`:
 04_script/     story.md, script.md, storyboard.json
 05_audio/      cues.json, voice/ (lines, timeline, captions), sfx/, bgm/, mix/
 06_animation/  style_brief.md, scenes/ (HyperFrames project), animatic/
-07_qa/         checks.json, findings.json, qa_report.md
-08_publish/    metadata.json, approval_packet.md, upload_receipt.json
+08_qa/         checks.json, findings.json, qa_report.md
+09_publish/    metadata.json, approval_packet.md, upload_receipt.json
 render/        draft.mp4, picture.mp4, final.mp4   (gitignored)
 retro.md
 ```

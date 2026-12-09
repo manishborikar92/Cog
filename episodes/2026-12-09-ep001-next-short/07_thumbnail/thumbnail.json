@@ -1,0 +1,40 @@
+{
+ "working_title": "WWII Britain Tried to Build a Warship Out of Ice",
+ "pick": "b",
+ "designs": [
+  {
+   "name": "a",
+   "concept": "Impossible object + absurd scale: the ice carrier, huge and tilted, with planes and a six-field scale bar",
+   "headline": [
+    "SIX FOOTBALL",
+    "FIELDS LONG"
+   ],
+   "accent": [
+    "SIX"
+   ]
+  },
+  {
+   "name": "b",
+   "concept": "Before/after split: the video's steel ram strikes two blocks; plain ice bursts into shards, the fibre block holds with a dent and a crack that stalls at a fibre",
+   "headline": [
+    "ONE SHATTERS.",
+    "ONE DOESN'T."
+   ],
+   "accent": [
+    "DOESN'T."
+   ]
+  },
+  {
+   "name": "c",
+   "concept": "Cutaway + moment before: a steel ram strikes a giant ice cube; the crack races in and stalls at a glowing wood-pulp fibre",
+   "headline": [
+    "THE SECRET?",
+    "WOOD PULP"
+   ],
+   "accent": [
+    "WOOD",
+    "PULP"
+   ]
+  }
+ ]
+}

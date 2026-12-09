@@ -1,6 +1,7 @@
 # Why Short #1 came out good-but-basic, and how to fix it at the root
 
-**Status:** proposal, waiting for owner approval. Nothing here has been implemented.
+**Status:** proposal, waiting for owner approval. Nothing in sections A–G has been implemented. Section H lists the separately approved changes made on 2026-12-09.
+**Revision 2 (2026-12-09):** visual direction is now autonomous (section A). The agent researches visual storytelling and references itself, so no reference videos are needed from the owner.
 **Evidence base:** episode `2026-12-09-ep001-next-short` ("This Ice Won't Shatter"), its files (`03_research/`, `04_script/`, `06_animation/`, `07_qa/`), and the standards and skills that produced it (`docs/creative/*`, `docs/standards/qa-standard.md`, `.agents/skills/*`, `render/families/illustrated-diorama/family.json`).
 
 ## The one-paragraph diagnosis
@@ -73,57 +74,62 @@ The result is exactly what we got: correct, clean, sourced and forgettable.
 
 The aim is to make excellence a requirement of the system, not of a single heroic session. The changes are in order of leverage; each names the files it touches.
 
-### A. Define the bar (do first; everything else measures against it)
+### A. Define the bar autonomously (do first; everything else measures against it)
 
-1. **Benchmark set.** The owner picks 6–8 reference Shorts in our niche (animated science and engineering, high views). I break each one down into a `docs/creative/quality-bar.md` table:
-   - hook type and the image in its first second;
-   - average shot length;
-   - words per second;
-   - when the first face or character appears;
-   - set pieces per 10 s;
-   - palette and lighting;
-   - payoff type.
-2. **Measurable targets** come from that table. Starting points, which the benchmark will correct:
+*Revised at the owner's request: the pipeline must set its own creative direction. It must not wait for the owner to supply reference videos.*
+
+1. **A living visual playbook, researched and maintained by the agent:** `docs/creative/visual-playbook.md`, written by a new **visual-researcher** skill. It runs once to build the playbook, then refreshes it every 10 Shorts or monthly.
+   - **Craft principles,** from established visual-storytelling knowledge: shot grammar, staging and silhouette, the 12 principles of animation, camera language, colour and lighting for mood, kinetic type, and retention structure for short-form. Each principle becomes a rule we can check ("the subject fills ≥ 40 % of the frame in hero shots", "a new visual idea every ≤ 2 s").
+   - **Study of real references when needed.** The agent finds high-performing Shorts in our niche itself, through the YouTube Data API (`cog-yt` search: view velocity, duration, titles and thumbnails over the last 90 days), and views them in the browser when a closer look helps. It records only abstracted patterns: hook type, shot rhythm, when the first face appears, set-piece spacing, palette and lighting, payoff type.
+   - **Limits:** nothing is downloaded, copied or traced. No specific video is imitated. It is the same zero-AI, original-only rule as today.
+2. **Measurable targets,** in a `quality-bar` section of the playbook. They start from the research, then are **re-calibrated from our own retention data** at every 48 h retro (step 20). Starting points:
    - average shot length ≤ 2.0 s, and no hold over 1.0 s;
    - camera or subject motion in every frame;
    - a human or character stake by 5 s;
    - one "wow" set piece every 12–15 s;
    - narration ≤ 130 wpm, with planned silences on the big moments.
+3. **Per-episode creative direction, chosen by the agent.** At the start of visual development (step 10), the animator writes `06_animation/direction.md`. It covers:
+   - the story's mood and energy curve;
+   - the playbook principles it applies;
+   - when the story calls for it, 2–3 abstracted reference patterns researched for *this* topic (for example "WWII-era propaganda poster palette" or "documentary scale reveal");
+   - the family, palette and lighting chosen for this story, not the default.
+
+   The art-director subagent (step 12) grades the direction against the playbook. **The owner is never required.** You can still redirect any episode, and you'll see the direction in the approval packet.
 
 ### B. Research: find stories, not only mechanisms
 
-3. **New rubric** in `researcher/SKILL.md`, `cog topic add` and the scoring weights:
+4. **New rubric** in `researcher/SKILL.md`, `cog topic add` and the scoring weights:
    - add **story** (protagonist, conflict, stakes), **spectacle** (an iconic image we can animate) and **demand** (evidence: view counts of competitor Shorts on the same subject, search interest, comment requests);
    - every score must cite its evidence;
    - lower the weight of self-judged freshness.
-4. **Independent scoring:** a fresh subagent scores the top 5 blind, so the researcher doesn't grade its own picks.
-5. **A story-assets section in the dossier:** protagonist, antagonist or obstacle, stakes in the viewer's terms, the best anecdote (low-confidence ones allowed, framed honestly), the iconic image, and the most surprising number.
+5. **Independent scoring:** a fresh subagent scores the top 5 blind, so the researcher doesn't grade its own picks.
+6. **A story-assets section in the dossier:** protagonist, antagonist or obstacle, stakes in the viewer's terms, the best anecdote (low-confidence ones allowed, framed honestly), the iconic image, and the most surprising number.
 
 ### C. Script: angles, hooks and stakes, judged by someone else
 
-6. **Three angles, five hooks each** (`writer/SKILL.md`, `storytelling.md`). An independent "scroll panel" subagent ranks them blind and predicts the swipe point. The owner chooses between the top two at `script_lock`.
-7. **New script gates:**
+7. **Three angles, five hooks each** (`writer/SKILL.md`, `storytelling.md`). An independent "scroll panel" subagent ranks them blind and predicts the swipe point. At `script_lock` the owner sees the top two (pause mode); with "no review needed" the panel's top pick goes ahead, so nothing waits on the owner.
+8. **New script gates:**
    - **Hook strength:** the Friends Test sentence, or something stronger, is in frame 1.
    - **Stakes:** say why a viewer cares in one sentence.
    - **Escalation:** each beat opens a new question.
    - **One story.**
    - **No teaser for a video that doesn't exist.**
-8. **Word budget** down to about 120–130 wpm, with silences written into the script. A 50 s Short is about 100 words, not 125.
+9. **Word budget** down to about 120–130 wpm, with silences written into the script. A 50 s Short is about 100 words, not 125.
 
 ### D. Visual development before the build: pictures before voice
 
-9. **A visual development step at the end of stage 4** (`animator/SKILL.md`, `conductor`):
+10. **A visual development step at the end of stage 4** (`animator/SKILL.md`, `conductor`):
    - a shot list of 25–40 shots for a 50 s Short;
    - three key frames rendered as code-drawn stills (hook, twist, payoff);
    - a stand-in-voice animatic, which becomes the default instead of an option.
    
-   The owner approves boards and animatic together with the script at `script_lock`, before any paid voice.
-10. **The style brief becomes a visual plan.** It holds an energy curve, palette and lighting chosen for the story (not the family default), the set pieces, and a "no repeated composition" check.
-11. **A fresh art-director subagent** critiques the boards and the draft against the benchmark, separately from QA compliance.
+   The art-director subagent grades the boards and the animatic against the playbook before any paid voice. In pause mode you see them with the script at `script_lock`; with "no review needed" nothing waits on you.
+11. **The style brief becomes a visual plan.** It holds an energy curve, palette and lighting chosen for the story (not the family default), the set pieces, and a "no repeated composition" check.
+12. **A fresh art-director subagent** critiques the direction, the boards and the draft against the visual playbook and the quality bar, separately from QA compliance.
 
 ### E. Animation capability: the biggest lever
 
-12. **A reusable asset and motion library in `render/lib/assets/`:**
+13. **A reusable asset and motion library in `render/lib/assets/`:**
    - rigged archetype characters (scientist, engineer, sailor, kid) with faces and expressions;
    - vehicles (ship, plane, car);
    - environments (ocean with waves, sky and weather, lab, city, interior);
@@ -131,15 +137,15 @@ The aim is to make excellence a requirement of the system, not of a single heroi
    - camera presets (whip, dolly-zoom, dive, orbit).
 
    It is seeded with a first batch, and **every episode must add 2–3 assets**. The ceiling then rises with every Short.
-13. **Real depth and light:** enable a Three.js 2.5D path for hero shots (lit, with depth, still all code). Revise the family `rules.dont` to allow controlled atmosphere: light shafts, fog, emissive accents, motivated particles. Add one bright, high-energy family for pillar A.
-14. **A motion standard** in `brand-core.md` and the QA craft test:
+14. **Real depth and light:** enable a Three.js 2.5D path for hero shots (lit, with depth, still all code). Revise the family `rules.dont` to allow controlled atmosphere: light shafts, fog, emissive accents, motivated particles. Add one bright, high-energy family for pillar A.
+15. **A motion standard** in `brand-core.md` and the QA craft test:
    - every shot has primary motion, secondary motion and camera motion;
    - every SFX hit gets a visual impact (squash, shake, flash or cut);
    - holds are capped at 1.0 s.
 
 ### F. QA that grades excellence, not only correctness
 
-15. **An engagement section in `qa-standard.md`, with major severity:**
+16. **An engagement section in `qa-standard.md`, with major severity:**
    - hook strength, judged blind: "would you swipe at 1 s?";
    - stakes clarity;
    - visual variety;
@@ -149,14 +155,33 @@ The aim is to make excellence a requirement of the system, not of a single heroi
 
 ### G. Workflow and tooling
 
-16. **Production rhythm:** no same-day research-to-publish. Day 1 runs research through the approved animatic; day 2 runs the build, QA and packet. Build the 1–2 Short buffer the strategy already calls for.
-17. **A signature Cog voice:** design it once with the owner, write voice direction into the script, and pick the best take per line. This finishes the stand-in decision.
-18. **Tooling fixes found in this run:**
+17. **Production rhythm:** no same-day research-to-publish. Day 1 runs research through the approved animatic; day 2 runs the build, QA and packet. Build the 1–2 Short buffer the strategy already calls for.
+18. **A signature Cog voice:** design it once with the owner, write voice direction into the script, and pick the best take per line. This finishes the stand-in decision.
+19. **Tooling fixes found in this run:**
    - `cog qa resolve`, to close re-checked findings (stage 7 blocker);
    - a mixer stereo-width stage, so AAC bitrate never undershoots;
    - caption paging that respects phrases ("minus fifteen degrees" stays together);
    - QA's per-word masking check folded into the audio build, so it's caught at stage 5, not 7.
-19. **The retro loop:** at 48 h, map the retention curve's drops to beats for this Short and record them as learnings, so the targets in step 2 are calibrated against our own data.
+20. **The retro loop:** at 48 h, map the retention curve's drops to beats for this Short and record them as learnings, so the targets in step 2 are re-calibrated against our own data.
+
+### H. Already implemented (owner-approved on 2026-12-09, outside this plan)
+
+These were approved and built separately. They are listed so the plan reflects the current system:
+
+- **Scheduling is YouTube scheduled publishing.**
+  - Uploads are private with `publishAt`, and YouTube makes them public automatically.
+  - Past slots are refused.
+  - The packet says when the video "goes public automatically".
+  - `cog-publish verify` confirms the video went public after the slot, and the retro runs it first.
+  - The planner now reads "don't publish yet … schedule it for 9:30 PM today" as *hold for approval, then schedule at that slot*, not as "no upload". That misreading is how Short #1 lost its slot.
+- **The thumbnail is its own mandatory stage, stage 7** (thumbnail-designer and thumbnail-critic skills, `cog-thumb`, [thumbnail standard](../standards/thumbnail-standard.md), [playbook](../creative/thumbnail-playbook.md)). It superseded the first version, a step inside animation that framed a video still. Stages are now 1–10: QA moved to 8, publish to 9, retro to 10 (migration `003_thumbnail_stage.sql`).
+  - Claude Code or Antigravity can run it end to end.
+  - A researched brief (audience, promise, emotion, curiosity gap, subject, title pairing) leads to at least 3 distinct concepts. Each is designed as its own static composition, drawn in code and never extracted from the video. The `not_a_frame` check blocks frame grabs.
+  - It gets 21 automated checks, then an independent design review in a fresh context against an 11-criterion rubric. Pass: every score ≥ 3, mean ≥ 4, the four click criteria ≥ 4 and honesty 5. There are at most 3 review rounds.
+  - The stage 7 contract requires the passing review. QA (8) and publish (9) refuse to pass without the thumbnail, and the title may not repeat the thumbnail's headline.
+  - The thumbnail is applied after the upload is registered, so a thumbnail failure can never duplicate an upload.
+- **`cog qa resolve`** closes the findings of earlier QA rounds (step 19's first item).
+- **The publish helper forces UTF-8 output** from its child processes. A description containing "…" broke it on Windows.
 
 ## How we prove it worked
 
@@ -168,7 +193,6 @@ Run the new process on Short #2 (the strong runner-up, "why frozen pipes burst w
 
 ## What I need from you
 
-- Approval of this plan, or the parts of it you want.
-- 6–8 reference Shorts you consider the standard we're aiming for.
-- A go-ahead to revise the family rules (step 13) and to change the production rhythm (step 16).
-- A session to design the Cog voice (step 17).
+- Approval of this plan, or the parts of it you want. Nothing in it is implemented yet.
+- A go-ahead to revise the family rules (step 14) and to change the production rhythm (step 17).
+- One short session to approve a designed Cog voice (step 18). It's the only creative input the pipeline still asks of you. No reference videos are needed: step 1 replaces them.

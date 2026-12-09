@@ -1,0 +1,96 @@
+<!-- B03 · obstacle · 5.71 s
+     A plain ice block. On "crack" a crack races straight through; on "shatters" the block bursts into shards that
+     fly toward the lens. The gear-iris (overlay) closes on the debris at the end of this beat. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0a0f1d; }
+    .b03-full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  </style>
+  <div id="root" data-composition-id="b03" data-width="1080" data-height="1920">
+    <div id="b03-kick" class="b03-full"><div id="b03-world" class="b03-full"></div></div>
+    <div id="b03-flash" class="b03-full" style="background:#e9f8ff;opacity:0"></div>
+    <div id="b03-ui" class="b03-full"></div>
+  </div>
+  <script>
+    (function () {
+      const D = 5.71, C = EP.C;
+      const tl = gsap.timeline({ paused: true });
+      const world = document.getElementById("b03-world");
+      const ui = document.getElementById("b03-ui");
+      CC.paperDefs(world, { prefix: "b03p", seed: 31 });
+      const cx = 540, cy = 540, a = 320;
+      const back = EP.backdrop(world, "b03p", { seed: 9 });
+      const floor = EP.layer(world, { depth: 0.92, html: EP.floor(cx, cy + a, 640, "b03p") + EP.cubeShadow(cx, cy, a) });
+      const f = EP.boxPts(cx, cy, a, a);
+      // crack down the front edge with branches into both faces
+      const main = EP.crackPts(301, [[cx + 6, cy - 40], [cx - 4, f.B[1]], [cx + 10, f.B[1] + a * 0.5], [cx - 6, f.B[1] + a]], 16, 4);
+      const b1 = EP.crackPts(302, [EP.quadPt(f.left, 1, 0.3), EP.quadPt(f.left, 0.55, 0.5), EP.quadPt(f.left, 0.2, 0.62)], 12, 3);
+      const b2 = EP.crackPts(303, [EP.quadPt(f.right, 0, 0.55), EP.quadPt(f.right, 0.4, 0.42), EP.quadPt(f.right, 0.82, 0.5)], 12, 3);
+      const b3 = EP.crackPts(304, [[cx + 2, cy - 10], EP.quadPt(f.top, 0.2, 0.45), EP.quadPt(f.top, 0.05, 0.2)], 10, 2);
+      const cubeL = EP.layer(world, { depth: 1, html: `<g id="b03-cube"><g filter="url(#b03p-hero)">${EP.iceCube(cx, cy, a)}</g>
+        ${EP.crackSvg("b03m", main, 6)}${EP.crackSvg("b03a", b1, 4)}${EP.crackSvg("b03b", b2, 4)}${EP.crackSvg("b03c", b3, 4)}</g>
+        <g id="b03-shards"></g>` });
+      const near = EP.nearDrift(world, 1760);
+      const layers = [...back, floor, cubeL, near];
+      const cube = world.querySelector("#b03-cube");
+      const L = {};
+      [["b03m", main], ["b03a", b1], ["b03b", b2], ["b03c", b3]].forEach(([id, p]) => { const c = EP.polyLen(p); L[id] = c[c.length - 1]; });
+
+      // shards: each visible face cut on a jittered 4x4 point grid -> 9 pieces per face
+      const r = CC.rand(333);
+      const faces = [[f.top, C.iceTop], [f.left, C.iceL], [f.right, C.iceR]];
+      const shards = [];
+      let sh = "";
+      faces.forEach(([q, col], fi) => {
+        const g = [];
+        for (let i = 0; i <= 3; i++) {
+          g.push([]);
+          for (let j = 0; j <= 3; j++) {
+            const ju = i > 0 && i < 3 ? r.range(-0.08, 0.08) : 0, jv = j > 0 && j < 3 ? r.range(-0.08, 0.08) : 0;
+            g[i].push(EP.quadPt(q, i / 3 + ju, j / 3 + jv));
+          }
+        }
+        for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) {
+          const pts = [g[i][j], g[i + 1][j], g[i + 1][j + 1], g[i][j + 1]];
+          const c = [pts.reduce((s, p) => s + p[0], 0) / 4, pts.reduce((s, p) => s + p[1], 0) / 4];
+          const dx = c[0] - cx, dy = c[1] - (cy + a * 0.6), dl = Math.hypot(dx, dy) || 1;
+          const sp = r.range(520, 1150);
+          shards.push({ c, vx: (dx / dl) * sp + r.range(-120, 120), vy: (dy / dl) * sp - r.range(150, 420), rot: r.range(-420, 420), grow: r() < 0.35 ? r.range(0.6, 1.4) : r.range(0, 0.25) });
+          sh += `<g class="b03-sh"><polygon points="${EP.P(pts)}" fill="${col}" stroke="${C.iceEdge}" stroke-width="2.5" stroke-linejoin="round"/></g>`;
+        }
+      });
+      const shardG = world.querySelector("#b03-shards");
+      shardG.innerHTML = sh;
+      const shEls = shardG.querySelectorAll(".b03-sh");
+      const flash = document.getElementById("b03-flash");
+
+      const label = EP.label(ui, "brittle", { y: 236, size: 104 });
+      const T0 = 4.7;
+
+      function render(t) {
+        EP.crackDraw(cube, "b03m", L.b03m, L.b03m * EP.ease.in2(EP.seg(t, 2.88, 3.18)));
+        EP.crackDraw(cube, "b03a", L.b03a, L.b03a * EP.ease.out(EP.seg(t, 3.02, 3.4)));
+        EP.crackDraw(cube, "b03b", L.b03b, L.b03b * EP.ease.out(EP.seg(t, 3.08, 3.46)));
+        EP.crackDraw(cube, "b03c", L.b03c, L.b03c * EP.ease.out(EP.seg(t, 2.95, 3.3)));
+        const broke = t >= T0;
+        cube.setAttribute("opacity", broke ? "0" : "1");
+        shardG.setAttribute("opacity", broke ? "1" : "0");
+        const tt = Math.max(0, t - T0);
+        shards.forEach((s, i) => {
+          const x = s.vx * tt, y = s.vy * tt + 0.5 * 1500 * tt * tt, k = 1 + s.grow * tt * 1.6;
+          shEls[i].setAttribute("transform", `translate(${(s.c[0] + x).toFixed(1)} ${(s.c[1] + y).toFixed(1)}) rotate(${(s.rot * tt).toFixed(1)}) scale(${k.toFixed(3)}) translate(${(-s.c[0]).toFixed(1)} ${(-s.c[1]).toFixed(1)})`);
+        });
+        flash.style.opacity = broke ? (0.35 * (1 - EP.seg(t, T0, T0 + 0.18))).toFixed(3) : "0";
+        const s = t < T0 ? 1 + 0.1 * EP.ease.inOut(EP.seg(t, 0, T0)) : 1.1 - 0.04 * EP.ease.out(EP.seg(t, T0, D));
+        layers.forEach((l) => EP.camSet(l.el, 0, -24 * EP.seg(t, 0, D), s, l.depth));
+      }
+      render(0);
+      CC.drive(tl, 0, D, render);
+      CC.kick(tl, document.getElementById("b03-kick"), 2.9, { amp: 7, dur: 0.3, seed: 5 });
+      CC.kick(tl, document.getElementById("b03-kick"), T0, { amp: 24, dur: 0.45, seed: 6 });
+      CC.labelIn(tl, label, 1.75);
+      tl.set({}, {}, D);
+      CC.register("b03", tl);
+    })();
+  </script>
+</template>

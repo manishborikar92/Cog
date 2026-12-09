@@ -1,0 +1,206 @@
+{
+ "episode": "2026-12-09-ep001-next-short",
+ "duration_target_s": 54,
+ "fps": 60,
+ "beats": [
+  {
+   "id": "B01",
+   "arc": "hook",
+   "speaker": "NARRATOR",
+   "text": "This ice won't shatter.",
+   "duration_s": 2.0,
+   "visual": "a steel press slams down on a glowing translucent ice cube; a white crack shoots in, zig-zags and stalls; the cube holds",
+   "on_screen_text": "won't shatter?",
+   "characters": [],
+   "sfx": [
+    "hydraulic_slam",
+    "crack_skitter",
+    "hard_stop"
+   ],
+   "family_hint": "blueprint-cutaway",
+   "claims": [
+    21
+   ],
+   "start_s": null
+  },
+  {
+   "id": "B02",
+   "arc": "stakes",
+   "speaker": "NARRATOR",
+   "text": "In World War Two, Britain designed a warship six hundred metres long, made of ice.",
+   "duration_s": 6.5,
+   "visual": "a vast flat-top carrier carved from ice glides out of Atlantic fog; a scale bar of six football fields slides under it",
+   "on_screen_text": "1943 · 600 m of ICE",
+   "characters": [],
+   "sfx": [
+    "ocean_swell",
+    "ice_creak"
+   ],
+   "family_hint": "blueprint-cutaway",
+   "claims": [
+    19
+   ],
+   "start_s": null
+  },
+  {
+   "id": "B03",
+   "arc": "obstacle",
+   "speaker": "NARRATOR",
+   "text": "One problem: ice is brittle. One crack, and the whole block shatters.",
+   "duration_s": 5.5,
+   "visual": "cutaway of a plain ice block; a crack races straight through and the block bursts into parallax shards",
+   "on_screen_text": "brittle",
+   "characters": [],
+   "sfx": [
+    "crack_zip",
+    "glass_shatter",
+    "shard_tinkle"
+   ],
+   "family_hint": "blueprint-cutaway",
+   "claims": [
+    18
+   ],
+   "start_s": null
+  },
+  {
+   "id": "B04",
+   "arc": "twist",
+   "speaker": "NARRATOR",
+   "text": "So they froze wood pulp into it. Just fourteen percent.",
+   "duration_s": 5.0,
+   "visual": "gear-iris opens on a vat; brown fibres swirl into the water and freeze into a fibre web inside the ice",
+   "on_screen_text": "14% wood pulp",
+   "characters": [],
+   "sfx": [
+    "gear_iris_whirr",
+    "slurry_swirl",
+    "freeze_crackle"
+   ],
+   "family_hint": "blueprint-cutaway",
+   "claims": [
+    20
+   ],
+   "start_s": null
+  },
+  {
+   "id": "B05",
+   "arc": "payoff",
+   "speaker": "NARRATOR",
+   "text": "Watch the crack. It hits a fibre, bends, stalls. The fibres soak up the blow. The ice dents. It doesn't shatter.",
+   "duration_s": 8.5,
+   "visual": "macro cutaway: the crack tip meets a fibre, deflects, slows and stops; the block takes a dent and stays whole",
+   "on_screen_text": "crack: blocked",
+   "characters": [],
+   "sfx": [
+    "crack_tick_slow",
+    "fibre_twang",
+    "dull_thud"
+   ],
+   "family_hint": "blueprint-cutaway",
+   "claims": [
+    21,
+    22,
+    31
+   ],
+   "start_s": null
+  },
+  {
+   "id": "B06",
+   "arc": "payoff",
+   "speaker": "NARRATOR",
+   "text": "Against bullets, weight for weight, it was as good as concrete.",
+   "duration_s": 4.5,
+   "visual": "a balance scale holds a pykrete block and a concrete block of equal weight, level; impact rings ripple off both",
+   "on_screen_text": "= concrete, kilo for kilo",
+   "characters": [],
+   "sfx": [
+    "scale_clunk",
+    "impact_thud"
+   ],
+   "family_hint": "blueprint-cutaway",
+   "claims": [
+    24
+   ],
+   "start_s": null
+  },
+  {
+   "id": "B07",
+   "arc": "obstacle",
+   "speaker": "NARRATOR",
+   "text": "But it sagged above minus fifteen degrees. The ship was never built.",
+   "duration_s": 5.5,
+   "visual": "a thermometer climbs past −15 °C as the carrier's deck slowly droops; the scene flattens into a blueprint stamped SHELVED 1943",
+   "on_screen_text": "−15 °C or it sags",
+   "characters": [],
+   "sfx": [
+    "slow_groan",
+    "stamp_thunk"
+   ],
+   "family_hint": "blueprint-cutaway",
+   "claims": [
+    27,
+    28
+   ],
+   "start_s": null
+  },
+  {
+   "id": "B08",
+   "arc": "twist",
+   "speaker": "NARRATOR",
+   "text": "In twenty twenty-six, scientists in Jerusalem rebuilt it: nano cellulose, plus a protein that glues fibre to ice.",
+   "duration_s": 7.0,
+   "visual": "zoom into a microscope view: a glowing cellulose web wraps tiny ice pockets; a two-ended protein clasps ice on one end, fibre on the other",
+   "on_screen_text": "2026 · nano-cellulose + protein glue",
+   "characters": [],
+   "sfx": [
+    "zoom_sweep",
+    "molecular_click"
+   ],
+   "family_hint": "blueprint-cutaway",
+   "claims": [
+    29
+   ],
+   "start_s": null
+  },
+  {
+   "id": "B09",
+   "arc": "payoff",
+   "speaker": "NARRATOR",
+   "text": "Ten times stronger than plain ice. Close to concrete, in the lab.",
+   "duration_s": 5.0,
+   "visual": "a two-centimetre cube in a press; a load meter climbs past the ICE mark and stops just short of CONCRETE",
+   "on_screen_text": "10× plain ice",
+   "characters": [],
+   "sfx": [
+    "press_whine_rise",
+    "meter_tick"
+   ],
+   "family_hint": "blueprint-cutaway",
+   "claims": [
+    30,
+    32
+   ],
+   "start_s": null
+  },
+  {
+   "id": "B10",
+   "arc": "loop",
+   "speaker": "NARRATOR",
+   "text": "Next: Arctic buildings, made of ice that refuses to break.",
+   "duration_s": 4.5,
+   "visual": "a pale composite dome under aurora; the camera pushes into its wall, which becomes the ice cube under the press from the opening shot",
+   "on_screen_text": "next: the Arctic",
+   "characters": [],
+   "sfx": [
+    "wind",
+    "shimmer",
+    "cog_motif"
+   ],
+   "family_hint": "blueprint-cutaway",
+   "claims": [
+    32
+   ],
+   "start_s": null
+  }
+ ]
+}

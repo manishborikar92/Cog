@@ -1,0 +1,9 @@
+{
+ "pick": "a",
+ "variants": [
+  {"name": "a", "at": 4.9, "zoom": 1.1, "focus": [515, 720], "headline": ["A WARSHIP", "MADE OF ICE"], "accent": ["ICE"], "position": "lower",
+   "css": "#b02 { filter: brightness(1.35) saturate(1.15); }"},
+  {"name": "b", "at": 22.0, "zoom": 1.0, "headline": ["ICE THAT", "WON'T SHATTER"], "accent": ["SHATTER"], "position": "lower",
+   "css": "#b05 { filter: brightness(1.1); }"}
+ ]
+}

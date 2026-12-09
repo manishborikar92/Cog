@@ -1,0 +1,200 @@
+{
+ "file": "episodes/2026-12-09-ep001-next-short/07_thumbnail/thumbnail.jpg",
+ "design": "b",
+ "thumbnail_sha256": "14aa7862f3b3dfb95878fbb4132a647e98a7fe8a07d8babb4b3de5e07b70bb97",
+ "verdict": "pass",
+ "checks": [
+  {
+   "id": "format",
+   "category": "thumbnail",
+   "severity": "blocker",
+   "ok": true,
+   "value": "jpeg/png",
+   "want": "JPEG or PNG",
+   "detail": ""
+  },
+  {
+   "id": "aspect_9x16",
+   "category": "thumbnail",
+   "severity": "blocker",
+   "ok": true,
+   "value": "1440x2560",
+   "want": "9:16 (Shorts thumbnails are centre-cropped to 9:16)",
+   "detail": ""
+  },
+  {
+   "id": "resolution",
+   "category": "thumbnail",
+   "severity": "major",
+   "ok": true,
+   "value": 1440,
+   "want": "1080-2160 px wide",
+   "detail": ""
+  },
+  {
+   "id": "file_size",
+   "category": "thumbnail",
+   "severity": "major",
+   "ok": true,
+   "value": "0.29 MiB",
+   "want": "<= 2 MiB",
+   "detail": ""
+  },
+  {
+   "id": "concepts",
+   "category": "thumbnail",
+   "severity": "blocker",
+   "ok": true,
+   "value": "3/3 rendered",
+   "want": ">= 3 designs, all rendered",
+   "detail": ""
+  },
+  {
+   "id": "designed_not_scaffold",
+   "category": "thumbnail",
+   "severity": "blocker",
+   "ok": true,
+   "value": "all designed",
+   "want": "every design replaces the scaffold",
+   "detail": ""
+  },
+  {
+   "id": "concepts_distinct",
+   "category": "thumbnail",
+   "severity": "major",
+   "ok": true,
+   "value": 26,
+   "want": ">= 12 bits between any two concepts (dHash)",
+   "detail": ""
+  },
+  {
+   "id": "headline_words",
+   "category": "thumbnail",
+   "severity": "major",
+   "ok": true,
+   "value": 4,
+   "want": "1-5 words",
+   "detail": ""
+  },
+  {
+   "id": "headline_lines",
+   "category": "thumbnail",
+   "severity": "major",
+   "ok": true,
+   "value": [
+    13,
+    12
+   ],
+   "want": "<= 2 lines of <= 14 characters",
+   "detail": ""
+  },
+  {
+   "id": "headline_marked",
+   "category": "thumbnail",
+   "severity": "major",
+   "ok": true,
+   "value": "found",
+   "want": "an element with data-thumb=\"headline\"",
+   "detail": ""
+  },
+  {
+   "id": "text_safe_zone",
+   "category": "thumbnail",
+   "severity": "major",
+   "ok": true,
+   "value": "y 9%-21%",
+   "want": "text inside y 6%-80% (bottom 20 % carries shelf overlays)",
+   "detail": ""
+  },
+  {
+   "id": "legible_at_shelf_size",
+   "category": "thumbnail",
+   "severity": "major",
+   "ok": true,
+   "value": 0.364,
+   "want": "headline luminance std >= 0.18 at 180 px wide",
+   "detail": ""
+  },
+  {
+   "id": "subject_marked",
+   "category": "thumbnail",
+   "severity": "major",
+   "ok": true,
+   "value": "found",
+   "want": "an element with data-thumb=\"subject\"",
+   "detail": ""
+  },
+  {
+   "id": "subject_dominant",
+   "category": "thumbnail",
+   "severity": "major",
+   "ok": true,
+   "value": "43%",
+   "want": "subject box >= 18% of the frame",
+   "detail": ""
+  },
+  {
+   "id": "subject_stands_out",
+   "category": "thumbnail",
+   "severity": "major",
+   "ok": true,
+   "value": 0.425,
+   "want": "subject vs surround separation >= 0.06 (luminance)",
+   "detail": ""
+  },
+  {
+   "id": "brightness",
+   "category": "thumbnail",
+   "severity": "major",
+   "ok": true,
+   "value": 0.179,
+   "want": "mean luminance 0.06-0.80",
+   "detail": ""
+  },
+  {
+   "id": "contrast",
+   "category": "thumbnail",
+   "severity": "major",
+   "ok": true,
+   "value": 0.262,
+   "want": "luminance std >= 0.12",
+   "detail": ""
+  },
+  {
+   "id": "squint_read",
+   "category": "thumbnail",
+   "severity": "major",
+   "ok": true,
+   "value": 0.196,
+   "want": "luminance std >= 0.12 at 27x48 px (the composition reads as shapes when blurred)",
+   "detail": ""
+  },
+  {
+   "id": "colourfulness",
+   "category": "thumbnail",
+   "severity": "minor",
+   "ok": true,
+   "value": 70.0,
+   "want": ">= 25 (Hasler-Suesstrunk)",
+   "detail": ""
+  },
+  {
+   "id": "not_a_frame",
+   "category": "thumbnail",
+   "severity": "blocker",
+   "ok": true,
+   "value": 0.415,
+   "want": "correlation with every video frame < 0.8 (a designed image, not an extracted frame)",
+   "detail": ""
+  },
+  {
+   "id": "not_repeated",
+   "category": "thumbnail",
+   "severity": "minor",
+   "ok": true,
+   "value": "first",
+   "want": ">= 10 bits from every earlier thumbnail (dHash)",
+   "detail": ""
+  }
+ ]
+}

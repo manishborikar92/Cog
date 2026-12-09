@@ -1,0 +1,51 @@
+{
+ "prompt": "We need to create our very first YouTube Short. Start by researching and identifying the best trending topic with high audience engagement potential. Select the most promising topic, develop a compelling and well-structured story, and produce a high-quality video featuring stunning 2.5D animation, professional sound effects (SFX), visual effects (VFX), and engaging visuals. Complete the entire video production process, including editing and final quality checks, but do not publish the video. Our plan is to schedule it for 9:30 PM today. Leave the finished video ready for our review and approval before scheduling or publishing.",
+ "kind": "short",
+ "options": {
+  "publish": "none"
+ },
+ "gates": {
+  "topic_pick": "auto",
+  "script_lock": "pause",
+  "final_approval": "pause"
+ },
+ "duration": null,
+ "pillar": null,
+ "topic_hint": null,
+ "stages": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8
+ ],
+ "runners": {
+  "1": "claude",
+  "2": "claude",
+  "3": "claude",
+  "4": "claude",
+  "5": "claude",
+  "6": "claude",
+  "7": "claude",
+  "8": "claude"
+ },
+ "notes": [
+  "Stage 8 writes the metadata and the approval packet but makes no upload."
+ ],
+ "paid_or_public": [
+  "ElevenLabs voice generation (stage 5)"
+ ],
+ "summary": "stages 1-8; Claude runs every stage; gates: topic_pick auto, script_lock pause, final_approval pause; no upload | Stage 8 writes the metadata and the approval packet but makes no upload.",
+ "episode": {
+  "id": "2026-12-09-ep001-next-short",
+  "folder": "episodes/2026-12-09-ep001-next-short",
+  "gates": {
+   "topic_pick": "auto",
+   "script_lock": "pause",
+   "final_approval": "pause"
+  }
+ }
+}

@@ -1,0 +1,101 @@
+<!-- B02 · stakes · 6.45 s
+     A vast flat-top carrier carved from ice glides out of Atlantic fog and comes to rest; a 600 m ruler draws
+     under it on "six hundred metres"; a light sweep runs the hull on "made of ice". -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0a0f1d; }
+    .b02-full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  </style>
+  <div id="root" data-composition-id="b02" data-width="1080" data-height="1920">
+    <div id="b02-world" class="b02-full"></div>
+    <div id="b02-ui" class="b02-full"></div>
+  </div>
+  <script>
+    (function () {
+      const D = 6.45, C = EP.C;
+      const tl = gsap.timeline({ paused: true });
+      const world = document.getElementById("b02-world");
+      const ui = document.getElementById("b02-ui");
+      CC.paperDefs(world, { prefix: "b02p", seed: 21 });
+      const r = CC.rand(202);
+      let stars = "";
+      for (let i = 0; i < 70; i++) stars += `<circle cx="${r.range(-200, 1280).toFixed(0)}" cy="${r.range(-200, 640).toFixed(0)}" r="${r.range(1, 2.4).toFixed(1)}" fill="#cfe8ff" opacity="${r.range(0.2, 0.7).toFixed(2)}"/>`;
+      const sky = EP.layer(world, { depth: 0.2, blur: 2, html: `<rect x="-500" y="-500" width="2080" height="2920" fill="${C.sky}"/>${stars}` });
+      const moon = EP.layer(world, { depth: 0.25, html: `<circle class="cc-emissive" cx="830" cy="560" r="40" fill="#fff1c4" style="color:#ffe7a3"/>` });
+      const farSea = EP.layer(world, { depth: 0.45, blur: 1.6, html: `<path id="b02-w1" fill="${C.mid}" filter="url(#b02p-paper)"/>` });
+      const fog1 = EP.layer(world, { depth: 0.55, blur: 10, html: `<rect id="b02-fog1" x="-400" y="650" width="2200" height="120" fill="#cfe8ff" opacity=".10"/>` });
+      const ship = EP.layer(world, { depth: 1, html: `<defs><clipPath id="b02-hullclip"><g id="b02-clipship"></g></clipPath></defs>
+        <g id="b02-ship" filter="url(#b02p-hero)"></g>
+        <g clip-path="url(#b02-hullclip)"><g id="b02-sweepwrap"><polygon id="b02-sweep" points="0,560 70,560 -10,860 -80,860" fill="#ffffff" opacity="0"/></g></g>` });
+      const midSea = EP.layer(world, { depth: 1.05, html: `<path id="b02-w2" fill="${C.far}" filter="url(#b02p-paper)"/>` });
+      const fog2 = EP.layer(world, { depth: 1.15, blur: 14, html: `<rect id="b02-fog2" x="-400" y="720" width="2400" height="150" fill="#cfe8ff" opacity=".09"/>` });
+      const ruler = EP.layer(world, { depth: 1.05, html: `<g id="b02-ruler" opacity="0"></g>` });
+      const nearSea = EP.layer(world, { depth: 1.4, blur: 5, html: `<path id="b02-w3" fill="${C.near}"/>` });
+      const layers = [sky, moon, farSea, fog1, ship, midSea, fog2, ruler, nearSea];
+
+      const WL = 800, LEN = 780, X_END = 150;
+      const shipSvg = EP.ship(0, WL, LEN, 0, { seed: 5 });
+      const shipG = world.querySelector("#b02-ship");
+      shipG.innerHTML = shipSvg;
+      world.querySelector("#b02-clipship").innerHTML = shipSvg;
+      const clipG = world.querySelector("#b02-clipship");
+      const sweepWrap = world.querySelector("#b02-sweepwrap");
+      const sweep = world.querySelector("#b02-sweep");
+
+      // 600 m ruler under the resting ship
+      const RY = 900, RX0 = X_END - 60, RX1 = X_END + LEN + 20;
+      let rul = `<line id="b02-rl" x1="${RX0}" y1="${RY}" x2="${RX1}" y2="${RY}" stroke="${C.chalk}" stroke-width="4"/>`;
+      for (let i = 0; i <= 6; i++) {
+        const x = RX0 + ((RX1 - RX0) * i) / 6;
+        rul += `<line class="b02-tk" x1="${x.toFixed(1)}" y1="${RY - (i % 3 === 0 ? 22 : 12)}" x2="${x.toFixed(1)}" y2="${RY + (i % 3 === 0 ? 22 : 12)}" stroke="${C.chalk}" stroke-width="3"/>`;
+      }
+      rul += `<text x="${RX0}" y="${RY + 62}" fill="${C.slate}" font-family="JetBrains Mono, monospace" font-size="34" text-anchor="start">0</text>`;
+      rul += `<text x="${RX1}" y="${RY + 62}" fill="${C.chalk}" font-family="JetBrains Mono, monospace" font-size="34" font-weight="700" text-anchor="end">600 m</text>`;
+      const rulerG = world.querySelector("#b02-ruler");
+      rulerG.innerHTML = rul;
+      const rl = rulerG.querySelector("#b02-rl");
+
+      const year = EP.label(ui, "1943", { y: 230, size: 44, mono: true, color: "var(--brass)" });
+      const big = EP.label(ui, `<span id="b02-a" style="opacity:0">600 m of</span> <span id="b02-b" style="color:#7dd3fc;opacity:0;display:inline-block">ICE</span>`, { y: 288, size: 92, html: true });
+      const sa = big.querySelector("#b02-a"), sb = big.querySelector("#b02-b");
+
+      const w1 = world.querySelector("#b02-w1"), w2 = world.querySelector("#b02-w2"), w3 = world.querySelector("#b02-w3");
+      const fogA = world.querySelector("#b02-fog1"), fogB = world.querySelector("#b02-fog2");
+
+      function render(t) {
+        w1.setAttribute("d", EP.wave(760, 6, 260, t * 1.1));
+        w2.setAttribute("d", EP.wave(832, 9, 340, -t * 1.4 + 1));
+        w3.setAttribute("d", EP.wave(1010, 14, 420, t * 0.9 + 2));
+        fogA.setAttribute("x", (-400 - 30 * t).toFixed(1));
+        fogB.setAttribute("x", (-400 + 48 * t).toFixed(1));
+        // ship glides in from the right and comes to rest by 2.9 s; a slow bob
+        const x = EP.lerp(X_END + 980, X_END, EP.ease.out(EP.seg(t, 0, 2.9)));
+        const bob = 3 * Math.sin(t * 2.1);
+        const tr = `translate(${x.toFixed(1)} ${bob.toFixed(1)})`;
+        shipG.setAttribute("transform", tr);
+        clipG.setAttribute("transform", tr);
+        // ruler draws on "six hundred metres"
+        const ru = EP.seg(t, 3.0, 3.8);
+        rulerG.setAttribute("opacity", ru > 0 ? "1" : "0");
+        const L = RX1 - RX0;
+        rl.setAttribute("stroke-dasharray", `${L} ${L}`);
+        rl.setAttribute("stroke-dashoffset", (L * (1 - EP.ease.out(ru))).toFixed(1));
+        rulerG.querySelectorAll(".b02-tk, text").forEach((el, i) => el.setAttribute("opacity", EP.seg(t, 3.2 + i * 0.06, 3.4 + i * 0.06).toFixed(2)));
+        // light sweep along the hull on "made of ice"
+        const sw = EP.seg(t, 4.9, 5.9);
+        sweepWrap.setAttribute("transform", `translate(${(X_END - 80 + (LEN + 200) * EP.ease.inOut(sw)).toFixed(1)} ${bob.toFixed(1)})`);
+        sweep.setAttribute("opacity", sw > 0 && sw < 1 ? (0.55 * Math.sin(Math.PI * sw)).toFixed(2) : "0");
+        // camera: slow push-in, drifting up toward the ship
+        const s = 1 + 0.07 * EP.ease.inOut(EP.seg(t, 0, D));
+        layers.forEach((l) => EP.camSet(l.el, -20 * EP.seg(t, 0, D), -30 * EP.seg(t, 0, D), s, l.depth));
+      }
+      render(0);
+      CC.drive(tl, 0, D, render);
+      CC.labelIn(tl, year, 0.25);
+      tl.fromTo(sa, { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power2.out", immediateRender: false }, 3.1);
+      tl.fromTo(sb, { opacity: 0, scale: 1.3, filter: "blur(6px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.3, ease: "back.out(2)", immediateRender: false }, 4.95);
+      tl.set({}, {}, D);
+      CC.register("b02", tl);
+    })();
+  </script>
+</template>

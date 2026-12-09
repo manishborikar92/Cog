@@ -57,7 +57,7 @@ VALID_PRIVACY_STATUSES = ("public", "unlisted", "private")
 VALID_VIDEO_EXTENSIONS = (".mp4", ".mov", ".webm", ".mkv", ".avi", ".m4v", ".mpeg", ".mpg")
 VALID_THUMBNAIL_EXTENSIONS = (".jpg", ".jpeg", ".png")
 VALID_CAPTION_EXTENSIONS = (".srt", ".vtt", ".sbv")
-MAX_THUMBNAIL_BYTES = 2 * 1024 * 1024  # 2 MB YouTube limit
+MAX_THUMBNAIL_BYTES = 2 * 1024 * 1024  # conservative: the API allows 50 MiB since Sep 2026 (2 MiB for Movies)
 
 # High-RPM Tier-1 countries (ISO 3166-1 alpha-2) tracked for Cog & Code
 TIER_1_COUNTRIES = {

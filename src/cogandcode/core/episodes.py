@@ -15,8 +15,9 @@ STAGES = {
     4: "04_script",
     5: "05_audio",
     6: "06_animation",
-    7: "07_qa",
-    8: "08_publish",
+    7: "07_thumbnail",
+    8: "08_qa",
+    9: "09_publish",
 }
 STAGE_NAMES = {
     1: "analysis",
@@ -25,12 +26,14 @@ STAGE_NAMES = {
     4: "script",
     5: "audio",
     6: "animation",
-    7: "qa",
-    8: "publish",
-    9: "retro",
+    7: "thumbnail",
+    8: "qa",
+    9: "publish",
+    10: "retro",
 }
-AGY_STAGES = {1, 2, 3, 4, 8, 9}
-CLAUDE_ONLY = {5: "audio", 6: "animation/VFX", 7: "QA"}
+PUBLISH_STAGE, RETRO_STAGE = 9, 10             # current_stage 10 = published, retros pending
+AGY_STAGES = {1, 2, 3, 4, 7, 9, 10}            # Antigravity may run these (thumbnail included)
+CLAUDE_ONLY = {5: "audio", 6: "animation/VFX", 8: "QA"}
 GATES = ("topic_pick", "script_lock", "final_approval")
 
 

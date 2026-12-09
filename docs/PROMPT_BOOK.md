@@ -12,25 +12,27 @@ Put these anywhere in the prompt; the wording is flexible.
 | --- | --- |
 | "make a Short about …" | Starts a new episode. "about …" becomes the topic hint for research. |
 | "stop before audio", "up to the script", "script only" | Stops after stage 4. Nothing paid happens. |
-| "stop before animation" / "stop before QA" / "stop before publishing" | Stops after stage 5, 6 or 7 |
+| "stop before animation" / "stop before thumbnail" / "stop before QA" / "stop before publishing" | Stops after stage 5, 6, 7 or 8 |
 | "stop after research" | Stops after stage 3 |
 | "animatic" | Stops before the paid voice, after building an animatic on the beat timings with a stand-in voice |
 | "no review needed" | `script_lock` and `final_approval` pass automatically after their checks. Without it, both pause for you. |
 | "let me pick the topic", "show me the topics" | `topic_pick` pauses with the top 3 scored candidates |
-| "don't upload", "don't publish" | Stage 8 writes the metadata and the approval packet, but nothing is uploaded |
+| "no upload", "don't upload", "don't schedule", "don't publish" (with no time planned) | Stage 9 writes the metadata and the approval packet, but nothing is uploaded |
+| "don't publish yet … we plan to schedule it for 9:30 pm today" | Held for you: `final_approval` pauses (even with "no review needed"). On your yes the Short is uploaded with YouTube scheduled publishing at that slot and goes public automatically. |
 | "wordless", "no narration" | No voice: music, SFX and captions from the storyboard only |
 | "pillar A/B/C/D" | Overrides the pillar rules for this episode |
 | "in the blueprint / diorama / editorial / micro-world / live interface style" | The preferred style family. The visual anti-repetition check can still refuse it. |
 | "75 seconds" (any 40–180) | Target duration. Otherwise the story picks one, 40–60 s by default. |
-| "schedule it for 2026-12-20 18:30", "publish at 18:00", "publish tomorrow 6 pm" | The publish slot. Times without a zone are IST, and the Publisher turns relative days into an exact date. Without a time, the Publisher proposes the next free day at 18:00 IST. |
-| "use Antigravity for research and script" | Those stages run in Antigravity. Only stages 1–4, 8 and the retro can. |
-| "use Antigravity for audio / animation / QA" | **Declined** in one line. Claude Code always runs stages 5–7. |
+| "schedule it for 2026-12-20 18:30", "publish at 18:00", "publish tomorrow 6 pm" | The publish slot. The Short is uploaded with YouTube scheduled publishing (private with `publishAt`), and YouTube makes it **public automatically** at that time. Times without a zone are IST, and the Publisher turns relative days into an exact date. Without a time, the Publisher proposes the next free day at 18:00 IST. |
+| "use Antigravity for research and script" | Those stages run in Antigravity. Only stages 1–4, 7 (thumbnail), 9 (publish) and the retro can. |
+| "use Antigravity for the thumbnail" | Stage 7 runs in Antigravity: brief, concepts, designs and refinement; the design review runs in a separate Antigravity conversation. |
+| "use Antigravity for audio / animation / QA" | **Declined** in one line. Claude Code always runs stages 5, 6 and 8. |
 | "dry run" | A test episode (kind `dry_run`) that never uploads |
 
 Defaults when the prompt doesn't say:
 - Claude runs every stage, and the Researcher picks the topic.
 - The script lock and the final approval pause for you.
-- The upload is private and scheduled.
+- The upload uses YouTube scheduled publishing: private until the slot, then public automatically. It always carries the custom thumbnail designed and approved in stage 7.
 - Paid voice generation happens once, after the script lock.
 
 ## Standard prompts
@@ -83,7 +85,7 @@ Defaults when the prompt doesn't say:
 | A stage failed its contract | "Fix stage N for `<id>`". `cog validate <id> N` lists exactly what is missing. |
 | Antigravity failed a stage (exit 2) | Nothing to do: the Conductor takes it over in Claude. To retry Antigravity anyway: "re-run stage N with Antigravity". |
 | You rejected a gate | "Redo the script/topic with: …". The stage re-runs from your note. |
-| QA escalated after 3 rounds | Read `07_qa/qa_report.md`, then say what to change. Or accept a minor finding: "accept the QA finding about …". |
+| QA escalated after 3 rounds | Read `08_qa/qa_report.md`, then say what to change. Or accept a minor finding: "accept the QA finding about …". |
 | The voice has a genuine defect | "Fix line S00N". This is one corrective pass (`cog-voice cast --only-lines`), never a full re-cast. |
 | The upload time is wrong | "Reschedule `<id>` to 2026-12-21 18:00". It needs your yes, then runs `cog-yt videos schedule` with UTC. |
 | The database is down | `docker start local-postgres`, then `.venv\Scripts\cog.exe preflight` |

@@ -1,0 +1,75 @@
+<!-- B09 · payoff · 4.73 s
+     A 2 cm super-ice cube in a press; a load meter climbs past the ICE mark (on "plain ice") and stops just short
+     of CONCRETE (on "concrete"). The cube holds. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0a0f1d; }
+    .b09-full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  </style>
+  <div id="root" data-composition-id="b09" data-width="1080" data-height="1920">
+    <div id="b09-world" class="b09-full"></div>
+    <div id="b09-ui" class="b09-full"></div>
+  </div>
+  <script>
+    (function () {
+      const D = 4.73, C = EP.C;
+      const tl = gsap.timeline({ paused: true });
+      const world = document.getElementById("b09-world");
+      const ui = document.getElementById("b09-ui");
+      CC.paperDefs(world, { prefix: "b09p", seed: 91 });
+      const cx = 440, cy = 640, a = 230;
+      const back = EP.backdrop(world, "b09p", { seed: 23 });
+      const floor = EP.layer(world, { depth: 0.92, html: EP.floor(cx + 40, cy + a, 700, "b09p") + EP.cubeShadow(cx, cy, a) });
+      const f = EP.boxPts(cx, cy, a, a);
+      const cube = EP.layer(world, { depth: 1, html: `<g id="b09-cube"><g filter="url(#b09p-hero)">${EP.iceCube(cx, cy, a, { col: ["#e4f7ff", "#a6dcf2", "#73bfe2"] })}</g>
+          <g opacity=".85">${(() => { let s = ""; const rr = CC.rand(92); for (let i = 0; i < 40; i++) { const q = rr() < 0.5 ? f.left : f.right; const p = EP.quadPt(q, rr.range(0.08, 0.92), rr.range(0.08, 0.92)); const ang = rr.range(0, 6.28), L = rr.range(10, 22); s += `<line x1="${(p[0] - Math.cos(ang) * L).toFixed(1)}" y1="${(p[1] - Math.sin(ang) * L).toFixed(1)}" x2="${(p[0] + Math.cos(ang) * L).toFixed(1)}" y2="${(p[1] + Math.sin(ang) * L).toFixed(1)}" stroke="${C.brassD}" stroke-width="2.2" opacity=".75"/>`; } return s; })()}</g></g>
+        <g id="b09-press">${EP.press(cx, cy, 300, 56)}</g>
+        <line x1="${(f.L[0] - 20).toFixed(1)}" y1="${(f.L[1] + a + 30).toFixed(1)}" x2="${(f.B[0] - 20).toFixed(1)}" y2="${(f.B[1] + a + 30).toFixed(1)}" stroke="${C.slate}" stroke-width="3"/>
+        <text x="${((f.L[0] + f.B[0]) / 2 - 70).toFixed(1)}" y="${((f.L[1] + f.B[1]) / 2 + a + 92).toFixed(1)}" fill="${C.slate}" font-family="JetBrains Mono, monospace" font-size="34" text-anchor="middle">2 cm</text>` });
+      // load meter (right, inside the safe area)
+      const MX = 812, MY0 = 420, MY1 = 990, H = MY1 - MY0, ICE = 0.088, TOP = 0.88, CON = 0.925;
+      const my = (v) => MY1 - H * v;
+      const meter = EP.layer(world, { depth: 1, html: `
+        <rect x="${MX - 30}" y="${MY0 - 14}" width="60" height="${H + 28}" rx="12" fill="#0d1527" stroke="${C.slate}" stroke-width="4"/>
+        <rect id="b09-fill" x="${MX - 20}" width="40" fill="${C.brass}"/>
+        <line id="b09-ice" x1="${MX - 46}" y1="${my(ICE).toFixed(1)}" x2="${MX + 32}" y2="${my(ICE).toFixed(1)}" stroke="${C.slate}" stroke-width="4"/>
+        <text id="b09-icet" x="${MX - 56}" y="${(my(ICE) + 12).toFixed(1)}" text-anchor="end" fill="${C.slate}" font-family="JetBrains Mono, monospace" font-size="34" font-weight="700">ICE</text>
+        <line x1="${MX - 46}" y1="${my(CON).toFixed(1)}" x2="${MX + 32}" y2="${my(CON).toFixed(1)}" stroke="${C.chalk}" stroke-width="4" stroke-dasharray="10 6"/>
+        <text x="${MX - 56}" y="${(my(CON) + 12).toFixed(1)}" text-anchor="end" fill="${C.chalk}" font-family="JetBrains Mono, monospace" font-size="34" font-weight="700">CONCRETE</text>
+        <polygon id="b09-needle" points="0,0 -26,-14 -26,14" fill="${C.chalk}"/>` });
+      const near = EP.nearDrift(world, 1780);
+      const layers = [...back, floor, cube, meter, near];
+      const cubeG = cube.svg.querySelector("#b09-cube"), pressG = cube.svg.querySelector("#b09-press");
+      const fill = meter.svg.querySelector("#b09-fill"), needle = meter.svg.querySelector("#b09-needle");
+      const iceL = meter.svg.querySelector("#b09-ice"), iceT = meter.svg.querySelector("#b09-icet");
+
+      const lab = EP.label(ui, `<span id="b09-n">0×</span> plain ice`, { y: 236, size: 96, html: true });
+      const num = lab.querySelector("#b09-n");
+
+      function render(t) {
+        const v = t < 1.84 ? ICE * EP.ease.out2(EP.seg(t, 0.35, 1.84)) : ICE + (TOP - ICE) * EP.ease.out(EP.seg(t, 1.84, 2.92));
+        fill.setAttribute("y", my(v).toFixed(1));
+        fill.setAttribute("height", (H * v).toFixed(1));
+        needle.setAttribute("transform", `translate(${MX - 34} ${my(v).toFixed(1)})`);
+        const passed = t >= 1.84;
+        iceL.setAttribute("stroke", passed ? C.cyan : C.slate);
+        iceT.setAttribute("fill", passed ? C.cyan : C.slate);
+        num.textContent = Math.round(v / ICE) + "×";
+        // press: comes down and loads the cube; the cube barely gives
+        const pd = -560 * (1 - EP.ease.in(EP.seg(t, 0, 0.35)));
+        const sq = 1 - 0.018 * EP.ease.out(EP.seg(t, 0.35, 2.92));
+        const oy = cy + a;
+        cubeG.setAttribute("transform", `translate(0 ${(oy * (1 - sq)).toFixed(2)}) scale(1 ${sq.toFixed(4)})`);
+        pressG.setAttribute("transform", `translate(0 ${(pd + a * (1 - sq)).toFixed(1)})`);
+        const s = 1 + 0.05 * EP.ease.inOut(EP.seg(t, 0, D));
+        layers.forEach((l) => EP.camSet(l.el, 0, -10 * EP.seg(t, 0, D), s, l.depth));
+      }
+      render(0);
+      CC.drive(tl, 0, D, render);
+      lab.style.opacity = "0";
+      tl.fromTo(lab, { opacity: 0, y: 12, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "power2.out", immediateRender: false }, 0.15);
+      tl.set({}, {}, D);
+      CC.register("b09", tl);
+    })();
+  </script>
+</template>

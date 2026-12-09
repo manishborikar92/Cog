@@ -18,7 +18,7 @@ Open Claude Code in the repo (`C:\Users\manis\Projects\Cog&Code`) and type a pro
 | `Make a pillar B Short about why progress bars lie, 45 seconds, show me the topics.` | A pinned pillar and duration. It pauses after research so you pick the topic. |
 | `Make a Short about …, animatic first.` | It builds a silent-voice animatic on the beat timings before any credit is spent. |
 | `Make a Short about …, use Antigravity for research and script.` | Stages 3–4 run in Antigravity; everything else stays in Claude Code. |
-| `Make a Short about …, no review needed, publish tomorrow 6 pm.` | No pauses at the script lock or the final approval. A private upload is scheduled for 18:00 IST, which is 12:30 UTC. |
+| `Make a Short about …, no review needed, publish tomorrow 6 pm.` | No pauses at the script lock or the final approval. It is uploaded with YouTube scheduled publishing and goes public automatically at 18:00 IST, which is 12:30 UTC. |
 | `Continue the door closer Short.` or `Where were we?` | It resumes from the database (`cog episode resume`). |
 | `Redo the script for the door closer Short; the hook is weak.` | It reopens stage 4 with a note. Later stages must re-validate. |
 
@@ -42,9 +42,10 @@ Each stage follows the same three steps: `cog stage start <id> <n>`, then the wo
 | 4 | Story and script | Claude or Antigravity | `story.md` (the 6-step arc), `script.md` (timed beats), `storyboard.json`, and a 0-credit ElevenLabs preflight | `script_lock`: **pauses for you**; stores the script's hash |
 | 5 | Audio | **Claude Code** | The narrator voice through `cog-voice cast` (**paid**, once), procedural SFX and BGM from `cogandcode.audio`, and the master mix at −14 LUFS | |
 | 6 | Animation and VFX | **Claude Code** | A style brief that passes visual anti-repetition, HyperFrames scenes on the brand core and a style family, and a draft render | |
-| 7 | QA | **Claude Code, fresh subagent** | The automated suite (spec, loudness, dead frames, gaps, caption sync, safe zones, provenance, loop seam), the reviewer tests and the delivery encode. A fail goes back to stage 5 or 6, with at most 3 rounds. | `final_approval`: **pauses for you** |
-| 8 | Publish | Claude or Antigravity | Metadata, an approval packet, then a **private upload with a UTC schedule** (public step), verified and registered | |
-| 9 | Retro (48 h, 7 d) | Claude or Antigravity | Metrics pulled into the database, `retro.md`, and new learnings that feed the next brief | |
+| 7 | Thumbnail | Claude or Antigravity | A brief, 3+ distinct designed concepts (code-drawn compositions, never a video frame), `cog-thumb` checks and an independent design review (fresh context) that must pass | |
+| 8 | QA | **Claude Code, fresh subagent** | The automated suite (spec, loudness, dead frames, gaps, caption sync, safe zones, provenance, loop seam, thumbnail), the reviewer tests and the delivery encode. A fail goes back to stage 5 or 6, with at most 3 rounds. | `final_approval`: **pauses for you** |
+| 9 | Publish | Claude or Antigravity | Metadata, an approval packet, then an upload with **YouTube scheduled publishing** (private until the slot, then public automatically; a public step), verified and registered, then the custom thumbnail; `cog-publish verify` after the slot | |
+| 10 | Retro (48 h, 7 d) | Claude or Antigravity | Metrics pulled into the database, `retro.md`, and new learnings that feed the next brief | |
 
 **Gates in practice:**
 
@@ -79,10 +80,11 @@ Each stage follows the same three steps: `cog stage start <id> <n>`, then the wo
 | `06_animation\style_brief.md` | 6 | The direction and the beat-by-beat shot plan | yes |
 | `06_animation\scenes\` | 6 | The HyperFrames project: `index.html`, `compositions\*.html`, `data\timeline.js`, and `kit\KIT.json` (the kit's source revision; the copied kit is rebuilt by `cog-scenes sync`) | yes, except `kit\*` and `.hyperframes\` |
 | `06_animation\animatic\animatic.mp4` | 6 (before voice) | The animatic on beat timings with the stand-in voice | no |
-| `07_qa\checks.json`, `auto_findings.json`, `findings.json`, `qa_report.md` | 7 | The automated results and the reviewer's report | yes |
-| `08_publish\metadata.json`, `approval_packet.md`, `upload_plan.json`, `description.txt`, `upload_receipt.json` | 8 | Upload metadata, the packet you approve, the plan and the API receipt | yes |
+| `07_thumbnail\brief.md`, `concepts.md`, `designs\`, `thumbnail.json`, `thumbnail.jpg`, `thumbnail_report.json`, `design_review.json` | 7 | The thumbnail brief, concepts, designs, the pick and its checks and review | yes (`masks\` and `thumbnail_<name>.jpg` are rebuildable) |
+| `08_qa\checks.json`, `auto_findings.json`, `findings.json`, `qa_report.md` | 8 | The automated results and the reviewer's report | yes |
+| `09_publish\metadata.json`, `approval_packet.md`, `upload_plan.json`, `description.txt`, `upload_receipt.json` | 9 | Upload metadata, the packet you approve, the plan and the API receipt | yes |
 | `render\draft.mp4`, `picture.mp4`, `final.mp4` | 6–7 | The draft, the delivery picture and the **final delivered file** | no: episode `render\` is gitignored |
-| `retro.md` | 9 | The 48 h and 7 d retro | yes |
+| `retro.md` | 10 | The 48 h and 7 d retro | yes |
 
 ### The state: PostgreSQL (`cogandcode`, in Docker)
 

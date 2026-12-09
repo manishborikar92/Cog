@@ -23,7 +23,7 @@ from pathlib import Path
 
 from cogandcode.core.db import CogError, backup_dir, connect, pg_container
 from cogandcode.core.env import load_env
-from cogandcode.core.episodes import AGY_STAGES, GATES, STAGE_NAMES, STAGES
+from cogandcode.core.episodes import AGY_STAGES, GATES, PUBLISH_STAGE, STAGE_NAMES, STAGES
 from cogandcode.core.paths import build_dir, episodes_dir, migrations_dir, repo_root
 
 ROOT = repo_root()
@@ -35,7 +35,7 @@ load_env(ROOT)
 CONTAINER = pg_container()
 BACKUP_DIR = backup_dir()
 
-GATE_BEFORE_STAGE = {4: "topic_pick", 5: "script_lock", 8: None}  # stage N may start only after this gate passed
+GATE_BEFORE_STAGE = {4: "topic_pick", 5: "script_lock", 9: None}  # final_approval: checked before the upload in 9  # stage N may start only after this gate passed
 RUBRIC = {"curiosity": 25, "visual": 20, "evidence": 15, "freshness": 10,
           "originality": 15, "feasibility": 10, "policy": 5}       # plan, Stage 3 (weights in %)
 PILLAR_TARGET = {"A": 0.40, "B": 0.25, "C": 0.20, "D": 0.15}
@@ -297,8 +297,9 @@ Episode folder (creative files only). State lives in PostgreSQL: `cog episode st
 | 04_script/ | 4 Story & script | story.md, script.md, storyboard.json; script_lock gate (hash) |
 | 05_audio/ | 5 Audio (Claude only) | mix/mix.wav, voice/voice_timeline.json + captions.srt (unless wordless); assets in DB |
 | 06_animation/ | 6 Animation & VFX (Claude only) | style_brief.md, scenes/index.html, render/draft.mp4; episode_visuals in DB |
-| 07_qa/ | 7 QA (Claude only, fresh context) | qa_report.md, checks.json; passing qa_run in DB |
-| 08_publish/ | 8 Publishing | metadata.json; final_approval gate; video row (unless "don't publish") |
+| 07_thumbnail/ | 7 Thumbnail (Claude or Antigravity) | brief.md, concepts.md, 3+ designs, thumbnail.jpg; passing checks and design review; asset in DB |
+| 08_qa/ | 8 QA (Claude only, fresh context) | qa_report.md, checks.json; passing qa_run in DB |
+| 09_publish/ | 9 Publishing | metadata.json; final_approval gate; video row (unless "don't publish") |
 | render/ | outputs (gitignored) | draft.mp4, picture.mp4, final.mp4 |
 """
 
@@ -351,7 +352,7 @@ def next_action(ep, gates, runs) -> str:
     if ep["status"] in ("published", "abandoned"):
         return "none (episode closed)" + ("; retro due" if ep["retro_due"] else "")
     s = ep["current_stage"]
-    if s > 8:
+    if s > PUBLISH_STAGE:
         return "done; retros at +48 h and +7 d"
     stop = (ep.get("options") or {}).get("stop_after")
     if stop and s > int(stop):
@@ -361,8 +362,8 @@ def next_action(ep, gates, runs) -> str:
     need = GATE_BEFORE_STAGE.get(s)
     if need and g[need]["status"] != "passed":
         return f"gate '{need}' must pass before stage {s} ({STAGE_NAMES[s]}): cog gate pass {ep['id']} {need}"
-    if s == 8 and g["final_approval"]["status"] != "passed":
-        return "stage 8 writes metadata, then needs 'final_approval' before upload"
+    if s == PUBLISH_STAGE and g["final_approval"]["status"] != "passed":
+        return "stage 9 writes metadata, then needs 'final_approval' before upload"
     running = [r for r in runs if r["stage"] == s and r["status"] == "running"]
     if running:
         return f"stage {s} ({STAGE_NAMES[s]}) is running (attempt {running[-1]['attempt']})"
@@ -460,10 +461,10 @@ def cmd_episode_resume(args):
 def cmd_stage_start(args):
     stage = args.stage
     if args.runner == "antigravity" and stage not in AGY_STAGES:
-        raise CogError(f"stage {stage} ({STAGE_NAMES[stage]}) is Claude Code only; Antigravity may run 1-4, 8 and retro.")
+        raise CogError(f"stage {stage} ({STAGE_NAMES[stage]}) is Claude Code only; Antigravity may run 1-4, 7 (thumbnail), 9 and retro (10).")
     with connect() as conn, conn.cursor() as cur:
         ep = get_episode(cur, args.id)
-        if stage <= 8 and not args.force:
+        if stage <= PUBLISH_STAGE and not args.force:
             if stage > ep["current_stage"]:
                 raise CogError(f"stage {stage} can't start: the episode is at stage {ep['current_stage']}. "
                                f"Validate earlier stages first (cog stage finish …).")
@@ -484,7 +485,7 @@ def cmd_stage_start(args):
         cur.execute("UPDATE episodes SET status='active', updated_at=now() WHERE id=%s AND status<>'scheduled'",
                     (args.id,))
         conn.commit()
-    if stage <= 8:
+    if stage in STAGES:
         (ROOT / ep["folder_path"] / STAGES[stage]).mkdir(parents=True, exist_ok=True)
     out(args, {"run_id": rid, "attempt": attempt}, f"stage {stage} ({STAGE_NAMES[stage]}) started, attempt {attempt}, "
         f"runner {args.runner}")
@@ -507,7 +508,7 @@ def cmd_stage_finish(args):
                     "cost_usd=coalesce(%s, cost_usd), agy_conversation_id=coalesce(%s, agy_conversation_id), "
                     "notes=coalesce(%s, notes) WHERE id=%s",
                     (status, json.dumps(result), args.tokens, args.cost, args.conversation, args.notes, run["id"]))
-        if status == "validated" and args.stage <= 8 and ep["current_stage"] == args.stage:
+        if status == "validated" and args.stage <= PUBLISH_STAGE and ep["current_stage"] == args.stage:
             nxt = args.stage + 1
             cur.execute("UPDATE episodes SET current_stage=%s, updated_at=now() WHERE id=%s", (nxt, args.id))
             # pause on a gate that is set to pause
@@ -534,6 +535,56 @@ def _need_file(d: Path, rel: str, errors: list, min_chars: int = 40):
     if p.suffix in (".md", ".json", ".srt", ".html") and p.stat().st_size < min_chars:
         errors.append(f"{rel} is too short to be real ({p.stat().st_size} bytes)")
     return p
+
+
+def _need_thumbnail(d: Path, errors: list):
+    """The stage 7 deliverable as later stages need it: the file plus a passing automated report."""
+    _need_file(d, "07_thumbnail/thumbnail.jpg", errors)
+    rep = _need_json(d, "07_thumbnail/thumbnail_report.json", errors)
+    if rep is not None and rep.get("verdict") != "pass":
+        errors.append("07_thumbnail/thumbnail_report.json is not 'pass' (cog-thumb check)")
+
+
+def _need_thumbnail_stage(d: Path, errors: list):
+    """Stage 7 contract (docs/standards/thumbnail-standard.md): brief, 3+ distinct designed concepts, the picked
+    render, passing automated checks and a passing independent design review that ranked the pick first."""
+    from cogandcode.cli.thumb import review_verdict  # local import: thumb pulls in numpy/PIL
+
+    brief = _need_file(d, "07_thumbnail/brief.md", errors, 400)
+    if brief:
+        t = brief.read_text(encoding="utf-8").lower()
+        for h in ("audience", "promise", "emotion", "curiosity", "subject", "title"):
+            if h not in t:
+                errors.append(f"brief.md has no '{h}' section (thumbnail-designer skill)")
+    _need_file(d, "07_thumbnail/concepts.md", errors, 600)
+    spec = _need_json(d, "07_thumbnail/thumbnail.json", errors)
+    if spec is not None:
+        designs = spec.get("designs") or []
+        if len(designs) < 3:
+            errors.append(f"thumbnail.json has {len(designs)} designs; at least 3 distinct concepts are required")
+        for v in designs:
+            if not (d / "07_thumbnail" / "designs" / v.get("name", "?") / "index.html").exists():
+                errors.append(f"design '{v.get('name')}' has no designs/{v.get('name')}/index.html")
+    _need_thumbnail(d, errors)
+    rev = _need_json(d, "07_thumbnail/design_review.json", errors)
+    if rev is not None:
+        ok, why = review_verdict(rev, spec or {})
+        if not ok:
+            errors.append("design review does not pass: " + "; ".join(why))
+
+
+def _title_repeats_thumbnail(d: Path, title: str) -> list:
+    """The title and the thumbnail text must work together, not repeat each other."""
+    p = d / "07_thumbnail" / "thumbnail.json"
+    if not p.exists() or not title:
+        return []
+    spec = json.loads(p.read_text(encoding="utf-8"))
+    pick = next((v for v in spec.get("designs", []) if v.get("name") == spec.get("pick")), None)
+    head = " ".join((pick or {}).get("headline", [])).lower()
+    norm = lambda x: " ".join(re.sub(r"[^a-z0-9 ]", " ", x.lower()).split())
+    if head and norm(head) and norm(head) in norm(title):
+        return [f"the title repeats the thumbnail text ('{head}'); make them complement each other"]
+    return []
 
 
 def _need_json(d: Path, rel: str, errors: list):
@@ -631,8 +682,14 @@ def validate(cur, ep: dict, stage: int) -> dict:
         if cur.fetchone()["n"] == 0:
             e.append("no episode_visuals row (cog visual set …)")
     elif stage == 7:
-        _need_file(d, "07_qa/qa_report.md", e, 300)
-        _need_json(d, "07_qa/checks.json", e)
+        _need_thumbnail_stage(d, e)
+        cur.execute("SELECT count(*) AS n FROM assets WHERE episode_id=%s AND kind='thumbnail' AND path LIKE %s",
+                    (eid, "%/07_thumbnail/thumbnail.jpg"))
+        if cur.fetchone()["n"] == 0:
+            e.append("thumbnail.jpg is not registered (cog asset add … --kind thumbnail --origin code)")
+    elif stage == 8:
+        _need_file(d, "08_qa/qa_report.md", e, 300)
+        _need_json(d, "08_qa/checks.json", e)
         cur.execute("SELECT verdict FROM qa_runs WHERE episode_id=%s ORDER BY id DESC LIMIT 1", (eid,))
         r = cur.fetchone()
         if not r or r["verdict"] != "pass":
@@ -642,8 +699,9 @@ def validate(cur, ep: dict, stage: int) -> dict:
         if cur.fetchone()["n"]:
             e.append("open blocker/major QA findings remain")
         _need_file(d, "render/final.mp4", e)
-    elif stage == 8:
-        md = _need_json(d, "08_publish/metadata.json", e)
+        _need_thumbnail(d, e)
+    elif stage == 9:
+        md = _need_json(d, "09_publish/metadata.json", e)
         if md:
             t = md.get("title", "")
             if not t or len(t) > 55:
@@ -654,6 +712,10 @@ def validate(cur, ep: dict, stage: int) -> dict:
                 e.append("made_for_kids must be false")
             if "synthetic_media" not in md:
                 e.append("metadata needs the synthetic_media flag")
+            if not md.get("thumbnail"):
+                e.append("metadata needs the thumbnail path (07_thumbnail/thumbnail.jpg)")
+            e.extend(_title_repeats_thumbnail(d, t))
+        _need_thumbnail(d, e)
         g = _gate(cur, eid, "final_approval")
         if g["status"] != "passed":
             e.append("final_approval gate has not passed")
@@ -661,7 +723,7 @@ def validate(cur, ep: dict, stage: int) -> dict:
             cur.execute("SELECT count(*) AS n FROM videos WHERE episode_id=%s", (eid,))
             if cur.fetchone()["n"] == 0:
                 e.append("no videos row (cog video add …) — upload not registered")
-    elif stage == 9:
+    elif stage == 10:
         _need_file(d, "retro.md", e, 200)
     return {"ok": not e, "stage": stage, "errors": e}
 
@@ -1017,6 +1079,31 @@ def cmd_qa_record(args):
     out(args, {"qa_run": qid, "round": rnd}, f"QA round {rnd} recorded: {args.verdict} ({len(findings)} findings)")
 
 
+def cmd_qa_resolve(args):
+    """Close an earlier round's open findings once a later round has re-checked them.
+
+    Only rounds before the latest can be closed, so a round can never clear its own findings."""
+    with connect() as conn, conn.cursor() as cur:
+        get_episode(cur, args.episode)
+        cur.execute("SELECT round FROM qa_runs WHERE episode_id=%s ORDER BY round DESC LIMIT 1", (args.episode,))
+        last = cur.fetchone()
+        latest = last["round"] if last else 0
+        if args.round >= latest:
+            raise CogError(f"round {args.round} can't be resolved: only rounds before the latest (round {latest}) "
+                           "can be closed, after a later round has re-checked them")
+        q = ("UPDATE qa_findings f SET status=%s FROM qa_runs q WHERE q.id=f.qa_run_id AND q.episode_id=%s "
+             "AND q.round=%s AND f.status='open'")
+        params = [args.status, args.episode, args.round]
+        if args.severity:
+            q += " AND f.severity=%s"
+            params.append(args.severity)
+        cur.execute(q, params)
+        n = cur.rowcount
+        conn.commit()
+    out(args, {"round": args.round, "status": args.status, "updated": n},
+        f"QA round {args.round}: {n} open finding(s) marked {args.status}")
+
+
 def cmd_video_add(args):
     receipt = json.loads(Path(args.receipt).read_text(encoding="utf-8")) if args.receipt else {}
     with connect() as conn, conn.cursor() as cur:
@@ -1028,7 +1115,7 @@ def cmd_video_add(args):
         vid = cur.fetchone()["id"]
         base = dt.datetime.fromisoformat(args.publish_at.replace("Z", "+00:00")) if args.publish_at else now_ist()
         due = {"48h": (base + dt.timedelta(hours=48)).isoformat(), "7d": (base + dt.timedelta(days=7)).isoformat()}
-        cur.execute("UPDATE episodes SET status=%s, retro_due=%s, current_stage=9, updated_at=now() WHERE id=%s",
+        cur.execute("UPDATE episodes SET status=%s, retro_due=%s, current_stage=10, updated_at=now() WHERE id=%s",
                     ("scheduled" if args.publish_at else "published", json.dumps(due), ep["id"]))
         conn.commit()
     out(args, {"video": vid, "retro_due": due}, f"video #{vid} registered; retros due {due['48h']} and {due['7d']}")
@@ -1145,16 +1232,16 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("id"); p.add_argument("--yes", action="store_true"); p.set_defaults(fn=cmd_episode_delete)
 
     st = sub.add_parser("stage", help="stage runs").add_subparsers(dest="cmd", required=True)
-    p = st.add_parser("start"); p.add_argument("id"); p.add_argument("stage", type=int, choices=range(1, 10))
+    p = st.add_parser("start"); p.add_argument("id"); p.add_argument("stage", type=int, choices=range(1, 11))
     p.add_argument("--runner", default="claude", choices=["claude", "antigravity"]); p.add_argument("--conversation")
     p.add_argument("--notes"); p.add_argument("--force", action="store_true", help="redo an earlier stage")
     p.set_defaults(fn=cmd_stage_start)
-    p = st.add_parser("finish"); p.add_argument("id"); p.add_argument("stage", type=int, choices=range(1, 10))
+    p = st.add_parser("finish"); p.add_argument("id"); p.add_argument("stage", type=int, choices=range(1, 11))
     p.add_argument("--failed", action="store_true"); p.add_argument("--notes"); p.add_argument("--tokens")
     p.add_argument("--cost", type=float); p.add_argument("--conversation"); p.set_defaults(fn=cmd_stage_finish)
 
     p = sub.add_parser("validate", help="check a stage contract"); p.add_argument("id")
-    p.add_argument("stage", type=int, choices=range(1, 10)); p.set_defaults(fn=cmd_validate)
+    p.add_argument("stage", type=int, choices=range(1, 11)); p.set_defaults(fn=cmd_validate)
 
     p = sub.add_parser("gate", help="pass, reject or show gates")
     p.add_argument("action", choices=["pass", "reject", "status"]); p.add_argument("id"); p.add_argument("gate", nargs="?")
@@ -1208,10 +1295,16 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--characters", type=int); p.add_argument("--credits", type=int); p.add_argument("--lock-hash")
     p.add_argument("--reason"); p.set_defaults(fn=cmd_voice)
 
-    p = sub.add_parser("qa", help="QA results").add_subparsers(dest="cmd", required=True).add_parser("record")
+    qa = sub.add_parser("qa", help="QA results").add_subparsers(dest="cmd", required=True)
+    p = qa.add_parser("record")
     p.add_argument("episode"); p.add_argument("--verdict", required=True, choices=["pass", "fail", "escalated"])
     p.add_argument("--checks", help="path to checks.json"); p.add_argument("--findings", help="path to findings JSON list")
     p.set_defaults(fn=cmd_qa_record)
+    p = qa.add_parser("resolve", help="close an earlier round's open findings after a later round re-checked them")
+    p.add_argument("episode"); p.add_argument("--round", type=int, required=True)
+    p.add_argument("--status", required=True, choices=["fixed", "wontfix"])
+    p.add_argument("--severity", choices=["blocker", "major", "minor"], help="only findings of this severity")
+    p.set_defaults(fn=cmd_qa_resolve)
 
     p = sub.add_parser("video", help="register an upload").add_subparsers(dest="cmd", required=True).add_parser("add")
     p.add_argument("episode"); p.add_argument("--youtube-id", required=True); p.add_argument("--title", required=True)

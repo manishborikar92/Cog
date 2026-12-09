@@ -1,0 +1,448 @@
+{
+ "file": "C:\\Users\\manis\\Projects\\Cog&Code\\episodes\\2026-12-09-ep001-next-short\\render\\final.mp4",
+ "scenes": "C:\\Users\\manis\\Projects\\Cog&Code\\episodes\\2026-12-09-ep001-next-short\\06_animation\\scenes",
+ "duration_s": 55.117,
+ "created_at": "2026-12-09T09:42:33+00:00",
+ "verdict": "pass",
+ "checks": [
+  {
+   "id": "resolution",
+   "category": "export_spec",
+   "severity": "blocker",
+   "ok": true,
+   "value": "1080x1920",
+   "want": "1080x1920",
+   "detail": ""
+  },
+  {
+   "id": "square_pixels",
+   "category": "export_spec",
+   "severity": "blocker",
+   "ok": true,
+   "value": "1:1",
+   "want": "1:1",
+   "detail": ""
+  },
+  {
+   "id": "video_codec",
+   "category": "export_spec",
+   "severity": "blocker",
+   "ok": true,
+   "value": "h264",
+   "want": "h264",
+   "detail": ""
+  },
+  {
+   "id": "pixel_format",
+   "category": "export_spec",
+   "severity": "blocker",
+   "ok": true,
+   "value": "yuv420p",
+   "want": "yuv420p",
+   "detail": ""
+  },
+  {
+   "id": "frame_rate",
+   "category": "export_spec",
+   "severity": "blocker",
+   "ok": true,
+   "value": "r 60/1, avg 60/1",
+   "want": "60 constant",
+   "detail": ""
+  },
+  {
+   "id": "audio_sample_rate",
+   "category": "export_spec",
+   "severity": "blocker",
+   "ok": true,
+   "value": "48000",
+   "want": "48000",
+   "detail": ""
+  },
+  {
+   "id": "profile",
+   "category": "export_spec",
+   "severity": "blocker",
+   "ok": true,
+   "value": "High",
+   "want": "High",
+   "detail": ""
+  },
+  {
+   "id": "progressive",
+   "category": "export_spec",
+   "severity": "blocker",
+   "ok": true,
+   "value": "progressive",
+   "want": "progressive",
+   "detail": ""
+  },
+  {
+   "id": "color_primaries",
+   "category": "export_spec",
+   "severity": "blocker",
+   "ok": true,
+   "value": "bt709",
+   "want": "bt709",
+   "detail": ""
+  },
+  {
+   "id": "color_transfer",
+   "category": "export_spec",
+   "severity": "blocker",
+   "ok": true,
+   "value": "bt709",
+   "want": "bt709",
+   "detail": ""
+  },
+  {
+   "id": "color_space",
+   "category": "export_spec",
+   "severity": "blocker",
+   "ok": true,
+   "value": "bt709",
+   "want": "bt709",
+   "detail": ""
+  },
+  {
+   "id": "color_range",
+   "category": "export_spec",
+   "severity": "blocker",
+   "ok": true,
+   "value": "tv",
+   "want": "tv",
+   "detail": ""
+  },
+  {
+   "id": "video_bitrate",
+   "category": "export_spec",
+   "severity": "blocker",
+   "ok": true,
+   "value": 12.5,
+   "want": "<= 16 Mbps maxrate (target 12, floor 2.0)",
+   "detail": ""
+  },
+  {
+   "id": "b-frames",
+   "category": "export_spec",
+   "severity": "blocker",
+   "ok": true,
+   "value": 2,
+   "want": "2 (-bf 2)",
+   "detail": ""
+  },
+  {
+   "id": "GOP",
+   "category": "export_spec",
+   "severity": "blocker",
+   "ok": true,
+   "value": "max 30 frames",
+   "want": "<= 30",
+   "detail": ""
+  },
+  {
+   "id": "faststart",
+   "category": "export_spec",
+   "severity": "blocker",
+   "ok": true,
+   "value": "ftyp moov free mdat",
+   "want": "moov before mdat",
+   "detail": ""
+  },
+  {
+   "id": "no_edit_list",
+   "category": "export_spec",
+   "severity": "blocker",
+   "ok": true,
+   "value": "none",
+   "want": "none",
+   "detail": ""
+  },
+  {
+   "id": "audio_codec",
+   "category": "export_spec",
+   "severity": "blocker",
+   "ok": true,
+   "value": "aac LC",
+   "want": "aac LC",
+   "detail": ""
+  },
+  {
+   "id": "audio_channels",
+   "category": "export_spec",
+   "severity": "blocker",
+   "ok": true,
+   "value": 2,
+   "want": 2,
+   "detail": ""
+  },
+  {
+   "id": "audio_bitrate",
+   "category": "export_spec",
+   "severity": "blocker",
+   "ok": true,
+   "value": 349,
+   "want": "384 kbps",
+   "detail": ""
+  },
+  {
+   "id": "loudness",
+   "category": "loudness",
+   "severity": "blocker",
+   "ok": true,
+   "value": -14.0,
+   "want": "-14.0 LUFS +-1.0",
+   "detail": ""
+  },
+  {
+   "id": "true_peak",
+   "category": "loudness",
+   "severity": "blocker",
+   "ok": true,
+   "value": -3.0,
+   "want": "<= -1.0 dBTP",
+   "detail": ""
+  },
+  {
+   "id": "duration_range",
+   "category": "duration",
+   "severity": "blocker",
+   "ok": true,
+   "value": 55.12,
+   "want": "40.0-180.0 s",
+   "detail": ""
+  },
+  {
+   "id": "duration_vs_target",
+   "category": "duration",
+   "severity": "blocker",
+   "ok": true,
+   "value": 55.12,
+   "want": "54.0 s +-10%",
+   "detail": ""
+  },
+  {
+   "id": "black_frames",
+   "category": "dead_frames",
+   "severity": "blocker",
+   "ok": true,
+   "value": "none",
+   "want": "no pure-black stretch >= 0.2 s",
+   "detail": ""
+  },
+  {
+   "id": "frozen_picture",
+   "category": "dead_frames",
+   "severity": "major",
+   "ok": true,
+   "value": "none",
+   "want": "no frozen picture >= 1.5 s",
+   "detail": ""
+  },
+  {
+   "id": "silence_gaps",
+   "category": "audio_gaps",
+   "severity": "major",
+   "ok": true,
+   "value": "none",
+   "want": "no silence >= 0.5 s inside the piece",
+   "detail": ""
+  },
+  {
+   "id": "caption_drift",
+   "category": "caption_sync",
+   "severity": "major",
+   "ok": true,
+   "value": "max 0 ms",
+   "want": "<= 40 ms",
+   "detail": ""
+  },
+  {
+   "id": "picture_covers_words",
+   "category": "caption_sync",
+   "severity": "major",
+   "ok": true,
+   "value": "picture 55.12s, last word ends 54.78s",
+   "want": "picture >= last word",
+   "detail": ""
+  },
+  {
+   "id": "hyperframes_check",
+   "category": "safe_zones",
+   "severity": "blocker",
+   "ok": true,
+   "value": "0 errors",
+   "want": "0 errors",
+   "detail": "lint 0/0, runtime 0/0, layout 0/21, motion 0/0, contrast 0/0, craft 0/0, audio 0/0"
+  },
+  {
+   "id": "safe_area_warnings",
+   "category": "safe_zones",
+   "severity": "minor",
+   "ok": false,
+   "value": [
+    "#b02-ui > div:nth-of-type(1): <div> \"1943\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+    "#b07-ui > div:nth-of-type(1): <div> \"\u221215 \u00b0C or it sags\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top e",
+    "#b08-ui > div:nth-of-type(1): <div> \"2026\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+    "#b09-ui > div:nth-of-type(1): <div> \"plain ice 0\u00d7\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).",
+    "#b10-ui > div:nth-of-type(1): <div> \"next: the Arctic\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top ed"
+   ],
+   "want": "no non-caption element outside the platform safe areas",
+   "detail": ""
+  },
+  {
+   "id": "remote_urls",
+   "category": "provenance",
+   "severity": "blocker",
+   "ok": true,
+   "value": "none",
+   "want": "no remote URLs or fetches",
+   "detail": ""
+  },
+  {
+   "id": "media_registered",
+   "category": "provenance",
+   "severity": "blocker",
+   "ok": true,
+   "value": "1 registered",
+   "want": "every media file registered (cog asset add)",
+   "detail": ""
+  },
+  {
+   "id": "loop_seam",
+   "category": "loop_seam",
+   "severity": "minor",
+   "ok": true,
+   "value": 0.007,
+   "want": "<= 0.12 mean difference, last frame vs frame 0",
+   "detail": ""
+  },
+  {
+   "id": "format",
+   "category": "thumbnail",
+   "severity": "blocker",
+   "ok": true,
+   "value": "jpeg/png",
+   "want": "JPEG or PNG",
+   "detail": ""
+  },
+  {
+   "id": "aspect_9x16",
+   "category": "thumbnail",
+   "severity": "blocker",
+   "ok": true,
+   "value": "1440x2560",
+   "want": "9:16 (Shorts thumbnails are centre-cropped to 9:16)",
+   "detail": ""
+  },
+  {
+   "id": "resolution",
+   "category": "thumbnail",
+   "severity": "major",
+   "ok": true,
+   "value": 1440,
+   "want": "1080-2160 px wide",
+   "detail": ""
+  },
+  {
+   "id": "file_size",
+   "category": "thumbnail",
+   "severity": "major",
+   "ok": true,
+   "value": "0.20 MiB",
+   "want": "<= 2 MiB",
+   "detail": ""
+  },
+  {
+   "id": "headline_words",
+   "category": "thumbnail",
+   "severity": "major",
+   "ok": true,
+   "value": 5,
+   "want": "1-5 words",
+   "detail": ""
+  },
+  {
+   "id": "headline_lines",
+   "category": "thumbnail",
+   "severity": "major",
+   "ok": true,
+   "value": [
+    9,
+    11
+   ],
+   "want": "<= 2 lines of <= 14 characters",
+   "detail": ""
+  },
+  {
+   "id": "safe_zone",
+   "category": "thumbnail",
+   "severity": "major",
+   "ok": true,
+   "value": "lower",
+   "want": "top, middle or lower band (never the bottom 20 %)",
+   "detail": ""
+  },
+  {
+   "id": "plate_from_video",
+   "category": "thumbnail",
+   "severity": "major",
+   "ok": true,
+   "value": 4.9,
+   "want": "a time inside the video (0-55.08) so the thumbnail shows what the video shows",
+   "detail": ""
+  },
+  {
+   "id": "brightness",
+   "category": "thumbnail",
+   "severity": "major",
+   "ok": true,
+   "value": 0.089,
+   "want": "mean luminance 0.06-0.80",
+   "detail": ""
+  },
+  {
+   "id": "contrast",
+   "category": "thumbnail",
+   "severity": "major",
+   "ok": true,
+   "value": 0.218,
+   "want": "luminance std >= 0.12",
+   "detail": ""
+  },
+  {
+   "id": "colourfulness",
+   "category": "thumbnail",
+   "severity": "minor",
+   "ok": true,
+   "value": 37.5,
+   "want": ">= 25 (Hasler-Suesstrunk)",
+   "detail": ""
+  },
+  {
+   "id": "legible_at_shelf_size",
+   "category": "thumbnail",
+   "severity": "major",
+   "ok": true,
+   "value": 0.283,
+   "want": "headline band luminance std >= 0.18 at 180 px wide",
+   "detail": ""
+  },
+  {
+   "id": "not_repeated",
+   "category": "thumbnail",
+   "severity": "minor",
+   "ok": true,
+   "value": "first",
+   "want": ">= 10 bits from every earlier thumbnail (dHash)",
+   "detail": ""
+  }
+ ],
+ "findings": [
+  {
+   "severity": "minor",
+   "category": "safe_zones",
+   "description": "safe_area_warnings: got ['#b02-ui > div:nth-of-type(1): <div> \"1943\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).', '#b07-ui > div:nth-of-type(1): <div> \"\u221215 \u00b0C or it sags\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top e', '#b08-ui > div:nth-of-type(1): <div> \"2026\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).', '#b09-ui > div:nth-of-type(1): <div> \"plain ice 0\u00d7\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).', '#b10-ui > div:nth-of-type(1): <div> \"next: the Arctic\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top ed'], want no non-caption element outside the platform safe areas"
+  }
+ ]
+}

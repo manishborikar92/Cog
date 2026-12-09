@@ -1,0 +1,479 @@
+{
+ "bgm": {
+  "preset": "diorama_night",
+  "sections": "auto",
+  "motif_at": null,
+  "seed": 7
+ },
+ "sfx": [
+  {
+   "name": "piston_thunk",
+   "beat": "B01",
+   "offset": 0.02,
+   "gain_db": -2,
+   "params": {
+    "pitch": 0.8,
+    "intensity": 1.0
+   },
+   "seed": 11,
+   "note": "press slams the cube on frame 1",
+   "pan": -0.65
+  },
+  {
+   "name": "boom_soft",
+   "beat": "B01",
+   "offset": 0.02,
+   "gain_db": -9,
+   "seed": 12,
+   "note": "weight under the slam",
+   "pan": 0.65
+  },
+  {
+   "name": "gear_ratchet",
+   "beat": "B01",
+   "offset": 0.22,
+   "gain_db": -8,
+   "params": {
+    "pitch": 2.2,
+    "dur": 0.9,
+    "intensity": 0.7
+   },
+   "seed": 13,
+   "note": "crack skitters through the ice",
+   "pan": -0.5
+  },
+  {
+   "name": "glass_tink",
+   "beat": "B01",
+   "offset": 1.2,
+   "gain_db": -9,
+   "params": {
+    "pitch": 1.6
+   },
+   "seed": 14,
+   "note": "crack stalls: a single tick, then silence",
+   "pan": 0.5
+  },
+  {
+   "name": "wind_bed",
+   "beat": "B02",
+   "offset": 0.0,
+   "gain_db": -20,
+   "params": {
+    "dur": 6.4
+   },
+   "seed": 21,
+   "note": "Atlantic fog bed",
+   "pan": -0.65
+  },
+  {
+   "name": "whoosh",
+   "beat": "B02",
+   "offset": 0.0,
+   "gain_db": -12,
+   "params": {
+    "dur": 1.0
+   },
+   "pan": -0.65,
+   "seed": 22,
+   "note": "push out into the fog"
+  },
+  {
+   "name": "creak",
+   "beat": "B02",
+   "offset": 3.0,
+   "gain_db": -11,
+   "params": {
+    "pitch": 0.5,
+    "dur": 1.6
+   },
+   "seed": 23,
+   "note": "long ice-hull creak as the carrier glides",
+   "pan": 0.65
+  },
+  {
+   "name": "boom_soft",
+   "beat": "B02",
+   "offset": 4.95,
+   "gain_db": -12,
+   "seed": 24,
+   "note": "scale bar lands on 'made of ice'",
+   "pan": -0.5
+  },
+  {
+   "name": "gear_ratchet",
+   "beat": "B03",
+   "offset": 2.88,
+   "gain_db": -8,
+   "params": {
+    "pitch": 2.6,
+    "dur": 0.7,
+    "intensity": 0.9
+   },
+   "pan": 0.65,
+   "seed": 31,
+   "note": "crack zips straight through on 'crack'"
+  },
+  {
+   "name": "glass_tink",
+   "beat": "B03",
+   "offset": 4.7,
+   "gain_db": -14,
+   "params": {
+    "pitch": 0.9,
+    "intensity": 1.0
+   },
+   "seed": 32,
+   "note": "burst on 'shatters', kept under the word (QA r1)",
+   "pan": 0.5
+  },
+  {
+   "name": "thud",
+   "beat": "B03",
+   "offset": 4.7,
+   "gain_db": -17,
+   "seed": 33,
+   "note": "body of the burst",
+   "pan": -0.65
+  },
+  {
+   "name": "glass_tink",
+   "beat": "B03",
+   "offset": 5.38,
+   "gain_db": -10,
+   "params": {
+    "pitch": 1.4
+   },
+   "pan": -0.65,
+   "seed": 34,
+   "note": "shards bloom left after 'shatters' (QA r1)"
+  },
+  {
+   "name": "glass_tink",
+   "beat": "B03",
+   "offset": 5.55,
+   "gain_db": -11,
+   "params": {
+    "pitch": 1.8
+   },
+   "pan": 0.65,
+   "seed": 35,
+   "note": "shards bloom right after 'shatters' (QA r1)"
+  },
+  {
+   "name": "reveal_hit",
+   "beat": "B04",
+   "offset": 0.0,
+   "gain_db": -2,
+   "note": "gear-iris impact at the twist",
+   "pan": 0.65
+  },
+  {
+   "name": "gear_ratchet",
+   "beat": "B04",
+   "offset": -0.25,
+   "gain_db": -12,
+   "params": {
+    "pitch": 1.0,
+    "dur": 0.4
+   },
+   "seed": 41,
+   "note": "iris blades turning",
+   "pan": -0.5
+  },
+  {
+   "name": "liquid_rush",
+   "beat": "B04",
+   "offset": 0.6,
+   "gain_db": -26,
+   "params": {
+    "dur": 1.1
+   },
+   "seed": 42,
+   "note": "fibre slurry swirls into the vat",
+   "pan": 0.5
+  },
+  {
+   "name": "rustle",
+   "beat": "B04",
+   "offset": 1.0,
+   "gain_db": -27,
+   "params": {
+    "dur": 0.8
+   },
+   "seed": 43,
+   "note": "wood pulp texture",
+   "pan": -0.65
+  },
+  {
+   "name": "glass_tink",
+   "beat": "B04",
+   "offset": 2.4,
+   "gain_db": -13,
+   "params": {
+    "pitch": 2.2
+   },
+   "seed": 44,
+   "note": "freezing crackle on 'fourteen'",
+   "pan": 0.65
+  },
+  {
+   "name": "ui_pop",
+   "beat": "B04",
+   "offset": 2.9,
+   "gain_db": -12,
+   "seed": 45,
+   "note": "14% label pops in",
+   "pan": -0.5
+  },
+  {
+   "name": "gear_ratchet",
+   "beat": "B05",
+   "offset": 0.56,
+   "gain_db": -9,
+   "params": {
+    "pitch": 2.4,
+    "dur": 1.2,
+    "intensity": 0.6
+   },
+   "seed": 51,
+   "note": "crack starts again, macro",
+   "pan": 0.5
+  },
+  {
+   "name": "spring_snap",
+   "beat": "B05",
+   "offset": 1.89,
+   "gain_db": -9,
+   "params": {
+    "pitch": 0.8
+   },
+   "seed": 52,
+   "note": "crack tip hits the fibre: twang",
+   "pan": -0.65
+  },
+  {
+   "name": "clock_tick",
+   "beat": "B05",
+   "offset": 2.87,
+   "gain_db": -11,
+   "seed": 53,
+   "note": "bends",
+   "pan": 0.65
+  },
+  {
+   "name": "clock_tick",
+   "beat": "B05",
+   "offset": 3.5,
+   "gain_db": -13,
+   "params": {
+    "pitch": 0.8
+   },
+   "seed": 54,
+   "note": "slowing tick",
+   "pan": -0.5
+  },
+  {
+   "name": "downer",
+   "beat": "B05",
+   "offset": 4.0,
+   "gain_db": -12,
+   "params": {
+    "dur": 0.6
+   },
+   "seed": 55,
+   "note": "crack stalls",
+   "pan": 0.5
+  },
+  {
+   "name": "thud",
+   "beat": "B05",
+   "offset": 7.85,
+   "gain_db": -6,
+   "seed": 56,
+   "note": "the ice dents, stays whole",
+   "pan": -0.65
+  },
+  {
+   "name": "wood_knock",
+   "beat": "B06",
+   "offset": 0.1,
+   "gain_db": -9,
+   "seed": 61,
+   "note": "balance scale clunks",
+   "pan": 0.65
+  },
+  {
+   "name": "thud",
+   "beat": "B06",
+   "offset": 0.4,
+   "gain_db": -8,
+   "seed": 62,
+   "pan": -0.65,
+   "note": "impact on the pykrete block"
+  },
+  {
+   "name": "thud",
+   "beat": "B06",
+   "offset": 0.65,
+   "gain_db": -8,
+   "seed": 63,
+   "pan": 0.65,
+   "note": "impact on the concrete block"
+  },
+  {
+   "name": "metal_click",
+   "beat": "B06",
+   "offset": 3.28,
+   "gain_db": -11,
+   "seed": 64,
+   "note": "scale settles level on 'concrete'",
+   "pan": -0.5
+  },
+  {
+   "name": "creak",
+   "beat": "B07",
+   "offset": 0.4,
+   "gain_db": -10,
+   "params": {
+    "pitch": 0.4,
+    "dur": 2.0
+   },
+   "seed": 71,
+   "note": "slow groan as the deck sags",
+   "pan": 0.5
+  },
+  {
+   "name": "whoosh_fall",
+   "beat": "B07",
+   "offset": 2.6,
+   "gain_db": -12,
+   "params": {
+    "dur": 0.6
+   },
+   "seed": 72,
+   "note": "flatten into blueprint",
+   "pan": -0.65
+  },
+  {
+   "name": "piston_thunk",
+   "beat": "B07",
+   "offset": 4.13,
+   "gain_db": -6,
+   "params": {
+    "pitch": 0.6
+   },
+   "seed": 73,
+   "note": "SHELVED stamp on 'built'",
+   "pan": 0.65
+  },
+  {
+   "name": "scan_sweep",
+   "beat": "B08",
+   "offset": 0.0,
+   "gain_db": -12,
+   "seed": 81,
+   "note": "microscope zoom sweep",
+   "pan": -0.5
+  },
+  {
+   "name": "data_blip",
+   "beat": "B08",
+   "offset": 4.3,
+   "gain_db": -15,
+   "seed": 82,
+   "note": "cellulose web nodes light",
+   "pan": 0.5
+  },
+  {
+   "name": "data_blip",
+   "beat": "B08",
+   "offset": 4.75,
+   "gain_db": -16,
+   "params": {
+    "pitch": 1.2
+   },
+   "seed": 83,
+   "note": "web node",
+   "pan": -0.65
+  },
+  {
+   "name": "latch_click",
+   "beat": "B08",
+   "offset": 6.78,
+   "gain_db": -11,
+   "params": {
+    "pitch": 1.5
+   },
+   "seed": 84,
+   "note": "protein clasps on 'glues'",
+   "pan": 0.65
+  },
+  {
+   "name": "latch_click",
+   "beat": "B08",
+   "offset": 7.78,
+   "gain_db": -12,
+   "params": {
+    "pitch": 1.8
+   },
+   "seed": 85,
+   "note": "second clasp on 'ice'",
+   "pan": -0.5
+  },
+  {
+   "name": "riser",
+   "beat": "B09",
+   "offset": 0.0,
+   "gain_db": -13,
+   "params": {
+    "dur": 1.75
+   },
+   "seed": 91,
+   "note": "load meter climbs; ends before 'ice.' (QA r1)",
+   "pan": 0.5
+  },
+  {
+   "name": "confirm_beep",
+   "beat": "B09",
+   "offset": 2.27,
+   "gain_db": -15,
+   "seed": 92,
+   "note": "meter beep in the gap after 'ice.' (QA r1)",
+   "pan": -0.65
+  },
+  {
+   "name": "clock_tick",
+   "beat": "B09",
+   "offset": 2.92,
+   "gain_db": -11,
+   "seed": 93,
+   "note": "stops just short of CONCRETE",
+   "pan": 0.65
+  },
+  {
+   "name": "wind_bed",
+   "beat": "B10",
+   "offset": 0.0,
+   "gain_db": -18,
+   "params": {
+    "dur": 4.6
+   },
+   "seed": 101,
+   "note": "Arctic wind",
+   "pan": -0.5
+  },
+  {
+   "name": "swell",
+   "beat": "B10",
+   "offset": 2.6,
+   "gain_db": -13,
+   "params": {
+    "dur": 1.6
+   },
+   "seed": 102,
+   "note": "push into the wall, toward the loop",
+   "pan": 0.5
+  }
+ ]
+}

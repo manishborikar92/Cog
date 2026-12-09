@@ -1,0 +1,93 @@
+<!-- B04 · twist · 3.87 s
+     The gear-iris (overlay, impact at 0.0) opens on a glass tank: brown wood-pulp fibres pour in and swirl,
+     then the water freezes into ice with the fibres locked inside. "14% wood pulp". -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0a0f1d; }
+    .b04-full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  </style>
+  <div id="root" data-composition-id="b04" data-width="1080" data-height="1920">
+    <div id="b04-world" class="b04-full"></div>
+    <div id="b04-ui" class="b04-full"></div>
+  </div>
+  <script>
+    (function () {
+      const D = 3.87, C = EP.C;
+      const tl = gsap.timeline({ paused: true });
+      const world = document.getElementById("b04-world");
+      const ui = document.getElementById("b04-ui");
+      CC.paperDefs(world, { prefix: "b04p", seed: 41 });
+      const cx = 540, cy = 640, a = 360, h = 320;
+      const back = EP.backdrop(world, "b04p", { seed: 13 });
+      const f = EP.boxPts(cx, cy, a, h);
+      const floor = EP.layer(world, { depth: 0.92, html: EP.floor(cx, cy + h, 700, "b04p") });
+      const dn = (P, k) => [P[0], P[1] + k];
+      // tank: back walls, water body, fibres, front glass
+      const tank = EP.layer(world, { depth: 1, html: `
+        <polygon points="${EP.P([f.T, f.L, dn(f.L, h), dn(f.T, h)])}" fill="#0f2742" opacity=".85"/>
+        <polygon points="${EP.P([f.T, f.R, dn(f.R, h), dn(f.T, h)])}" fill="#0c2138" opacity=".85"/>
+        <g id="b04-water"></g><g id="b04-fib"></g>
+        <polygon points="${EP.P(f.left)}" fill="#cfefff" opacity=".10"/>
+        <polygon points="${EP.P(f.right)}" fill="#cfefff" opacity=".07"/>
+        <polyline points="${EP.P([f.L, f.T, f.R])}" fill="none" stroke="${C.chalk}" stroke-opacity=".45" stroke-width="3"/>
+        <polyline points="${EP.P([f.L, f.B, f.R])}" fill="none" stroke="${C.chalk}" stroke-opacity=".75" stroke-width="3"/>
+        <polyline points="${EP.P([f.L, dn(f.L, h), dn(f.B, h), dn(f.R, h), f.R])}" fill="none" stroke="${C.chalk}" stroke-opacity=".75" stroke-width="3"/>
+        <line x1="${f.B[0]}" y1="${f.B[1]}" x2="${f.B[0]}" y2="${f.B[1] + h}" stroke="${C.chalk}" stroke-opacity=".6" stroke-width="3"/>
+        <path d="M${f.L[0] + 40} ${f.L[1] + 60} L${f.L[0] + 40} ${f.L[1] + 220}" stroke="#fff" stroke-opacity=".35" stroke-width="8" stroke-linecap="round"/>` });
+      const near = EP.nearDrift(world, 1780);
+      const layers = [...back, floor, tank, near];
+
+      // a point inside the tank: u along T->R, v along T->L (0..1), z downward from the rim (0..h)
+      const P3 = (u, v, z) => [f.T[0] + u * (f.R[0] - f.T[0]) + v * (f.L[0] - f.T[0]), f.T[1] + u * (f.R[1] - f.T[1]) + v * (f.L[1] - f.T[1]) + z];
+      const WZ = 46; // water surface below the rim
+      const waterG = world.querySelector("#b04-water");
+      const mix = (c1, c2, u) => { const p = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)); const A = p(c1), B = p(c2); return "#" + A.map((v, i) => Math.round(v + (B[i] - v) * u).toString(16).padStart(2, "0")).join(""); };
+
+      const r = CC.rand(404);
+      const N = 46;
+      const fib = Array.from({ length: N }, (_, i) => ({ u: r.range(0.16, 0.84), v: r.range(0.16, 0.84), z: r.range(WZ + 30, h - 26), ang: r.range(0, Math.PI * 2), len: r.range(0.05, 0.11), bend: r.range(-12, 12), w: r.range(3, 5.5), dark: r() < 0.35, delay: r.range(0, 0.6) }));
+      const fibG = world.querySelector("#b04-fib");
+      fibG.innerHTML = fib.map((q, i) => `<path id="b04-f${i}" fill="none" stroke="${q.dark ? C.pulpD : C.pulp}" stroke-width="${q.w.toFixed(1)}" stroke-linecap="round"/>`).join("");
+      const fEls = fib.map((_, i) => fibG.querySelector("#b04-f" + i));
+
+      const big = EP.label(ui, `<span id="b04-n" style="color:#FBBF24">0%</span> <span id="b04-w">wood pulp</span>`, { y: 238, size: 96, html: true });
+      const num = big.querySelector("#b04-n"), wp = big.querySelector("#b04-w");
+      big.style.opacity = "0";
+
+      function render(t) {
+        const fr = EP.ease.inOut(EP.seg(t, 2.0, 3.25));            // freeze progress
+        const surf = 2 * Math.sin(t * 6) * (1 - fr);
+        const wtop = [P3(0, 0, WZ + surf), P3(1, 0, WZ + surf), P3(1, 1, WZ + surf), P3(0, 1, WZ + surf)];
+        const lf = [P3(0, 1, WZ + surf), P3(1, 1, WZ + surf), P3(1, 1, h), P3(0, 1, h)];
+        const rf = [P3(1, 0, WZ + surf), P3(1, 1, WZ + surf), P3(1, 1, h), P3(1, 0, h)];
+        const op = (0.5 + 0.5 * fr).toFixed(3);
+        waterG.innerHTML = `<polygon points="${EP.P(lf)}" fill="${mix("#2b9fd8", C.iceL, fr)}" opacity="${op}"/>` +
+          `<polygon points="${EP.P(rf)}" fill="${mix("#1f84bd", C.iceR, fr)}" opacity="${op}"/>` +
+          `<polygon points="${EP.P(wtop)}" fill="${mix("#5cc3f0", C.iceTop, fr)}" opacity="${(0.55 + 0.45 * fr).toFixed(3)}"/>` +
+          (fr > 0 && fr < 1 ? `<polygon points="${EP.P([P3(0, 1, h - (h - WZ) * fr), P3(1, 1, h - (h - WZ) * fr), P3(1, 0, h - (h - WZ) * fr)])}" fill="none" stroke="#ffffff" stroke-opacity=".8" stroke-width="4"/>` : "");
+        // fibres: pour in from above the centre, spread and swirl; the swirl slows to a stop as it freezes
+        const dd = EP.clamp(t - 2.0, 0, 0.6);
+        const spin = 2.4 * Math.min(t, 2.0) + 2.4 * (dd - (dd * dd) / 1.2);   // constant swirl, then eases to a stop by 2.6 s
+        fib.forEach((q, i) => {
+          const p = EP.ease.out(EP.seg(t, 0.5 + q.delay, 1.25 + q.delay));
+          const du = q.u - 0.5, dv = q.v - 0.5, ca = Math.cos(spin), sa = Math.sin(spin);
+          const u = 0.5 + EP.lerp(0, du * ca - dv * sa, p), v = 0.5 + EP.lerp(0, du * sa + dv * ca, p), z = EP.lerp(-260, q.z, p);
+          const a1 = q.ang + spin * 1.3;
+          const A = P3(u - Math.cos(a1) * q.len, v - Math.sin(a1) * q.len, z), B = P3(u + Math.cos(a1) * q.len, v + Math.sin(a1) * q.len, z + q.bend * 0.4);
+          const M = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2 + q.bend];
+          fEls[i].setAttribute("d", `M${A[0].toFixed(1)} ${A[1].toFixed(1)} Q${M[0].toFixed(1)} ${M[1].toFixed(1)} ${B[0].toFixed(1)} ${B[1].toFixed(1)}`);
+          fEls[i].setAttribute("opacity", t < 0.5 + q.delay ? "0" : "0.95");
+        });
+        const n = 14 * EP.ease.out(EP.seg(t, 2.25, 2.9));
+        num.textContent = Math.round(n) + "%";
+        const s = 1.12 - 0.12 * EP.ease.out(EP.seg(t, 0, 1.4)) + 0.04 * EP.ease.inOut(EP.seg(t, 1.4, D));
+        layers.forEach((l) => EP.camSet(l.el, 0, 0, s, l.depth));
+      }
+      render(0);
+      CC.drive(tl, 0, D, render);
+      tl.fromTo(big, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.25, ease: "power2.out", immediateRender: false }, 2.25);
+      tl.set({}, {}, D);
+      CC.register("b04", tl);
+    })();
+  </script>
+</template>

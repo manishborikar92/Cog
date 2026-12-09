@@ -60,7 +60,7 @@ Read `AGENTS.md` first; its hard rules apply. In particular:
 9. **Draft render.**
    - `hf render episodes\<id>\06_animation\scenes --quality draft --fps 60 --output episodes\<id>\render\draft.mp4`.
    - Then `.venv\Scripts\cog-spec.exe episodes\<id>\render\draft.mp4 --draft` must pass.
-10. `cog stage finish <id> 6`. It validates `style_brief.md`, `scenes/index.html`, `render/draft.mp4` and the `episode_visuals` row.
+10. `cog stage finish <id> 6`. It validates `style_brief.md`, `scenes/index.html`, `render/draft.mp4` and the `episode_visuals` row. The thumbnail is the next stage (7, thumbnail-designer skill), never part of this one.
 
 ## Animatic before the paid voice
 

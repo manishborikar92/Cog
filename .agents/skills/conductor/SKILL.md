@@ -50,12 +50,13 @@ Read `AGENTS.md` first; its hard rules apply. The Conductor keeps the run moving
 | 4 script | Claude or Antigravity | writer skill, or `agy-run run <id> 4` |
 | 5 audio | **Claude only** | audio-producer skill |
 | 6 animation and VFX | **Claude only** | animator skill |
-| 7 QA | **Claude only, in a fresh subagent** | Agent tool: "Run the qa-reviewer skill for episode `<id>`" |
-| 8 publish | Claude or Antigravity | publisher skill, or `agy-run run <id> 8` |
-| 9 retro | Claude or Antigravity | retro-analyst skill |
+| 7 thumbnail | Claude or Antigravity | thumbnail-designer skill (its review: a fresh thumbnail-critic subagent), or `agy-run run <id> 7` (the critic runs in a separate conversation) |
+| 8 QA | **Claude only, in a fresh subagent** | Agent tool: "Run the qa-reviewer skill for episode `<id>`" |
+| 9 publish | Claude or Antigravity | publisher skill, or `agy-run run <id> 9` |
+| 10 retro | Claude or Antigravity | retro-analyst skill |
 
 - Antigravity runs a stage only when `run_plan.json` says so. If `cog-agy` exits 2 (a failed contract after its one resume), take the stage over in Claude and say so in one line.
-- `cog stage start` and `cog-agy` both refuse Antigravity for stages 5–7. Never work around that.
+- `cog stage start` and `cog-agy` both refuse Antigravity for stages 5, 6 and 8. Never work around that.
 
 ## 4. Run the stages
 
@@ -79,7 +80,7 @@ For each stage from the episode's `current_stage` up to `stop_after` (or 8):
 2. **Paid and public steps** are gates too. ElevenLabs voice generation is paid. Any YouTube upload, schedule, update or delete is public. They happen only after their gate has passed, and only once.
 3. **Run the stage** with its runner (section 3). The stage skill does `cog stage start`, the work, and `cog stage finish`. `finish` validates the contract and advances `current_stage`.
 4. **After it:** check `cog episode status <id>`. If the contract failed, fix it within the same stage, or report it after two failed attempts.
-5. **QA fail loop:** a failed QA round sends its fixes to stage 6 (picture) or stage 5 (sound). Then run QA again in a **new** subagent. After 3 failed rounds the QA run is `escalated`: stop and report.
+5. **QA fail loop:** a failed QA round sends its fixes to stage 6 (picture), stage 7 (thumbnail) or stage 5 (sound). Then run QA again in a **new** subagent. When a later round passes, it closes the earlier rounds' re-checked findings with `cog qa resolve`. After 3 failed rounds the QA run is `escalated`: stop and report.
 6. **Stop point:**
    - When `current_stage` passes `stop_after`, stop.
    - If `animatic` is set, the animator builds the animatic on the beat timings with the stand-in audio first (see the animator skill). Then stop at the `script_lock` and voice gates.
@@ -97,6 +98,8 @@ After an upload, also give the Shorts URL, the schedule in IST, and when the 48 
 
 ## Rules the Conductor enforces
 
+- **Scheduling means YouTube scheduled publishing.** When the owner asks to schedule a Short, it is uploaded private with `publishAt`, and YouTube makes it public automatically at that time. `hold_for_approval` ("don't publish yet" plus a planned time) pauses at `final_approval`, then schedules at the planned slot. After the slot, `cog-publish verify <id>` confirms it went public.
+- **Thumbnail is stage 7, its own stage:** a designed thumbnail (never a video frame) that passes `cog-thumb check` and an independent design review (`cog-thumb review`). QA (8) and publish (9) refuse to pass without it.
 - **Defaults:** Claude runs every stage; `topic_pick` is auto; `script_lock` and `final_approval` pause; the story chooses the duration (40–60 s by default); and publishing is a private, scheduled upload.
 - **No git writes,** unless the owner asks in the current turn.
 - **Zero-AI media.** Never invoke `media-use` or `style-sampling`.
@@ -105,4 +108,4 @@ After an upload, also give the Shorts URL, the schedule in IST, and when the 48 
 
 ## Done when
 
-The run reached its stop point or stage 8 with every contract passing, every gate passed in the database (or waiting on the owner and reported), and the owner has the status report.
+The run reached its stop point or stage 9 with every contract passing, every gate passed in the database (or waiting on the owner and reported), and the owner has the status report.

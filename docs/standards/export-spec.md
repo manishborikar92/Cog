@@ -39,4 +39,4 @@ The mix is already mastered to -14 LUFS and ≤ -1 dBTP by `src/cogandcode/audio
 
 `cog-spec <file>` reads `ffprobe -show_streams -show_format`, walks the MP4 boxes (faststart, edit lists), counts frames between keyframes, and measures loudness with `ffmpeg -af ebur128=peak=true`. It fails the file if any row above is off. `--draft` checks only the picture rows, for animatics and review renders.
 
-`cog-finalize` runs it after every delivery encode. `cog-qa` runs it as the first part of the stage 7 suite and writes the results to `07_qa/checks.json` (see the [QA standard](qa-standard.md)).
+`cog-finalize` runs it after every delivery encode. `cog-qa` runs it as the first part of the stage 8 suite and writes the results to `08_qa/checks.json` (see the [QA standard](qa-standard.md)).

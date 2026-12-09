@@ -1,0 +1,171 @@
+<!doctype html>
+<!-- Thumbnail design b, "One shatters. One doesn't.": the same steel ram strikes two ice blocks. Plain ice (cold navy,
+     upper left) bursts into big shards; the fibre block (warm amber, lower right, the hero) holds: the ram lifts off a
+     square dent and the crack stalls at a fibre. The navy/amber diagonal runs through the gap between them.
+     Static, drawn in code with the episode's helpers. Round 3 layout. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <link rel="stylesheet" href="kit/brand/tokens.css" />
+    <script src="kit/lib/rand.js"></script>
+    <script src="ep/ice.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0a1d3c; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #0a1d3c; }
+      svg { position: absolute; left: 0; top: 0; }
+      .head { position: absolute; left: 30px; width: 1020px; top: 160px; text-align: center;
+        font-family: "Space Grotesk", sans-serif; font-weight: 700; text-transform: uppercase;
+        color: #f8fafc; letter-spacing: -0.03em; line-height: .98; white-space: nowrap;
+        -webkit-text-stroke: 14px #040812; paint-order: stroke fill;
+        text-shadow: 0 12px 0 #040812, 0 24px 50px rgba(0, 0, 0, .7); }
+      .head span { display: block; font-size: 136px; }
+      .head .acc { color: #fbbf24; display: inline; font-size: inherit; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1080" data-height="1920" data-fps="30">
+      <svg id="art" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+      <div class="head" data-thumb="headline"><span>One shatters.</span><span>One <span class="acc">doesn't.</span></span></div>
+    </div>
+    <script>
+      (function () {
+        const C = EP.C, f1 = (v) => (+v).toFixed(1);
+        const r = CC.rand(21);
+        const ROD_TOP = 470;
+        // the split: a diagonal through the gap between the blocks, y = 950 - 0.85 (x - 470)
+        const splitY = (x) => 950 - 0.85 * (x - 470);
+
+        // the video's steel ram: a rod that fades in below the headline, and a steel head whose bottom centre is (x, y)
+        const ram = (x, y, A, H) =>
+          `<rect x="${f1(x - 28)}" y="${ROD_TOP}" width="56" height="${f1(y - H - ROD_TOP + 10)}" fill="url(#rod)"/>` +
+          `<rect x="${f1(x - 28)}" y="${ROD_TOP}" width="15" height="${f1(y - H - ROD_TOP + 10)}" fill="url(#rodHi)"/>` +
+          EP.box(x, y - H, A, H, ["#7b8aa0", "#3b4a60", "#243246"], { edge: "#dbe4ee" });
+
+        // ---------- LEFT (navy, upper left): plain ice, shattered by the ram ----------
+        // round 4: a low rubble stump (no intact top), irregular light-cyan shards flying outward across the navy side
+        const aL = 260, cxL = 250, hS = 55, cyS = 825;                // top-face centre of what is left
+        const st = EP.boxPts(cxL, cyS, aL, hS);
+        const edge = (A, B, n, lo, hi) => { const o = []; for (let i = 1; i < n; i++) { const p = i / n; o.push([EP.lerp(A[0], B[0], p), EP.lerp(A[1], B[1], p) + (i % 2 ? r.range(lo, hi) : r.range(0, 14))]); } return o; };
+        const jL = [st.L[0], st.L[1] + 22], jB = [st.B[0], st.B[1] + 26], jR = [st.R[0], st.R[1] + 18];
+        const frontL = [jL, ...edge(st.L, st.B, 7, 14, 34), jB], frontR = [jB, ...edge(st.B, st.R, 7, 14, 34), jR];
+        const back = [jR, ...edge(st.R, st.T, 6, 20, 60), [st.T[0], st.T[1] + 50], ...edge(st.T, st.L, 6, 20, 60)];
+        const down = (P) => [P[0], P[1] + hS];
+        let left = `<polygon points="${EP.P([...frontL, down(st.B), down(st.L)])}" fill="${C.iceL}"/>` +
+          `<polygon points="${EP.P([...frontR, down(st.R), down(st.B)])}" fill="${C.iceR}"/>` +
+          `<polygon points="${EP.P([...frontL, ...frontR.slice(1), ...back.slice(1)])}" fill="#7fc4e6" stroke="#cdeefb" stroke-width="4" stroke-linejoin="round"/>`;
+        // rubble: broken chunks heaped on the stump
+        const chunk = (cx, cy, sz, fill) => {
+          const n = 5, a0 = r.range(0, 6.28), pts = [];
+          for (let k = 0; k < n; k++) { const a = a0 + k * (6.283 / n) + r.range(-.35, .35), rr = sz * r.range(.6, 1.15); pts.push([cx + Math.cos(a) * rr, cy + Math.sin(a) * rr * .8]); }
+          return `<polygon points="${EP.P(pts)}" fill="${fill}" stroke="#e0f7ff" stroke-width="3" stroke-linejoin="round"/>`;
+        };
+        for (let k = 0; k < 13; k++) {
+          const u = r.range(-0.8, 0.8), v = r.range(-0.55, 0.65);
+          left += chunk(cxL + u * aL * 0.8, cyS + 20 + v * aL * 0.4, r.range(22, 44), r.pick(["#bae6fd", "#a5dcf5", "#d6f2fd", "#8ccfee"]));
+        }
+        left += `<polyline points="${EP.P([jL, down(st.L), down(st.B), down(st.R), jR])}" fill="none" stroke="${C.iceEdge}" stroke-width="5"/>` +
+          `<line x1="${f1(st.B[0])}" y1="${f1(jB[1])}" x2="${f1(st.B[0])}" y2="${f1(st.B[1] + hS)}" stroke="${C.iceEdge}" stroke-width="4"/>`;
+        // the impact at the ram's front corner: light-cyan spikes (no glow) and a small flash
+        const rb = 800, hit = [cxL, rb + 70];
+        let spikes = "";
+        for (let i = 0; i < 12; i++) {
+          const ang = -Math.PI * 1.02 + i * (Math.PI * 1.04 / 11), L0 = 60, L1 = r.range(200, 270), w = 0.07;
+          if (Math.abs(ang + Math.PI / 2) < 0.28) continue;                 // keep the ram's rod clear
+          const tip = [hit[0] + Math.cos(ang) * L1, Math.max(480, hit[1] + Math.sin(ang) * L1 * 0.9)];
+          const b1 = [hit[0] + Math.cos(ang - w) * L0, hit[1] + Math.sin(ang - w) * L0], b2 = [hit[0] + Math.cos(ang + w) * L0, hit[1] + Math.sin(ang + w) * L0];
+          spikes += `<polygon points="${EP.P([b1, tip, b2])}" fill="#cdeefb" opacity=".8"/>`;
+        }
+        // 15 irregular shards flung outward, sizes varied, all on the navy side and clear of the rod and the headline
+        let shards = "";
+        for (let i = 0; i < 15; i++) {
+          const ang = -Math.PI * 1.08 + i * (Math.PI * 1.35 / 14) + r.range(-.08, .08);
+          const dist = r.range(170, 410), sz = r.range(26, 74);
+          let px = hit[0] + Math.cos(ang) * dist, py = hit[1] + Math.sin(ang) * dist * 0.9;
+          py = Math.max(py, 490);
+          px = Math.max(px, -30);
+          if (py < rb - 40 && Math.abs(px - cxL) < 80) px = cxL + (px < cxL ? -95 : 95);
+          py = Math.min(py, splitY(px) - 45);
+          const n = r() < 0.5 ? 4 : 5, a0 = r.range(0, 6.28), pts = [];
+          for (let k = 0; k < n; k++) { const a = a0 + k * (6.283 / n) + r.range(-.4, .4), rr = sz * r.range(.45, 1.2); pts.push([px + Math.cos(a) * rr, py + Math.sin(a) * rr]); }
+          shards += `<polygon points="${EP.P(pts)}" fill="${["#bae6fd", "#a5dcf5", "#d6f2fd", "#8ccfee"][i % 4]}" stroke="#e0f7ff" stroke-width="3" stroke-linejoin="round"/>`;
+        }
+        const s7 = 0.72;
+        const star = `<polygon points="${EP.P([[0, -60], [18, -16], [74, 0], [18, 16], [0, 56], [-18, 16], [-74, 0], [-18, -16]].map(([x, y]) => [hit[0] + x * s7, hit[1] + y * s7]))}" fill="#e0f7ff"/>`;
+        const ramL = ram(cxL, rb, 140, 54);
+
+        // ---------- RIGHT (amber, lower right): the fibre block, the hero, intact ----------
+        const aR = 340, cxR = 750, cyR = 1020;
+        const R = EP.boxPts(cxR, cyR, aR, aR);
+        let fib = "";
+        for (const q of [R.left, R.right]) {
+          for (let i = 0; i < 17; i++) {
+            const u = r.range(0.06, 0.88), v = r.range(0.1, 0.92), du = r.range(0.15, 0.32) * r.sign(), dv = r.range(-0.12, 0.12);
+            const A = EP.quadPt(q, u, v), B = EP.quadPt(q, EP.clamp(u + du, 0.04, 0.96), EP.clamp(v + dv, 0.04, 0.96));
+            const M = [(A[0] + B[0]) / 2 + r.range(-20, 20), (A[1] + B[1]) / 2 + r.range(-20, 20)];
+            const col = r.pick(["#8a5524", "#b97a35", "#d29a4a"]);
+            fib += `<path d="M${f1(A[0])} ${f1(A[1])} Q${f1(M[0])} ${f1(M[1])} ${f1(B[0])} ${f1(B[1])}" stroke="${col}" stroke-width="${r.range(14, 19).toFixed(1)}" stroke-linecap="round" fill="none"/>`;
+          }
+        }
+        // a clear square dent in the top face where the ram struck; the ram has lifted 70 px off it
+        const dc = [690, 1040], dA = 140;
+        const dn = EP.boxPts(dc[0], dc[1], dA, 0);
+        const din = EP.boxPts(dc[0], dc[1] + 16, dA * 0.82, 0);
+        const dent = `<polygon points="${EP.P([dn.T, dn.R, dn.B, dn.L])}" fill="#5aa8d2" stroke="#ffffff" stroke-width="5" stroke-linejoin="round"/>` +
+          `<polygon points="${EP.P([dn.L, dn.T, dn.R, din.R, din.T, din.L])}" fill="#2f7fb0"/>` +
+          `<polygon points="${EP.P([din.T, din.R, din.B, din.L])}" fill="#8fd0ee"/>`;
+        const top = EP.quadPt(R.left, 0.76, 0.0);
+        const stop = EP.quadPt(R.left, 0.46, 0.5);
+        const S0 = EP.quadPt(R.left, 0.12, 0.55), S1 = EP.quadPt(R.left, 0.84, 0.48);
+        const stopFibre = `<path d="M${f1(S0[0])} ${f1(S0[1])} Q${f1((S0[0] + S1[0]) / 2)} ${f1((S0[1] + S1[1]) / 2 + 26)} ${f1(S1[0])} ${f1(S1[1])}" stroke="#e2a955" stroke-width="24" stroke-linecap="round" fill="none"/>`;
+        const crackR = [[dn.B[0], dn.B[1]], ...EP.crackPts(3, [top, EP.quadPt(R.left, 0.70, 0.14), EP.quadPt(R.left, 0.50, 0.27), EP.quadPt(R.left, 0.58, 0.4), stop], 20, 4)];
+        const glint = (x, y, s) => `<circle cx="${f1(x)}" cy="${f1(y)}" r="${s * 1.1}" fill="url(#tip)"/>` +
+          `<polygon points="${EP.P([[x, y - s], [x + s * .2, y - s * .2], [x + s, y], [x + s * .2, y + s * .2], [x, y + s], [x - s * .2, y + s * .2], [x - s, y], [x - s * .2, y - s * .2]])}" fill="#fffbeb"/>`;
+        const lift = 70;
+        const ramR = ram(dc[0], dc[1] - lift, dA, 54);
+        let ticks = "";
+        for (const dx of [-62, 0, 62]) ticks += `<line x1="${dc[0] + dx}" y1="${dc[1] - lift + 52 - Math.abs(dx) * .3}" x2="${dc[0] + dx}" y2="${dc[1] - 10 - Math.abs(dx) * .3}" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 12"/>`;
+        const shR = EP.boxPts(cxR, cyR + aR, aR, 0), k = aR * 0.4;
+        const shadowR = `<polygon points="${EP.P([shR.T, shR.R, shR.B, [shR.B[0] - k, shR.B[1] + k * .3], [shR.L[0] - k, shR.L[1] + k * .3], shR.L])}" fill="#2a1606" opacity=".5"/>`;
+
+        document.getElementById("art").innerHTML = `
+          <defs>
+            <linearGradient id="navy" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d2547"/><stop offset=".5" stop-color="#123561"/><stop offset="1" stop-color="#0a1d3c"/></linearGradient>
+            <linearGradient id="amber" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9a5f2b"/><stop offset="1" stop-color="#7a4a20"/></linearGradient>
+            <radialGradient id="pool"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".75"/><stop offset=".55" stop-color="#f0a24a" stop-opacity=".3"/><stop offset="1" stop-color="#f0a24a" stop-opacity="0"/></radialGradient>
+            <radialGradient id="cold"><stop offset="0" stop-color="#5ab8ef" stop-opacity=".45"/><stop offset="1" stop-color="#5ab8ef" stop-opacity="0"/></radialGradient>
+            <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#03060d" stop-opacity="0"/><stop offset="1" stop-color="#03060d" stop-opacity=".78"/></linearGradient>
+            <linearGradient id="rod" gradientUnits="userSpaceOnUse" x1="0" y1="${ROD_TOP}" x2="0" y2="${ROD_TOP + 110}"><stop offset="0" stop-color="#111827" stop-opacity="0"/><stop offset="1" stop-color="#111827"/></linearGradient>
+            <linearGradient id="rodHi" gradientUnits="userSpaceOnUse" x1="0" y1="${ROD_TOP}" x2="0" y2="${ROD_TOP + 110}"><stop offset="0" stop-color="#334155" stop-opacity="0"/><stop offset="1" stop-color="#334155"/></linearGradient>
+            <radialGradient id="tip"><stop offset="0" stop-color="#ffffff"/><stop offset=".4" stop-color="#fde68a" stop-opacity=".9"/><stop offset="1" stop-color="#fbbf24" stop-opacity="0"/></radialGradient>
+            <linearGradient id="faceL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b4e8fb"/><stop offset="1" stop-color="#6cbde2"/></linearGradient>
+            <linearGradient id="faceR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#86cdec"/><stop offset="1" stop-color="#4a9dca"/></linearGradient>
+          </defs>
+          <rect width="1080" height="1920" fill="url(#navy)"/>
+          <ellipse cx="${cxL}" cy="${hit[1] + 40}" rx="420" ry="330" fill="url(#cold)"/>
+          <polygon points="0,${f1(splitY(0))} 1080,${f1(splitY(1080))} 1080,1920 0,1920" fill="url(#amber)"/>
+          <ellipse cx="${cxR}" cy="${cyR + 150}" rx="470" ry="440" fill="url(#pool)"/>
+          <line x1="0" y1="${f1(splitY(0))}" x2="1080" y2="${f1(splitY(1080))}" stroke="#040812" stroke-width="10"/>
+          ${shadowR}
+          <g data-thumb="subject">
+            ${spikes}${left}
+            <polygon points="${EP.P(R.left)}" fill="url(#faceL)"/>
+            <polygon points="${EP.P(R.right)}" fill="url(#faceR)"/>
+            <polygon points="${EP.P(R.top)}" fill="${C.iceTop}"/>
+            ${fib}${stopFibre}
+            ${dent}
+            <path d="${EP.d(crackR)}" stroke="#0b2a44" stroke-opacity=".7" stroke-width="42" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+            <path d="${EP.d(crackR)}" stroke="#ffffff" stroke-width="19" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+            ${glint(stop[0], stop[1], 62)}
+            <polyline points="${EP.P([R.L, R.B, R.R])}" fill="none" stroke="${C.iceEdge}" stroke-width="6"/>
+            <polyline points="${EP.P([R.L, R.T, R.R])}" fill="none" stroke="#ffffff" stroke-width="5"/>
+            <line x1="${f1(R.B[0])}" y1="${f1(R.B[1])}" x2="${f1(R.B[0])}" y2="${f1(R.B[1] + aR)}" stroke="${C.iceEdge}" stroke-width="5"/>
+            ${ticks}
+          </g>
+          ${ramL}${star}${shards}${ramR}
+          <rect x="0" y="1440" width="1080" height="480" fill="url(#floor)"/>`;
+      })();
+    </script>
+  </body>
+</html>

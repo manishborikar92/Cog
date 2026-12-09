@@ -1,0 +1,71 @@
+<!doctype html>
+<!-- Thumbnail design a, "Six football fields long": the ice carrier at an absurd scale, tilted so it bursts out of the
+     frame, lit by a searchlight; tiny planes and a six-field scale bar make the size legible. Static, drawn in code. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <link rel="stylesheet" href="kit/brand/tokens.css" />
+    <script src="kit/lib/rand.js"></script>
+    <script src="ep/ice.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #050b18; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden;
+        background: linear-gradient(180deg, #040914 0%, #0a1a35 46%, #12305a 62%, #081428 100%); }
+      svg { position: absolute; left: 0; top: 0; }
+      .head { position: absolute; left: 40px; width: 1000px; top: 170px; text-align: center;
+        font-family: "Space Grotesk", sans-serif; font-weight: 700; text-transform: uppercase;
+        color: #f8fafc; letter-spacing: -0.03em; line-height: .95; white-space: nowrap;
+        -webkit-text-stroke: 14px #040812; paint-order: stroke fill;
+        text-shadow: 0 12px 0 #040812, 0 24px 50px rgba(0, 0, 0, .7); }
+      .head span { display: block; font-size: 150px; }
+      .head .acc { color: #fbbf24; display: inline; font-size: inherit; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1080" data-height="1920" data-fps="30">
+      <svg id="art" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+      <div class="head" data-thumb="headline"><span><span class="acc">Six</span> football</span><span>fields long</span></div>
+    </div>
+    <script>
+      (function () {
+        const C = EP.C, f1 = (v) => (+v).toFixed(1);
+        // the ship in its own space (len 900), then scaled up and tilted so it fills and breaks the frame
+        const ship = EP.ship(0, 300, 900, 0, { planes: 10, seed: 5 });
+        // six football fields as a scale bar under the hull (the video's B02 device)
+        let fields = "";
+        for (let i = 0; i < 6; i++) {
+          const x = 6 + i * 150;
+          fields += `<rect x="${x}" y="352" width="140" height="44" rx="4" fill="#16a34a" stroke="#f8fafc" stroke-width="3"/>` +
+            `<line x1="${x + 70}" y1="352" x2="${x + 70}" y2="396" stroke="#f8fafc" stroke-width="2.5"/>` +
+            `<circle cx="${x + 70}" cy="374" r="9" fill="none" stroke="#f8fafc" stroke-width="2.5"/>`;
+        }
+        // a tiny sailor at the bow for scale
+        const sailor = `<g transform="translate(70 168)"><circle cx="0" cy="-15" r="4.5" fill="${C.slate}"/><rect x="-3.5" y="-10" width="7" height="13" rx="2" fill="${C.slate}"/></g>`;
+        const r = CC.rand(8);
+        let stars = "";
+        for (let i = 0; i < 70; i++) stars += `<circle cx="${f1(r.range(0, 1080))}" cy="${f1(r.range(0, 900))}" r="${r.range(1, 2.6).toFixed(1)}" fill="#e2e8f0" opacity="${r.range(.25, .8).toFixed(2)}"/>`;
+        document.getElementById("art").innerHTML = `
+          <defs>
+            <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde68a" stop-opacity=".0"/><stop offset=".35" stop-color="#fde68a" stop-opacity=".28"/><stop offset="1" stop-color="#fbbf24" stop-opacity=".05"/></linearGradient>
+            <radialGradient id="moon"><stop offset="0" stop-color="#fffbeb"/><stop offset=".55" stop-color="#fde68a" stop-opacity=".55"/><stop offset="1" stop-color="#fbbf24" stop-opacity="0"/></radialGradient>
+            <filter id="glow" x="-20%" y="-40%" width="140%" height="180%"><feGaussianBlur stdDeviation="22"/></filter>
+          </defs>
+          ${stars}
+          <circle cx="820" cy="640" r="260" fill="url(#moon)"/>
+          <circle cx="820" cy="640" r="84" fill="#fff7d6"/>
+          <path d="${EP.wave(1180, 16, 260, 0.4)}" fill="#0e2a4d"/>
+          <g transform="translate(-10 900) rotate(-8) scale(1.5)">
+            <g data-thumb="subject">
+              <g filter="url(#glow)" opacity=".7"><polygon points="-60,180 920,180 920,330 0,330" fill="#7dd3fc"/></g>
+              ${ship}${sailor}
+            </g>
+            ${fields}
+          </g>
+          <path d="${EP.wave(1480, 22, 220, 1.2)}" fill="#0a213f" opacity=".95"/>
+          <path d="${EP.wave(1640, 26, 300, 2.1)}" fill="#071833"/>`;
+      })();
+    </script>
+  </body>
+</html>

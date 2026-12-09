@@ -1,5 +1,5 @@
 {
-  "_doc": "Project permission template for Antigravity, expanded and installed with `cog-agy install-permissions`. Text stages and publishing only: the database write path (cog), YouTube publishing (cog-yt, cog-publish), and reading this repo. Audio, animation, VFX, QA tools and git writes are denied. Never --dangerously-skip-permissions.",
+  "_doc": "Project permission template for Antigravity, expanded and installed with `cog-agy install-permissions`. Text stages, the thumbnail stage (7) and publishing: the database write path (cog), the thumbnail tool (cog-thumb, which renders through the pinned HyperFrames CLI itself), YouTube publishing (cog-yt, cog-publish), and reading this repo. Audio, animation, VFX, QA tools and git writes are denied. Never --dangerously-skip-permissions.",
   "allow": [
     "command(.venv\\Scripts\\cog.exe)",
     "command(.venv/Scripts/cog.exe)",
@@ -17,6 +17,10 @@
     "command(.venv/Scripts/cog-script.exe)",
     "command(.venv\\Scripts\\python.exe -m cogandcode.cli.cogscript)",
     "command(.venv/Scripts/python.exe -m cogandcode.cli.cogscript)",
+    "command(.venv\\Scripts\\cog-thumb.exe)",
+    "command(.venv/Scripts/cog-thumb.exe)",
+    "command(.venv\\Scripts\\python.exe -m cogandcode.cli.thumb)",
+    "command(.venv/Scripts/python.exe -m cogandcode.cli.thumb)",
     "command(git status)",
     "command(git diff)",
     "read_file({{REPO_ROOT}})"

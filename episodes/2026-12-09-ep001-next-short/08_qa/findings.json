@@ -1,0 +1,119 @@
+[
+ {
+  "severity": "minor",
+  "category": "audio",
+  "beat": "B09",
+  "time": "46.74-47.30",
+  "description": "[carried from round 2] B09 46.74-47.30 s: the shortened riser (B09+0, dur 1.75) now crests on 'than plain' instead of 'ice.'. Speech-band (300-4000 Hz) SNR is -1 dB on 'than' and +2 to +5 dB on 'plain'; the 2-8 kHz consonant band stays +6 to +21 dB, so the words read, but trim the riser by about 4-6 dB over its last 0.6 s. Owner: stage 5.",
+  "owner_stage": 5,
+  "source": "reviewer"
+ },
+ {
+  "severity": "minor",
+  "category": "audio",
+  "beat": "B03",
+  "time": "13.24-13.40",
+  "description": "[carried from round 2] B03 13.24-13.40 s: 'shatters.' is now intelligible (word SNR +5 dB, vowel +7 to +12 dB, up from -4 to -8.5 dB in round 1), but the burst onset sits only +2 to +3 dB under 'sh-'. Optional: delay the glass_tink/thud burst by about 0.1 s or trim it 3 dB more. Owner: stage 5.",
+  "owner_stage": 5,
+  "source": "reviewer"
+ },
+ {
+  "severity": "minor",
+  "category": "audio",
+  "beat": "B09",
+  "time": "47.38-47.80",
+  "description": "[carried from round 2] B09 47.38-47.80 s: 'ice.' is now clear of SFX (beep moved to 47.81; SNR about +10 dB over the bed), but even with the +12 dB clip gain it is about 12 dB softer than 'plain' just before it. Acceptable; a corrective regen of S018 would make the word land harder. Owner: stage 5.",
+  "owner_stage": 5,
+  "source": "reviewer"
+ },
+ {
+  "severity": "minor",
+  "category": "audio",
+  "beat": "B04",
+  "time": "15.96-16.16",
+  "description": "[carried from round 2] B04 15.96-16.16 s: SFX are now well under 'into it.', but 'it.' itself is very soft (about -49 dBFS in the speech band) and sits level with the ducked bed. The caption carries it. Optional clip gain like the B09 fix. Owner: stage 5.",
+  "owner_stage": 5,
+  "source": "reviewer"
+ },
+ {
+  "severity": "minor",
+  "category": "audio",
+  "beat": "B08",
+  "time": "37.60-37.80",
+  "description": "[carried from round 2] B08 37.60-37.80 s: scan_sweep (B08+0, -12 dB) sits about 6-10 dB over the middle of 'twenty-six' ('-ty-'). The word still reads from its first and last syllables and the on-screen '2026'. Trim scan_sweep about 6 dB under the line. Owner: stage 5.",
+  "owner_stage": 5,
+  "source": "reviewer"
+ },
+ {
+  "severity": "minor",
+  "category": "caption_sync",
+  "beat": "B07, B08, B10",
+  "time": "34.2-34.8, 40.4-40.6, 54.3-54.8",
+  "description": "[carried from round 2] voice_timeline word times on some line-final words lag the audio: 'degrees.' listed 34.65-34.82 but spoken at about 34.20-34.45; 'it:' listed 40.53 but spoken at about 40.40-40.50; 'break.' listed 54.53 but spoken at about 54.33-54.55. Highlights land 0.1-0.4 s late (the suite checks data against the timeline, so it passes). Also the S007 segment end (16.06) is earlier than its last word end (16.16). Re-align and re-run cog-scenes data. Owner: stage 5.",
+  "owner_stage": 5,
+  "source": "reviewer"
+ },
+ {
+  "severity": "minor",
+  "category": "craft",
+  "beat": "B07, B08",
+  "time": "33.4-34.8, 40.5-41.2",
+  "description": "[carried from round 2] Caption paging orphans: B07 shows 'fifteen degrees.' alone after 'But it sagged / above minus', and B08 starts a page with 'it: nano / cellulose, plus a' (the 'it:' that ends 'rebuilt it:'). Both come from the shared 18-char caption rule. Prefer breaking at punctuation and phrase boundaries in the brand caption component. Owner: stage 6 (brand kit).",
+  "owner_stage": 6,
+  "source": "reviewer"
+ },
+ {
+  "severity": "minor",
+  "category": "craft",
+  "beat": "B05",
+  "time": "23.1-23.4",
+  "description": "[carried from round 2] B05 23.1-23.4 s: the 'crack: blocked' label now fades out as the cube backs out (round-1 overlap mostly gone), but its last 0.2 s of fade still overlaps the cube top at low contrast. Start the fade about 0.2 s earlier. Owner: stage 6.",
+  "owner_stage": 6,
+  "source": "reviewer"
+ },
+ {
+  "severity": "minor",
+  "category": "export_spec",
+  "beat": "whole file",
+  "time": "n/a",
+  "description": "[carried from round 2] final.mp4 AAC bitrate is now 349 kbps, which passes (window 340-400; round-1 blocker resolved by the wider stereo image), but with only a 9 kbps margin. A narrower future mix could fail again; consider a finalize-side fix (encoder choice or floor) at the tooling level. Owner: Conductor/tooling.",
+  "owner_stage": 5,
+  "source": "reviewer"
+ },
+ {
+  "severity": "minor",
+  "category": "safe_zones",
+  "description": "[carried from round 2] safe_area_warnings: got ['#b02-ui > div:nth-of-type(1): <div> \"1943\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).', '#b07-ui > div:nth-of-type(1): <div> \"−15 °C or it sags\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top e', '#b08-ui > div:nth-of-type(1): <div> \"2026\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).', '#b09-ui > div:nth-of-type(1): <div> \"plain ice 0×\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top edge).', '#b10-ui > div:nth-of-type(1): <div> \"next: the Arctic\" is outside the safe area: TikTok (top edge), Instagram Reels (top edge), YouTube Shorts (top ed'], want no non-caption element outside the platform safe areas Reviewer: the labels sit inside the channel's own 200 px top strip and stay readable at phone size; same as round 1. Recommend owner wontfix. Owner: stage 6.",
+  "owner_stage": 6,
+  "beat": "B02, B07-B10",
+  "time": "top labels y~206-250",
+  "source": "auto"
+ },
+ {
+  "severity": "minor",
+  "category": "thumbnail",
+  "beat": "thumbnail (plate B02 4.9 s)",
+  "time": "plate 4.9",
+  "description": "thumbnail.jpg composition: the ship fills only a thin band (y~790-1320 of 2560, about 20% of the height), with about 30% empty starry sky above and about 25% empty dark sea below the headline. Mean luminance 0.089 sits near the 0.06 floor. This works against rule 1 (the subject should fill the card) and rule 5 (avoid a mostly dark card). Next pass: raise zoom to about 1.6-1.8 so the hull and island fill the middle, or lift the sea and sky values. Owner: stage 6.",
+  "owner_stage": 6,
+  "source": "reviewer"
+ },
+ {
+  "severity": "minor",
+  "category": "thumbnail",
+  "beat": "thumbnail (plate B02 4.9 s)",
+  "time": "plate 4.9",
+  "description": "thumbnail.jpg: zoom 1.2 with focus [520,800] clips the bow point at the left edge (x=0), while the stern has about 30 px of room, so the silhouette reads as cut off. Shift focus right by about 40-60 px, or zoom and recentre, so the whole hull or a deliberate tight crop shows. Owner: stage 6.",
+  "owner_stage": 6,
+  "source": "reviewer"
+ },
+ {
+  "severity": "minor",
+  "category": "thumbnail",
+  "beat": "thumbnail",
+  "time": "plate 4.9",
+  "description": "thumbnail.jpg: without the headline the hull reads as a generic light-blue ship. Nothing in the image itself (frost, translucency, a crack, the cube) says 'ice', so the headline carries the whole concept. The '1943' plate label is about 12 px tall at the 180 px shelf size: illegible clutter there. Consider a plate or zoom that shows the ice texture, and drop or enlarge the year label. Owner: stage 6.",
+  "owner_stage": 6,
+  "source": "reviewer"
+ }
+]

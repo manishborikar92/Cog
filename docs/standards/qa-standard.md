@@ -1,9 +1,9 @@
-# QA standard (stage 7)
+# QA standard (stage 8)
 
 **Status:** binding. QA is **Claude Code only**, run by the [qa-reviewer skill](../../.agents/skills/qa-reviewer/SKILL.md) in a **fresh subagent**, so the reviewer never grades its own animation work.
 **Related:** [export spec](export-spec.md) · [asset policy](asset-policy.md) · [brand core](../creative/brand-core.md) · [storytelling](../creative/storytelling.md)
 
-Stage 7 has three parts:
+Stage 8 has three parts:
 
 1. Make the delivery file.
 2. Run the automated suite.
@@ -26,7 +26,7 @@ node $env:USERPROFILE\.claude\skills\hyperframes\scripts\plugin-cli.mjs render e
 .venv\Scripts\cog-qa.exe --episode <id>
 ```
 
-It writes `07_qa/checks.json` (every check with its value) and `07_qa/auto_findings.json` (only the failed checks, in the `qa_findings` format).
+It writes `08_qa/checks.json` (every check with its value) and `08_qa/auto_findings.json` (only the failed checks, in the `qa_findings` format).
 
 | Category | Check | Fails as |
 | --- | --- | --- |
@@ -64,6 +64,7 @@ The reviewer watches `render/final.mp4` (and frames from `snapshot`) with no kno
 | **Craft** | It follows the family's `rules.do` and `rules.dont` and the style brief. Characters act (anticipation, settle, blink), and nothing is static for long. Labels are 28 px or larger, and nothing important sits in the safe-zone strips. **No Cog, mascot or logo appears in any frame.** |
 | **Audio** | The voice is clear over the bed (ducking ≥ 8 dB in `mix_report.json`), the reveal hit lands on the iris, the motif plays in the last 0.5 s, and no SFX masks a word. `stand_in_voice` is false. |
 | **Phone** | The whole Short has been watched at phone size (about 390 px wide). The captions read in one glance, and the key action is visible behind the platform UI. |
+| **Thumbnail** | `07_thumbnail/thumbnail.jpg` passes the automated checks (merged into `checks.json`, category `thumbnail`) and the reviewer test in the [thumbnail standard](thumbnail-standard.md): you would tap it, it reads at shelf size (180 px), it shows only what the video shows, and the bottom 20 % is clear. No Cog, mascot or logo. It was designed and approved in stage 7; QA confirms it still matches the final video. A mismatch or a failed check is **major**, owned by stage 7. |
 
 ## Severity and verdict
 
@@ -75,8 +76,8 @@ The reviewer watches `render/final.mp4` (and frames from `snapshot`) with no kno
 
 Recording a round:
 
-1. Merge `auto_findings.json` with the reviewer's findings into `07_qa/findings.json`.
-2. Write `07_qa/qa_report.md`: the verdict, every test with its note, and the fixes asked for.
-3. Run `cog qa record <id> --verdict pass|fail --checks 07_qa/checks.json --findings 07_qa/findings.json`.
+1. Merge `auto_findings.json` with the reviewer's findings into `08_qa/findings.json`.
+2. Write `08_qa/qa_report.md`: the verdict, every test with its note, and the fixes asked for.
+3. Run `cog qa record <id> --verdict pass|fail --checks 08_qa/checks.json --findings 08_qa/findings.json`.
 
 On a fail, the owning stage fixes the problem: the animator (stage 6) or the audio producer (stage 5). QA then runs again in a **new** fresh subagent. After **3 failed rounds**, record `escalated` and stop for the owner.

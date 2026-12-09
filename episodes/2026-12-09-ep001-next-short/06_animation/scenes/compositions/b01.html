@@ -1,0 +1,65 @@
+<!-- B01 · hook · 2.09 s
+     A steel press slams onto a glowing ice cube; a crack shoots in, zig-zags and stalls; the cube holds.
+     Frame 0 is EP.openingScene (press raised), which B10 rebuilds for the loop seam. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0a0f1d; }
+    .b01-full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  </style>
+  <div id="root" data-composition-id="b01" data-width="1080" data-height="1920">
+    <div id="b01-kick" class="b01-full"><div id="b01-world" class="b01-full"></div></div>
+    <div id="b01-ui" class="b01-full"></div>
+  </div>
+  <script>
+    (function () {
+      const D = 2.09;
+      const tl = gsap.timeline({ paused: true });
+      const world = document.getElementById("b01-world");
+      const ui = document.getElementById("b01-ui");
+      CC.paperDefs(world, { prefix: "b01p", seed: 11 });
+      const O = EP.OPEN;
+      const sc = EP.openingScene(world, "b01p");
+
+      // crack on the right face: starts under the platen's front edge, zig-zags down and stalls mid-face
+      const f = EP.boxPts(O.cx, O.cy, O.a, O.a);
+      const A = EP.quadPt(f.right, 0.18, 0.06), M1 = EP.quadPt(f.right, 0.3, 0.3), M2 = EP.quadPt(f.right, 0.24, 0.48), E = EP.quadPt(f.right, 0.4, 0.6);
+      const pts = EP.crackPts(101, [A, M1, M2, E], 9, 4);
+      const br = EP.crackPts(102, [EP.quadPt(f.right, 0.3, 0.3), EP.quadPt(f.right, 0.46, 0.34)], 5, 3);
+      const cum = EP.polyLen(pts), L = cum[cum.length - 1];
+      const cumB = EP.polyLen(br), LB = cumB[cumB.length - 1];
+      const crk = world.querySelector("#b01p-crk");
+      crk.innerHTML = EP.crackSvg("b01c", pts, 5) + EP.crackSvg("b01b", br, 3.5) +
+        `<circle id="b01-tick" cx="${E[0].toFixed(1)}" cy="${E[1].toFixed(1)}" r="6" fill="none" stroke="#fff" stroke-width="3" opacity="0"/>`;
+      const press = world.querySelector("#b01p-press");
+      const tick = world.querySelector("#b01-tick");
+
+      const label = EP.label(ui, "won’t shatter?", { y: 236, size: 88 });
+
+      function render(t) {
+        // press: already falling on frame 0, contact at 0.09 s, small rebound, then holds
+        let dy;
+        if (t < 0.09) dy = O.raise * (1 - EP.ease.in(t / 0.09));
+        else if (t < 0.32) dy = -9 * Math.sin(Math.PI * EP.seg(t, 0.09, 0.32));
+        else dy = 0;
+        press.setAttribute("transform", `translate(0 ${dy.toFixed(1)})`);
+        // crack: shoots in fast, decelerates, stops dead
+        const u = EP.ease.out(EP.seg(t, 0.2, 1.18));
+        EP.crackDraw(crk, "b01c", L, L * u);
+        EP.crackDraw(crk, "b01b", LB, LB * EP.ease.out(EP.seg(t, 0.5, 0.9)));
+        // stall tick: a small ring at the dead tip
+        const k = EP.seg(t, 1.2, 1.6);
+        tick.setAttribute("r", (6 + 30 * EP.ease.out(k)).toFixed(1));
+        tick.setAttribute("opacity", (k > 0 && k < 1 ? 0.9 * (1 - k) : 0).toFixed(2));
+        // camera: gentle push-in on the hero
+        const s = 1 + 0.07 * EP.ease.inOut(EP.seg(t, 0, D));
+        sc.layers.forEach((l) => EP.camSet(l.el, 0, -18 * EP.seg(t, 0, D), s, l.depth));
+      }
+      render(0);
+      CC.drive(tl, 0, D, render);
+      CC.kick(tl, document.getElementById("b01-kick"), 0.09, { amp: 18, dur: 0.38, seed: 3 });
+      CC.labelIn(tl, label, 0.34);
+      tl.set({}, {}, D);
+      CC.register("b01", tl);
+    })();
+  </script>
+</template>

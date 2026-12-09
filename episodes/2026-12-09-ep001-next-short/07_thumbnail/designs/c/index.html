@@ -1,0 +1,112 @@
+<!doctype html>
+<!-- Thumbnail design c, "The secret? Wood pulp": one giant ice cube, cut away to show the wood-pulp fibres,
+     a crack racing in from the impact and stalling at a fibre. Static; drawn in code with the episode's helpers. -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <link rel="stylesheet" href="kit/brand/tokens.css" />
+    <script src="kit/lib/rand.js"></script>
+    <script src="ep/ice.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #071022; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden;
+        background:
+          radial-gradient(ellipse 70% 42% at 50% 60%, rgba(56, 189, 248, .55), rgba(56, 189, 248, 0) 70%),
+          radial-gradient(ellipse 120% 70% at 50% 100%, #12305a 0%, #0a1830 55%, #050b18 100%); }
+      svg { position: absolute; left: 0; top: 0; }
+      .head { position: absolute; left: 40px; width: 1000px; top: 150px; text-align: center;
+        font-family: "Space Grotesk", sans-serif; font-weight: 700; text-transform: uppercase;
+        color: #f8fafc; letter-spacing: -0.025em; line-height: .94;
+        -webkit-text-stroke: 14px #040812; paint-order: stroke fill;
+        text-shadow: 0 12px 0 #040812, 0 24px 50px rgba(0, 0, 0, .7); }
+      .head .l1 { font-size: 138px; display: block; white-space: nowrap; }
+      .head .l2 { font-size: 178px; display: block; color: #fbbf24; white-space: nowrap; letter-spacing: -0.035em; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1080" data-height="1920" data-fps="30">
+      <svg id="art" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+      <div class="head" data-thumb="headline"><span class="l1">The secret?</span><span class="l2">Wood pulp</span></div>
+    </div>
+    <script>
+      (function () {
+        const C = EP.C, f1 = (v) => (+v).toFixed(1);
+        const cx = 540, cy = 980, a = 520;                // one big isometric cube: top face from y 680, base at 1680
+        const f = EP.boxPts(cx, cy, a, a);
+        const r = CC.rand(31);
+
+        // a thick, legible fibre web on both visible faces (bigger strokes than the video so it reads at 180 px)
+        let fib = "";
+        for (const q of [f.left, f.right]) {
+          for (let i = 0; i < 26; i++) {
+            const u = r.range(0.06, 0.9), v = r.range(0.08, 0.92), du = r.range(0.12, 0.3) * r.sign(), dv = r.range(-0.12, 0.12);
+            const A = EP.quadPt(q, u, v), B = EP.quadPt(q, EP.clamp(u + du, 0.03, 0.97), EP.clamp(v + dv, 0.03, 0.97));
+            const M = [(A[0] + B[0]) / 2 + r.range(-26, 26), (A[1] + B[1]) / 2 + r.range(-26, 26)];
+            const col = r() < 0.4 ? C.pulpD : (r() < 0.5 ? C.pulp : C.pulpL);
+            fib += `<path d="M${f1(A[0])} ${f1(A[1])} Q${f1(M[0])} ${f1(M[1])} ${f1(B[0])} ${f1(B[1])}" stroke="${col}" stroke-width="${r.range(7, 12).toFixed(1)}" stroke-linecap="round" fill="none" opacity=".95"/>`;
+          }
+        }
+        // the stopping fibre: a bold one across the crack's path on the left face
+        const S0 = EP.quadPt(f.left, 0.30, 0.55), S1 = EP.quadPt(f.left, 0.78, 0.47);
+        const stopFibre = `<path d="M${f1(S0[0])} ${f1(S0[1])} Q${f1((S0[0] + S1[0]) / 2)} ${f1((S0[1] + S1[1]) / 2 + 30)} ${f1(S1[0])} ${f1(S1[1])}" stroke="${C.pulpL}" stroke-width="18" stroke-linecap="round" fill="none"/>`;
+
+        // the crack: from the impact at the top-front edge down the left face, stalling on the stop fibre
+        const top = EP.quadPt(f.left, 0.70, 0.0), stop = EP.quadPt(f.left, 0.50, 0.53);
+        const crack = EP.crackPts(12, [top, EP.quadPt(f.left, 0.80, 0.16), EP.quadPt(f.left, 0.46, 0.30), EP.quadPt(f.left, 0.62, 0.42), stop], 30, 4);
+        const crackD = EP.d(crack);
+        const branch = EP.crackPts(4, [EP.quadPt(f.left, 0.6, 0.24), EP.quadPt(f.left, 0.82, 0.34)], 14, 3);
+
+        // cast shadow and a cool rim glow behind the cube to separate it from the ground
+        const sh = EP.boxPts(cx, cy + a, a, 0), k = a * 0.5;
+        const shadow = `<polygon points="${EP.P([sh.T, sh.R, sh.B, [sh.B[0] - k, sh.B[1] + k * 0.3], [sh.L[0] - k, sh.L[1] + k * 0.3], sh.L])}" fill="#02050c" opacity=".6"/>`;
+
+        // the steel press from the video, slamming down on the top face; chips fly off the contact edge
+        // a narrow steel ram (the video's press) striking the top face just behind the front edge where the crack starts
+        const ramA = 210, ramH = 64;
+        const ctr = [cx, cy], edge = top;
+        const rp = [EP.lerp(ctr[0], edge[0], 0.55), EP.lerp(ctr[1], edge[1], 0.55)];
+        const pressSvg = `<rect x="${f1(rp[0] - 34)}" y="-40" width="68" height="${f1(rp[1] - ramH + 40)}" fill="#111827"/>` +
+          `<rect x="${f1(rp[0] - 34)}" y="-40" width="18" height="${f1(rp[1] - ramH + 40)}" fill="#273449"/>` +
+          EP.box(rp[0], rp[1] - ramH, ramA, ramH, ["#64748b", "#334155", "#1e293b"], { edge: "#cbd5e1" });
+        const hit = top;
+        let strike = `<circle cx="${f1(hit[0])}" cy="${f1(hit[1])}" r="90" fill="url(#flash)"/>`;
+        for (let i = 0; i < 7; i++) {
+          const ang = Math.PI * (1.05 + i * 0.13), d0 = r.range(60, 150), sz = r.range(10, 20);
+          const px = hit[0] + Math.cos(ang) * d0, py = hit[1] + Math.sin(ang) * d0 * 0.6;
+          strike += `<polygon points="${EP.P([[px, py - sz], [px + sz * 0.9, py], [px, py + sz * 0.7], [px - sz * 0.8, py + sz * 0.1]])}" fill="#e0f7ff"/>`;
+        }
+        const dent = "";
+
+        document.getElementById("art").innerHTML = `
+          <defs>
+            <radialGradient id="flash"><stop offset="0" stop-color="#fffbe8"/><stop offset=".45" stop-color="#fbbf24" stop-opacity=".9"/><stop offset="1" stop-color="#fbbf24" stop-opacity="0"/></radialGradient>
+            <radialGradient id="tip"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#fde68a"/><stop offset="1" stop-color="#fbbf24" stop-opacity="0"/></radialGradient>
+            <filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="18"/></filter>
+            <linearGradient id="faceL" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8e3fa"/><stop offset="1" stop-color="#5fb4dc"/></linearGradient>
+            <linearGradient id="faceR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc8ea"/><stop offset="1" stop-color="#3f93c2"/></linearGradient>
+          </defs>
+          ${shadow}
+          <g transform="rotate(-4 540 1200)">
+          <g data-thumb="subject">
+            <polygon points="${EP.P(f.left)}" fill="#bfefff" opacity=".55" filter="url(#glow)"/>
+            <polygon points="${EP.P(f.left)}" fill="url(#faceL)"/>
+            <polygon points="${EP.P(f.right)}" fill="url(#faceR)"/>
+            <polygon points="${EP.P(f.top)}" fill="${C.iceTop}"/>
+            ${fib}${stopFibre}
+            <path d="${crackD}" stroke="#0b2a44" stroke-opacity=".7" stroke-width="30" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+            <path d="${crackD}" stroke="#ffffff" stroke-width="14" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+            <path d="${EP.d(branch)}" stroke="#ffffff" stroke-width="6" fill="none" stroke-linecap="round"/>
+            <circle cx="${f1(stop[0])}" cy="${f1(stop[1])}" r="95" fill="url(#tip)"/>
+            <polyline points="${EP.P([f.L, f.B, f.R])}" fill="none" stroke="${C.iceEdge}" stroke-width="6"/>
+            <polyline points="${EP.P([f.L, f.T, f.R])}" fill="none" stroke="#ffffff" stroke-width="5" stroke-opacity=".9"/>
+            <line x1="${f1(f.B[0])}" y1="${f1(f.B[1])}" x2="${f1(f.B[0])}" y2="${f1(f.B[1] + a)}" stroke="${C.iceEdge}" stroke-width="5" stroke-opacity=".8"/>
+            ${dent}${strike}
+          </g>
+          ${pressSvg}
+          </g>`;
+      })();
+    </script>
+  </body>
+</html>

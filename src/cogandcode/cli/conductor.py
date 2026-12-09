@@ -7,8 +7,8 @@ The Conductor skill (.agents/skills/conductor/SKILL.md) does the rest.
     cog-conductor start "<prompt>" --slug <slug> [--json]
 
 The control phrases are listed in docs/PROMPT_BOOK.md. Routing is fixed by AGENTS.md: Antigravity may run only
-stages 1-4, 8 and 9; audio (5), animation and VFX (6) and QA (7) always run in Claude Code, and a request to
-hand them to Antigravity is declined with a one-line note.
+stages 1-4, 7 (thumbnail), 9 (publish) and 10 (retro); audio (5), animation and VFX (6) and QA (8) always run in
+Claude Code, and a request to hand them to Antigravity is declined with a one-line note.
 """
 from __future__ import annotations
 
@@ -30,24 +30,26 @@ PY = sys.executable
 COG = cog_cmd()
 # words in "use Antigravity for …" -> stages
 STAGE_WORDS = [
-    (r"\b(?:everything|all(?: the)? stages|the whole (?:thing|pipeline)|end to end)\b", {1, 2, 3, 4, 5, 6, 7, 8, 9}),
-    (r"\btext stages\b", {1, 2, 3, 4, 8, 9}),
+    (r"\b(?:everything|all(?: the)? stages|the whole (?:thing|pipeline)|end to end)\b", {1, 2, 3, 4, 5, 6, 7, 8, 9, 10}),
+    (r"\btext stages\b", {1, 2, 3, 4, 9, 10}),
     (r"\b(?:channel )?analysis\b|\bbrief\b", {1}),
     (r"\bpillars?\b", {2}),
     (r"\bresearch\b|\btopics?\b", {3}),
     (r"\bscripts?\b|\bstory\b|\bstoryboard\b|\bwriting\b", {4}),
     (r"\baudio\b|\bvoice\b|\bsound\b|\bmusic\b|\bsfx\b|\bmix\b", {5}),
     (r"\banimation\b|\banimate\b|\bvfx\b|\bvisuals?\b|\bscenes?\b|\brender(?:ing)?\b", {6}),
-    (r"\bqa\b|\bquality\b|\breview(?:ing)? the (?:video|render)\b", {7}),
-    (r"\bpublish(?:ing)?\b|\bupload(?:ing)?\b|\bmetadata\b", {8}),
-    (r"\bretros?\b|\bmetrics\b", {9}),
+    (r"\bthumbnails?\b", {7}),
+    (r"\bqa\b|\bquality\b|\breview(?:ing)? the (?:video|render)\b", {8}),
+    (r"\bpublish(?:ing)?\b|\bupload(?:ing)?\b|\bmetadata\b", {9}),
+    (r"\bretros?\b|\bmetrics\b", {10}),
 ]
 STOP_PHRASES = [
     (r"\bstop (?:before|ahead of) (?:the )?(?:audio|voice)\b|\bup to (?:the )?script\b|\bstop after (?:the )?script\b"
      r"|\bscript only\b|\bjust the script\b", 4),
     (r"\bstop (?:before|ahead of) (?:the )?animation\b|\bstop after (?:the )?audio\b", 5),
-    (r"\bstop (?:before|ahead of) (?:the )?qa\b|\bstop after (?:the )?animation\b", 6),
-    (r"\bstop (?:before|ahead of) (?:publish(?:ing)?|upload(?:ing)?)\b|\bstop after qa\b", 7),
+    (r"\bstop (?:before|ahead of) (?:the )?thumbnail\b|\bstop after (?:the )?animation\b", 6),
+    (r"\bstop (?:before|ahead of) (?:the )?qa\b|\bstop after (?:the )?thumbnail\b", 7),
+    (r"\bstop (?:before|ahead of) (?:publish(?:ing)?|upload(?:ing)?)\b|\bstop after qa\b", 8),
     (r"\bstop after (?:the )?(?:research|topic)\b|\bjust (?:the )?research\b", 3),
 ]
 PILLARS = r"\bpillar ([abcd])\b"          # only an explicit "pillar X" overrides the pillar rules
@@ -74,8 +76,16 @@ def plan(prompt: str) -> dict:
     for rx, n in STOP_PHRASES:
         if re.search(rx, p):
             opts["stop_after"] = min(n, opts.get("stop_after", n))
+    # "don't publish" + a schedule ("our plan is to schedule it for 9:30 pm") means: hold the finished Short at
+    # final_approval, then upload it with YouTube's scheduled publishing. Only a refusal with no schedule in
+    # sight ("no upload", "don't upload", "don't schedule") means no upload at all.
+    wants_schedule = bool(re.search(r"\bschedul(?:e|ed|ing)\b", p)) and not re.search(
+        r"\b(?:don'?t|do not|never|no)\s+(?:\w+\s+)?schedul", p)
     if re.search(r"\b(?:don'?t|do not|no) (?:publish|upload|schedule)\b|\bno upload\b", p):
-        opts["publish"] = "none"
+        if wants_schedule and not re.search(r"\b(?:don'?t|do not) upload\b|\bno upload\b", p):
+            opts["hold_for_approval"] = True
+        else:
+            opts["publish"] = "none"
     kind = "short"
     if re.search(r"\bdry[- ]run\b|\btest run\b", p):
         kind = "dry_run"
@@ -115,27 +125,33 @@ def plan(prompt: str) -> dict:
         opts["family"] = family
     # "schedule it for 2026-12-20 18:30", "publish at 18:00", "publish tomorrow 6 pm": the phrase must look like a
     # time (a digit or a day word), so "stop before publishing" is never read as a slot. The Publisher turns it
-    # into an exact 'YYYY-MM-DD HH:MM' IST.
-    m = re.search(r"\b(?:schedule|publish|post|upload)(?:ed|ing)?\s+(?:it\s+)?(?:(?:for|at|on)\s+)?([0-9a-z: -]+?)(?=[.;,!?]|$)", p)
-    when = m.group(1).strip() if m else ""
-    if when and re.search(r"\d|\b(?:today|tonight|tomorrow|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b", when) \
-            and opts.get("publish") != "none":
-        opts["publish_at"] = when
+    # into an exact 'YYYY-MM-DD HH:MM' IST. Every phrase is tried in order, so "do not publish the video. ... schedule
+    # it for 9:30 pm today" still finds the slot.
+    timeish = re.compile(r"\d|\b(?:today|tonight|tomorrow|monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b")
+    for m in re.finditer(r"\b(?:schedule|publish|post|upload)(?:ed|ing)?\s+(?:it\s+)?(?:(?:for|at|on)\s+)?([0-9a-z: -]+?)(?=[.;,!?]|$)", p):
+        when = m.group(1).strip()
+        if when and timeish.search(when) and opts.get("publish") != "none":
+            opts["publish_at"] = when
+            break
     m = re.search(r"\babout\s+(.+?)(?=[.;!?]|$|,\s*(?:use|stop|no|don|with|schedule|publish|in the)\b)", prompt, re.I)
     topic = m.group(1).strip() if m else None
 
     stop = opts.get("stop_after")
     gates = {"topic_pick": "pause" if opts.get("pick_topic") else "auto",
              "script_lock": "auto" if opts.get("no_review") else "pause",
-             "final_approval": "auto" if opts.get("no_review") else "pause"}
-    stages = [s for s in range(1, 9) if not stop or s <= stop]
-    if opts.get("publish") == "none" and 8 in stages:
-        notes.append("Stage 8 writes the metadata and the approval packet but makes no upload.")
+             "final_approval": "auto" if opts.get("no_review") and not opts.get("hold_for_approval") else "pause"}
+    stages = [s for s in range(1, 10) if not stop or s <= stop]
+    if opts.get("publish") == "none" and 9 in stages:
+        notes.append("Stage 9 writes the metadata and the approval packet but makes no upload.")
+    if opts.get("hold_for_approval") and 9 in stages:
+        notes.append("Held for your approval: after final_approval the Short is uploaded with YouTube scheduled "
+                     "publishing" + (f" for {opts['publish_at']}" if opts.get("publish_at") else "") +
+                     " and goes public automatically at that time.")
     paid_public = []
     if 5 in stages and not opts.get("wordless"):
         paid_public.append("ElevenLabs voice generation (stage 5)")
-    if 8 in stages and opts.get("publish") != "none":
-        paid_public.append("YouTube upload (stage 8)")
+    if 9 in stages and opts.get("publish") != "none":
+        paid_public.append("YouTube upload (stage 9)")
     return {"prompt": prompt, "kind": kind, "options": opts, "gates": gates, "duration": duration, "pillar": pillar,
             "topic_hint": topic, "stages": stages, "runners": {s: runners[s] for s in stages}, "notes": notes,
             "paid_or_public": paid_public,
@@ -174,8 +190,8 @@ def preflight(stages: set[int], antigravity: bool = False) -> list[dict]:
         machine = json.loads(p.stdout)["checks"]
     except (ValueError, KeyError):
         machine = {"postgres": {"ok": False, "detail": (p.stderr or p.stdout).strip()[:120]}}
-    need = {"docker": True, "postgres": True, "schema": True, "ffmpeg": bool(stages & {5, 6, 7}),
-            "node": bool(stages & {6, 7}), "agy": antigravity, "agy_models": antigravity, "youtube_token": 8 in stages,
+    need = {"docker": True, "postgres": True, "schema": True, "ffmpeg": bool(stages & {5, 6, 7, 8}),
+            "node": bool(stages & {6, 7, 8}), "agy": antigravity, "agy_models": antigravity, "youtube_token": 9 in stages,
             "skills_junction": False}
     for name, c in machine.items():
         add(name, c.get("ok"), c.get("detail", ""), need.get(name, False))
@@ -183,7 +199,7 @@ def preflight(stages: set[int], antigravity: bool = False) -> list[dict]:
     add("database (cog)", ok, "reachable" if ok else d)
     add("blocked skills absent", not any((ROOT / base / "media-use").exists() for base in (".claude/skills", ".agents/skills")),
         "no media-use folder in the project skills")
-    if stages & {6, 7}:
+    if stages & {6, 7, 8}:
         hf = find_cli(ROOT)
         add("HyperFrames CLI (pinned)", hf is not None and hf.exists(),
             str(hf) if hf else "missing: set HYPERFRAMES_CLI or install the hyperframes skill")
@@ -208,7 +224,7 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Conductor helper: run plan, preflight, episode creation")
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("plan"); p.add_argument("prompt"); p.add_argument("--json", action="store_true")
-    p = sub.add_parser("preflight"); p.add_argument("--stages", default="1-8"); p.add_argument("--antigravity", action="store_true")
+    p = sub.add_parser("preflight"); p.add_argument("--stages", default="1-9"); p.add_argument("--antigravity", action="store_true")
     p.add_argument("--json", action="store_true")
     p = sub.add_parser("start"); p.add_argument("prompt"); p.add_argument("--slug", required=True)
     p.add_argument("--json", action="store_true")

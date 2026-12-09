@@ -1,0 +1,89 @@
+<!-- B06 · payoff · 4.11 s
+     A balance scale: a big pykrete block and a smaller concrete block of equal weight (pykrete is ~2.5x less
+     dense). Projectiles hit both; impact rings ripple; neither breaks; the beam settles level. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0a0f1d; }
+    .b06-full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  </style>
+  <div id="root" data-composition-id="b06" data-width="1080" data-height="1920">
+    <div id="b06-kick" class="b06-full"><div id="b06-world" class="b06-full"></div></div>
+    <div id="b06-ui" class="b06-full"></div>
+  </div>
+  <script>
+    (function () {
+      const D = 4.11, C = EP.C;
+      const tl = gsap.timeline({ paused: true });
+      const world = document.getElementById("b06-world");
+      const ui = document.getElementById("b06-ui");
+      CC.paperDefs(world, { prefix: "b06p", seed: 61 });
+      const back = EP.backdrop(world, "b06p", { seed: 17 });
+      const PX = 500, PY = 560, HALF = 270, STR = 150;
+      const floor = EP.layer(world, { depth: 0.92, html: EP.floor(PX, 1010, 760, "b06p") });
+      const stand = EP.layer(world, { depth: 1, html: `<g filter="url(#b06p-paper)">
+          ${EP.box(PX, 990, 170, 34, EP.STEEL)}
+          <rect x="${PX - 15}" y="${PY}" width="30" height="${990 - PY}" fill="${C.steel}"/><rect x="${PX - 15}" y="${PY}" width="9" height="${990 - PY}" fill="${C.steelL}"/></g>
+          <g id="b06-beam"><rect x="${PX - HALF - 14}" y="${PY - 11}" width="${2 * HALF + 28}" height="22" rx="4" fill="${C.steelL}"/><rect x="${PX - HALF - 14}" y="${PY + 3}" width="${2 * HALF + 28}" height="8" fill="${C.steelD}"/></g>
+          <circle cx="${PX}" cy="${PY}" r="18" fill="${C.brass}"/><circle cx="${PX}" cy="${PY}" r="7" fill="${C.rod}"/>
+          <g id="b06-left"></g><g id="b06-right"></g><g id="b06-fx"></g>` });
+      const near = EP.nearDrift(world, 1780);
+      const layers = [...back, floor, stand, near];
+      const beam = stand.svg.querySelector("#b06-beam"), gL = stand.svg.querySelector("#b06-left"), gR = stand.svg.querySelector("#b06-right"), fx = stand.svg.querySelector("#b06-fx");
+
+      const AL = 176, AR = 130;   // edge ratio 1.35 -> volume ratio ~2.5 (density ice-composite ~980, concrete ~2,400 kg/m3)
+      const pan = (cx, top) => {
+        const f = EP.boxPts(cx, top, 180, 14);
+        return `<line x1="${f.L[0]}" y1="${f.L[1]}" x2="${cx}" y2="${top - STR}" stroke="${C.slate}" stroke-width="3"/><line x1="${f.R[0]}" y1="${f.R[1]}" x2="${cx}" y2="${top - STR}" stroke="${C.slate}" stroke-width="3"/>` +
+          EP.box(cx, top, 180, 14, EP.STEEL);
+      };
+      const leftCube = (cx, top) => `<g filter="url(#b06p-hero)">${EP.iceCube(cx, top - AL, AL, { fibres: 61, nf: 18, fo: { w0: 2, w1: 3.5 } })}</g>`;
+      const rightCube = (cx, top) => { const fr = EP.boxPts(cx, top - AR, AR, AR); const rr = CC.rand(62); let sp = ""; for (let i = 0; i < 22; i++) { const q = r2(rr) ? fr.left : fr.right; const p = EP.quadPt(q, rr.range(0.1, 0.9), rr.range(0.1, 0.9)); sp += `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${rr.range(1.5, 3.5).toFixed(1)}" fill="#59616d" opacity=".7"/>`; } return `<g filter="url(#b06p-hero)">${EP.box(cx, top - AR, AR, AR, EP.CONC, { edge: "#d5dbe2" })}${sp}</g>`; };
+      function r2(rr) { return rr() < 0.5; }
+      const tagL = EP.label(ui, "1 kg", { mono: true, size: 34, x: PX - HALF - 120, w: 240, y: 985, color: "var(--slate)" });
+      const tagR = EP.label(ui, "1 kg", { mono: true, size: 34, x: PX + HALF - 120, w: 240, y: 985, color: "var(--slate)" });
+      tagL.style.opacity = "0"; tagR.style.opacity = "0";
+      const lab1 = EP.label(ui, "kilo for kilo", { mono: true, size: 40, y: 340, color: "var(--slate)" });
+      const lab2 = EP.label(ui, "= concrete", { y: 236, size: 92 });
+
+      const hitL = { at: 0.4 }, hitR = { at: 0.65 };
+      function render(t) {
+        const th = -8 * Math.exp(-1.5 * t) * Math.cos(5.2 * t);       // degrees; damped to level
+        beam.setAttribute("transform", `rotate(${th.toFixed(2)} ${PX} ${PY})`);
+        const rad = (th * Math.PI) / 180;
+        const eL = [PX - HALF * Math.cos(rad), PY - HALF * Math.sin(rad)], eR = [PX + HALF * Math.cos(rad), PY + HALF * Math.sin(rad)];
+        const topL = eL[1] + STR + 120, topR = eR[1] + STR + 120;
+        gL.innerHTML = pan(eL[0], topL).replace(`y2="${topL - STR}"`, `y2="${eL[1].toFixed(1)}"`) + leftCube(eL[0], topL);
+        gR.innerHTML = pan(eR[0], topR).replace(`y2="${topR - STR}"`, `y2="${eR[1].toFixed(1)}"`) + rightCube(eR[0], topR);
+        tagL.style.transform = `translate(${(eL[0] - (PX - HALF)).toFixed(1)}px, ${(topL - 830).toFixed(1)}px)`;
+        tagR.style.transform = `translate(${(eR[0] - (PX + HALF)).toFixed(1)}px, ${(topR - 830).toFixed(1)}px)`;
+        // projectiles and impact rings (neither block breaks)
+        let s = "";
+        const shot = (from, to, at, dir) => {
+          const u = EP.seg(t, at - 0.16, at);
+          if (u > 0 && u < 1) { const x = EP.lerp(from, to[0], EP.ease.in2(u)); s += `<line x1="${(x - dir * 70).toFixed(1)}" y1="${to[1]}" x2="${x.toFixed(1)}" y2="${to[1]}" stroke="${C.chalk}" stroke-width="5" stroke-linecap="round" opacity=".9"/>`; }
+          const k = EP.seg(t, at, at + 0.5);
+          if (k > 0 && k < 1) {
+            s += `<circle cx="${to[0]}" cy="${to[1]}" r="${(10 + 90 * EP.ease.out(k)).toFixed(1)}" fill="none" stroke="${C.chalk}" stroke-width="${(5 * (1 - k)).toFixed(2)}" opacity="${(1 - k).toFixed(2)}"/>`;
+            s += `<circle cx="${to[0]}" cy="${to[1]}" r="${(6 + 50 * EP.ease.out(k)).toFixed(1)}" fill="none" stroke="${C.cyan}" stroke-width="${(4 * (1 - k)).toFixed(2)}" opacity="${(1 - k).toFixed(2)}"/>`;
+          }
+          if (k > 0) { const dropT = t - at; const px = to[0] - dir * (10 + 40 * dropT), py = to[1] + 0.5 * 1800 * dropT * dropT; if (py < 1000) s += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="5" fill="${C.slate}"/>`; }
+        };
+        const lc = EP.boxPts(eL[0], topL - AL, AL, AL), rc = EP.boxPts(eR[0], topR - AR, AR, AR);
+        shot(-80, EP.quadPt(lc.left, 0.45, 0.5), hitL.at, 1);
+        shot(1160, EP.quadPt(rc.right, 0.55, 0.5), hitR.at, -1);
+        fx.innerHTML = s;
+        const sc = 1 + 0.05 * EP.ease.inOut(EP.seg(t, 0, D));
+        layers.forEach((l) => EP.camSet(l.el, 0, -14 * EP.seg(t, 0, D), sc, l.depth));
+      }
+      render(0);
+      CC.drive(tl, 0, D, render);
+      CC.kick(tl, document.getElementById("b06-kick"), 0.4, { amp: 8, dur: 0.25, seed: 10 });
+      CC.kick(tl, document.getElementById("b06-kick"), 0.65, { amp: 8, dur: 0.25, seed: 11 });
+      tl.to([tagL, tagR], { opacity: 1, duration: 0.3, immediateRender: false }, 0.9);
+      CC.labelIn(tl, lab1, 1.3);
+      CC.labelIn(tl, lab2, 3.2);
+      tl.set({}, {}, D);
+      CC.register("b06", tl);
+    })();
+  </script>
+</template>

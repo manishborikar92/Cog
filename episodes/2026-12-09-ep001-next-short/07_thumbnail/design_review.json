@@ -1,0 +1,31 @@
+{
+ "round": 4,
+ "reviewer": "fresh-context thumbnail-critic (claude subagent, round-4 instance)",
+ "designer": "Claude Code, stage 7 session (2026-12-09)",
+ "thumbnail_sha256": "14aa7862f3b3dfb95878fbb4132a647e98a7fe8a07d8babb4b3de5e07b70bb97",
+ "ranking": ["b", "c", "a"],
+ "design": "b",
+ "scores": {
+  "stops_scroll": 4,
+  "single_focal_subject": 4,
+  "curiosity_gap": 4,
+  "emotion": 3,
+  "story_specific": 4,
+  "typography": 4,
+  "colour_contrast": 4,
+  "composition_hierarchy": 4,
+  "shelf_readability": 4,
+  "title_pairing": 4,
+  "honesty": 5
+ },
+ "notes": "At shelf size b is the one I would tap. The navy/amber diagonal, the heavy stroked headline with DOESN'T as the accent, and the same-material/different-fate puzzle plant a specific question ('why does that one hold?') that the title doesn't answer. The round-3 shard and payoff fixes landed. The shards are now irregular light-cyan pieces, so the hero cube is the brightest, largest mass at 180 px and in the 27x48 squint. Its outlined, kinked crack and bigger glint now read as 'stopped here' at 360 px. It is honest: plain ice shatters in B03 (13.6 s), and the fibre block dents under the press with the crack stalling at a fibre in B01/B05 (about 0.8 s and 27 s), backed by claims #18, #21 and #22. The rams striking both blocks is a fair dramatisation. What holds it below top-of-niche: the left burst is still compact, and a flat pale cracked tile survives under the ram, so the feeling is a mild puzzle, not a jolt. The two ram rods still begin in mid-air at about y 640 with a soft fade. c is second: the best single subject, but 'WOOD PULP' gives away the B04 answer, and the rod still cuts between THE and SECRET and through WOOD's first O. a is last: a generic pale-blue hull and a moon that competes with it. Its 'SIX FOOTBALL FIELDS' is neither narrated nor drawn in the video (the B02 bar is just 0-600 m), and claim #19 says 'over ten football fields'.",
+ "fixes": [
+  "Ram rods (b): both still start mid-air at about y 640 with a gradient fade. Run both up behind the headline to the top edge (keep the stroke gap clear of the letters), or end both with the same hard steel cap at y 600, so they read as one press, not two floating sticks.",
+  "Left remnant (b): the flat pale cracked tile (about x 30-640, y 1040-1345) still reads as a surviving plate. Break it into 4-6 separate low chunks, each under 120 px tall, with dark navy gaps between them, so the left reads 'gone' against the right's 'whole'.",
+  "Left burst (b): the shards sit in a band from about y 850 to 1310. Throw 4-6 more of them up towards y 650-700 (still under the headline) and at least 2 more across the left edge, so the burst feels violent and lifts the emotion. None may cross the diagonal into the amber field.",
+  "Hero payoff (b): add a short brass highlight about 60 px long along the fibre where the crack tip stops, and enlarge the glint another 25 %, so 'stalled at a fibre' still reads at 180 px, where it is about 8 px today.",
+  "Keep the headline copy, the DOESN'T accent, the y 9-21 % placement, the diagonal split, the shard colour, the dent and the calm lower card as they are.",
+  "If a or c is ever reused: in c, route the ram rod clear of the headline; in a, replace 'SIX FOOTBALL FIELDS' with a figure the video states ('600 M OF ICE') or draw the six-field bar in the video, because claim #19 says 'over ten football fields'."
+ ],
+ "verdict": "pass"
+}

@@ -1,8 +1,13 @@
 #!/usr/bin/env python3
-"""agy_run — delegate a text stage to Antigravity CLI, then validate it.
+"""agy_run — delegate a stage to Antigravity CLI, then validate it.
 
-Antigravity may run ONLY: 1 analysis, 2 pillar, 3 research, 4 script, 8 publish, 9 retro.
-Audio (5), animation/VFX (6) and QA (7) are refused: Claude Code does them.
+Antigravity may run ONLY: 1 analysis, 2 pillar, 3 research, 4 script, 7 thumbnail, 9 publish, 10 retro.
+Audio (5), animation/VFX (6) and QA (8) are refused: Claude Code does them.
+
+Stage 7 (thumbnail) adds a design-review loop: after the designer conversation, a SEPARATE Antigravity
+conversation (fresh context, the thumbnail-critic skill) scores the designs and writes design_review.json;
+`cog-thumb review` applies the approval criteria. On "revise" the designer conversation is resumed with the
+critic's fixes, at most MAX_THUMB_ROUNDS reviews in all, then the stage contract decides.
 
     cog-agy run <episode> <stage> [--model SLUG] [--direction "..."]
     cog-agy smoke [--model SLUG]
@@ -36,8 +41,12 @@ COG = cog_cmd()
 CONFIG = agents_dir(ROOT) / "antigravity" / "config.json"
 PERMISSIONS_TEMPLATE = agents_dir(ROOT) / "antigravity" / "permissions.template.json"
 ALLOWED = {1: ("analysis", "analyst"), 2: ("pillar", "analyst"), 3: ("research", "researcher"),
-           4: ("script", "writer"), 8: ("publish", "publisher"), 9: ("retro", "retro-analyst")}
-STAGE_DIRS = {1: "01_analysis", 2: "02_pillar", 3: "03_research", 4: "04_script", 8: "08_publish"}
+           4: ("script", "writer"), 7: ("thumbnail", "thumbnail-designer"), 9: ("publish", "publisher"),
+           10: ("retro", "retro-analyst")}
+STAGE_DIRS = {1: "01_analysis", 2: "02_pillar", 3: "03_research", 4: "04_script", 7: "07_thumbnail",
+              9: "09_publish"}
+MAX_THUMB_ROUNDS = 3
+THUMB = [PY, "-m", "cogandcode.cli.thumb"]
 
 TASK_MD = """# Task for Antigravity: stage {stage} ({name}) of {episode}
 
@@ -51,6 +60,7 @@ TASK_MD = """# Task for Antigravity: stage {stage} ({name}) of {episode}
 **Definition of done:** `.venv/Scripts/python.exe -m cogandcode.cli.cog validate {episode} {stage}` passes.
 Write files only inside `{folder}/{stage_dir}/`. Write to the database only through `cog` (`.venv/Scripts/python.exe -m cogandcode.cli.cog`).
 Do not touch audio, animation, VFX or QA, and do not run git add, commit or push.
+Zero-AI media: never generate images or video with AI tools; everything visual is drawn in code.
 """
 
 
@@ -104,7 +114,7 @@ def parse_envelope(stdout: str) -> dict:
 def cmd_run(a) -> int:
     if a.stage in CLAUDE_ONLY:
         print(f"agy_run: refused. Stage {a.stage} ({CLAUDE_ONLY[a.stage]}) is Claude Code only. "
-              f"Antigravity may run stages 1-4, 8 and retro (9).", file=sys.stderr)
+              f"Antigravity may run stages 1-4, 7 (thumbnail), 9 (publish) and retro (10).", file=sys.stderr)
         return 3
     if a.stage not in ALLOWED:
         print(f"agy_run: unknown stage {a.stage}", file=sys.stderr)
@@ -143,6 +153,8 @@ def cmd_run(a) -> int:
             print(f"agy_run: agy exited {p.returncode}. The Conductor should take stage {a.stage} over.\n"
                   f"{(p.stderr or p.stdout).strip()[:800]}", file=sys.stderr)
             return 2
+        if a.stage == 7:
+            thumb_review_loop(a.episode, model, a.timeout, conversation)
         fin = cog("--json", "stage", "finish", a.episode, str(a.stage), "--tokens", tokens,
                   *(["--conversation", conversation] if conversation else []))
         res = json.loads(fin.stdout or "{}")
@@ -159,6 +171,30 @@ def cmd_run(a) -> int:
         argv = agy_cmd("The stage contract failed. Fix exactly these problems, then stop:\n- " + "\n- ".join(errors),
                        model, a.timeout, conversation)
     return 2
+
+
+def thumb_review_loop(episode: str, model: str, timeout: str, designer_conv: str | None) -> dict:
+    """Independent design review for stage 7: a fresh critic conversation each round (never the designer's)."""
+    verdict: dict = {}
+    for rnd in range(1, MAX_THUMB_ROUNDS + 1):
+        critic = (f"Follow .agents/skills/thumbnail-critic/SKILL.md for episode {episode}, review round {rnd}. "
+                  f"You did not design these thumbnails. Write only 07_thumbnail/design_review.json.")
+        subprocess.run(agy_cmd(critic, model, timeout, None), capture_output=True, text=True, cwd=ROOT)
+        r = subprocess.run([*THUMB, "review", episode, "--json"], capture_output=True, text=True, cwd=ROOT,
+                           encoding="utf-8", errors="replace")
+        try:
+            verdict = json.loads(r.stdout or "{}")
+        except json.JSONDecodeError:
+            verdict = {"verdict": "revise", "reasons": [(r.stderr or r.stdout).strip()[:300]]}
+        print(f"agy_run: thumbnail review round {rnd}: {verdict.get('verdict')} (mean {verdict.get('mean')})")
+        if verdict.get("verdict") == "pass" or rnd == MAX_THUMB_ROUNDS or not designer_conv:
+            return verdict
+        fixes = verdict.get("fixes") or []
+        msg = ("The independent design review asked for revisions. Apply them, rebuild with cog-thumb build and "
+               "check, then stop. Do not edit design_review.json.\nReasons:\n- " + "\n- ".join(verdict.get("reasons", []))
+               + ("\nFixes:\n- " + "\n- ".join(str(f) for f in fixes) if fixes else ""))
+        subprocess.run(agy_cmd(msg, model, timeout, designer_conv), capture_output=True, text=True, cwd=ROOT)
+    return verdict
 
 
 def cmd_smoke(a) -> int:

@@ -1,0 +1,10 @@
+{
+ "thumbnail_set": true,
+ "file": "C:\\Users\\manis\\Projects\\Cog&Code\\episodes\\2026-12-09-ep001-next-short\\07_thumbnail\\thumbnail.jpg",
+ "sha256": "14aa7862f3b3dfb95878fbb4132a647e98a7fe8a07d8babb4b3de5e07b70bb97",
+ "applied_at": "2026-12-09T13:17:36+00:00",
+ "design": "b",
+ "design_review": "07_thumbnail/design_review.json (round 4, PASS, mean 4.0; extra round approved by the owner)",
+ "replaces": "07_thumbnail/legacy_frame_v1/thumbnail.jpg (receipt kept at 07_thumbnail/legacy_frame_v1/thumbnail_receipt_v1.json)",
+ "note": "Applied to the already-scheduled upload CXWieqcIYZE with owner approval in chat; the upload itself was not touched."
+}

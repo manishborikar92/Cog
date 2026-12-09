@@ -1,0 +1,1089 @@
+{
+ "segments": [
+  {
+   "id": "S001",
+   "beat": "B01",
+   "speaker": "NARRATOR",
+   "text": "This ice won't shatter.",
+   "pause_after": 0.0,
+   "start": 0.15,
+   "end": 1.74,
+   "words": [
+    {
+     "word": "This",
+     "start": 0.15,
+     "end": 0.47
+    },
+    {
+     "word": "ice",
+     "start": 0.55,
+     "end": 0.79
+    },
+    {
+     "word": "won't",
+     "start": 0.95,
+     "end": 1.19
+    },
+    {
+     "word": "shatter.",
+     "start": 1.27,
+     "end": 1.74
+    }
+   ]
+  },
+  {
+   "id": "S002",
+   "beat": "B02",
+   "speaker": "NARRATOR",
+   "text": "In World War Two, Britain designed a warship",
+   "pause_after": 0.2,
+   "start": 2.09,
+   "end": 4.97,
+   "words": [
+    {
+     "word": "In",
+     "start": 2.09,
+     "end": 2.25
+    },
+    {
+     "word": "World",
+     "start": 2.37,
+     "end": 2.49
+    },
+    {
+     "word": "War",
+     "start": 2.61,
+     "end": 2.73
+    },
+    {
+     "word": "Two,",
+     "start": 2.81,
+     "end": 3.41
+    },
+    {
+     "word": "Britain",
+     "start": 3.45,
+     "end": 3.77
+    },
+    {
+     "word": "designed",
+     "start": 3.89,
+     "end": 4.09
+    },
+    {
+     "word": "a",
+     "start": 4.25,
+     "end": 4.29
+    },
+    {
+     "word": "warship",
+     "start": 4.33,
+     "end": 4.97
+    }
+   ]
+  },
+  {
+   "id": "S003",
+   "beat": "B02",
+   "speaker": "NARRATOR",
+   "text": "six hundred metres long,",
+   "pause_after": 0.2,
+   "start": 5.17,
+   "end": 6.84,
+   "words": [
+    {
+     "word": "six",
+     "start": 5.17,
+     "end": 5.49
+    },
+    {
+     "word": "hundred",
+     "start": 5.57,
+     "end": 5.89
+    },
+    {
+     "word": "metres",
+     "start": 6.05,
+     "end": 6.37
+    },
+    {
+     "word": "long,",
+     "start": 6.45,
+     "end": 6.84
+    }
+   ]
+  },
+  {
+   "id": "S004",
+   "beat": "B02",
+   "speaker": "NARRATOR",
+   "text": "made of ice.",
+   "pause_after": 0.0,
+   "start": 7.04,
+   "end": 8.19,
+   "words": [
+    {
+     "word": "made",
+     "start": 7.04,
+     "end": 7.28
+    },
+    {
+     "word": "of",
+     "start": 7.4,
+     "end": 7.52
+    },
+    {
+     "word": "ice.",
+     "start": 7.6,
+     "end": 8.19
+    }
+   ]
+  },
+  {
+   "id": "S005",
+   "beat": "B03",
+   "speaker": "NARRATOR",
+   "text": "One problem: ice is brittle. One crack,",
+   "pause_after": 0.2,
+   "start": 8.54,
+   "end": 11.85,
+   "words": [
+    {
+     "word": "One",
+     "start": 8.54,
+     "end": 8.7
+    },
+    {
+     "word": "problem:",
+     "start": 8.78,
+     "end": 9.66
+    },
+    {
+     "word": "ice",
+     "start": 9.74,
+     "end": 9.98
+    },
+    {
+     "word": "is",
+     "start": 10.1,
+     "end": 10.22
+    },
+    {
+     "word": "brittle.",
+     "start": 10.34,
+     "end": 11.1
+    },
+    {
+     "word": "One",
+     "start": 11.18,
+     "end": 11.34
+    },
+    {
+     "word": "crack,",
+     "start": 11.42,
+     "end": 11.85
+    }
+   ]
+  },
+  {
+   "id": "S006",
+   "beat": "B03",
+   "speaker": "NARRATOR",
+   "text": "and the whole block shatters.",
+   "pause_after": 0.0,
+   "start": 12.05,
+   "end": 13.9,
+   "words": [
+    {
+     "word": "and",
+     "start": 12.05,
+     "end": 12.2
+    },
+    {
+     "word": "the",
+     "start": 12.28,
+     "end": 12.36
+    },
+    {
+     "word": "whole",
+     "start": 12.44,
+     "end": 12.68
+    },
+    {
+     "word": "block",
+     "start": 12.76,
+     "end": 13.16
+    },
+    {
+     "word": "shatters.",
+     "start": 13.24,
+     "end": 13.9
+    }
+   ]
+  },
+  {
+   "id": "S007",
+   "beat": "B04",
+   "speaker": "NARRATOR",
+   "text": "So they froze wood pulp into it.",
+   "pause_after": 0.2,
+   "start": 14.25,
+   "end": 16.06,
+   "words": [
+    {
+     "word": "So",
+     "start": 14.25,
+     "end": 14.41
+    },
+    {
+     "word": "they",
+     "start": 14.53,
+     "end": 14.65
+    },
+    {
+     "word": "froze",
+     "start": 14.69,
+     "end": 15.05
+    },
+    {
+     "word": "wood",
+     "start": 15.13,
+     "end": 15.37
+    },
+    {
+     "word": "pulp",
+     "start": 15.41,
+     "end": 15.61
+    },
+    {
+     "word": "into",
+     "start": 15.69,
+     "end": 15.93
+    },
+    {
+     "word": "it.",
+     "start": 15.96,
+     "end": 16.16
+    }
+   ]
+  },
+  {
+   "id": "S008",
+   "beat": "B04",
+   "speaker": "NARRATOR",
+   "text": "Just fourteen percent.",
+   "pause_after": 0.0,
+   "start": 16.26,
+   "end": 17.77,
+   "words": [
+    {
+     "word": "Just",
+     "start": 16.26,
+     "end": 16.5
+    },
+    {
+     "word": "fourteen",
+     "start": 16.66,
+     "end": 17.06
+    },
+    {
+     "word": "percent.",
+     "start": 17.14,
+     "end": 17.77
+    }
+   ]
+  },
+  {
+   "id": "S009",
+   "beat": "B05",
+   "speaker": "NARRATOR",
+   "text": "Watch the crack.",
+   "pause_after": 0.2,
+   "start": 18.12,
+   "end": 19.17,
+   "words": [
+    {
+     "word": "Watch",
+     "start": 18.12,
+     "end": 18.44
+    },
+    {
+     "word": "the",
+     "start": 18.52,
+     "end": 18.6
+    },
+    {
+     "word": "crack.",
+     "start": 18.68,
+     "end": 19.17
+    }
+   ]
+  },
+  {
+   "id": "S010",
+   "beat": "B05",
+   "speaker": "NARRATOR",
+   "text": "It hits a fibre,",
+   "pause_after": 0.1,
+   "start": 19.37,
+   "end": 20.89,
+   "words": [
+    {
+     "word": "It",
+     "start": 19.37,
+     "end": 19.53
+    },
+    {
+     "word": "hits",
+     "start": 19.65,
+     "end": 19.77
+    },
+    {
+     "word": "a",
+     "start": 19.85,
+     "end": 19.93
+    },
+    {
+     "word": "fibre,",
+     "start": 20.01,
+     "end": 20.89
+    }
+   ]
+  },
+  {
+   "id": "S011",
+   "beat": "B05",
+   "speaker": "NARRATOR",
+   "text": "bends,",
+   "pause_after": 0.1,
+   "start": 20.99,
+   "end": 22.03,
+   "words": [
+    {
+     "word": "bends,",
+     "start": 20.99,
+     "end": 22.03
+    }
+   ]
+  },
+  {
+   "id": "S012",
+   "beat": "B05",
+   "speaker": "NARRATOR",
+   "text": "stalls. The fibres soak up the blow. The ice dents. It doesn't shatter.",
+   "pause_after": 0.0,
+   "start": 22.13,
+   "end": 27.75,
+   "words": [
+    {
+     "word": "stalls.",
+     "start": 22.13,
+     "end": 23.33
+    },
+    {
+     "word": "The",
+     "start": 23.41,
+     "end": 23.49
+    },
+    {
+     "word": "fibres",
+     "start": 23.57,
+     "end": 24.05
+    },
+    {
+     "word": "soak",
+     "start": 24.13,
+     "end": 24.29
+    },
+    {
+     "word": "up",
+     "start": 24.37,
+     "end": 24.45
+    },
+    {
+     "word": "the",
+     "start": 24.53,
+     "end": 24.61
+    },
+    {
+     "word": "blow.",
+     "start": 24.69,
+     "end": 25.45
+    },
+    {
+     "word": "The",
+     "start": 25.49,
+     "end": 25.57
+    },
+    {
+     "word": "ice",
+     "start": 25.65,
+     "end": 25.89
+    },
+    {
+     "word": "dents.",
+     "start": 25.97,
+     "end": 26.73
+    },
+    {
+     "word": "It",
+     "start": 26.77,
+     "end": 26.93
+    },
+    {
+     "word": "doesn't",
+     "start": 27.05,
+     "end": 27.33
+    },
+    {
+     "word": "shatter.",
+     "start": 27.41,
+     "end": 27.75
+    }
+   ]
+  },
+  {
+   "id": "S013",
+   "beat": "B06",
+   "speaker": "NARRATOR",
+   "text": "Against bullets, weight for weight, it was as good as concrete.",
+   "pause_after": 0.0,
+   "start": 28.1,
+   "end": 31.86,
+   "words": [
+    {
+     "word": "Against",
+     "start": 28.1,
+     "end": 28.42
+    },
+    {
+     "word": "bullets,",
+     "start": 28.5,
+     "end": 29.3
+    },
+    {
+     "word": "weight",
+     "start": 29.38,
+     "end": 29.54
+    },
+    {
+     "word": "for",
+     "start": 29.62,
+     "end": 29.7
+    },
+    {
+     "word": "weight,",
+     "start": 29.78,
+     "end": 30.34
+    },
+    {
+     "word": "it",
+     "start": 30.42,
+     "end": 30.46
+    },
+    {
+     "word": "was",
+     "start": 30.5,
+     "end": 30.58
+    },
+    {
+     "word": "as",
+     "start": 30.66,
+     "end": 30.82
+    },
+    {
+     "word": "good",
+     "start": 30.9,
+     "end": 30.98
+    },
+    {
+     "word": "as",
+     "start": 31.1,
+     "end": 31.22
+    },
+    {
+     "word": "concrete.",
+     "start": 31.38,
+     "end": 31.86
+    }
+   ]
+  },
+  {
+   "id": "S014",
+   "beat": "B07",
+   "speaker": "NARRATOR",
+   "text": "But it sagged above minus fifteen degrees.",
+   "pause_after": 0.2,
+   "start": 32.21,
+   "end": 34.82,
+   "words": [
+    {
+     "word": "But",
+     "start": 32.21,
+     "end": 32.29
+    },
+    {
+     "word": "it",
+     "start": 32.41,
+     "end": 32.53
+    },
+    {
+     "word": "sagged",
+     "start": 32.61,
+     "end": 32.93
+    },
+    {
+     "word": "above",
+     "start": 33.01,
+     "end": 33.25
+    },
+    {
+     "word": "minus",
+     "start": 33.33,
+     "end": 33.65
+    },
+    {
+     "word": "fifteen",
+     "start": 33.73,
+     "end": 34.13
+    },
+    {
+     "word": "degrees.",
+     "start": 34.65,
+     "end": 34.82
+    }
+   ]
+  },
+  {
+   "id": "S015",
+   "beat": "B07",
+   "speaker": "NARRATOR",
+   "text": "The ship was never built.",
+   "pause_after": 0.0,
+   "start": 35.02,
+   "end": 36.62,
+   "words": [
+    {
+     "word": "The",
+     "start": 35.02,
+     "end": 35.18
+    },
+    {
+     "word": "ship",
+     "start": 35.26,
+     "end": 35.5
+    },
+    {
+     "word": "was",
+     "start": 35.62,
+     "end": 35.74
+    },
+    {
+     "word": "never",
+     "start": 35.82,
+     "end": 36.14
+    },
+    {
+     "word": "built.",
+     "start": 36.34,
+     "end": 36.62
+    }
+   ]
+  },
+  {
+   "id": "S016",
+   "beat": "B08",
+   "speaker": "NARRATOR",
+   "text": "In twenty twenty-six, scientists in Jerusalem rebuilt it:",
+   "pause_after": 0.1,
+   "start": 36.97,
+   "end": 41.13,
+   "words": [
+    {
+     "word": "In",
+     "start": 36.97,
+     "end": 37.13
+    },
+    {
+     "word": "twenty",
+     "start": 37.25,
+     "end": 37.37
+    },
+    {
+     "word": "twenty-six,",
+     "start": 37.45,
+     "end": 38.41
+    },
+    {
+     "word": "scientists",
+     "start": 38.61,
+     "end": 39.05
+    },
+    {
+     "word": "in",
+     "start": 39.13,
+     "end": 39.21
+    },
+    {
+     "word": "Jerusalem",
+     "start": 39.33,
+     "end": 39.93
+    },
+    {
+     "word": "rebuilt",
+     "start": 40.01,
+     "end": 40.41
+    },
+    {
+     "word": "it:",
+     "start": 40.53,
+     "end": 41.13
+    }
+   ]
+  },
+  {
+   "id": "S017",
+   "beat": "B08",
+   "speaker": "NARRATOR",
+   "text": "nano cellulose, plus a protein that glues fibre to ice.",
+   "pause_after": 0.0,
+   "start": 41.23,
+   "end": 45.19,
+   "words": [
+    {
+     "word": "nano",
+     "start": 41.23,
+     "end": 41.55
+    },
+    {
+     "word": "cellulose,",
+     "start": 41.71,
+     "end": 42.67
+    },
+    {
+     "word": "plus",
+     "start": 42.79,
+     "end": 42.91
+    },
+    {
+     "word": "a",
+     "start": 42.95,
+     "end": 42.99
+    },
+    {
+     "word": "protein",
+     "start": 43.07,
+     "end": 43.55
+    },
+    {
+     "word": "that",
+     "start": 43.63,
+     "end": 43.71
+    },
+    {
+     "word": "glues",
+     "start": 43.75,
+     "end": 44.03
+    },
+    {
+     "word": "fibre",
+     "start": 44.11,
+     "end": 44.43
+    },
+    {
+     "word": "to",
+     "start": 44.51,
+     "end": 44.59
+    },
+    {
+     "word": "ice.",
+     "start": 44.75,
+     "end": 45.19
+    }
+   ]
+  },
+  {
+   "id": "S018",
+   "beat": "B09",
+   "speaker": "NARRATOR",
+   "text": "Ten times stronger than plain ice.",
+   "pause_after": 0.1,
+   "start": 45.54,
+   "end": 47.8,
+   "words": [
+    {
+     "word": "Ten",
+     "start": 45.54,
+     "end": 45.7
+    },
+    {
+     "word": "times",
+     "start": 45.86,
+     "end": 46.18
+    },
+    {
+     "word": "stronger",
+     "start": 46.26,
+     "end": 46.66
+    },
+    {
+     "word": "than",
+     "start": 46.74,
+     "end": 46.98
+    },
+    {
+     "word": "plain",
+     "start": 47.14,
+     "end": 47.3
+    },
+    {
+     "word": "ice.",
+     "start": 47.38,
+     "end": 47.8
+    }
+   ]
+  },
+  {
+   "id": "S019",
+   "beat": "B09",
+   "speaker": "NARRATOR",
+   "text": "Close to concrete,",
+   "pause_after": 0.1,
+   "start": 47.9,
+   "end": 49.02,
+   "words": [
+    {
+     "word": "Close",
+     "start": 47.9,
+     "end": 48.22
+    },
+    {
+     "word": "to",
+     "start": 48.3,
+     "end": 48.38
+    },
+    {
+     "word": "concrete,",
+     "start": 48.46,
+     "end": 49.02
+    }
+   ]
+  },
+  {
+   "id": "S020",
+   "beat": "B09",
+   "speaker": "NARRATOR",
+   "text": "in the lab.",
+   "pause_after": 0.0,
+   "start": 49.12,
+   "end": 49.92,
+   "words": [
+    {
+     "word": "in",
+     "start": 49.12,
+     "end": 49.28
+    },
+    {
+     "word": "the",
+     "start": 49.36,
+     "end": 49.44
+    },
+    {
+     "word": "lab.",
+     "start": 49.68,
+     "end": 49.92
+    }
+   ]
+  },
+  {
+   "id": "S021",
+   "beat": "B10",
+   "speaker": "NARRATOR",
+   "text": "Next:",
+   "pause_after": 0.1,
+   "start": 50.27,
+   "end": 50.87,
+   "words": [
+    {
+     "word": "Next:",
+     "start": 50.27,
+     "end": 50.87
+    }
+   ]
+  },
+  {
+   "id": "S022",
+   "beat": "B10",
+   "speaker": "NARRATOR",
+   "text": "Arctic buildings, made of ice that refuses to break.",
+   "pause_after": 0.0,
+   "start": 50.97,
+   "end": 54.78,
+   "words": [
+    {
+     "word": "Arctic",
+     "start": 50.97,
+     "end": 51.37
+    },
+    {
+     "word": "buildings,",
+     "start": 51.45,
+     "end": 52.49
+    },
+    {
+     "word": "made",
+     "start": 52.57,
+     "end": 52.65
+    },
+    {
+     "word": "of",
+     "start": 52.73,
+     "end": 52.89
+    },
+    {
+     "word": "ice",
+     "start": 52.97,
+     "end": 53.29
+    },
+    {
+     "word": "that",
+     "start": 53.37,
+     "end": 53.45
+    },
+    {
+     "word": "refuses",
+     "start": 53.61,
+     "end": 54.17
+    },
+    {
+     "word": "to",
+     "start": 54.25,
+     "end": 54.33
+    },
+    {
+     "word": "break.",
+     "start": 54.53,
+     "end": 54.78
+    }
+   ]
+  }
+ ],
+ "beat_starts": {
+  "B01": 0.0,
+  "B02": 2.09,
+  "B03": 8.54,
+  "B04": 14.25,
+  "B05": 18.12,
+  "B06": 28.1,
+  "B07": 32.21,
+  "B08": 36.97,
+  "B09": 45.54,
+  "B10": 50.27
+ },
+ "duration_s": 55.08,
+ "beats": {
+  "B01": {
+   "start": 0.0,
+   "end": 2.09,
+   "duration_s": 2.09
+  },
+  "B02": {
+   "start": 2.09,
+   "end": 8.54,
+   "duration_s": 6.45
+  },
+  "B03": {
+   "start": 8.54,
+   "end": 14.25,
+   "duration_s": 5.71
+  },
+  "B04": {
+   "start": 14.25,
+   "end": 18.12,
+   "duration_s": 3.87
+  },
+  "B05": {
+   "start": 18.12,
+   "end": 28.1,
+   "duration_s": 9.98
+  },
+  "B06": {
+   "start": 28.1,
+   "end": 32.21,
+   "duration_s": 4.11
+  },
+  "B07": {
+   "start": 32.21,
+   "end": 36.97,
+   "duration_s": 4.76
+  },
+  "B08": {
+   "start": 36.97,
+   "end": 45.54,
+   "duration_s": 8.57
+  },
+  "B09": {
+   "start": 45.54,
+   "end": 50.27,
+   "duration_s": 4.73
+  },
+  "B10": {
+   "start": 50.27,
+   "end": 55.08,
+   "duration_s": 4.81
+  }
+ },
+ "speakers": {
+  "NARRATOR": "iP95p4xoKVk53GoZ742B"
+ },
+ "tightened": {
+  "lead_keep_s": 0.03,
+  "tail_keep_s": 0.1,
+  "threshold_db": -42,
+  "source": "segments/*.mp3 from the single paid cast; 0 credits",
+  "segments": [
+   {
+    "id": "S001",
+    "orig_s": 1.76,
+    "tight_s": 1.59,
+    "lead_cut_s": 0.0
+   },
+   {
+    "id": "S002",
+    "orig_s": 2.88,
+    "tight_s": 2.88,
+    "lead_cut_s": 0.0
+   },
+   {
+    "id": "S003",
+    "orig_s": 2.08,
+    "tight_s": 1.67,
+    "lead_cut_s": 0.0
+   },
+   {
+    "id": "S004",
+    "orig_s": 1.52,
+    "tight_s": 1.15,
+    "lead_cut_s": 0.0
+   },
+   {
+    "id": "S005",
+    "orig_s": 3.44,
+    "tight_s": 3.31,
+    "lead_cut_s": 0.0
+   },
+   {
+    "id": "S006",
+    "orig_s": 2.32,
+    "tight_s": 1.85,
+    "lead_cut_s": 0.01
+   },
+   {
+    "id": "S007",
+    "orig_s": 2.24,
+    "tight_s": 1.81,
+    "lead_cut_s": 0.0
+   },
+   {
+    "id": "S008",
+    "orig_s": 1.84,
+    "tight_s": 1.51,
+    "lead_cut_s": 0.0
+   },
+   {
+    "id": "S009",
+    "orig_s": 1.36,
+    "tight_s": 1.05,
+    "lead_cut_s": 0.0
+   },
+   {
+    "id": "S010",
+    "orig_s": 1.52,
+    "tight_s": 1.52,
+    "lead_cut_s": 0.0
+   },
+   {
+    "id": "S011",
+    "orig_s": 1.04,
+    "tight_s": 1.04,
+    "lead_cut_s": 0.0
+   },
+   {
+    "id": "S012",
+    "orig_s": 6.0,
+    "tight_s": 5.62,
+    "lead_cut_s": 0.0
+   },
+   {
+    "id": "S013",
+    "orig_s": 4.24,
+    "tight_s": 3.76,
+    "lead_cut_s": 0.0
+   },
+   {
+    "id": "S014",
+    "orig_s": 2.96,
+    "tight_s": 2.61,
+    "lead_cut_s": 0.0
+   },
+   {
+    "id": "S015",
+    "orig_s": 2.16,
+    "tight_s": 1.6,
+    "lead_cut_s": 0.0
+   },
+   {
+    "id": "S016",
+    "orig_s": 4.16,
+    "tight_s": 4.16,
+    "lead_cut_s": 0.0
+   },
+   {
+    "id": "S017",
+    "orig_s": 4.32,
+    "tight_s": 3.96,
+    "lead_cut_s": 0.0
+   },
+   {
+    "id": "S018",
+    "orig_s": 2.56,
+    "tight_s": 2.26,
+    "lead_cut_s": 0.0
+   },
+   {
+    "id": "S019",
+    "orig_s": 1.36,
+    "tight_s": 1.12,
+    "lead_cut_s": 0.0
+   },
+   {
+    "id": "S020",
+    "orig_s": 1.44,
+    "tight_s": 0.8,
+    "lead_cut_s": 0.0
+   },
+   {
+    "id": "S021",
+    "orig_s": 0.72,
+    "tight_s": 0.6,
+    "lead_cut_s": 0.0
+   },
+   {
+    "id": "S022",
+    "orig_s": 3.92,
+    "tight_s": 3.81,
+    "lead_cut_s": 0.0
+   }
+  ],
+  "clip_gain": [
+   {
+    "word": "ice.",
+    "segment": "S018",
+    "start": 47.33,
+    "end": 47.78,
+    "gain_db": 12,
+    "reason": "QA r1: soft trailing word masked; 0 credits"
+   }
+  ]
+ }
+}

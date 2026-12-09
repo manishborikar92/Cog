@@ -1,0 +1,95 @@
+<!-- B07 · obstacle · 4.76 s
+     A thermometer climbs past -15 °C and the ice carrier's deck slowly droops; the scene flattens into a chalk
+     blueprint and a SHELVED 1943 stamp slams down on "built". -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0a0f1d; }
+    .b07-full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  </style>
+  <div id="root" data-composition-id="b07" data-width="1080" data-height="1920">
+    <div id="b07-kick" class="b07-full">
+      <div id="b07-world" class="b07-full"></div>
+      <div id="b07-bp" class="b07-full" style="opacity:0"></div>
+    </div>
+    <div id="b07-ui" class="b07-full"></div>
+  </div>
+  <script>
+    (function () {
+      const D = 4.76, C = EP.C;
+      const tl = gsap.timeline({ paused: true });
+      const world = document.getElementById("b07-world");
+      const bp = document.getElementById("b07-bp");
+      const ui = document.getElementById("b07-ui");
+      CC.paperDefs(world, { prefix: "b07p", seed: 71 });
+      const r = CC.rand(707);
+      let stars = "";
+      for (let i = 0; i < 60; i++) stars += `<circle cx="${r.range(-200, 1280).toFixed(0)}" cy="${r.range(-200, 620).toFixed(0)}" r="${r.range(1, 2.4).toFixed(1)}" fill="#cfe8ff" opacity="${r.range(0.2, 0.7).toFixed(2)}"/>`;
+      const sky = EP.layer(world, { depth: 0.2, blur: 2, html: `<rect x="-500" y="-500" width="2080" height="2920" fill="${C.sky}"/>${stars}` });
+      const sea1 = EP.layer(world, { depth: 0.45, blur: 1.5, html: `<path id="b07-w1" fill="${C.mid}" filter="url(#b07p-paper)"/>` });
+      const ship = EP.layer(world, { depth: 1, html: `<g id="b07-ship" filter="url(#b07p-hero)"></g>` });
+      const sea2 = EP.layer(world, { depth: 1.05, html: `<path id="b07-w2" fill="${C.far}" filter="url(#b07p-paper)"/>` });
+      const near = EP.layer(world, { depth: 1.4, blur: 5, html: `<path id="b07-w3" fill="${C.near}"/>` });
+      // thermometer (amber = heat), right side inside the safe area
+      const TX = 872, TY0 = 340, TY1 = 820, tY = (deg) => EP.lerp(TY1, TY0, (deg + 30) / 30);
+      let ticks = "";
+      [-25, -20, -15, -10, -5].forEach((d) => { ticks += `<line x1="${TX + 22}" y1="${tY(d).toFixed(1)}" x2="${TX + 40}" y2="${tY(d).toFixed(1)}" stroke="${C.slate}" stroke-width="3"/>`; });
+      const thermo = EP.layer(world, { depth: 1, html: `
+        <line x1="380" y1="${tY(-15).toFixed(1)}" x2="${TX - 20}" y2="${tY(-15).toFixed(1)}" stroke="${C.chalk}" stroke-width="3" stroke-dasharray="12 10" opacity=".7"/>
+        <text x="${TX - 34}" y="${(tY(-15) - 14).toFixed(1)}" text-anchor="end" fill="${C.chalk}" font-family="JetBrains Mono, monospace" font-size="34" font-weight="700">−15 °C</text>
+        <rect x="${TX - 18}" y="${TY0 - 30}" width="36" height="${TY1 - TY0 + 60}" rx="18" fill="#0d1527" stroke="${C.slate}" stroke-width="4"/>
+        <circle cx="${TX}" cy="${TY1 + 46}" r="34" fill="#0d1527" stroke="${C.slate}" stroke-width="4"/>
+        <circle cx="${TX}" cy="${TY1 + 46}" r="24" fill="${C.brassD}"/>
+        <rect id="b07-merc" x="${TX - 9}" width="18" fill="${C.brassD}"/>
+        ${ticks}` });
+      const layers = [sky, sea1, ship, sea2, near, thermo];
+      const shipG = ship.svg.querySelector("#b07-ship"), merc = thermo.svg.querySelector("#b07-merc");
+      const w1 = sea1.svg.querySelector("#b07-w1"), w2 = sea2.svg.querySelector("#b07-w2"), w3 = near.svg.querySelector("#b07-w3");
+      const X0 = 175, WL = 800, LEN = 560;
+
+      // blueprint plate
+      let grid = "";
+      for (let x = 0; x <= 1080; x += 60) grid += `<line x1="${x}" y1="0" x2="${x}" y2="1920" stroke="#cbd5e1" stroke-opacity=".10" stroke-width="2"/>`;
+      for (let y = 0; y <= 1920; y += 60) grid += `<line x1="0" y1="${y}" x2="1080" y2="${y}" stroke="#cbd5e1" stroke-opacity=".10" stroke-width="2"/>`;
+      const bpL = EP.layer(bp, { html: `<rect width="1080" height="1920" fill="#0B1120"/>${grid}<g id="b07-bps"></g>
+        <line x1="${X0 - 60}" y1="900" x2="${X0 + LEN + 20}" y2="900" stroke="${C.slate}" stroke-width="3"/>
+        <text x="${X0 + LEN / 2}" y="950" text-anchor="middle" fill="${C.slate}" font-family="JetBrains Mono, monospace" font-size="34">HABAKKUK · 600 m</text>
+        <g id="b07-stamp" opacity="0" transform="translate(540 620)"><g transform="rotate(-9)">
+          <rect x="-330" y="-78" width="660" height="156" rx="12" fill="none" stroke="${C.red}" stroke-width="10"/>
+          <text x="0" y="28" text-anchor="middle" fill="${C.red}" font-family="Space Grotesk, sans-serif" font-weight="700" font-size="84" letter-spacing="4">SHELVED 1943</text></g></g>` });
+      const bps = bpL.svg.querySelector("#b07-bps"), stamp = bpL.svg.querySelector("#b07-stamp");
+
+      const lab = EP.label(ui, "−15 °C or it sags", { y: 236, size: 84 });
+      const sagAt = (t) => 74 * EP.ease.inOut(EP.seg(t, 1.0, 2.75));
+
+      function render(t) {
+        w1.setAttribute("d", EP.wave(760, 6, 260, t * 1.1));
+        w2.setAttribute("d", EP.wave(832, 9, 340, -t * 1.4 + 1));
+        w3.setAttribute("d", EP.wave(1010, 14, 420, t * 0.9 + 2));
+        const sag = sagAt(t);
+        shipG.innerHTML = EP.ship(X0, WL, LEN, sag, { seed: 5, planes: 7 });
+        const deg = EP.lerp(-25, -8, EP.ease.inOut(EP.seg(t, 0.2, 2.5)));
+        const y = tY(deg);
+        merc.setAttribute("y", y.toFixed(1));
+        merc.setAttribute("height", (TY1 + 30 - y).toFixed(1));
+        // flatten into the blueprint
+        const b = EP.ease.inOut(EP.seg(t, 2.6, 3.05));
+        bp.style.opacity = b.toFixed(3);
+        bps.innerHTML = EP.ship(X0, WL, LEN, sag, { outline: true });
+        // stamp slams on "built"
+        const k = EP.seg(t, 3.98, 4.13);
+        const sc = t < 4.13 ? EP.lerp(1.9, 1, EP.ease.in(k)) : 1;
+        stamp.setAttribute("opacity", k > 0 ? Math.min(1, k * 3).toFixed(2) : "0");
+        stamp.setAttribute("transform", `translate(540 620) scale(${sc.toFixed(3)})`);
+        const s = 1 + 0.06 * EP.ease.inOut(EP.seg(t, 0, D));
+        layers.forEach((l) => EP.camSet(l.el, 0, -16 * EP.seg(t, 0, D), s, l.depth));
+      }
+      render(0);
+      CC.drive(tl, 0, D, render);
+      CC.labelIn(tl, lab, 1.05);
+      tl.to(lab, { opacity: 0, duration: 0.3, ease: "power1.in" }, 2.6);
+      CC.kick(tl, document.getElementById("b07-kick"), 4.13, { amp: 16, dur: 0.35, seed: 12 });
+      tl.set({}, {}, D);
+      CC.register("b07", tl);
+    })();
+  </script>
+</template>

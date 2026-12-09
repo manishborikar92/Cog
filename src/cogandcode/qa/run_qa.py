@@ -1,4 +1,4 @@
-r"""cogandcode.qa.run_qa: the automated QA suite for stage 7 (Claude Code only). Writes 07_qa/checks.json.
+r"""cogandcode.qa.run_qa: the automated QA suite for stage 8 (Claude Code only). Writes 08_qa/checks.json.
 
     cog-qa --episode <id> [--skip-hf]
     cog-qa --file final.mp4 [--scenes DIR] [--words-ref voice_timeline.json]
@@ -327,6 +327,29 @@ def run(
     }
 
 
+def merge_thumbnail(res: dict, eid: str) -> None:
+    """Add the mandatory thumbnail checks (cog-thumb check) to an episode's QA run and re-grade it."""
+    from cogandcode.cli.thumb import ThumbError, check as thumb_check
+
+    try:
+        rep = thumb_check(eid)
+        checks = rep["checks"]
+    except ThumbError as exc:
+        checks = [{"id": "thumbnail_spec", "category": "thumbnail", "severity": "blocker", "ok": False,
+                   "value": str(exc)[:120], "want": "07_thumbnail/thumbnail.json + thumbnail.jpg (stage 7)", "detail": ""}]
+    res["checks"].extend(checks)
+    failed = [c for c in res["checks"] if not c["ok"]]
+    res["verdict"] = "fail" if any(c["severity"] in ("blocker", "major") for c in failed) else "pass"
+    res["findings"] = [
+        {
+            "severity": c["severity"],
+            "category": c["category"],
+            "description": f"{c['id']}: got {c['value']}, want {c['want']}" + (f" ({c['detail']})" if c["detail"] else ""),
+        }
+        for c in failed
+    ]
+
+
 def episode_args(eid: str) -> dict:
     root = repo_root()
     ep = episode_status(eid, root=root)["episode"]
@@ -337,7 +360,7 @@ def episode_args(eid: str) -> dict:
         "scenes": d / "06_animation" / "scenes",
         "words_ref": None if (ep.get("options") or {}).get("wordless") else vt,
         "target_s": ep.get("duration_target_s"),
-        "out": d / "07_qa" / "checks.json",
+        "out": d / "08_qa" / "checks.json",
         "exempt": ep.get("kind") != "short",
     }
 
@@ -382,6 +405,8 @@ def main() -> int:
         print(f"run_qa: {file} not found (run cog-finalize first)", file=sys.stderr)
         return 2
     res = run(Path(file), scenes, words, target, exempt or args.exempt_duration, args.skip_hf, not args.no_registry)
+    if args.episode:
+        merge_thumbnail(res, args.episode)
     if out:
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps(res, indent=1), encoding="utf-8", newline="\n")
