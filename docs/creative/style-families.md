@@ -1,6 +1,6 @@
 # Style families: the curated worlds a Short can live in
 
-**Status:** current. Each family is a package in `render/families/<name>/`: a `family.json` and a `style-test/`.
+**Status:** current. Each family is defined in `render/families/<name>/family.json`.
 **Related:** [brand core](brand-core.md) · [storytelling](storytelling.md) · [HyperFrames reference](../reference/hyperframes.md) · [audio kit](../reference/audio-kit.md)
 
 A Short is built in three layers:
@@ -94,27 +94,9 @@ An invented, generic interface that comes alive at poster scale:
 | `rules.do`, `rules.dont` | The family's hard rules. QA's craft test reads them. |
 | `bgm_preset`, `needs_three` | The audio preset, and whether `scenes.py` copies Three.js into the kit |
 
-## The style test
-
-Every family has a 6–8 s 9:16 style test in `style-test/`. It proves that the family works on the kit, with an on-screen character and the brand captions:
-
-- `test.json` sets the duration, the caption text and its time window, and optionally `twist_at` and `plate`.
-- `compositions/scene.html` is the hand-written scene.
-- Everything else (`index.html`, the overlay, `data/timeline.js`, `kit/`) is generated:
-
-```powershell
-.venv\Scripts\cog-scenes.exe styletest blueprint-cutaway
-node $env:USERPROFILE\.claude\skills\hyperframes\scripts\plugin-cli.mjs check --json .build\style-tests\blueprint-cutaway
-```
-
-A family is ready when its style test shows 0 errors in `check`, its frames have been reviewed, its draft render passes `cog-spec --draft`, and the owner has approved the family's look.
-
 ## Adding a family
 
-1. Copy the folder of the closest family, then rename it and change `name`.
-2. Write `family.json`. Every key in the table above is required.
-3. Add a BGM preset to `src/cogandcode/audio/bgm.py` (or reuse one), and add the family to the `style_families` table in a new migration (`db/migrations/NNN_<name>.sql`).
-4. Write `style-test/compositions/scene.html` and `test.json`, then run `cog-scenes styletest <name>`.
-5. Run `check` and review the frames (`snapshot --at`).
-6. Render a draft and run `cog-spec --draft` on it.
-7. Get the owner's approval. Then add the family to the table on this page and set its `style_families.status` from `testing` to `approved`. The seed migration already lists every planned family as `testing`.
+1. Copy the `family.json` of the closest family into `render/families/<name>/family.json`, then rename `name` and adjust its rules.
+2. Add a BGM preset to `src/cogandcode/audio/bgm.py` (or reuse one), and add the family to the `style_families` table in a new migration (`db/migrations/NNN_<name>.sql`).
+3. Validate the family in an episode or trial run using `cog-scenes init <id> --family <name>`, `check`, frame snapshots (`snapshot --at`), and `cog-spec --draft`.
+4. Get the owner's approval. Then add the family to the table on this page and set its `style_families.status` from `testing` to `approved`. The seed migration already lists every planned family as `testing`.

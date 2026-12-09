@@ -32,7 +32,7 @@ It writes `07_qa/checks.json` (every check with its value) and `07_qa/auto_findi
 | --- | --- | --- |
 | `export_spec` | Every row of the [export spec](export-spec.md): 1080×1920, H.264 High yuv420p, BT.709 TV range, constant 60 fps, GOP ≤ 30, B-frames, faststart, no edit list, AAC-LC stereo 48 kHz 384k, bitrate ≤ 16 Mbps | blocker |
 | `loudness` | −14 LUFS ±1 integrated; true peak ≤ −1 dBTP | blocker |
-| `duration` | 40–180 s and within 10% of `duration_target_s` (style tests and dry runs are exempt) | blocker |
+| `duration` | 40–180 s and within 10% of `duration_target_s` (trials and dry runs are exempt) | blocker |
 | `dead_frames` | No pure-black stretch of 0.2 s or more | blocker |
 | | No frozen picture of 1.5 s or more | major |
 | `audio_gaps` | No digital silence (below −55 dB) of 0.5 s or more, except in the first and last 0.25 s | major |
@@ -48,7 +48,7 @@ Why caption sync is checked on data: the render is a pure function of `data/time
 
 `tests/integration/test_qa_suite.py` proves the suite works:
 
-- a clean style-test render passes;
+- a clean fixture render passes;
 - each planted defect fails on the check that names it: wrong fps, a loudness miss, a black stretch, a silence gap, caption drift and a remote media URL.
 
 ## 3. Reviewer tests

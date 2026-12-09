@@ -56,7 +56,7 @@ The full walkthrough is in **[docs/SYSTEM_GUIDE.md](docs/SYSTEM_GUIDE.md)**.
 | Antigravity bridge | `src/cogandcode/cli/agy_run.py` (`cog-agy`), `.agents/antigravity/` | Runs the text stages in Antigravity under an allow-list |
 | Tests | [`tests/`](tests/) | `pytest` suite (`unit/`, `integration/`, `fixtures/`) |
 
-**Style families:** Illustrated Diorama, Blueprint Cutaway, Editorial Paper, Micro-world Characters and Live Interface. Each one is a package with a palette, materials, camera grammar, character rules and a 7-second style test. See [docs/creative/style-families.md](docs/creative/style-families.md).
+**Style families:** Illustrated Diorama, Blueprint Cutaway, Editorial Paper, Micro-world Characters and Live Interface. Each one is a package with a palette, materials, camera grammar and character rules in `family.json`. See [docs/creative/style-families.md](docs/creative/style-families.md).
 
 ## Getting started
 

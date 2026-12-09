@@ -45,7 +45,7 @@ Read `AGENTS.md` first; its hard rules apply. In particular:
    - After any change to the voice or the storyboard, run `scenes data <id>`. After a kit fix, run `scenes sync <id>`.
 6. **Animate each beat.** Replace the placeholder in each `compositions/B0N.html` with the real scene:
    - **Contract:** keep the HyperFrames contract (`class="clip"`, `data-start`, `data-duration`, one paused timeline per composition), and end every composition with `CC.register("<composition-id>", tl)`.
-   - **Kit:** build from the kit (`CC.camera`, `CC.parallax`, `CC.paperDefs`, `CC.rig`, `CC.gearTrain`, `CC.counter`, `CC.drawOn`, `CC.flowAlong`, `CC.particles`) and the family's materials and camera grammar. Use the family's style test as the worked example.
+   - **Kit:** build from the kit (`CC.camera`, `CC.parallax`, `CC.paperDefs`, `CC.rig`, `CC.gearTrain`, `CC.counter`, `CC.drawOn`, `CC.flowAlong`, `CC.particles`) and the family's materials and camera grammar (`render/families/<name>/family.json`).
    - **Characters:** use the `svg-character-animation` skill with `CC.rig`. Heads lead, then blink, breathe, anticipate, squash and settle.
    - **Determinism:**
      - Seed every random choice with `CC.rand`.

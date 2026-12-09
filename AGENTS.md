@@ -98,5 +98,5 @@ db/migrations/                      PostgreSQL schema (applied by cog db migrate
 tests/                              pytest suite (unit/, integration/, fixtures/)
 assets/                             branding/ (channel art), audio/cc0/, reference/shortlist/
 docs/                               strategy, creative, standards, reference, setup, prompt book
-.build/                             gitignored local builds/caches (style-tests, audio listening, db_exports)
+.build/                             gitignored local builds/caches (audio listening, db_exports)
 ```

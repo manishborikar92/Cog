@@ -31,11 +31,11 @@ Run it from the repo root (PowerShell):
 
 | Command | What it does |
 | --- | --- |
-| `episode new --slug S [--kind short\|trial\|style_test\|dry_run] [--prompt P] [--options JSON] [--duration N] [--pillar A-D]` | Creates the database row and `episodes/<YYYY-MM-DD-epNNN-slug>/`, with the stage folders, `render/` and a README contract table. The gate modes come from options: `pick_topic` makes `topic_pick` pause; `no_review` makes `script_lock` and `final_approval` auto. |
+| `episode new --slug S [--kind short\|trial\|dry_run] [--prompt P] [--options JSON] [--duration N] [--pillar A-D]` | Creates the database row and `episodes/<YYYY-MM-DD-epNNN-slug>/`, with the stage folders, `render/` and a README contract table. The gate modes come from options: `pick_topic` makes `topic_pick` pause; `no_review` makes `script_lock` and `final_approval` auto. |
 | `episode status <id>` / `episode list` | State, stages, gates, next action. |
 | `episode resume <id>` | Everything an agent needs to continue: folder, current stage, last runs, gates, options. |
 | `episode set <id> [--pillar] [--duration] [--options JSON] [--status]` | Updates fields. Options are merged, not replaced. |
-| `episode delete <id> [--yes]` | Removes an obsolete episode's rows: only a dry run, trial, style test or abandoned episode, never one with a registered upload. Gates, runs, claims, assets, QA and the visual fingerprint cascade, and its topics and any sources no other claim cites go too; the voice ledger is kept. Without `--yes` it only says what would go. The folder is left for you to remove. Take `db backup` first. |
+| `episode delete <id> [--yes]` | Removes an obsolete episode's rows: only a dry run, trial or abandoned episode, never one with a registered upload. Gates, runs, claims, assets, QA and the visual fingerprint cascade, and its topics and any sources no other claim cites go too; the voice ledger is kept. Without `--yes` it only says what would go. The folder is left for you to remove. Take `db backup` first. |
 | `stage start <id> <1-9> [--runner claude\|antigravity] [--conversation C] [--notes] [--force]` | Opens a stage run. It refuses Antigravity for stages 5–7, refuses to skip ahead, and refuses if the gate before the stage has not passed. `--force` redoes an earlier stage. |
 | `stage finish <id> <1-9> [--failed] [--notes] [--tokens JSON] [--cost N] [--conversation C]` | Runs the stage contract. If it is valid, the episode moves to the next stage, and becomes `awaiting_gate` when the next gate pauses. If it is invalid, it exits 2 with the errors. |
 | `validate <id> <1-9>` | Checks the stage contract without changing anything. |

@@ -57,7 +57,7 @@ Each stage follows the same three steps: `cog stage start <id> <n>`, then the wo
 
 - **Brand core:** `render/brand/` holds the tokens, the kinetic captions, the finish pass and the safe zones.
 - **Kit:** `render/lib/` holds the camera, parallax, rigs, counters, diagrams, springs and gears, and the gear-iris transition.
-- **Style families:** `render/families/<name>/` holds five families, each with a `family.json` and a style test: Illustrated Diorama, Blueprint Cutaway, Editorial Paper, Micro-world Characters and Live Interface.
+- **Style families:** `render/families/<name>/family.json` holds five families: Illustrated Diorama, Blueprint Cutaway, Editorial Paper, Micro-world Characters and Live Interface.
 - **Sound:** `src/cogandcode/audio/` holds 38 procedural SFX, the BGM engine, the Cog motif and the mixer.
 - **Voice:** ElevenLabs makes the narrator's voice and nothing else.
 
@@ -93,10 +93,10 @@ Each stage follows the same three steps: `cog stage start <id> <n>`, then the wo
 
 | Path | Contents |
 | --- | --- |
-| `render\` | The brand core, the kit, the five families with their style tests, and the pinned HyperFrames, GSAP and Three.js (`npm run vendor`) |
+| `render\` | The brand core, the kit, the five family definitions (`family.json`), and the pinned HyperFrames, GSAP and Three.js (`npm run vendor`) |
 | `src\cogandcode\audio\` | The procedural sound: SFX, BGM, the Cog motif and the mixer |
 | `src\cogandcode\cli\`, `qa\` | `cog.py` (database), `conductor.py` (plan, preflight, start), `scenes.py` (scene projects), `cogscript.py` (script parser), `elevenlabs.py` (voice), `yt.py` and `publish.py` (YouTube), `agy_run.py` (Antigravity), `qa\` (spec, suite, delivery encode) |
-| `.build\` | Local ephemeral builds and caches (`style-tests`, `audio\listening`, `db_exports`) — gitignored |
+| `.build\` | Local ephemeral builds and caches (`audio\listening`, `db_exports`) — gitignored |
 | `.agents\skills\` | One skill per role: conductor, analyst, researcher, writer, audio-producer, animator, qa-reviewer, publisher, retro-analyst |
 | `db\migrations\` | The schema |
 | `tests\` | `pytest` suite (`unit/`, `integration/`, and `fixtures/`) |
@@ -117,5 +117,5 @@ To throw away an episode, take `cog db backup`, set `cog episode set <id> --stat
 
 - `.venv\Scripts\pytest.exe`: the whole regression suite (database, audio, routing, QA, publish, determinism).
 - `.venv\Scripts\cog-conductor.exe preflight`: the machine check.
-- After changing `render\brand` or `render\lib`, run `cog-scenes sync <id>` for any open episode and `cog-scenes styletest <family>` for the style tests.
+- After changing `render\brand` or `render\lib`, run `cog-scenes sync <id>` for any open episode.
 - After changing `.agents\antigravity\permissions.template.json`, run `cog-agy install-permissions`.

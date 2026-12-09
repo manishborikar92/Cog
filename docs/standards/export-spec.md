@@ -14,7 +14,7 @@
 | B-frames | **2** (`-bf 2`) |
 | Audio codec | **AAC-LC**, stereo, **48 kHz**, **384 kbps** |
 | Loudness | Integrated **-14 LUFS** (the mixer aims for ±0.5; QA accepts ±1), true peak **≤ -1.0 dBTP** |
-| Duration | Matches `duration_target_s` within ±10%, and stays inside 40–180 s (trials and style tests are exempt) |
+| Duration | Matches `duration_target_s` within ±10%, and stays inside 40–180 s (trials and dry runs are exempt) |
 | Captions | A clean English `captions.srt` is uploaded with every Short, alongside the burned-in kinetic captions |
 | Safe zones | Top 200, bottom 420, right 140, left 60 px; captions centred in y 1100–1400 (see [brand core](../creative/brand-core.md#safe-zones-1080x1920)) |
 
@@ -37,6 +37,6 @@ The mix is already mastered to -14 LUFS and ≤ -1 dBTP by `src/cogandcode/audio
 
 ## How it is checked
 
-`cog-spec <file>` reads `ffprobe -show_streams -show_format`, walks the MP4 boxes (faststart, edit lists), counts frames between keyframes, and measures loudness with `ffmpeg -af ebur128=peak=true`. It fails the file if any row above is off. `--draft` checks only the picture rows, for animatics and style tests.
+`cog-spec <file>` reads `ffprobe -show_streams -show_format`, walks the MP4 boxes (faststart, edit lists), counts frames between keyframes, and measures loudness with `ffmpeg -af ebur128=peak=true`. It fails the file if any row above is off. `--draft` checks only the picture rows, for animatics and review renders.
 
 `cog-finalize` runs it after every delivery encode. `cog-qa` runs it as the first part of the stage 7 suite and writes the results to `07_qa/checks.json` (see the [QA standard](qa-standard.md)).

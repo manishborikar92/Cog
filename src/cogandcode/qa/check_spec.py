@@ -4,7 +4,7 @@ r"""cogandcode.qa.check_spec: verify a video file against the export spec (docs/
     cog-spec <file.mp4> --draft              # a HyperFrames draft render
     cog-spec <file.mp4> --target 55 [--exempt-duration] [--json]
 
-A delivery file must meet every row of the spec. A draft (an animatic, a style test, a review render) only
+A delivery file must meet every row of the spec. A draft (an animatic, a review render) only
 has to have the right picture: 1080x1920, H.264 4:2:0, a constant 60 fps, and audio if it has any.
 Exit code 0 when every check passes, 1 otherwise. `check()` is imported by cogandcode.qa.run_qa.
 """
@@ -152,7 +152,7 @@ def main() -> int:
     ap.add_argument("file", type=Path)
     ap.add_argument("--draft", action="store_true", help="only the picture checks (draft renders)")
     ap.add_argument("--target", type=float, help="the episode's duration_target_s")
-    ap.add_argument("--exempt-duration", action="store_true", help="style tests and trials")
+    ap.add_argument("--exempt-duration", action="store_true", help="non-short trials and dry runs")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
     if not args.file.exists():

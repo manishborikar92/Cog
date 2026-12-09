@@ -36,15 +36,10 @@ python -m venv .venv
 .venv\Scripts\python.exe -m pip install -e ".[dev]"
 npm ci
 cmd /c mklink /J .claude\skills .agents\skills
-.venv\Scripts\cog-scenes.exe styletest illustrated-diorama
-.venv\Scripts\cog-scenes.exe styletest blueprint-cutaway
-.venv\Scripts\cog-scenes.exe styletest editorial-paper
-.venv\Scripts\cog-scenes.exe styletest micro-world
-.venv\Scripts\cog-scenes.exe styletest live-interface
 ```
 
 - **Render kit:** GSAP, Three.js and the OFL fonts are vendored and tracked in `render/vendor/` and `render/brand/fonts/`, so a clone renders without `npm`. Run `npm install; npm run vendor` at the repo root only to change their versions (pinned in `package.json`).
-- **Kit copies:** every HyperFrames project gets its own copy of the kit in `kit/`. Style tests assemble into gitignored `.build/style-tests/<family>/` via `cog-scenes styletest <family>`, and episodes re-sync with `cog-scenes sync <episode>`.
+- **Kit copies:** every HyperFrames project gets its own copy of the kit in `kit/`. Episode scene projects are initialized with `cog-scenes init <episode>` and re-synced with `cog-scenes sync <episode>`.
 
 - **Skills junction:** `.claude\skills` must be a junction to `.agents\skills`, so Claude Code and Antigravity share one copy. Check it with `Get-Item .claude\skills | Select-Object LinkType,Target`. Recreate it if needed: `cmd /c mklink /J .claude\skills .agents\skills`.
 - **HyperFrames CLI:** `node $env:USERPROFILE\.claude\skills\hyperframes\scripts\plugin-cli.mjs --version`
@@ -177,7 +172,6 @@ Antigravity is optional. It is the runner for text stages 1–4, publishing and 
 .venv\Scripts\cog-yt.exe auth status --verify
 .venv\Scripts\cog-voice.exe account status
 .venv\Scripts\cog-agy.exe smoke
-node $env:USERPROFILE\.claude\skills\hyperframes\scripts\plugin-cli.mjs check .build\style-tests\blueprint-cutaway
 .venv\Scripts\pytest.exe
 ```
 

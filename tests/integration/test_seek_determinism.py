@@ -43,11 +43,14 @@ def test_seek_determinism_threejs_and_gsap(root_dir, hf_cli, tmp_path) -> None:
     shutil.copy2(root_dir / "tests" / "fixtures" / "seek" / "index.html", seek_proj / "index.html")
     scenes.copy_kit(seek_proj, three=True)
 
-    diorama_proj = scenes.style_test("illustrated-diorama", out_dir=tmp_path / "diorama")
+    gsap_proj = tmp_path / "gsap"
+    gsap_proj.mkdir()
+    shutil.copy2(root_dir / "tests" / "fixtures" / "seek" / "gsap.html", gsap_proj / "index.html")
+    scenes.copy_kit(gsap_proj, three=False)
 
     cases = [
         ("three.js", seek_proj, ["0.5", "1.5", "2.5", "3.5"]),
-        ("gsap diorama", diorama_proj, ["0.6", "2.0", "2.8", "4.6"]),
+        ("gsap", gsap_proj, ["0.5", "1.5", "2.5", "3.5"]),
     ]
 
     for name, proj, times in cases:

@@ -38,9 +38,9 @@ render/                    the render kit (source of truth, tracked; no node_mod
   brand/                   tokens.css (+ fonts/), finish.css, captions.js, safezone.html
   lib/                     rand.js, springs.js, camera.js, paper.js, particles.js, counter.js, diagrams.js,
                            gear-iris.js, rig.js
-  families/<name>/         family.json + authored style-test/ (test.json + compositions/scene.html)
+  families/<name>/         family.json (palette, materials, camera grammar, rules)
   tools/vendor.mjs         copies pinned runtime deps from root node_modules/ into render/vendor/ and brand/fonts/
-tests/fixtures/seek/       the Three.js seek-determinism fixture
+tests/fixtures/seek/       the Three.js and GSAP seek-determinism fixtures
 episodes/<id>/06_animation/scenes/   the episode's own HyperFrames project
   index.html               root: one host per beat (track 0), overlay (track 1), safezone guides (track 2,
                            --guides only), the mix (track 3)
@@ -48,7 +48,6 @@ episodes/<id>/06_animation/scenes/   the episode's own HyperFrames project
   data/timeline.js         window.CC_DATA: beats, word times, twist_at (a script, never a fetch)
   kit/                     a copy of render/brand, lib and vendor (only kit/KIT.json is tracked)
   assets/audio/mix.wav     copied from 05_audio/mix/ when it exists
-.build/style-tests/<name>/ assembled runnable style-test projects (gitignored)
 ```
 
 Each project is **self-contained**: the kit is copied in, not linked, so a project renders offline and a
@@ -61,7 +60,6 @@ and a digest of what was copied. `cog-scenes` (`src/cogandcode/cli/scenes.py`) m
 | `cog-scenes data <episode>` | Rewrites `data/timeline.js` after the voice or the storyboard changes |
 | `cog-scenes sync <episode>` | Re-copies the kit (after a kit fix) |
 | `cog-scenes kit <dir> [--three]` | Copies the kit into any folder |
-| `cog-scenes styletest <family> [--out DIR]` | Assembles a family's style test into `.build/style-tests/<family>/` around its `compositions/scene.html` |
 
 ## The kit's JavaScript API
 
@@ -86,7 +84,7 @@ Three.js scenes import `./kit/vendor/three/three.module.js` and draw only from `
 
 ## Determinism test
 
-`tests/integration/test_seek_determinism.py` snapshots the Three.js fixture and the diorama style test in two different
+`tests/integration/test_seek_determinism.py` snapshots the Three.js and GSAP fixtures (`tests/fixtures/seek/`) in two different
 orders and requires identical pixels (max difference 2, mean 0.01). Run it after any change to `render/lib`
 or `render/brand`.
 

@@ -238,7 +238,7 @@ def run(
                 "picture >= last word",
             )
     else:
-        add("caption_drift", "caption_sync", "major", True, "skipped", "no voice timeline (wordless or style test)")
+        add("caption_drift", "caption_sync", "major", True, "skipped", "no voice timeline (wordless or trial)")
 
     if scenes and not skip_hf:
         rep = hf_report(scenes)

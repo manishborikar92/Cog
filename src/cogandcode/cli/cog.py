@@ -307,7 +307,7 @@ def cmd_episode_new(args):
     with connect() as conn, conn.cursor() as cur:
         cur.execute("SELECT count(*) AS n FROM episodes WHERE kind = %s", (args.kind,))
         n = cur.fetchone()["n"] + 1
-        prefix = {"short": "ep", "trial": "t", "style_test": "st", "dry_run": "dry"}[args.kind]
+        prefix = {"short": "ep", "trial": "t", "dry_run": "dry"}[args.kind]
         slug = slugify(args.slug)
         eid = f"{today.isoformat()}-{prefix}{n:03d}-{slug}"
         folder = Path("episodes") / eid
@@ -419,7 +419,7 @@ def cmd_episode_set(args):
 
 
 def cmd_episode_delete(args):
-    """Remove an obsolete episode's database rows. Only dry runs, trials, style tests or abandoned episodes, and
+    """Remove an obsolete episode's database rows. Only dry runs, trials or abandoned episodes, and
     never one with a registered upload. Gates, stage runs, claims, assets, QA runs and the visual fingerprint
     cascade; the episode's own topics are removed too; the paid-voice ledger is kept (its episode link is cleared).
     The episode folder is not touched."""
@@ -1130,7 +1130,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     ep = sub.add_parser("episode", help="episodes").add_subparsers(dest="cmd", required=True)
     p = ep.add_parser("new"); p.add_argument("--slug", required=True)
-    p.add_argument("--kind", default="short", choices=["short", "trial", "style_test", "dry_run"])
+    p.add_argument("--kind", default="short", choices=["short", "trial", "dry_run"])
     p.add_argument("--prompt"); p.add_argument("--options", help='JSON, e.g. {"no_review":true,"publish":"schedule"}')
     p.add_argument("--duration", type=float); p.add_argument("--pillar", choices=list("ABCD")); p.set_defaults(fn=cmd_episode_new)
     p = ep.add_parser("status"); p.add_argument("id"); p.set_defaults(fn=cmd_episode_status)
@@ -1140,7 +1140,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--duration", type=float); p.add_argument("--options", help="JSON merged into options")
     p.add_argument("--status", choices=["active", "awaiting_gate", "paused", "scheduled", "published", "abandoned"])
     p.set_defaults(fn=cmd_episode_set)
-    p = ep.add_parser("delete", help="remove an obsolete dry run, trial, style test or abandoned episode")
+    p = ep.add_parser("delete", help="remove an obsolete dry run, trial or abandoned episode")
     p.add_argument("id"); p.add_argument("--yes", action="store_true"); p.set_defaults(fn=cmd_episode_delete)
 
     st = sub.add_parser("stage", help="stage runs").add_subparsers(dest="cmd", required=True)
