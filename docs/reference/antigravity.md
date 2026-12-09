@@ -11,16 +11,16 @@ Antigravity may run **only** these stages:
 
 Audio (5), animation and VFX (6) and QA (7) always belong to Claude Code. Three layers enforce this:
 
-- `scripts/agy_run.py` refuses those stages with exit code 3;
+- `cog-agy` (`src/cogandcode/cli/agy_run.py`) refuses those stages with exit code 3;
 - `cog stage start --runner antigravity` refuses them;
 - the project permission list denies the tools they need.
 
 ## Wrapper
 
 ```powershell
-.venv\Scripts\python.exe scripts\agy_run.py run <episode> <stage> [--model SLUG] [--direction "…"] [--timeout 30m] [--dry-run]
-.venv\Scripts\python.exe scripts\agy_run.py smoke [--model SLUG]
-.venv\Scripts\python.exe scripts\agy_run.py install-permissions [--dry-run]
+.venv\Scripts\cog-agy.exe run <episode> <stage> [--model SLUG] [--direction "…"] [--timeout 30m] [--dry-run]
+.venv\Scripts\cog-agy.exe smoke [--model SLUG]
+.venv\Scripts\cog-agy.exe install-permissions [--dry-run]
 ```
 
 What `run` does:
@@ -35,11 +35,11 @@ What `run` does:
 
 ## Permissions
 
-The list is `.agents/antigravity/permissions.json`. `install-permissions` merges it into Antigravity's per-project grants (`%USERPROFILE%\.gemini\config\projects\<uuid>.json`) and keeps a `.json.bak` backup.
+The template is `.agents/antigravity/permissions.template.json`. `install-permissions` expands `{{REPO_ROOT}}` and merges it into Antigravity's per-project grants (`%USERPROFILE%\.gemini\config\projects\<uuid>.json`), keeping a `.json.bak` backup.
 
 | Allowed | Denied |
 | --- | --- |
-| `scripts\cog.py`, `scripts\yt_cli.py`, `git status`, `git diff`, reading the project folder | `ffmpeg`, `npx hyperframes`, `npm run render`, `audio_kit`, `elevenlabs_cli.py`, `scripts\qa`, `git add`, `git commit`, `git push` |
+| `cog`, `cog-yt`, `cog-publish`, `cog-script`, `git status`, `git diff`, reading the project folder | `ffmpeg`, `npx hyperframes`, `npm run render`, `cogandcode.audio`, `cog-voice`, `cog-qa`/`cog-spec`/`cog-finalize`, `cog-scenes`, `git add`, `git commit`, `git push` |
 
 The skills are in `.agents/skills/`, which Antigravity reads natively. Project rules (`GEMINI.md` → `AGENTS.md`) block the global `media-use` and `style-sampling` skills.
 
@@ -50,4 +50,4 @@ The skills are in `.agents/skills/`, which Antigravity reads natively. Project r
 | Installed version | 1.0.7. It has no `--output-format`, and `agy models` prints nothing. |
 | Permissions installed | Yes (7 allow, 11 deny). Backup kept. |
 | `skills.json` BOM | Fixed. Backup: `skills.json.bom-backup`. |
-| Live smoke test | **Pending you:** run `agy update`, sign in, pick a model, then `agy_run.py smoke`. See [SETUP.md](../SETUP.md#antigravity-cli). |
+| Live smoke test | **Pending you:** run `agy update`, sign in, pick a model, then `cog-agy smoke`. See [SETUP.md](../SETUP.md#antigravity-cli). |

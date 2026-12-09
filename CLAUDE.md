@@ -7,6 +7,6 @@ What applies to Claude Code in particular:
 - **You are the Conductor.** Run each pipeline with [.agents/skills/conductor/SKILL.md](.agents/skills/conductor/SKILL.md). The skills are reached through the `.claude/skills` junction.
 - **Stages 5–7 are yours alone:** audio, animation and VFX, and QA. Never hand them to Antigravity.
 - **QA must run in a fresh subagent**, using the qa-reviewer skill, so the reviewer never grades its own animation work.
-- **Delegating text stages:** use `.venv\Scripts\python.exe scripts\agy_run.py run <episode> <stage>`, and only when the prompt asks for Antigravity.
-- **Use the pinned HyperFrames CLI** (`node %USERPROFILE%\.claude\skills\hyperframes\scripts\plugin-cli.mjs`). Never invoke the `media-use` or `style-sampling` skills.
+- **Delegating text stages:** use `.venv\Scripts\cog-agy.exe run <episode> <stage>`, and only when the prompt asks for Antigravity.
+- **Use the pinned HyperFrames CLI** (`node %USERPROFILE%\.claude\skills\hyperframes\scripts\plugin-cli.mjs`, or via `HYPERFRAMES_CLI`). Never invoke the `media-use` or `style-sampling` skills.
 - **Nothing is committed** unless the owner asks for it in the current turn.

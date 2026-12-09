@@ -15,15 +15,15 @@ It records one QA round per pass in the database (`qa_runs`, `qa_findings`). The
 
 ```powershell
 node $env:USERPROFILE\.claude\skills\hyperframes\scripts\plugin-cli.mjs render episodes\<id>\06_animation\scenes --quality delivery --fps 60 --output episodes\<id>\render\picture.mp4
-.venv\Scripts\python.exe scripts\qa\finalize.py --episode <id>
+.venv\Scripts\cog-finalize.exe --episode <id>
 ```
 
-`finalize.py` muxes the picture with `05_audio/mix/mix.wav` using the export-spec encode and writes `render/final.mp4`. It exits non-zero if the result fails `check_spec.py`.
+`cog-finalize` muxes the picture with `05_audio/mix/mix.wav` using the export-spec encode and writes `render/final.mp4`. It exits non-zero if the result fails `cog-spec`.
 
 ## 2. Automated suite
 
 ```powershell
-.venv\Scripts\python.exe scripts\qa\run_qa.py --episode <id>
+.venv\Scripts\cog-qa.exe --episode <id>
 ```
 
 It writes `07_qa/checks.json` (every check with its value) and `07_qa/auto_findings.json` (only the failed checks, in the `qa_findings` format).
@@ -46,7 +46,7 @@ The suite's verdict is **fail** when any blocker or major check fails.
 
 Why caption sync is checked on data: the render is a pure function of `data/timeline.js` (the seek-determinism test proves it), so matching data means the burned-in captions are in sync with the voice. Drift appears when the voice changes and `scenes.py data` was not run.
 
-`tests/test_qa_suite.py` proves the suite works:
+`tests/integration/test_qa_suite.py` proves the suite works:
 
 - a clean style-test render passes;
 - each planted defect fails on the check that names it: wrong fps, a loudness miss, a black stretch, a silence gap, caption drift and a remote media URL.

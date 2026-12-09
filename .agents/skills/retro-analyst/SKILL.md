@@ -7,7 +7,7 @@ description: "Post-publish retro (48 h and 7 d) for a Cog & Code Short: pulls me
 
 **Runner:** Claude Code or Antigravity. **Reads:** `AGENTS.md`, [channel strategy KPIs](../../../docs/strategy/channel.md#kpis), [decision rules: learning loop](../../../docs/strategy/decision-rules.md#learning-loop), the episode's `story.md`, `06_animation/style_brief.md` and `07_qa/qa_report.md`. **Writes:** `retro.md` in the episode folder, plus metrics and learnings (through `cog`).
 
-`cog` means `.venv\Scripts\python.exe scripts\cog.py`. Never write SQL.
+`cog` means `.venv\Scripts\cog.exe`. Never write SQL.
 
 ## When it runs
 

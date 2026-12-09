@@ -9,19 +9,21 @@ token.json
 .env.*
 !.env.example
 
-# Python caches & virtual environments
+# Python caches, packaging metadata & virtual environments
 __pycache__/
 *.py[cod]
 *$py.class
+*.egg-info/
 .venv/
 venv/
 .pytest_cache/
-
-# Node / Remotion build artifacts & dependencies
-node_modules/
-out/
+.ruff_cache/
 dist/
-.remotion/
+
+# Node dependencies & local build/cache outputs
+node_modules/
+.build/
+**/.hyperframes/
 
 # OS metadata
 .DS_Store
@@ -33,23 +35,17 @@ episodes/**/06_animation/animatic/*.mp4
 episodes/**/07_qa/frames/
 # WAV masters and assembled stems are rebuildable; the MP3 voice lines stay tracked
 episodes/**/*.wav
-
-# Render project and audio kit build output. Every HyperFrames project gets a copy of the render kit in kit/
-# (scripts/scenes.py kit|sync|styletest recreates it); an episode keeps only kit/KIT.json, which records the
-# git revision and digest the kit was copied from
-render/node_modules/
-render/**/out/
-render/**/kit/
-**/.hyperframes/
 episodes/**/06_animation/scenes/kit/*
 !episodes/**/06_animation/scenes/kit/KIT.json
-audio_kit/out/
-audio_kit/voice_design/**/*.mp3
 
-# Database audit exports (commit deliberately if you want them in the YPP audit trail)
+# Reference media clips (keep SHORTLIST.md tracked, ignore heavy binary clips)
+assets/reference/shortlist/**/*.mp4
+assets/reference/shortlist/**/*.jpg
+
+# Legacy/local safety ignores
 db/exports/
 
 # Claude Code: .claude/skills is a junction to .agents/skills (git cannot store junctions; docs/SETUP.md
-# recreates it), and per-user local settings
+# and preflight recreate it), and per-user local settings
 .claude/skills/
 .claude/settings.local.json

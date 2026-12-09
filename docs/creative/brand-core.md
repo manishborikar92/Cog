@@ -50,7 +50,7 @@ The fonts are open-licence and self-hosted in `render/brand/fonts/`. Each one is
 | Role | Face | Notes |
 | --- | --- | --- |
 | Display | **Space Grotesk** (OFL) | Titles, big numbers, twist cards |
-| Text and captions | **Inter** (OFL) | The kinetic captions; weights 600 and 700 |
+| Text and captions | **Inter** (OFL) | The kinetic captions; weight 600 and 700 (mapped up to 900 in `tokens.css`) |
 | Mono | **JetBrains Mono** (OFL) | Labels, code, measurements |
 
 The caption type ramp:
@@ -105,7 +105,7 @@ With nothing on screen, sound carries recall.
 
 - **Cog motif:** 3–5 notes in a brass-and-cyan timbre (a plucked metallic tone with a soft digital shimmer). It lands on the **loop beat**, the last 0.5 s.
 - **Reveal hit:** one consistent timbre, paired with the gear-iris at the twist.
-- Both come from `audio_kit/identity.py` and must sound the same on every Short. Only the key may follow the episode's BGM.
+- Both come from `src/cogandcode/audio/identity.py` and must sound the same on every Short. Only the key may follow the episode's BGM.
 
 ## Loop rule
 

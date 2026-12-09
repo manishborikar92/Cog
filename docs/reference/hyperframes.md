@@ -6,13 +6,13 @@
 
 | Layer | Tool | Notes |
 | --- | --- | --- |
-| Renderer | **HyperFrames** (Apache 2.0), pinned in `render/package.json` | HTML/CSS/SVG/GSAP/Three.js become a deterministic MP4. It renders by seeking a paused timeline frame by frame. |
+| Renderer | **HyperFrames** (Apache 2.0), pinned in root `package.json` | HTML/CSS/SVG/GSAP/Three.js become a deterministic MP4. It renders by seeking a paused timeline frame by frame. |
 | Motion | GSAP (the global `gsap-skills`) | One paused timeline per composition, registered in `window.__timelines` |
 | 3D | Three.js (the global `threejs-skills`) | Driven only by timeline time, never by the wall clock. See the determinism test below. |
 | Characters | the `svg-character-animation` skill plus `render/lib/rig.js` | Bones, blink, look-at, mouth shapes, squash and stretch |
 | Maths inserts | Manim CE 0.19 in `.venv` | Renders transparent clips that are composited as `<video>` layers. `MathTex` needs MiKTeX. |
 | QA frames | `npx hyperframes snapshot`, `check`, and playwright-cli | |
-| Encode | FFmpeg 7.1 (libx264) | `scripts/qa/finalize.py`, following the [export spec](../standards/export-spec.md) |
+| Encode | FFmpeg 7.1 (libx264) | `cog-finalize` (`src/cogandcode/qa/finalize.py`), following the [export spec](../standards/export-spec.md) |
 
 ## Running the CLI
 
@@ -33,14 +33,14 @@ node $env:USERPROFILE\.claude\skills\hyperframes\scripts\plugin-cli.mjs <command
 ## Project layout
 
 ```text
-render/                    the render kit (source of truth, tracked)
-  package.json             pinned hyperframes, gsap, three and font versions; `npm run vendor` refreshes vendor/
+render/                    the render kit (source of truth, tracked; no node_modules or build caches)
   vendor/                  gsap.min.js, three/ (module + core + LICENSE), MANIFEST.json
   brand/                   tokens.css (+ fonts/), finish.css, captions.js, safezone.html
   lib/                     rand.js, springs.js, camera.js, paper.js, particles.js, counter.js, diagrams.js,
                            gear-iris.js, rig.js
-  families/<name>/         family.json + style-test/ (see the style families page)
-  tests/seek/              the Three.js seek-determinism fixture
+  families/<name>/         family.json + authored style-test/ (test.json + compositions/scene.html)
+  tools/vendor.mjs         copies pinned runtime deps from root node_modules/ into render/vendor/ and brand/fonts/
+tests/fixtures/seek/       the Three.js seek-determinism fixture
 episodes/<id>/06_animation/scenes/   the episode's own HyperFrames project
   index.html               root: one host per beat (track 0), overlay (track 1), safezone guides (track 2,
                            --guides only), the mix (track 3)
@@ -48,19 +48,20 @@ episodes/<id>/06_animation/scenes/   the episode's own HyperFrames project
   data/timeline.js         window.CC_DATA: beats, word times, twist_at (a script, never a fetch)
   kit/                     a copy of render/brand, lib and vendor (only kit/KIT.json is tracked)
   assets/audio/mix.wav     copied from 05_audio/mix/ when it exists
+.build/style-tests/<name>/ assembled runnable style-test projects (gitignored)
 ```
 
 Each project is **self-contained**: the kit is copied in, not linked, so a project renders offline and a
 finished episode keeps rendering the same even after the kit changes. `kit/KIT.json` records the git revision
-and a digest of what was copied. `scripts/scenes.py` manages all of it:
+and a digest of what was copied. `cog-scenes` (`src/cogandcode/cli/scenes.py`) manages all of it:
 
 | Command | Does |
 | --- | --- |
-| `scenes.py init <episode> [--family F] [--guides] [--force]` | Builds the animatic project from `storyboard.json` (and `voice_timeline.json` when present): a placeholder composition per beat, the caption overlay, the gear-iris at the first twist, the finish pass and the mix |
-| `scenes.py data <episode>` | Rewrites `data/timeline.js` after the voice or the storyboard changes |
-| `scenes.py sync <episode>` | Re-copies the kit (after a kit fix) |
-| `scenes.py kit <dir> [--three]` | Copies the kit into any folder |
-| `scenes.py styletest <family>` | Assembles a family's style test around its `compositions/scene.html` |
+| `cog-scenes init <episode> [--family F] [--guides] [--force]` | Builds the animatic project from `storyboard.json` (and `voice_timeline.json` when present): a placeholder composition per beat, the caption overlay, the gear-iris at the first twist, the finish pass and the mix |
+| `cog-scenes data <episode>` | Rewrites `data/timeline.js` after the voice or the storyboard changes |
+| `cog-scenes sync <episode>` | Re-copies the kit (after a kit fix) |
+| `cog-scenes kit <dir> [--three]` | Copies the kit into any folder |
+| `cog-scenes styletest <family> [--out DIR]` | Assembles a family's style test into `.build/style-tests/<family>/` around its `compositions/scene.html` |
 
 ## The kit's JavaScript API
 
@@ -85,7 +86,7 @@ Three.js scenes import `./kit/vendor/three/three.module.js` and draw only from `
 
 ## Determinism test
 
-`tests/test_seek_determinism.py` snapshots the Three.js fixture and the diorama style test in two different
+`tests/integration/test_seek_determinism.py` snapshots the Three.js fixture and the diorama style test in two different
 orders and requires identical pixels (max difference 2, mean 0.01). Run it after any change to `render/lib`
 or `render/brand`.
 

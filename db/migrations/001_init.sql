@@ -1,6 +1,6 @@
 -- Cog & Code — schema v1 (approved plan, 2026-12-08).
 -- Applied by `cog db migrate` inside one transaction. Plain SQL, no ORM.
--- Write path: scripts/cog.py only. Agents never run raw SQL.
+-- Write path: cog (`src/cogandcode/cli/cog.py`) only. Agents never run raw SQL.
 
 -- ---------------------------------------------------------------- episodes & runs
 CREATE TABLE episodes (

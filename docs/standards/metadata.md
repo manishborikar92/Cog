@@ -1,6 +1,6 @@
 # Metadata and publishing standard (stage 8)
 
-**Status:** binding. The [publisher skill](../../.agents/skills/publisher/SKILL.md) writes `08_publish/metadata.json`, and `scripts/publish.py` turns it into the approval packet and the upload.
+**Status:** binding. The [publisher skill](../../.agents/skills/publisher/SKILL.md) writes `08_publish/metadata.json`, and `cog-publish` (`src/cogandcode/cli/publish.py`) turns it into the approval packet and the upload.
 **Related:** [channel strategy](../strategy/channel.md) · [yt_cli reference](../reference/yt-cli.md) · [QA standard](qa-standard.md)
 
 ## `08_publish/metadata.json`
@@ -60,8 +60,8 @@ The approval packet shows the flag, so the owner decides. Disclosure does not re
 
 ## Flow and the approval gate
 
-1. Write `metadata.json`, then run `.venv\Scripts\python.exe scripts\publish.py plan <id>`. This writes `08_publish/approval_packet.md`, `upload_plan.json` and `description.txt`, and lists any problems.
-2. Run `publish.py dry-run <id>`. It runs `yt_cli.py videos upload --dry-run` and checks that the payload is private, carries the UTC `publishAt` and is not made for kids. It makes **no API write**. `tests/test_publish_dry_run.py` proves the conversion and the no-write guarantee.
+1. Write `metadata.json`, then run `.venv\Scripts\cog-publish.exe plan <id>`. This writes `08_publish/approval_packet.md`, `upload_plan.json` and `description.txt`, and lists any problems.
+2. Run `cog-publish dry-run <id>`. It runs `cog-yt videos upload --dry-run` and checks that the payload is private, carries the UTC `publishAt` and is not made for kids. It makes **no API write**. `tests/unit/test_publish_dry_run.py` proves the conversion and the no-write guarantee.
 3. **Gate (public): `final_approval`.**
    - In **pause** mode, show the packet and wait for the owner's clear yes in chat. Then run `cog gate pass <id> final_approval --by user`.
    - In **no-review** mode, the Conductor passes it after a clean QA round.

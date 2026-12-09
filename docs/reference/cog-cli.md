@@ -1,11 +1,11 @@
 # `cog`: episode and database CLI reference
 
-`scripts/cog.py` is the **only** write path to PostgreSQL. Claude Code and Antigravity both call it, and agents never run raw SQL. It also owns the stage contracts (`cog validate`).
+`cog` (`src/cogandcode/cli/cog.py`) is the **only** write path to PostgreSQL. Claude Code and Antigravity both call it, and agents never run raw SQL. It also owns the stage contracts (`cog validate`).
 
 Run it from the repo root (PowerShell):
 
 ```powershell
-.venv\Scripts\python.exe scripts\cog.py [--json] <group> <command> [options]
+.venv\Scripts\cog.exe [--json] <group> <command> [options]
 ```
 
 - `--json` goes **before** the group, and gives machine-readable output.
@@ -24,7 +24,7 @@ Run it from the repo root (PowerShell):
 | `db restore-test` | Restores the newest backup into the scratch database `cogandcode_restore_test`, compares exact row counts for every table, then drops the scratch database. |
 | `db status` | Schema version, row counts, open episodes, last backup. |
 | `db prune` | Removes sources that no claim cites any more, for example after `episode delete`. |
-| `db export` | Writes a plain-SQL audit dump to `db/exports/` (gitignored). |
+| `db export` | Writes a plain-SQL audit dump to `.build/db_exports/` (gitignored). |
 | `preflight` | Checks Docker, PostgreSQL, FFmpeg (libx264), Node, agy and its models, YouTube token age (< 6 days) and the schema version. |
 
 ## Episodes and stages
@@ -70,7 +70,7 @@ Run it from the repo root (PowerShell):
 | `topic add --title T --summary S [--pillar] [--scores JSON] [--episode]` | Adds a candidate. The scores are the 7 rubric criteria, each 0–10. |
 | `topic list <episode>` | That episode's candidates with ids, status and totals. |
 | `topic score <topic_id> --scores JSON` | Stores the scores and the weighted total (0–100). |
-| `topic similar "<text>" [--episode] [--limit]` | Compares the text with the last 60 real Shorts' topics (dry runs, trials and abandoned episodes excluded) using trigram and OR full-text similarity. It marks matches `too_close` (trigram ≥ 0.40 or FTS ≥ 0.04) or `read_manually` (≥ 0.20 or ≥ 0.015). The thresholds are calibrated by `tests/test_topic_similarity.py`. |
+| `topic similar "<text>" [--episode] [--limit]` | Compares the text with the last 60 real Shorts' topics (dry runs, trials and abandoned episodes excluded) using trigram and OR full-text similarity. It marks matches `too_close` (trigram ≥ 0.40 or FTS ≥ 0.04) or `read_manually` (≥ 0.20 or ≥ 0.015). The thresholds are calibrated by `tests/integration/test_topic_similarity.py`. |
 | `topic select <topic_id> <episode> [--override --note]` | Attaches the topic. It refuses a `too_close` match without `--override`, and auto-passes `topic_pick` when that gate is in auto mode. |
 | `claim add <episode> --text T --source URL [--source URL…] [--publisher] [--source-title] [--confidence high\|medium\|low] [--beat]` | A fact and its sources, which QA's fact check uses. |
 | `claim list <episode>` | The claims table. |
@@ -93,4 +93,4 @@ Run it from the repo root (PowerShell):
 
 ## Tests
 
-`.venv\Scripts\python.exe tests\run_all.py` runs the rule tests (pillar rules, topic similarity, script lock). Each one works in a rolled-back transaction, so the database is left untouched.
+`.venv\Scripts\pytest.exe -m db` runs the rule tests (pillar rules, topic similarity, script lock, voice table). Each one works in a rolled-back transaction, so the database is left untouched.

@@ -26,9 +26,9 @@ Every control phrase, plus recovery and maintenance prompts, is in the [prompt b
 
 ### What the Conductor does with your line
 
-1. **Plan:** `scripts\conductor.py plan "<prompt>"`. This reads the options (stop point, pillar, duration, topic hint, review mode, publish time, Antigravity stages, family) and works out the gate modes and the runner for each stage. You get a one-line summary. Anything it must decline comes with a note. For example, "Antigravity for animation" is declined because animation is Claude Code only.
-2. **Preflight:** `conductor.py preflight --stages a-b`. It checks Docker and PostgreSQL, the schema, FFmpeg, Node, the pinned HyperFrames CLI, the vendored render kit, the ElevenLabs key (presence only, never printed), the YouTube token age and Antigravity when it is needed, and that the blocked skills are absent. A failed required check stops the run with its one fix.
-3. **Start:** `conductor.py start "<prompt>" --slug <topic-slug>`. This creates the episode row, its gates and the folder `episodes\<YYYY-MM-DD>-epNNN-<slug>\`, and writes `run_plan.json`.
+1. **Plan:** `cog-conductor plan "<prompt>"`. This reads the options (stop point, pillar, duration, topic hint, review mode, publish time, Antigravity stages, family) and works out the gate modes and the runner for each stage. You get a one-line summary. Anything it must decline comes with a note. For example, "Antigravity for animation" is declined because animation is Claude Code only.
+2. **Preflight:** `cog-conductor preflight --stages a-b`. It checks Docker and PostgreSQL, the schema, FFmpeg, Node, the pinned HyperFrames CLI, the vendored render kit, the ElevenLabs key (presence only, never printed), the YouTube token age and Antigravity when it is needed, and that the blocked skills are absent. A failed required check stops the run with its one fix.
+3. **Start:** `cog-conductor start "<prompt>" --slug <topic-slug>`. This creates the episode row, its gates and the folder `episodes\<YYYY-MM-DD>-epNNN-<slug>\`, and writes `run_plan.json`.
 
 ## 2. How the workflow runs
 
@@ -40,7 +40,7 @@ Each stage follows the same three steps: `cog stage start <id> <n>`, then the wo
 | 2 | Pillar | Claude or Antigravity | The pillar, chosen by the deficit and performance rules (or your override) | |
 | 3 | Research | Claude or Antigravity | 8–12 candidates with anti-repetition checks, the top ones scored out of 100, a selected topic, and sourced claims (two independent sources for key claims) | `topic_pick`: automatic unless you asked to see the topics |
 | 4 | Story and script | Claude or Antigravity | `story.md` (the 6-step arc), `script.md` (timed beats), `storyboard.json`, and a 0-credit ElevenLabs preflight | `script_lock`: **pauses for you**; stores the script's hash |
-| 5 | Audio | **Claude Code** | The narrator voice through `elevenlabs_cli.py cast` (**paid**, once), procedural SFX and BGM from `audio_kit`, and the master mix at −14 LUFS | |
+| 5 | Audio | **Claude Code** | The narrator voice through `cog-voice cast` (**paid**, once), procedural SFX and BGM from `cogandcode.audio`, and the master mix at −14 LUFS | |
 | 6 | Animation and VFX | **Claude Code** | A style brief that passes visual anti-repetition, HyperFrames scenes on the brand core and a style family, and a draft render | |
 | 7 | QA | **Claude Code, fresh subagent** | The automated suite (spec, loudness, dead frames, gaps, caption sync, safe zones, provenance, loop seam), the reviewer tests and the delivery encode. A fail goes back to stage 5 or 6, with at most 3 rounds. | `final_approval`: **pauses for you** |
 | 8 | Publish | Claude or Antigravity | Metadata, an approval packet, then a **private upload with a UTC schedule** (public step), verified and registered | |
@@ -58,7 +58,7 @@ Each stage follows the same three steps: `cog stage start <id> <n>`, then the wo
 - **Brand core:** `render/brand/` holds the tokens, the kinetic captions, the finish pass and the safe zones.
 - **Kit:** `render/lib/` holds the camera, parallax, rigs, counters, diagrams, springs and gears, and the gear-iris transition.
 - **Style families:** `render/families/<name>/` holds five families, each with a `family.json` and a style test: Illustrated Diorama, Blueprint Cutaway, Editorial Paper, Micro-world Characters and Live Interface.
-- **Sound:** `audio_kit/` holds 38 procedural SFX, the BGM engine, the Cog motif and the mixer.
+- **Sound:** `src/cogandcode/audio/` holds 38 procedural SFX, the BGM engine, the Cog motif and the mixer.
 - **Voice:** ElevenLabs makes the narrator's voice and nothing else.
 
 ## 3. Where everything is stored
@@ -81,7 +81,7 @@ Each stage follows the same three steps: `cog stage start <id> <n>`, then the wo
 | `06_animation\animatic\animatic.mp4` | 6 (before voice) | The animatic on beat timings with the stand-in voice | no |
 | `07_qa\checks.json`, `auto_findings.json`, `findings.json`, `qa_report.md` | 7 | The automated results and the reviewer's report | yes |
 | `08_publish\metadata.json`, `approval_packet.md`, `upload_plan.json`, `description.txt`, `upload_receipt.json` | 8 | Upload metadata, the packet you approve, the plan and the API receipt | yes |
-| `render\draft.mp4`, `picture.mp4`, `final.mp4` | 6–7 | The draft, the delivery picture and the **final delivered file** | no: `render\` is gitignored |
+| `render\draft.mp4`, `picture.mp4`, `final.mp4` | 6–7 | The draft, the delivery picture and the **final delivered file** | no: episode `render\` is gitignored |
 | `retro.md` | 9 | The 48 h and 7 d retro | yes |
 
 ### The state: PostgreSQL (`cogandcode`, in Docker)
@@ -94,11 +94,12 @@ Each stage follows the same three steps: `cog stage start <id> <n>`, then the wo
 | Path | Contents |
 | --- | --- |
 | `render\` | The brand core, the kit, the five families with their style tests, and the pinned HyperFrames, GSAP and Three.js (`npm run vendor`) |
-| `audio_kit\` | The procedural sound: SFX, BGM, the Cog motif and the mixer |
-| `scripts\` | `cog.py` (database), `conductor.py` (plan, preflight, start), `scenes.py` (scene projects), `cogscript.py` (script parser), `elevenlabs_cli.py` (voice), `yt_cli.py` and `publish.py` (YouTube), `agy_run.py` (Antigravity), `qa\` (spec, suite, delivery encode) |
+| `src\cogandcode\audio\` | The procedural sound: SFX, BGM, the Cog motif and the mixer |
+| `src\cogandcode\cli\`, `qa\` | `cog.py` (database), `conductor.py` (plan, preflight, start), `scenes.py` (scene projects), `cogscript.py` (script parser), `elevenlabs.py` (voice), `yt.py` and `publish.py` (YouTube), `agy_run.py` (Antigravity), `qa\` (spec, suite, delivery encode) |
+| `.build\` | Local ephemeral builds and caches (`style-tests`, `audio\listening`, `db_exports`) — gitignored |
 | `.agents\skills\` | One skill per role: conductor, analyst, researcher, writer, audio-producer, animator, qa-reviewer, publisher, retro-analyst |
 | `db\migrations\` | The schema |
-| `tests\` | `run_all.py`, plus the regression tests and their fixtures |
+| `tests\` | `pytest` suite (`unit/`, `integration/`, and `fixtures/`) |
 | `.env` (from `.env.example`) | The database connection string and optional `cog` settings. Gitignored; `.env.example` lists every environment variable with placeholders. |
 | `%USERPROFILE%\.config\cog-and-code\` | Keys and OAuth tokens. They never go in git or chat. |
 
@@ -114,7 +115,7 @@ To throw away an episode, take `cog db backup`, set `cog episode set <id> --stat
 
 ## 5. Keeping it healthy
 
-- `.venv\Scripts\python.exe tests\run_all.py`: the whole regression suite (database, audio, routing, QA, publish, determinism).
-- `.venv\Scripts\python.exe scripts\conductor.py preflight`: the machine check.
-- After changing `render\brand` or `render\lib`, run `scenes.py sync <id>` for any open episode and `scenes.py styletest <family>` for the style tests.
-- After changing `.agents\antigravity\permissions.json`, run `agy_run.py install-permissions`.
+- `.venv\Scripts\pytest.exe`: the whole regression suite (database, audio, routing, QA, publish, determinism).
+- `.venv\Scripts\cog-conductor.exe preflight`: the machine check.
+- After changing `render\brand` or `render\lib`, run `cog-scenes sync <id>` for any open episode and `cog-scenes styletest <family>` for the style tests.
+- After changing `.agents\antigravity\permissions.template.json`, run `cog-agy install-permissions`.

@@ -1,6 +1,6 @@
 # Decision rules: pillar, topic, anti-repetition, learning
 
-**Status:** current (plan rev 44). `scripts/cog.py` implements these rules, and the tests in `tests/` check them.
+**Status:** current (plan rev 44). `cogandcode.cli.cog` implements these rules, and `tests/` checks them.
 **Related:** [channel strategy](channel.md) · [storytelling](../creative/storytelling.md)
 
 Every creative decision is made against three things:
@@ -32,7 +32,7 @@ While the channel has no data, decisions run on strategy and research alone. Per
    - Once there are 6 or more Shorts, a pillar missing from the last 6 is **forced**, so every pillar appears at least once in any 7.
 6. **Override:** the prompt ("pillar B") always wins. Record it in `pillar_decision.md`.
 
-Tested by `tests/test_pillar_rules.py`.
+Tested by `tests/integration/test_pillar_rules.py`.
 
 ## Stage 3: topic scoring (`cog topic score`)
 
@@ -58,7 +58,7 @@ The Researcher gathers **8–12 candidates** and scores the top ones from 0 to 1
 
 - It compares against the last 60 real Shorts' topics. Dry runs, trials and abandoned episodes don't count.
 - It uses trigram similarity on the title and summary, plus OR full-text rank.
-- Thresholds, as calibrated by `tests/test_topic_similarity.py`:
+- Thresholds, as calibrated by `tests/integration/test_topic_similarity.py`:
   - **`too_close`**: trigram ≥ 0.40 or FTS ≥ 0.04. `cog topic select` refuses the topic unless you pass `--override` with a written note.
   - **`read_manually`**: trigram ≥ 0.20 or FTS ≥ 0.015. The Researcher reads the match and decides whether the **core mechanism** is the same. The reasoning goes in `topic_candidates.md`.
 - The real rule is "no repeat of a core mechanism among the last 60 Shorts". The scores only find candidates for a human-style read.

@@ -7,7 +7,7 @@ description: "Stages 1-2 of a Cog & Code Short: writes the channel brief from th
 
 **Runner:** Claude Code or Antigravity. **Reads:** `AGENTS.md`, [decision rules](../../../docs/strategy/decision-rules.md), [channel strategy](../../../docs/strategy/channel.md). **Writes:** `01_analysis/`, `02_pillar/` and the episode's pillar (through `cog`).
 
-`cog` means `.venv\Scripts\python.exe scripts\cog.py` from the repo root. Never write SQL.
+`cog` means `.venv\Scripts\cog.exe` (or `.venv\Scripts\python.exe -m cogandcode.cli.cog`) from the repo root. Never write SQL.
 
 ## Stage 1: channel analysis
 

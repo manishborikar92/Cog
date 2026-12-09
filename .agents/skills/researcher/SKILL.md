@@ -7,7 +7,7 @@ description: "Stage 3 of a Cog & Code Short: gathers and scores topic candidates
 
 **Runner:** Claude Code or Antigravity. **Reads:** `01_analysis/channel_brief.md`, `02_pillar/pillar_decision.md`, [decision rules](../../../docs/strategy/decision-rules.md#stage-3-topic-scoring-cog-topic-score), the web. **Writes:** `03_research/topic_candidates.md` and `research_dossier.md`, plus topics, claims and sources (through `cog`).
 
-`cog` means `.venv\Scripts\python.exe scripts\cog.py`. Never write SQL.
+`cog` means `.venv\Scripts\cog.exe` (or `.venv\Scripts\python.exe -m cogandcode.cli.cog`). Never write SQL.
 
 ## Steps
 

@@ -1,6 +1,6 @@
 # Export specification (delivery file)
 
-**Status:** binding for every upload. `scripts/qa/finalize.py` produces it, and `scripts/qa/check_spec.py` verifies it.
+**Status:** binding for every upload. `cog-finalize` (`src/cogandcode/qa/finalize.py`) produces it, and `cog-spec` (`src/cogandcode/qa/check_spec.py`) verifies it.
 
 | Parameter | Value |
 | --- | --- |
@@ -23,7 +23,7 @@
 HyperFrames renders the picture. FFmpeg then makes the delivery file from it and the mastered mix:
 
 ```powershell
-ffmpeg -y -i render\draft.mp4 -i 05_audio\mix\mix.wav `
+ffmpeg -y -i render\picture.mp4 -i 05_audio\mix\mix.wav `
   -map 0:v:0 -map 1:a:0 `
   -c:v libx264 -profile:v high -pix_fmt yuv420p -r 60 `
   -b:v 12M -maxrate 16M -bufsize 24M -g 30 -keyint_min 30 -sc_threshold 0 -bf 2 `
@@ -33,10 +33,10 @@ ffmpeg -y -i render\draft.mp4 -i 05_audio\mix\mix.wav `
   -movflags +faststart -use_editlist 0 render\final.mp4
 ```
 
-The mix is already mastered to -14 LUFS and ≤ -1 dBTP by `audio_kit/mixer.py`. The encode does not renormalise it.
+The mix is already mastered to -14 LUFS and ≤ -1 dBTP by `src/cogandcode/audio/mixer.py`. The encode does not renormalise it.
 
 ## How it is checked
 
-`scripts/qa/check_spec.py <file>` reads `ffprobe -show_streams -show_format`, walks the MP4 boxes (faststart, edit lists), counts frames between keyframes, and measures loudness with `ffmpeg -af ebur128=peak=true`. It fails the file if any row above is off. `--draft` checks only the picture rows, for animatics and style tests.
+`cog-spec <file>` reads `ffprobe -show_streams -show_format`, walks the MP4 boxes (faststart, edit lists), counts frames between keyframes, and measures loudness with `ffmpeg -af ebur128=peak=true`. It fails the file if any row above is off. `--draft` checks only the picture rows, for animatics and style tests.
 
-`scripts/qa/finalize.py` runs it after every delivery encode. `scripts/qa/run_qa.py` runs it as the first part of the stage 7 suite and writes the results to `07_qa/checks.json` (see the [QA standard](qa-standard.md)).
+`cog-finalize` runs it after every delivery encode. `cog-qa` runs it as the first part of the stage 7 suite and writes the results to `07_qa/checks.json` (see the [QA standard](qa-standard.md)).

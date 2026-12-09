@@ -15,7 +15,7 @@ description: "Stage 7 of a Cog & Code Short (Claude Code only, fresh context): r
 
 **Writes:** `07_qa/`, `render/picture.mp4`, `render/final.mp4`, and the database only through `cog`.
 
-`cog` means `.venv\Scripts\python.exe scripts\cog.py`. `hf` means `node $env:USERPROFILE\.claude\skills\hyperframes\scripts\plugin-cli.mjs`.
+`cog` means `.venv\Scripts\cog.exe`. `hf` means `node $env:USERPROFILE\.claude\skills\hyperframes\scripts\plugin-cli.mjs` (or `$env:HYPERFRAMES_CLI`).
 
 Read `AGENTS.md` first; its hard rules apply. You grade; you do not fix. Fixes go back to the stage that owns them (6 for picture, 5 for sound), and the next round runs in a new fresh subagent.
 
@@ -24,9 +24,9 @@ Read `AGENTS.md` first; its hard rules apply. You grade; you do not fix. Fixes g
 1. `cog stage start <id> 7 --runner claude`.
 2. **Delivery file:**
    - `hf render episodes\<id>\06_animation\scenes --quality delivery --fps 60 --output episodes\<id>\render\picture.mp4`;
-   - then `.venv\Scripts\python.exe scripts\qa\finalize.py --episode <id>`.
+   - then `.venv\Scripts\cog-finalize.exe --episode <id>`.
    - If finalize fails the spec, record a blocker and stop the round.
-3. **Automated suite:** `.venv\Scripts\python.exe scripts\qa\run_qa.py --episode <id>`. It writes `07_qa/checks.json` and `07_qa/auto_findings.json`. Read every failed check and every minor warning.
+3. **Automated suite:** `.venv\Scripts\cog-qa.exe --episode <id>`. It writes `07_qa/checks.json` and `07_qa/auto_findings.json`. Read every failed check and every minor warning.
 4. **Reviewer tests.** Watch `render/final.mp4` as a viewer would, then take frames with `hf snapshot --at` where you need a closer look. Run each test in the QA standard: **hook, mute, narrative, fact, craft, audio, phone.**
    - For **fact**, check every factual line against `cog claim list <id>`.
    - For **craft**, check the family's `rules.dont` list, and confirm that no Cog, frog, monocle, mark, wordmark, mascot or logo appears in any frame.
@@ -47,5 +47,5 @@ Read `AGENTS.md` first; its hard rules apply. You grade; you do not fix. Fixes g
 ## Done when
 
 - the latest `qa_runs` row is `pass`, and `cog validate <id> 7` passes;
-- `render/final.mp4` passes `check_spec.py` (delivery mode);
+- `render/final.mp4` passes `cog-spec` (delivery mode);
 - `qa_report.md` shows every reviewer test with a note.

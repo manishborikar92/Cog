@@ -13,7 +13,7 @@ description: "Runs a Cog & Code Short end to end: reads the prompt, plans the ru
 - `cog episode status|resume`;
 - each stage skill as it runs.
 
-`cog` means `.venv\Scripts\python.exe scripts\cog.py`. `cond` means `.venv\Scripts\python.exe scripts\conductor.py`.
+`cog` means `.venv\Scripts\cog.exe`. `cond` means `.venv\Scripts\cog-conductor.exe`. `agy-run` means `.venv\Scripts\cog-agy.exe`.
 
 Read `AGENTS.md` first; its hard rules apply. The Conductor keeps the run moving and the owner informed. Every state change goes through `cog`, so any session can pick up an episode with no chat history.
 
@@ -45,17 +45,17 @@ Read `AGENTS.md` first; its hard rules apply. The Conductor keeps the run moving
 
 | Stage | Runner | How |
 | --- | --- | --- |
-| 1 analysis, 2 pillar | Claude (default) or Antigravity | analyst skill, or `.venv\Scripts\python.exe scripts\agy_run.py run <id> <n>` |
-| 3 research | Claude or Antigravity | researcher skill, or `agy_run.py run <id> 3` |
-| 4 script | Claude or Antigravity | writer skill, or `agy_run.py run <id> 4` |
+| 1 analysis, 2 pillar | Claude (default) or Antigravity | analyst skill, or `.venv\Scripts\cog-agy.exe run <id> <n>` |
+| 3 research | Claude or Antigravity | researcher skill, or `agy-run run <id> 3` |
+| 4 script | Claude or Antigravity | writer skill, or `agy-run run <id> 4` |
 | 5 audio | **Claude only** | audio-producer skill |
 | 6 animation and VFX | **Claude only** | animator skill |
 | 7 QA | **Claude only, in a fresh subagent** | Agent tool: "Run the qa-reviewer skill for episode `<id>`" |
-| 8 publish | Claude or Antigravity | publisher skill, or `agy_run.py run <id> 8` |
+| 8 publish | Claude or Antigravity | publisher skill, or `agy-run run <id> 8` |
 | 9 retro | Claude or Antigravity | retro-analyst skill |
 
-- Antigravity runs a stage only when `run_plan.json` says so. If `agy_run` exits 2 (a failed contract after its one resume), take the stage over in Claude and say so in one line.
-- `cog stage start` and `agy_run.py` both refuse Antigravity for stages 5–7. Never work around that.
+- Antigravity runs a stage only when `run_plan.json` says so. If `cog-agy` exits 2 (a failed contract after its one resume), take the stage over in Claude and say so in one line.
+- `cog stage start` and `cog-agy` both refuse Antigravity for stages 5–7. Never work around that.
 
 ## 4. Run the stages
 

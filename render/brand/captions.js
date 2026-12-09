@@ -6,7 +6,7 @@
               or CC.wordsFromBeats(beats) for an animatic / wordless timing)
        beats: [{id, start, end}] - the spoken-word highlight alternates brass / cyan by beat
 
-   Layout: at most 2 lines and 18 characters per line, 64 px Inter 800, centred in the horizontal safe area,
+   Layout: at most 2 lines and 18 characters per line, 64 px Inter 700, centred in the horizontal safe area,
    block centre at y 1250 (inside 1100-1400). The spoken word turns brass or cyan; the rest stay chalk. */
 (function () {
   const CC = (window.CC = window.CC || {});
@@ -59,6 +59,9 @@
     const css = getComputedStyle(document.documentElement);
     const tok = (n, fb) => (css.getPropertyValue(n) || "").trim() || fb;
     const CHALK = tok("--chalk", "#f8fafc"), BRASS = tok("--brass", "#fbbf24"), CYAN = tok("--code-cyan", "#38bdf8");
+    const safeL = parseFloat(tok("--safe-left", "")) || SAFE_L;
+    const safeR = parseFloat(tok("--safe-right", "")) || SAFE_R;
+    const capY = tok("--caption-center-y", "1250px");
     const accent = (t) => {
       const k = beats.findIndex((b) => t >= b.start && t < b.end);
       return (k < 0 ? 0 : k) % 2 ? CYAN : BRASS;
@@ -66,7 +69,7 @@
     const cues = group(words);
     const wrap = document.createElement("div");
     wrap.className = "cc-captions";
-    Object.assign(wrap.style, { position: "absolute", left: SAFE_L + "px", width: W - SAFE_L - SAFE_R + "px",
+    Object.assign(wrap.style, { position: "absolute", left: safeL + "px", width: W - safeL - safeR + "px",
       top: "0", height: "1920px", pointerEvents: "none", zIndex: 950 });
     host.appendChild(wrap);
     cues.forEach((lines, ci) => {
@@ -76,8 +79,8 @@
       const tOut = Math.min(last.end + 0.35, next - 0.08 - 0.12) + off; // fully gone before the next cue starts
       const el = document.createElement("div");
       el.className = "cc-cap cc-plate-" + (opts.plate || "none");
-      Object.assign(el.style, { position: "absolute", left: "0", width: "100%", top: "1250px",
-        transform: "translateY(-50%)", textAlign: "center", fontFamily: "var(--font-text)", fontWeight: "800",
+      Object.assign(el.style, { position: "absolute", left: "0", width: "100%", top: capY,
+        transform: "translateY(-50%)", textAlign: "center", fontFamily: "var(--font-text)", fontWeight: "700",
         fontSize: "var(--type-caption)", lineHeight: "1.1", color: "var(--chalk)", opacity: "0",
         textShadow: "0 4px 18px rgba(11,17,32,0.85), 0 1px 3px rgba(11,17,32,0.9)" });
       lines.forEach((line) => {

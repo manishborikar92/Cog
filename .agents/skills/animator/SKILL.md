@@ -15,7 +15,7 @@ description: "Stage 6 of a Cog & Code Short (Claude Code only): writes the style
 
 **Writes:** `06_animation/`, `render/draft.mp4`, and the database only through `cog`.
 
-`cog` means `.venv\Scripts\python.exe scripts\cog.py`. `scenes` means `.venv\Scripts\python.exe scripts\scenes.py`. `hf` means `node $env:USERPROFILE\.claude\skills\hyperframes\scripts\plugin-cli.mjs` (the pinned CLI).
+`cog` means `.venv\Scripts\cog.exe`. `scenes` means `.venv\Scripts\cog-scenes.exe`. `hf` means `node $env:USERPROFILE\.claude\skills\hyperframes\scripts\plugin-cli.mjs` (or `$env:HYPERFRAMES_CLI`).
 
 Read `AGENTS.md` first; its hard rules apply. In particular:
 
@@ -59,17 +59,17 @@ Read `AGENTS.md` first; its hard rules apply. In particular:
 8. **Review frames.** Run `hf snapshot --at <times>` for the hook (0.5 s), the middle of each beat, the twist (just before, at and after the iris) and the last 0.5 s against frame 0 (the loop seam). Look at every frame against the style brief and the family rules, then fix and re-check.
 9. **Draft render.**
    - `hf render episodes\<id>\06_animation\scenes --quality draft --fps 60 --output episodes\<id>\render\draft.mp4`.
-   - Then `.venv\Scripts\python.exe scripts\qa\check_spec.py episodes\<id>\render\draft.mp4 --draft` must pass.
+   - Then `.venv\Scripts\cog-spec.exe episodes\<id>\render\draft.mp4 --draft` must pass.
 10. `cog stage finish <id> 6`. It validates `style_brief.md`, `scenes/index.html`, `render/draft.mp4` and the `episode_visuals` row.
 
 ## Animatic before the paid voice
 
 When the episode stops before voice generation (for example in a "stop before audio" run), build the animatic with the stand-in audio:
 
-1. Run `.venv\Scripts\python.exe -m audio_kit.build scaffold <id>` to write `05_audio/cues.json` from the storyboard. Sounds the storyboard already names from the registry are kept, and any `TODO` left must be named before rendering.
-2. Run `.venv\Scripts\python.exe -m audio_kit.build render <id> --stand-in-voice` (0 credits, never delivered; the mix report marks it `stand_in_voice`).
+1. Run `.venv\Scripts\python.exe -m cogandcode.audio.build scaffold <id>` to write `05_audio/cues.json` from the storyboard. Sounds the storyboard already names from the registry are kept, and any `TODO` left must be named before rendering.
+2. Run `.venv\Scripts\python.exe -m cogandcode.audio.build render <id> --stand-in-voice` (0 credits, never delivered; the mix report marks it `stand_in_voice`).
 3. Run steps 2–8 with the storyboard timings, but skip step 1: stage 6 cannot start until `script_lock` has passed and stage 5 has run. The animatic may keep the `scenes init` placeholder cards.
-4. Render to `06_animation/animatic/animatic.mp4` and run `check_spec.py --draft` on it.
+4. Render to `06_animation/animatic/animatic.mp4` and run `cog-spec --draft` on it.
 
 Do not finish stage 6 on an animatic. Once the real voice exists, run `scenes data <id>` so the beats follow the voice timeline, then re-time and render the draft.
 
@@ -77,5 +77,5 @@ Do not finish stage 6 on an animatic. Once the real voice exists, run `scenes da
 
 - `cog validate <id> 6` passes;
 - `check` shows 0 errors, and the frames have been reviewed against the brief;
-- the draft passes `check_spec.py --draft`;
+- the draft passes `cog-spec --draft`;
 - nothing on screen shows Cog, a logo or a mascot, and every pixel is made in code.

@@ -7,7 +7,7 @@ description: "Stage 4 of a Cog & Code Short: writes story.md, script.md and stor
 
 **Runner:** Claude Code or Antigravity. **Reads:** `03_research/research_dossier.md`, `cog claim list <id>`, `01_analysis/channel_brief.md` (learnings), and [storytelling](../../../docs/creative/storytelling.md), which holds the binding format. **Writes:** `04_script/story.md`, `script.md` and `storyboard.json`, plus the duration (through `cog`).
 
-`cog` means `.venv\Scripts\python.exe scripts\cog.py`.
+`cog` means `.venv\Scripts\cog.exe` (or `.venv\Scripts\python.exe -m cogandcode.cli.cog`). `cog-script` means `.venv\Scripts\cog-script.exe`. `cog-voice` means `.venv\Scripts\cog-voice.exe`.
 
 ## Steps
 
@@ -29,17 +29,17 @@ description: "Stage 4 of a Cog & Code Short: writes story.md, script.md and stor
 7. **Self-check with the parser:**
 
    ```powershell
-   .venv\Scripts\python.exe scripts\cogscript.py episodes\<id>\04_script\script.md --check-storyboard episodes\<id>\04_script\storyboard.json
+   .venv\Scripts\cog-script.exe episodes\<id>\04_script\script.md --check-storyboard episodes\<id>\04_script\storyboard.json
    ```
 
    Fix every error it reports. The speech estimate should be within ±15% of the planned duration.
 8. **Script gates:** check every row of the gates table in storytelling.md (facts, hook, mute test, loop, length, pronunciation, narrator rule). Then run the 0-credit preflight:
 
    ```powershell
-   .venv\Scripts\python.exe scripts\elevenlabs_cli.py preflight --script episodes\<id>\04_script\script.md --cog-script --model <current model id> --check-quota
+   .venv\Scripts\cog-voice.exe preflight --script episodes\<id>\04_script\script.md --cog-script --model <current model id> --check-quota
    ```
 
-   Antigravity is not allowed to run `elevenlabs_cli.py`. When Antigravity writes the script, the Conductor runs the preflight before the lock.
+   Antigravity is not allowed to run `cog-voice` (`cogandcode.cli.elevenlabs`). When Antigravity writes the script, the Conductor runs the preflight before the lock.
 9. `cog stage finish <id> 4`. This validates the files, the storyboard fields and the duration.
 10. **Lock.** The `script_lock` gate is the Conductor's job, not the writer's:
     - In **pause** mode, the owner reads the script, then runs `cog gate pass <id> script_lock` (or approves in chat and the Conductor runs it with `--by user`).

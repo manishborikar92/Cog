@@ -12,7 +12,7 @@ Cog & Code (`@cogandcode`) explains the engineering, physics, algorithms and des
 | **The narrator is heard, never seen** | "Cog" is a voice. No mascot, logo or brand mark appears in any frame. |
 | **Facts are sourced** | Every factual line in a script traces to a claim with sources in the database. Key mechanism claims need two independent sources. |
 | **Gates before money or publicity** | Paid steps (voice generation) and public steps (uploads) run only after an approval gate has passed in the database. |
-| **State lives in the database** | Every stage writes through one CLI (`scripts/cog.py`), so any session can resume any episode without chat history. |
+| **State lives in the database** | Every stage writes through one CLI (`cog`), so any session can resume any episode without chat history. |
 
 ## How it works
 
@@ -45,16 +45,16 @@ The full walkthrough is in **[docs/SYSTEM_GUIDE.md](docs/SYSTEM_GUIDE.md)**.
 | --- | --- | --- |
 | Agent entry point | [`AGENTS.md`](AGENTS.md) (with `CLAUDE.md` and `GEMINI.md` forwarding to it) | Hard rules, routing, defaults and the docs map for every agent |
 | Role skills | [`.agents/skills/`](.agents/skills/) | One procedure per role: conductor, analyst, researcher, writer, audio-producer, animator, qa-reviewer, publisher, retro-analyst |
-| Conductor | `scripts/conductor.py` | Turns a prompt into a run plan (options, gate modes, runners), runs the preflight checks and starts the episode |
-| State and contracts | `scripts/cog.py`, `db/migrations/` | PostgreSQL 16: episodes, gates, stage runs, topics (pg_trgm similarity), claims, assets, visual fingerprints, voice ledger, QA, videos, metrics, learnings |
-| Script format | `scripts/cogscript.py` | One parser for timed-beat scripts, shared by the writer, the voice caster and the checks |
-| Voice | `scripts/elevenlabs_cli.py` | Preflight, lockfile-guarded casting, a word-level voice timeline |
-| Sound | [`audio_kit/`](audio_kit/) | 38 seeded procedural SFX, BGM presets per style family, the sonic motif, a ducking mixer |
-| Picture | [`render/`](render/), `scripts/scenes.py` | Pinned HyperFrames, GSAP and Three.js, the brand core (tokens, kinetic captions, finish pass, safe zones), the animation kit, and five style families |
-| QA | `scripts/qa/` | Export-spec check, automated QA suite, delivery encode |
-| Publishing | `scripts/publish.py`, `scripts/yt_cli.py` | Approval packet, IST→UTC scheduling, private upload, verification |
-| Antigravity bridge | `scripts/agy_run.py`, `.agents/antigravity/` | Runs the text stages in Antigravity under an allow-list |
-| Tests | [`tests/`](tests/) | A regression suite (`run_all.py`) |
+| Conductor | `src/cogandcode/cli/conductor.py` (`cog-conductor`) | Turns a prompt into a run plan (options, gate modes, runners), runs the preflight checks and starts the episode |
+| State and contracts | `src/cogandcode/cli/cog.py` (`cog`), `db/migrations/` | PostgreSQL 18 (`pgvector/pgvector:0.8.6-pg18`): episodes, gates, stage runs, topics (`pg_trgm` similarity), claims, assets, visual fingerprints, voice ledger, QA, videos, metrics, learnings |
+| Script format | `src/cogandcode/cli/cogscript.py` (`cog-script`) | One parser for timed-beat scripts, shared by the writer, the voice caster and the checks |
+| Voice | `src/cogandcode/cli/elevenlabs.py` (`cog-voice`) | Preflight, lockfile-guarded casting, a word-level voice timeline |
+| Sound | [`src/cogandcode/audio/`](src/cogandcode/audio/) | 38 seeded procedural SFX, BGM presets per style family, the sonic motif, a ducking mixer |
+| Picture | [`render/`](render/), `src/cogandcode/cli/scenes.py` (`cog-scenes`) | Pinned HyperFrames, GSAP and Three.js, the brand core (tokens, kinetic captions, finish pass, safe zones), the animation kit, and five style families |
+| QA | [`src/cogandcode/qa/`](src/cogandcode/qa/) (`cog-qa`, `cog-spec`, `cog-finalize`) | Export-spec check, automated QA suite, delivery encode |
+| Publishing | `src/cogandcode/cli/publish.py` (`cog-publish`), `src/cogandcode/cli/yt.py` (`cog-yt`) | Approval packet, IST→UTC scheduling, private upload, verification |
+| Antigravity bridge | `src/cogandcode/cli/agy_run.py` (`cog-agy`), `.agents/antigravity/` | Runs the text stages in Antigravity under an allow-list |
+| Tests | [`tests/`](tests/) | `pytest` suite (`unit/`, `integration/`, `fixtures/`) |
 
 **Style families:** Illustrated Diorama, Blueprint Cutaway, Editorial Paper, Micro-world Characters and Live Interface. Each one is a package with a palette, materials, camera grammar, character rules and a 7-second style test. See [docs/creative/style-families.md](docs/creative/style-families.md).
 
@@ -64,18 +64,19 @@ The full walkthrough is in **[docs/SYSTEM_GUIDE.md](docs/SYSTEM_GUIDE.md)**.
 
 ```powershell
 python -m venv .venv
-.venv\Scripts\python.exe -m pip install -r scripts\requirements.txt
+.venv\Scripts\python.exe -m pip install -e ".[dev]"
+npm ci
 cmd /c mklink /J .claude\skills .agents\skills
 ```
 
 Then follow [docs/SETUP.md](docs/SETUP.md) for PostgreSQL, secrets, the YouTube API, ElevenLabs, Antigravity and the YouTube Studio settings. Verify the machine:
 
 ```powershell
-.venv\Scripts\python.exe scripts\conductor.py preflight
+.venv\Scripts\cog-conductor.exe preflight
 ```
 
 ```powershell
-.venv\Scripts\python.exe tests\run_all.py
+.venv\Scripts\pytest.exe -m "not slow"   # fast unit + DB tests; omit filter for full suite
 ```
 
 Configuration starts from [`.env.example`](.env.example): copy it to `.env` and set the database connection string (setup section 3 does this for you). It lists every environment variable the system reads, with placeholders only. Secrets live in `.env` and `%USERPROFILE%\.config\cog-and-code\`, and both stay out of git.
@@ -97,11 +98,11 @@ Open Claude Code in the repository and give it a prompt:
 All control phrases are in [docs/PROMPT_BOOK.md](docs/PROMPT_BOOK.md). The underlying commands are in [docs/reference/cog-cli.md](docs/reference/cog-cli.md). Useful ones:
 
 ```powershell
-.venv\Scripts\python.exe scripts\cog.py episode list
+.venv\Scripts\cog.exe episode list
 ```
 
 ```powershell
-.venv\Scripts\python.exe scripts\cog.py episode status <episode-id>
+.venv\Scripts\cog.exe episode status <episode-id>
 ```
 
 ## Where files go
@@ -140,6 +141,6 @@ Scripts, timelines, scene code and reports are tracked in git. Renders and `.wav
 ## Contributing
 
 - Work on a feature branch. `main` holds released system changes.
-- Run `tests\run_all.py` before committing, and use conventional commit messages (`feat(render): …`, `fix(cog): …`, `docs: …`).
-- Write to the database only through `scripts/cog.py`, never through raw SQL.
+- Run `.venv\Scripts\pytest.exe` before committing, and use conventional commit messages (`feat(render): …`, `fix(cog): …`, `docs: …`).
+- Write to the database only through `cog` (`cogandcode.cli.cog`), never through raw SQL.
 - Never commit secrets, renders or rebuildable audio.

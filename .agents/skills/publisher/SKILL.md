@@ -1,6 +1,6 @@
 ---
 name: publisher
-description: "Stage 8 of a Cog & Code Short: writes metadata, presents the approval packet, uploads private with a UTC schedule through yt_cli.py, verifies and registers the video. Use when an episode is at stage 8."
+description: "Stage 8 of a Cog & Code Short: writes metadata, presents the approval packet, uploads private with a UTC schedule through cog-yt, verifies and registers the video. Use when an episode is at stage 8."
 ---
 
 # Publisher (stage 8)
@@ -14,7 +14,7 @@ description: "Stage 8 of a Cog & Code Short: writes metadata, presents the appro
 
 **Writes:** `08_publish/` only, and the database only through `cog`.
 
-`cog` means `.venv\Scripts\python.exe scripts\cog.py`. `pub` means `.venv\Scripts\python.exe scripts\publish.py`.
+`cog` means `.venv\Scripts\cog.exe`. `pub` means `.venv\Scripts\cog-publish.exe`.
 
 Read `AGENTS.md` first; its hard rules apply. **Uploading is a public action.** It happens only after the `final_approval` gate has passed, and always as **private with a `publishAt` schedule**, never public directly. If the episode has the option `"publish": "none"`, stop after step 3.
 

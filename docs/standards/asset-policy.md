@@ -7,8 +7,8 @@
 | Asset | Allowed | Banned |
 | --- | --- | --- |
 | **Voice** (narrator Cog, speaking characters) | **ElevenLabs only**, after the script lock, as one generation run per episode | Draft or test calls on unlocked scripts; clones or imitations of real people |
-| **Music and beds** | Procedural synthesis in `audio_kit/` (numpy/scipy, Tone.js offline); vetted **CC0** local stems | Any AI music (ElevenLabs Music, Suno, Udio, …); commercial or copyrighted tracks |
-| **SFX** | Procedural synthesis in `audio_kit/`; vetted CC0 local stems | ElevenLabs Sound Effects or any AI SFX generator |
+| **Music and beds** | Procedural synthesis in `src/cogandcode/audio/` (numpy/scipy, Tone.js offline); vetted **CC0** local stems | Any AI music (ElevenLabs Music, Suno, Udio, …); commercial or copyrighted tracks |
+| **SFX** | Procedural synthesis in `src/cogandcode/audio/`; vetted CC0 local stems | ElevenLabs Sound Effects or any AI SFX generator |
 | **Visuals, diagrams, 3D, characters** | 100% code: HyperFrames (HTML/CSS/SVG/Canvas/GSAP/Three.js), Manim CE | Any AI image or video model; stock footage or photos |
 | **VFX, transitions, grading** | GSAP, SVG and CSS filters, Canvas, GLSL shaders, FFmpeg filtergraphs | AI VFX, AI upscalers or frame interpolators, external paid video APIs |
 | **Fonts** | Open-licence (OFL), self-hosted in `render/brand/fonts/` | Remote font CDNs at render time; unlicensed fonts |
@@ -22,12 +22,12 @@
 Every non-code file that reaches a render is registered:
 
 ```powershell
-.venv\Scripts\python.exe scripts\cog.py asset add <path> --episode <id> --kind <sfx|bgm|stem|font|voice> --origin <code|cc0_stem|elevenlabs|font_ofl> --licence "<licence and source URL>"
+.venv\Scripts\cog.exe asset add <path> --episode <id> --kind <sfx|bgm|stem|font|voice> --origin <code|cc0_stem|elevenlabs|font_ofl> --licence "<licence and source URL>"
 ```
 
 - `origin` must be one of `code`, `cc0_stem`, `elevenlabs` or `font_ofl`. Nothing else is accepted.
 - The SHA-256 of each file is stored. QA's provenance check fails a render that uses an unregistered or remote file.
-- CC0 stems live only in `audio_kit/cc0/`. Each one has a sidecar `.json` with its source URL, licence and download date.
+- CC0 stems live only in `assets/audio/cc0/`. Each one has a sidecar `.json` with its source URL, licence and download date.
 
 ## 3. Voice generation protocol
 
@@ -52,7 +52,7 @@ Credits are finite, and a regeneration wastes budget. Every episode follows thes
 
 **Corrective regeneration** is the exception. Write down the exact defect and its root cause (`--reason`), and regenerate only the faulty segments (`--only-lines S003,S007`). Never loop automated retries.
 
-**Stand-in voice.** `audio_kit.build render --stand-in-voice` mixes procedural babble on the beat timings so an animatic can be heard before the paid run. It is never delivered: the mix report marks it, and stage 5 validation needs the real `voice_timeline.json` and a `voice_generations` row.
+**Stand-in voice.** `cogandcode.audio.build render --stand-in-voice` mixes procedural babble on the beat timings so an animatic can be heard before the paid run. It is never delivered: the mix report marks it, and stage 5 validation needs the real `voice_timeline.json` and a `voice_generations` row.
 
 ### Voice cast
 

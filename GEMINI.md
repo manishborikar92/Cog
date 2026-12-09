@@ -6,7 +6,7 @@ What applies to Antigravity in particular:
 
 - You may run only stages 1–4 (analysis, pillar, research, script), 8 (publish) and 9 (retro).
 - Follow the `task.md` in the stage folder and the skill it names, in `.agents/skills/<skill>/SKILL.md`.
-- Write to the database only through `.venv\Scripts\python.exe scripts\cog.py`. You are done when `cog validate <episode> <stage>` passes.
-- Never do audio, animation, VFX or QA. Never call ElevenLabs, FFmpeg, HyperFrames or `audio_kit`.
+- Write to the database only through `.venv\Scripts\cog.exe` (or `.venv\Scripts\python.exe -m cogandcode.cli.cog`). You are done when `cog validate <episode> <stage>` passes.
+- Never do audio, animation, VFX or QA. Never call ElevenLabs, FFmpeg, HyperFrames or `cogandcode.audio`.
 - Never invoke the `media-use` or `style-sampling` skills.
 - Never run `git add`, `git commit` or `git push`.

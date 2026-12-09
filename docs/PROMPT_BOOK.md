@@ -1,6 +1,6 @@
 # Prompt book: how to drive the system
 
-You start everything with a plain prompt to Claude Code in this repo. The Conductor (`.agents/skills/conductor/SKILL.md`) reads it and turns its control phrases into a run plan with `scripts/conductor.py plan`. It tells you that plan in one line, then runs the stages.
+You start everything with a plain prompt to Claude Code in this repo. The Conductor (`.agents/skills/conductor/SKILL.md`) reads it and turns its control phrases into a run plan with `cog-conductor plan` (`src/cogandcode/cli/conductor.py`). It tells you that plan in one line, then runs the stages.
 
 Every state change is in PostgreSQL, so you can stop at any point and resume later in a new session.
 
@@ -86,20 +86,20 @@ Defaults when the prompt doesn't say:
 | QA escalated after 3 rounds | Read `07_qa/qa_report.md`, then say what to change. Or accept a minor finding: "accept the QA finding about …". |
 | The voice has a genuine defect | "Fix line S00N". This is one corrective pass (`elevenlabs_cli.py cast --only-lines`), never a full re-cast. |
 | The upload time is wrong | "Reschedule `<id>` to 2026-12-21 18:00". It needs your yes, then runs `yt_cli.py videos schedule` with UTC. |
-| The database is down | `docker start local-postgres`, then `.venv\Scripts\python.exe scripts\cog.py preflight` |
-| The YouTube token expired (Testing mode: 7 days) | `.venv\Scripts\python.exe scripts\yt_cli.py auth login` `[you]` |
+| The database is down | `docker start local-postgres`, then `.venv\Scripts\cog.exe preflight` |
+| The YouTube token expired (Testing mode: 7 days) | `.venv\Scripts\cog-yt.exe auth login` `[you]` |
 | A session ended mid-stage | "Resume `<id>`". The stage restarts from its files; nothing is lost. |
 
 ## Maintenance
 
 | Task | Command or prompt |
 | --- | --- |
-| Run every test | `.venv\Scripts\python.exe tests\run_all.py` (about 4 minutes) |
-| Check the machine | `.venv\Scripts\python.exe scripts\conductor.py preflight` |
-| Back up the database | `.venv\Scripts\python.exe scripts\cog.py db backup` |
+| Run every test | `.venv\Scripts\pytest.exe` (or `-m "not slow"` for fast unit + DB checks) |
+| Check the machine | `.venv\Scripts\cog-conductor.exe preflight` |
+| Back up the database | `.venv\Scripts\cog.exe db backup` |
 | Add a style family | "Add a style family for …". This follows the steps in [style families](creative/style-families.md#adding-a-family). |
-| Audition the sound library | `.venv\Scripts\python.exe -m audio_kit.listening render`, then open `audio_kit/out/listening/index.html` |
-| Design or replace the narrator voice (paid) | "Design a new narrator voice". This uses `elevenlabs_cli.py voices design`, then `save-design` and `cog voice add`, after your yes. |
-| Update the render kit in an episode | `.venv\Scripts\python.exe scripts\scenes.py sync <id>` |
-| Update GSAP, Three.js or the fonts | Change the versions in `render/package.json`, then `cd render; npm install; npm run vendor`, then run the tests |
-| Re-apply Antigravity's permissions | `.venv\Scripts\python.exe scripts\agy_run.py install-permissions` |
+| Audition the sound library | `.venv\Scripts\python.exe -m cogandcode.audio.listening render`, then open `.build/audio/listening/index.html` |
+| Design or replace the narrator voice (paid) | "Design a new narrator voice". This uses `cog-voice voices design`, then `save-design` and `cog voice add`, after your yes. |
+| Update the render kit in an episode | `.venv\Scripts\cog-scenes.exe sync <id>` |
+| Update GSAP, Three.js or the fonts | Change the versions in root `package.json`, then `npm install; npm run vendor`, then run `.venv\Scripts\pytest.exe` |
+| Re-apply Antigravity's permissions | `.venv\Scripts\cog-agy.exe install-permissions` |

@@ -1,0 +1,19 @@
+{
+  "name": "cog-and-code",
+  "private": true,
+  "type": "module",
+  "description": "Cog & Code: render kit, motion library, style families and Node tooling for HyperFrames scenes",
+  "config": {
+    "hyperframes": "0.10.23"
+  },
+  "scripts": {
+    "vendor": "node render/tools/vendor.mjs"
+  },
+  "dependencies": {
+    "@fontsource/inter": "5.3.1",
+    "@fontsource/jetbrains-mono": "5.3.1",
+    "@fontsource/space-grotesk": "5.3.1",
+    "gsap": "3.15.0",
+    "three": "0.187.0"
+  }
+}

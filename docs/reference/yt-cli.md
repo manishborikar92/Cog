@@ -1,9 +1,9 @@
-# `yt_cli.py`: YouTube CLI reference (PowerShell)
+# `cog-yt` (`yt`): YouTube CLI reference (PowerShell)
 
-`scripts/yt_cli.py` covers uploads, scheduling, metadata, captions, playlists and Shorts analytics. It uses the YouTube Data API v3 and Analytics API v2. The one-time OAuth setup is in [SETUP.md](../SETUP.md#youtube-api).
+`cog-yt` (`src/cogandcode/cli/yt.py`) covers uploads, scheduling, metadata, captions, playlists and Shorts analytics. It uses the YouTube Data API v3 and Analytics API v2. The one-time OAuth setup is in [SETUP.md](../SETUP.md#youtube-api).
 
 ```powershell
-.venv\Scripts\python.exe scripts\yt_cli.py [--json] [--client-secrets PATH] [--token PATH] <group> <command> …
+.venv\Scripts\cog-yt.exe [--json] [--client-secrets PATH] [--token PATH] <group> <command> …
 ```
 
 - Credentials are kept outside the repo, in `%USERPROFILE%\.config\cog-and-code\`: `client_secret.json` and `token.json`. The environment variables `YT_CLIENT_SECRETS` and `YT_TOKEN_PATH` override these paths.
@@ -12,16 +12,16 @@
 
 ## In the pipeline
 
-The Publisher (stage 8) drives `yt_cli.py` through `scripts/publish.py`, which builds the exact command from `08_publish/metadata.json` (see the [metadata standard](../standards/metadata.md)):
+The Publisher (stage 8) drives `cog-yt` through `cog-publish` (`src/cogandcode/cli/publish.py`), which builds the exact command from `08_publish/metadata.json` (see the [metadata standard](../standards/metadata.md)):
 
-1. `publish.py plan <id>` writes the approval packet and `upload_plan.json` (the full `yt_cli` argument list).
-2. `publish.py dry-run <id>` runs `yt_cli.py videos upload … --privacy private --publish-at <UTC> --dry-run` and checks the payload. No API call is made.
-3. Only after the `final_approval` gate passes, `publish.py upload <id> --yes` runs the same command without `--dry-run`. It then verifies the video with `videos get` and registers it with `cog video add`.
+1. `cog-publish plan <id>` writes the approval packet and `upload_plan.json` (the full `cog-yt` argument list).
+2. `cog-publish dry-run <id>` runs `cog-yt videos upload … --privacy private --publish-at <UTC> --dry-run` and checks the payload. No API call is made.
+3. Only after the `final_approval` gate passes, `cog-publish upload <id> --yes` runs the same command without `--dry-run`. It then verifies the video with `videos get` and registers it with `cog video add`.
 
 The underlying command, for reference:
 
 ```powershell
-.venv\Scripts\python.exe scripts\yt_cli.py videos upload --file episodes\<id>\render\final.mp4 `
+.venv\Scripts\cog-yt.exe videos upload --file episodes\<id>\render\final.mp4 `
   --title "<title>" --description-file episodes\<id>\08_publish\description.txt `
   --tags "<tags>" --privacy private --publish-at "<UTC ISO, e.g. 2026-12-20T13:00:00Z>" `
   --captions episodes\<id>\05_audio\voice\captions.srt --no-synthetic-media --no-made-for-kids --dry-run

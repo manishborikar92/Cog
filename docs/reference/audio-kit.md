@@ -1,13 +1,13 @@
-# `audio_kit`: procedural sound reference (PowerShell)
+# `cogandcode.audio`: procedural sound reference (PowerShell)
 
-`audio_kit/` makes every non-voice sound in a Short: sound effects, background music, the Cog motif and the mastered mix. It is numpy/scipy plus ffmpeg, seeded and deterministic. It uses no samples, no AI and no credits. **Claude Code only** (stage 5); the rules are in [asset policy](../standards/asset-policy.md).
+`src/cogandcode/audio/` makes every non-voice sound in a Short: sound effects, background music, the Cog motif and the mastered mix. It is numpy/scipy plus ffmpeg, seeded and deterministic. It uses no samples, no AI and no credits. **Claude Code only** (stage 5); the rules are in [asset policy](../standards/asset-policy.md).
 
 ```powershell
-.venv\Scripts\python.exe -m audio_kit.build scaffold <episode_id>                  # draft 05_audio\cues.json
-.venv\Scripts\python.exe -m audio_kit.build render <episode_id> [--stand-in-voice] [--no-register]
-.venv\Scripts\python.exe -m audio_kit.listening list                               # SFX registry
-.venv\Scripts\python.exe -m audio_kit.listening render                             # audition pack
-.venv\Scripts\python.exe -m audio_kit.mixer --bgm b.wav [--voice v.wav] [--sfx s.wav] --out mix.wav [--report r.json]
+.venv\Scripts\python.exe -m cogandcode.audio.build scaffold <episode_id>                  # draft 05_audio\cues.json
+.venv\Scripts\python.exe -m cogandcode.audio.build render <episode_id> [--stand-in-voice] [--no-register]
+.venv\Scripts\python.exe -m cogandcode.audio.listening list                               # SFX registry
+.venv\Scripts\python.exe -m cogandcode.audio.listening render                             # audition pack (.build/audio/listening)
+.venv\Scripts\python.exe -m cogandcode.audio.mixer --bgm b.wav [--voice v.wav] [--sfx s.wav] --out mix.wav [--report r.json]
 ```
 
 ## Modules
@@ -104,5 +104,5 @@ Between closely spaced lines the music only partly recovers (the sidechain relea
 
 ## Tests
 
-- `tests/test_audio_mixer.py`: determinism, registry size, every SFX audible, a voiced mix on target, and a wordless mix passing.
-- `tests/test_cast_offline.py`: `cast` segmenting, the dry run, voice assembly and beat windows, at 0 credits.
+- `tests/unit/test_audio_mixer.py`: determinism, registry size, every SFX audible, a voiced mix on target, and a wordless mix passing.
+- `tests/unit/test_cast_offline.py`: `cast` segmenting, the dry run, voice assembly and beat windows, at 0 credits.

@@ -33,18 +33,18 @@ This guide covers everything a fresh machine, or a new collaborator, needs to ru
 
 ```powershell
 python -m venv .venv
-.venv\Scripts\python.exe -m pip install -r scripts\requirements.txt
+.venv\Scripts\python.exe -m pip install -e ".[dev]"
+npm ci
 cmd /c mklink /J .claude\skills .agents\skills
-.venv\Scripts\python.exe scripts\scenes.py styletest illustrated-diorama
-.venv\Scripts\python.exe scripts\scenes.py styletest blueprint-cutaway
-.venv\Scripts\python.exe scripts\scenes.py styletest editorial-paper
-.venv\Scripts\python.exe scripts\scenes.py styletest micro-world
-.venv\Scripts\python.exe scripts\scenes.py styletest live-interface
-.venv\Scripts\python.exe scripts\scenes.py kit render\tests\seek --three
+.venv\Scripts\cog-scenes.exe styletest illustrated-diorama
+.venv\Scripts\cog-scenes.exe styletest blueprint-cutaway
+.venv\Scripts\cog-scenes.exe styletest editorial-paper
+.venv\Scripts\cog-scenes.exe styletest micro-world
+.venv\Scripts\cog-scenes.exe styletest live-interface
 ```
 
-- **Render kit:** GSAP, Three.js and the OFL fonts are vendored and tracked in `render/vendor/` and `render/brand/fonts/`, so a clone renders without `npm`. Run `cd render; npm install; npm run vendor` only to change their versions (pinned in `render/package.json`).
-- **Kit copies:** every HyperFrames project gets its own copy of the kit in `kit/`. These copies are gitignored, so a fresh clone re-creates them with the `styletest` and `kit` commands above, and `scenes.py sync <episode>` for an episode.
+- **Render kit:** GSAP, Three.js and the OFL fonts are vendored and tracked in `render/vendor/` and `render/brand/fonts/`, so a clone renders without `npm`. Run `npm install; npm run vendor` at the repo root only to change their versions (pinned in `package.json`).
+- **Kit copies:** every HyperFrames project gets its own copy of the kit in `kit/`. Style tests assemble into gitignored `.build/style-tests/<family>/` via `cog-scenes styletest <family>`, and episodes re-sync with `cog-scenes sync <episode>`.
 
 - **Skills junction:** `.claude\skills` must be a junction to `.agents\skills`, so Claude Code and Antigravity share one copy. Check it with `Get-Item .claude\skills | Select-Object LinkType,Target`. Recreate it if needed: `cmd /c mklink /J .claude\skills .agents\skills`.
 - **HyperFrames CLI:** `node $env:USERPROFILE\.claude\skills\hyperframes\scripts\plugin-cli.mjs --version`
@@ -69,7 +69,7 @@ docker exec local-postgres psql -U postgres -c "CREATE DATABASE cogandcode OWNER
 docker exec local-postgres psql -U postgres -d cogandcode -c "CREATE EXTENSION IF NOT EXISTS pg_trgm; CREATE EXTENSION IF NOT EXISTS pgcrypto; CREATE EXTENSION IF NOT EXISTS citext; REVOKE ALL ON DATABASE cogandcode FROM PUBLIC; ALTER SCHEMA public OWNER TO cogandcode_app;"
 Copy-Item .env.example .env
 (Get-Content .env) -replace "CHANGE_ME", $pw | Set-Content -Encoding ascii .env
-.venv\Scripts\python.exe scripts\cog.py db migrate
+.venv\Scripts\cog.exe db migrate
 ```
 
 `.env` starts from [`.env.example`](../.env.example), which lists every setting `cog.py` reads (the connection string, plus the optional container name, backup folder and token path) with placeholders only. The app never uses the `postgres` superuser. `cog db backup` and `restore-test` reach the database through `docker exec` as the app role.
@@ -93,7 +93,7 @@ Copy-Item .env.example .env
 
 `.gitignore` blocks `.env` and `.env.*` (except the placeholder-only `.env.example`), `client_secret*.json`, `token.json`, `*.key` and `credentials/`.
 
-**Environment variables:** [`.env.example`](../.env.example) documents all of them. `cog.py` reads `DATABASE_URL`, `COG_PG_CONTAINER`, `COG_BACKUP_DIR` and `YT_TOKEN_PATH` from `.env`. `ELEVENLABS_API_KEY`, `ELEVENLABS_KEY_PATH`, `YT_CLIENT_SECRETS`, `YT_TOKEN_PATH` and `AGY_MODEL` are read only from the real environment, and are optional because each tool falls back to its file in `%USERPROFILE%\.config\cog-and-code\` or its config.
+**Environment variables:** [`.env.example`](../.env.example) documents all of them (`cogandcode.core.env` loads `.env` for all CLIs, and real environment variables take precedence). Each tool also falls back to its file in `%USERPROFILE%\.config\cog-and-code\` or its config.
 
 **To rotate the database password:** run `ALTER ROLE cogandcode_app PASSWORD '…'` through `docker exec … -U postgres`, then update `.env`.
 
@@ -105,8 +105,8 @@ Copy-Item .env.example .env
    - add the managing account under Test users;
    - scopes: `youtube`, `youtube.force-ssl`, `yt-analytics.readonly`.
 3. `[you]` Create an OAuth client ID of type **Desktop app**. Save the JSON as `%USERPROFILE%\.config\cog-and-code\client_secret.json`.
-4. Run `.venv\Scripts\python.exe scripts\yt_cli.py auth login`. At the account picker, choose the **Cog & Code** Brand Account.
-5. Check it with `.venv\Scripts\python.exe scripts\yt_cli.py auth status --verify`.
+4. Run `.venv\Scripts\cog-yt.exe auth login`. At the account picker, choose the **Cog & Code** Brand Account.
+5. Check it with `.venv\Scripts\cog-yt.exe auth status --verify`.
 
 **Token expiry:** in Testing mode the refresh token expires every 7 days, so run `auth login --force` when it does. `cog preflight` warns once the token is 6 days old. To stop the weekly re-login, publish the OAuth app to "In production" (an unverified personal app is fine for your own channel).
 
@@ -114,7 +114,7 @@ Copy-Item .env.example .env
 
 1. `[you]` Use a paid plan (Starter or Creator), because the free tier has no commercial rights.
 2. `[you]` Create the API key `cog-and-code-cli` with these scopes: Text to Speech, Voices (read and write, for Voice Design), Models (read), User (read), History (read), Pronunciation Dictionaries. Leave Sound Effects, Music and Agents **off**.
-3. Run `.venv\Scripts\python.exe scripts\elevenlabs_cli.py auth set-key`, then `account status`.
+3. Run `.venv\Scripts\cog-voice.exe auth set-key`, then `account status`.
 
 **Credit budget:** a 60 s script costs about 900 credits, and a 45 s script about 650. Voice Design previews cost credits too.
 
@@ -131,8 +131,8 @@ Antigravity is optional. It is the runner for text stages 1–4, publishing and 
 1. `[you]` Run `agy update`, then `agy --version`. The target is 1.5.x or newer; 1.0.7 lacks headless JSON output.
 2. `[you]` Run `agy` once in the repo folder. Confirm the signed-in account is the one you want, then exit.
 3. `[you]` Run `agy models` and pick a slug, for example a Gemini Pro-class model. Set it as `default_model` in `.agents\antigravity\config.json`, or as `$env:AGY_MODEL`.
-4. Run `.venv\Scripts\python.exe scripts\agy_run.py install-permissions`. It is idempotent, and it was already run on this machine.
-5. Run `.venv\Scripts\python.exe scripts\agy_run.py smoke`. It should print `"ok": true`.
+4. Run `.venv\Scripts\cog-agy.exe install-permissions`. It is idempotent, and it was already run on this machine.
+5. Run `.venv\Scripts\cog-agy.exe smoke`. It should print `"ok": true`.
 
 **Global skills config:** `%USERPROFILE%\.gemini\config\skills.json` was re-saved without a BOM on 2026-12-08, and the backup is `skills.json.bom-backup`.
 
@@ -171,17 +171,17 @@ Antigravity is optional. It is the runner for text stages 1–4, publishing and 
 ## Verification
 
 ```powershell
-.venv\Scripts\python.exe scripts\conductor.py preflight
-.venv\Scripts\python.exe scripts\cog.py db status
-.venv\Scripts\python.exe scripts\cog.py db restore-test
-.venv\Scripts\python.exe scripts\yt_cli.py auth status --verify
-.venv\Scripts\python.exe scripts\elevenlabs_cli.py account status
-.venv\Scripts\python.exe scripts\agy_run.py smoke
-node $env:USERPROFILE\.claude\skills\hyperframes\scripts\plugin-cli.mjs check render\families\blueprint-cutaway\style-test
-.venv\Scripts\python.exe tests\run_all.py
+.venv\Scripts\cog-conductor.exe preflight
+.venv\Scripts\cog.exe db status
+.venv\Scripts\cog.exe db restore-test
+.venv\Scripts\cog-yt.exe auth status --verify
+.venv\Scripts\cog-voice.exe account status
+.venv\Scripts\cog-agy.exe smoke
+node $env:USERPROFILE\.claude\skills\hyperframes\scripts\plugin-cli.mjs check .build\style-tests\blueprint-cutaway
+.venv\Scripts\pytest.exe
 ```
 
-`conductor.py preflight` runs every machine check from `cog preflight` (Docker, PostgreSQL, the schema, FFmpeg, Node, agy, the YouTube token), plus the project checks: the blocked skills are absent, the HyperFrames CLI and vendored kit are present, and the ElevenLabs key is present (its value is never shown). `tests\run_all.py` takes about 4 minutes.
+`cog-conductor preflight` runs every machine check from `cog preflight` (Docker, PostgreSQL, the schema, FFmpeg, Node, agy, the YouTube token), plus the project checks: the blocked skills are absent, the HyperFrames CLI and vendored kit are present, and the ElevenLabs key is present (its value is never shown). Use `.venv\Scripts\pytest.exe -m "not slow"` for fast checks, or omit `-m` for the full suite.
 
 For a full dry run, give Claude the prompt: *"Make a Short about <topic>. Stop before audio."* (see [PROMPT_BOOK.md](PROMPT_BOOK.md)).
 
@@ -196,7 +196,7 @@ For a full dry run, give Claude the prompt: *"Make a Short about <topic>. Stop b
 | `agy`: model error | The slug is wrong. Re-run `agy models` and update `default_model`. |
 | `yt_cli`: `invalid_grant` | The token expired. Run `auth login --force`. |
 | Render fails `check` | Fix every error that `hyperframes check --json` lists. Each one has a `Fix:` line. |
-| QA loudness miss | Re-run `.venv\Scripts\python.exe -m audio_kit.build render <id>` (it re-masters to −14 LUFS), then `scripts\qa\finalize.py --episode <id>`. Never normalise in the encode. |
-| A frame differs between renders | Something isn't seeded or was tweened from an unknown value. End every composition with `CC.register(id, tl)`, use `CC.rand`, and run `tests\test_seek_determinism.py`. |
+| QA loudness miss | Re-run `.venv\Scripts\python.exe -m cogandcode.audio.build render <id>` (it re-masters to −14 LUFS), then `.venv\Scripts\cog-finalize.exe --episode <id>`. Never normalise in the encode. |
+| A frame differs between renders | Something isn't seeded or was tweened from an unknown value. End every composition with `CC.register(id, tl)`, use `CC.rand`, and run `.venv\Scripts\pytest.exe tests\integration\test_seek_determinism.py`. |
 | Text in a scene loads the wrong font | Fonts resolve only through `kit/brand/tokens.css`. Re-copy the kit with `scenes.py sync <id>`. |
 | Quota error | Uploads are 100/day; the general pool is 10k units and resets at midnight Pacific. |

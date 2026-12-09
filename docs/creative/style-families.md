@@ -21,7 +21,7 @@ The family is a starting grammar, not a template. The animator picks one per epi
 | **Micro-world Characters** | `micro-world` | Inside-things stories: a system told by the tiny actors doing its job (packets, cells, parts) | `microworld_bounce` | none |
 | **Live Interface** | `live-interface` | Pillar B apps and algorithms: what an interface does behind the screen | `interface_glide` | glass |
 
-The BGM preset names match `audio_kit/bgm.py` and the `style_families` table in the database. The audio scaffold picks the preset from the first beat's `family_hint`.
+The BGM preset names match `src/cogandcode/audio/bgm.py` and the `style_families` table in the database. The audio scaffold picks the preset from the first beat's `family_hint`.
 
 ### Illustrated Diorama
 
@@ -103,18 +103,18 @@ Every family has a 6–8 s 9:16 style test in `style-test/`. It proves that the 
 - Everything else (`index.html`, the overlay, `data/timeline.js`, `kit/`) is generated:
 
 ```powershell
-.venv\Scripts\python.exe scripts\scenes.py styletest blueprint-cutaway
-node $env:USERPROFILE\.claude\skills\hyperframes\scripts\plugin-cli.mjs check --json render\families\blueprint-cutaway\style-test
+.venv\Scripts\cog-scenes.exe styletest blueprint-cutaway
+node $env:USERPROFILE\.claude\skills\hyperframes\scripts\plugin-cli.mjs check --json .build\style-tests\blueprint-cutaway
 ```
 
-A family is ready when its style test shows 0 errors in `check`, its frames have been reviewed, its draft render passes `scripts/qa/check_spec.py --draft`, and the owner has approved the family's look.
+A family is ready when its style test shows 0 errors in `check`, its frames have been reviewed, its draft render passes `cog-spec --draft`, and the owner has approved the family's look.
 
 ## Adding a family
 
 1. Copy the folder of the closest family, then rename it and change `name`.
 2. Write `family.json`. Every key in the table above is required.
-3. Add a BGM preset to `audio_kit/bgm.py` (or reuse one), and add the family to the `style_families` table in a new migration (`db/migrations/NNN_<name>.sql`).
-4. Write `style-test/compositions/scene.html` and `test.json`, then run `scenes.py styletest <name>`.
+3. Add a BGM preset to `src/cogandcode/audio/bgm.py` (or reuse one), and add the family to the `style_families` table in a new migration (`db/migrations/NNN_<name>.sql`).
+4. Write `style-test/compositions/scene.html` and `test.json`, then run `cog-scenes styletest <name>`.
 5. Run `check` and review the frames (`snapshot --at`).
-6. Render a draft and run `check_spec.py --draft` on it.
-7. Get the owner's approval. Then add the family to the table on this page and set its `style_families.status` from `testing` to `active`. The seed migration already lists every planned family as `testing`.
+6. Render a draft and run `cog-spec --draft` on it.
+7. Get the owner's approval. Then add the family to the table on this page and set its `style_families.status` from `testing` to `approved`. The seed migration already lists every planned family as `testing`.

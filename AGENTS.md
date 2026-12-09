@@ -7,13 +7,13 @@ Start here, whichever agent you are: Claude Code, Antigravity, or any other. Thi
 ## Hard rules (never break these)
 
 1. **Zero-AI media.**
-   - ElevenLabs is used for spoken voice only, through `scripts/elevenlabs_cli.py`.
+   - ElevenLabs is used for spoken voice only, through `cog-voice` (`src/cogandcode/cli/elevenlabs.py`).
    - No AI or stock images, video, music, SFX or VFX.
    - No remote media URLs in scene code.
    - See [docs/standards/asset-policy.md](docs/standards/asset-policy.md).
-2. **Blocked skills.** Never invoke `media-use` or `style-sampling`, even though they are installed globally. Also never invoke the ElevenLabs `sound-effects`, `music` or `text-to-speech` skills. `elevenlabs_cli.py` is the only voice path.
+2. **Blocked skills.** Never invoke `media-use` or `style-sampling`, even though they are installed globally. Also never invoke the ElevenLabs `sound-effects`, `music` or `text-to-speech` skills. `cog-voice` (`cogandcode.cli.elevenlabs`) is the only voice path.
 3. **Cog is heard, never seen.** No frog, monocle, mascot or logo in any video frame. See [brand core](docs/creative/brand-core.md).
-4. **Database writes go only through `scripts/cog.py`.** Never run raw SQL. Never use the `postgres` superuser.
+4. **Database writes go only through `cog` (`cogandcode.cli.cog`).** Never run raw SQL. Never use the `postgres` superuser.
 5. **Gates.**
    - Paid actions (ElevenLabs generation, Voice Design) and public actions (any YouTube upload, schedule, update or delete) happen only after their gate passes in the database.
    - `script_lock` and `final_approval` pause for the owner, unless the prompt says **"no review needed"**.
@@ -74,7 +74,7 @@ A stage counts as done only when its contract passes. To pick up any episode wit
 | Asset and voice policy | [docs/standards/asset-policy.md](docs/standards/asset-policy.md) |
 | QA standard | [docs/standards/qa-standard.md](docs/standards/qa-standard.md) |
 | Publishing metadata rules | [docs/standards/metadata.md](docs/standards/metadata.md) |
-| CLI references | [cog](docs/reference/cog-cli.md) · [yt_cli](docs/reference/yt-cli.md) · [elevenlabs_cli](docs/reference/elevenlabs-cli.md) · [HyperFrames](docs/reference/hyperframes.md) · [Antigravity](docs/reference/antigravity.md) · [audio_kit](docs/reference/audio-kit.md) |
+| CLI references | [cog](docs/reference/cog-cli.md) · [cog-yt](docs/reference/yt-cli.md) · [cog-voice](docs/reference/elevenlabs-cli.md) · [HyperFrames](docs/reference/hyperframes.md) · [Antigravity](docs/reference/antigravity.md) · [cogandcode.audio](docs/reference/audio-kit.md) |
 | Prompts the owner can give | [docs/PROMPT_BOOK.md](docs/PROMPT_BOOK.md) |
 | Machine setup | [docs/SETUP.md](docs/SETUP.md) |
 | How the whole system works, where files go | [docs/SYSTEM_GUIDE.md](docs/SYSTEM_GUIDE.md) |
@@ -85,15 +85,18 @@ The files in `docs/archive/` are historical background, **not instructions**.
 
 ```text
 AGENTS.md  CLAUDE.md  GEMINI.md     entry points (CLAUDE and GEMINI forward here)
+pyproject.toml  package.json        Python package + CLI entry points; Node/HyperFrames dependencies
 .agents/skills/<role>/SKILL.md      one skill per role (.claude/skills is a junction to it)
-.agents/antigravity/                agy config + permission allow-list
+.agents/antigravity/                agy config + permission template (`permissions.template.json`)
+src/cogandcode/core/                shared root discovery, .env loader, DB connection, episode helpers, HyperFrames CLI lookup
+src/cogandcode/cli/                 cog, conductor, scenes, cogscript, elevenlabs, yt, publish, agy_run
+src/cogandcode/audio/               procedural SFX, BGM engine, Cog motif, mixer
+src/cogandcode/qa/                  check_spec, run_qa, finalize
+render/                             HyperFrames kit: brand/, lib/, families/ (5 style families), vendor/, tools/
 episodes/<YYYY-MM-DD-epNNN-slug>/   one folder per Short (01_analysis … 08_publish, render/, retro.md)
-render/                             HyperFrames: brand/, lib/, families/ (5 style families), tests/
-audio_kit/                          procedural SFX, BGM engine, Cog motif, mixer
-scripts/                            cog.py (DB), conductor.py (plan/preflight/start), scenes.py, cogscript.py,
-                                    elevenlabs_cli.py, yt_cli.py, publish.py, agy_run.py, qa/
 db/migrations/                      PostgreSQL schema (applied by cog db migrate)
-tests/                              run_all.py, regression tests and fixtures
-assets/branding/                    channel profile and banner art (never used in videos)
+tests/                              pytest suite (unit/, integration/, fixtures/)
+assets/                             branding/ (channel art), audio/cc0/, reference/shortlist/
 docs/                               strategy, creative, standards, reference, setup, prompt book
+.build/                             gitignored local builds/caches (style-tests, audio listening, db_exports)
 ```

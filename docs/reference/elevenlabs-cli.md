@@ -1,9 +1,9 @@
-# `elevenlabs_cli.py`: voice CLI reference (PowerShell)
+# `cog-voice` (`elevenlabs`): voice CLI reference (PowerShell)
 
-`scripts/elevenlabs_cli.py` is the **only** path to ElevenLabs, and it is used for spoken voice only. Claude Code runs it; Antigravity's permissions deny it. It uses only the standard library (plus ffmpeg to assemble `voice.wav`). The rules are in [asset policy](../standards/asset-policy.md#3-voice-generation-protocol), and the key setup is in [SETUP.md](../SETUP.md#elevenlabs).
+`cog-voice` (`src/cogandcode/cli/elevenlabs.py`) is the **only** path to ElevenLabs, and it is used for spoken voice only. Claude Code runs it; Antigravity's permissions deny it. It uses only the standard library (plus ffmpeg to assemble `voice.wav`). The rules are in [asset policy](../standards/asset-policy.md#3-voice-generation-protocol), and the key setup is in [SETUP.md](../SETUP.md#elevenlabs).
 
 ```powershell
-.venv\Scripts\python.exe scripts\elevenlabs_cli.py [--json] [--key-file PATH] <group> <command> …
+.venv\Scripts\cog-voice.exe [--json] [--key-file PATH] <group> <command> …
 ```
 
 The key lives in `%USERPROFILE%\.config\cog-and-code\elevenlabs_api_key`, or in the `ELEVENLABS_API_KEY` environment variable. Never put it in the repo.
@@ -26,7 +26,7 @@ The key lives in `%USERPROFILE%\.config\cog-and-code\elevenlabs_api_key`, or in 
 
 | Command | Use |
 | --- | --- |
-| `voices design --description "…" (--text "…" \| --text-file F \| --auto-text) --out-dir audio_kit\voice_design\narrator [--model eleven_ttv_v3] [--seed N]` | **Narrator setup only (paid, owner-approved).** ElevenLabs Voice Design: three previews from a description. Preview text must be 100–1000 characters. It writes `preview_N.mp3` (gitignored) and `previews.json` with each `generated_voice_id`. |
+| `voices design --description "…" (--text "…" \| --text-file F \| --auto-text) --out-dir .build\voice_design\narrator [--model eleven_ttv_v3] [--seed N]` | **Narrator setup only (paid, owner-approved).** ElevenLabs Voice Design: three previews from a description. Preview text must be 100–1000 characters. It writes `preview_N.mp3` (gitignored) and `previews.json` with each `generated_voice_id`. |
 | `voices save-design --generated-voice-id ID --name "Cog" --description "…" [--not-selected id2,id3]` | Keeps the chosen preview as a library voice and prints its `voice_id`. Then register it with `cog voice add --role narrator --name Cog --voice-id <id> --model <model>`. |
 | `cast --script episodes\<id>\04_script\script.md --cast episodes\<id>\05_audio\cast.json --out-dir episodes\<id>\05_audio\voice` | **The standard path, after the script lock.** One locked run that voices every segment with its speaker's voice (see below). It refuses to run when `metadata.json` exists. |
 | `cast … --allow-regenerate --only-lines S003,S007 --reason "<root cause>"` | A corrective pass. It regenerates only the named segments and reuses the rest (their text must be unchanged). |
@@ -34,7 +34,7 @@ The key lives in `%USERPROFILE%\.config\cog-and-code\elevenlabs_api_key`, or in 
 
 ### What `cast` does
 
-1. Parses `script.md` with `scripts/cogscript.py`. Each `NARRATOR:` / `CHARACTER:<Name>:` line is split at its `[pause N]` markers into **segments** `S001`, `S002`, …. Splitting costs nothing extra (credits follow characters) and puts every pause exactly where the script marks it. `NONE:` lines are not voiced.
+1. Parses `script.md` with `cogandcode.cli.cogscript`. Each `NARRATOR:` / `CHARACTER:<Name>:` line is split at its `[pause N]` markers into **segments** `S001`, `S002`, …. Splitting costs nothing extra (credits follow characters) and puts every pause exactly where the script marks it. `NONE:` lines are not voiced.
 2. Calls `POST /v1/text-to-speech/{voice_id}/with-timestamps` once per segment, sending the neighbouring segments as `previous_text` / `next_text` so the delivery flows across cuts. `--seed N` gives segment *i* the seed *N + i*.
 3. Assembles `voice.wav` (48 kHz, mono, 24-bit):
    - a 0.15 s lead-in;
@@ -46,12 +46,12 @@ The key lives in `%USERPROFILE%\.config\cog-and-code\elevenlabs_api_key`, or in 
 | File | Contents |
 | --- | --- |
 | `segments/SNNN_<beat>.mp3` | The raw audio of each request |
-| `voice.wav` | The assembled voice stem, which `audio_kit.build` mixes |
+| `voice.wav` | The assembled voice stem, which `cogandcode.audio.build` mixes |
 | `voice_timeline.json` | `segments[]` (speaker, text, start, end, words with global times), `beats{}` (start, end and duration of every beat on the real voice clock), `beat_starts`, `speakers`, `duration_s` |
 | `captions.srt` | Short caption cues from the word times |
 | `metadata.json` | The lockfile: model, cast, text hash, per-segment request ids and words, credits, regeneration history |
 
-`audio_kit.build render` and the animator read `voice_timeline.json`, so the music, SFX cues and scenes follow the real voice timing instead of the planned beat lengths. The command warns when the voice is more than 15% longer or shorter than planned.
+`cogandcode.audio.build render` and the animator read `voice_timeline.json`, so the music, SFX cues and scenes follow the real voice timing instead of the planned beat lengths. The command warns when the voice is more than 15% longer or shorter than planned.
 
 After a real run, record it: `cog voice record-generation --episode <id> --voice-db-id <n> --characters <c> --credits <c> --lock-hash <script_lock hash>`.
 
