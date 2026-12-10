@@ -1,6 +1,6 @@
 # `cog-yt` (`yt`): YouTube CLI reference (PowerShell)
 
-`cog-yt` (`src/cogandcode/cli/yt.py`) covers uploads, scheduling, metadata, captions, playlists and Shorts analytics. It uses the YouTube Data API v3 and Analytics API v2. The one-time OAuth setup is in [SETUP.md](../SETUP.md#youtube-api).
+`cog-yt` (`src/cogandcode/cli/yt.py`) covers uploads, scheduling, metadata, captions, playlists, read-only search and Shorts analytics (including the audience-retention curve). It uses the YouTube Data API v3 and Analytics API v2. The one-time OAuth setup is in [SETUP.md](../SETUP.md#youtube-api).
 
 ```powershell
 .venv\Scripts\cog-yt.exe [--json] [--client-secrets PATH] [--token PATH] <group> <command> …
@@ -38,14 +38,14 @@ Check the flags with `videos upload --help` before each first use in a session. 
 | --- | --- | --- |
 | `auth` | `login [--force]`, `status [--verify]`, `revoke` | At the account picker, choose the **Cog & Code** Brand Account. In Testing mode the token expires every 7 days, so re-run `auth login --force` when it does. |
 | `channel` | `info`, `update --description-file --keywords --country` | |
-| `videos` | `upload`, `list [--limit --privacy --query]`, `get ID`, `update ID`, `schedule ID --publish-at`, `thumbnail ID --file`, `caption ID --file --lang`, `delete ID --yes` | A custom thumbnail waits for `processingStatus == succeeded`, and needs Intermediate (phone) verification. `delete` is permanent and always needs your explicit approval. |
+| `videos` | `upload`, `list [--limit --privacy --query]`, `search --query Q [--days 90 --order --limit --max-duration 180 --any-length --region]`, `get ID`, `update ID`, `schedule ID --publish-at`, `thumbnail ID --file`, `caption ID --file --lang`, `delete ID --yes` | A custom thumbnail waits for `processingStatus == succeeded`, and needs Intermediate (phone) verification. `delete` is permanent and always needs your explicit approval. `search` is read-only: public videos by keyword, sorted by views per day, filtered to Shorts length by default; the visual-researcher uses it for the reference study and the researcher for demand evidence. It never downloads anything. |
 | `playlists` | `list`, `create`, `update`, `delete`, `items`, `add-video`, `remove-video` | |
-| `analytics` | `summary [--days --by-day]`, `videos [--days --start-date --end-date --sort --limit --video-id]`, `countries [--days]` | The default filter is `creatorContentType==SHORTS` over 28 days. `cog metrics pull` calls `analytics videos --video-id … --start-date … --end-date …`. |
+| `analytics` | `summary [--days --by-day]`, `videos [--days --start-date --end-date --content-type --sort --limit --video-id]`, `retention --video-id ID [--duration S]`, `countries [--days]` | The default filter is `creatorContentType==SHORTS` over 28 days. `cog metrics pull` calls `analytics videos --video-id … --content-type all --start-date … --end-date …`. `retention` (read-only) gives the audience-retention curve and its steepest drops, in seconds with `--duration`; the retro maps them to beats. Its data can take a few days to appear, and `--content-type` is ignored there. |
 
 ## Quotas (free tier, reset at midnight Pacific)
 
 - **Uploads (`videos.insert`):** 100 per day, in their own bucket.
-- **`search.list`:** 100 per day. The CLI never calls it.
+- **`search.list`:** 100 per day. Only `videos search` calls it, once per run (plus one `videos.list` call for the statistics).
 - **General pool:** 10,000 units per day.
   - Most reads cost 1 unit.
   - Updates, deletes, thumbnails and playlist changes cost 50.

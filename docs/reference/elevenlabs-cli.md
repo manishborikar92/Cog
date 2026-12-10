@@ -12,7 +12,7 @@ The key lives in `%USERPROFILE%\.config\cog-and-code\elevenlabs_api_key`, or in 
 
 | Command | Use |
 | --- | --- |
-| `auth set-key` / `auth status --verify` | Store or check the key |
+| `auth set-key` / `auth status --verify` / `auth clear` | Store, check or delete the local key file |
 | `account status` | Plan, credits left, reset date |
 | `models list` | The live TTS models. Run it **before every episode's TTS formatting** to confirm the latest model and its rules. |
 | `voices list [--query --accent …]` | Find library voices (for characters) |
@@ -20,14 +20,14 @@ The key lives in `%USERPROFILE%\.config\cog-and-code\elevenlabs_api_key`, or in 
 | `cast … --dry-run` | Parses the speaker tags, lists every TTS segment, flags speakers with no voice in `cast.json`, and estimates credits. No key needed. |
 | `voices design … --dry-run` / `voices save-design … --dry-run` | Show the exact request without calling the API |
 | `history list` / `history download ID --out …` | Recover a lost file at 0 credits |
-| `dict create\|list\|add-rules` | Pronunciation dictionaries |
+| `dict create\|list\|add-rules` | Pronunciation dictionaries, passed to `cast` (or `generate`) with `--pronunciation-dict <id>:<version_id>` |
 
 ## Paid commands (owner gate)
 
 | Command | Use |
 | --- | --- |
 | `voices design --description "…" (--text "…" \| --text-file F \| --auto-text) --out-dir .build\voice_design\narrator [--model eleven_ttv_v3] [--seed N]` | **Narrator setup only (paid, owner-approved).** ElevenLabs Voice Design: three previews from a description. Preview text must be 100–1000 characters. It writes `preview_N.mp3` (gitignored) and `previews.json` with each `generated_voice_id`. |
-| `voices save-design --generated-voice-id ID --name "Cog" --description "…" [--not-selected id2,id3]` | Keeps the chosen preview as a library voice and prints its `voice_id`. Then register it with `cog voice add --role narrator --name Cog --voice-id <id> --model <model>`. |
+| `voices save-design --generated-voice-id ID --name "<name>" --description "…" [--not-selected id2,id3]` | Keeps the chosen preview as a library voice and prints its `voice_id`. Then register it with `cog voice add --role narrator --name <name> --voice-id <id> --model <model>`. |
 | `cast --script episodes\<id>\04_script\script.md --cast episodes\<id>\05_audio\cast.json --out-dir episodes\<id>\05_audio\voice` | **The standard path, after the script lock.** One locked run that voices every segment with its speaker's voice (see below). It refuses to run when `metadata.json` exists. |
 | `cast … --allow-regenerate --only-lines S003,S007 --reason "<root cause>"` | A corrective pass. It regenerates only the named segments and reuses the rest (their text must be unchanged). |
 | `generate --script … --voice-id … --out-dir …` | The original single-voice command. It stays for ad-hoc narration, but episodes use `cast`, which writes the beat timeline. |
@@ -58,7 +58,7 @@ After a real run, record it: `cog voice record-generation --episode <id> --voice
 ### `cast.json`
 
 ```json
-{ "NARRATOR": {"voice_id": "<Cog's voice id>", "settings": {"stability": 0.5, "similarity_boost": 0.8}},
+{ "NARRATOR": {"voice_id": "<narrator voice id>", "settings": {"stability": 0.5, "similarity_boost": 0.8}},
   "CHARACTER:Inventor": "<library voice id>" }
 ```
 

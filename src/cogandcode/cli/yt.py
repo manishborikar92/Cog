@@ -22,6 +22,7 @@ import argparse
 import datetime as dt
 import json
 import os
+import re
 import stat
 import sys
 import time
@@ -830,6 +831,77 @@ def videos_list(args: argparse.Namespace) -> None:
     _emit(videos, args.json, _fmt)
 
 
+_ISO_DUR = re.compile(r"^P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+(?:\.\d+)?)S)?)?$")
+
+
+def iso_duration_s(value: str) -> Optional[float]:
+    """ISO 8601 video duration ("PT1M5S") in seconds, or None when it can't be read."""
+    m = _ISO_DUR.match(value or "")
+    if not m or not any(m.groups()):
+        return None
+    d, h, mi, sec = (float(g) if g else 0.0 for g in m.groups())
+    return d * 86400 + h * 3600 + mi * 60 + sec
+
+
+def search_rows(items: List[Dict[str, Any]], now: dt.datetime, max_duration_s: Optional[float]) -> List[Dict[str, Any]]:
+    """videos.list items -> rows with views per day since publishing (view velocity), filtered to Shorts-length
+    videos when max_duration_s is set. Pure, so it is tested offline."""
+    rows = []
+    for item in items:
+        sn, st, cd = item.get("snippet", {}), item.get("statistics", {}), item.get("contentDetails", {})
+        dur = iso_duration_s(cd.get("duration", ""))
+        if max_duration_s is not None and (dur is None or dur > max_duration_s):
+            continue
+        pub = sn.get("publishedAt", "")
+        try:
+            age_days = max((now - dt.datetime.fromisoformat(pub.replace("Z", "+00:00"))).total_seconds() / 86400, 1 / 24)
+        except ValueError:
+            age_days = None
+        views = int(st.get("viewCount", 0) or 0)
+        rows.append({
+            "id": item.get("id"), "title": sn.get("title", ""), "channel": sn.get("channelTitle", ""),
+            "published_at": pub, "age_days": round(age_days, 1) if age_days else None, "duration_s": dur,
+            "views": views, "views_per_day": round(views / age_days) if age_days else None,
+            "likes": int(st.get("likeCount", 0) or 0), "comments": int(st.get("commentCount", 0) or 0),
+            "url": f"https://www.youtube.com/shorts/{item.get('id')}",
+        })
+    return sorted(rows, key=lambda r: -(r["views_per_day"] or 0))
+
+
+def videos_search(args: argparse.Namespace) -> None:
+    """Read-only search of public videos (search.list, then videos.list for stats). Used to study what performs in
+    our niche and to cite demand evidence; it never downloads media."""
+    if not 1 <= args.limit <= 50:
+        raise CLIError("--limit must be between 1 and 50.")
+    youtube = build_youtube_client(args)
+    now = dt.datetime.now(dt.timezone.utc)
+    after = (now - dt.timedelta(days=args.days)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    kwargs: Dict[str, Any] = {"part": "id", "q": args.query, "type": "video", "order": args.order,
+                              "publishedAfter": after, "maxResults": args.limit, "safeSearch": "moderate"}
+    if args.region:
+        kwargs["regionCode"] = args.region
+    if not args.any_length:
+        kwargs["videoDuration"] = "short"  # under 4 minutes; Shorts (<= 3 min) are filtered below
+    resp = youtube.search().list(**kwargs).execute()
+    ids = [it.get("id", {}).get("videoId") for it in resp.get("items", []) if it.get("id", {}).get("videoId")]
+    items: List[Dict[str, Any]] = []
+    if ids:
+        items = youtube.videos().list(part="snippet,statistics,contentDetails", id=",".join(ids)).execute().get("items", [])
+    rows = search_rows(items, now, None if args.any_length else args.max_duration)
+    result = {"query": args.query, "days": args.days, "order": args.order, "count": len(rows), "videos": rows}
+
+    def _fmt(d):
+        print(f"Search '{d['query']}' (last {d['days']} days, order={d['order']}): {d['count']} videos, by views/day")
+        if not d["videos"]:
+            return
+        table_rows = [[v["id"], f"{v['views']:,}", f"{v['views_per_day'] or 0:,}", f"{v['duration_s'] or 0:.0f}s",
+                       f"{v['age_days'] or 0:.0f}d", _truncate(v["channel"], 18), _truncate(v["title"], 40)]
+                      for v in d["videos"]]
+        print(_format_table(["VIDEO ID", "VIEWS", "VIEWS/DAY", "LEN", "AGE", "CHANNEL", "TITLE"], table_rows))
+
+    _emit(result, args.json, _fmt)
+
+
 def videos_get(args: argparse.Namespace) -> None:
     youtube = build_youtube_client(args)
     resp = youtube.videos().list(
@@ -1599,6 +1671,53 @@ def analytics_countries(args: argparse.Namespace) -> None:
     _emit(result, args.json, _fmt)
 
 
+def retention_drops(points: List[Dict[str, float]], min_drop: float = 0.04) -> List[Dict[str, float]]:
+    """The steepest falls in an audience-retention curve: consecutive points whose watch ratio drops by at
+    least `min_drop` (absolute), steepest first. Pure, so the retro and tests can use it offline."""
+    drops = []
+    for a, b in zip(points, points[1:]):
+        d = float(a["watch_ratio"]) - float(b["watch_ratio"])
+        if d >= min_drop:
+            drop = {"from_ratio": a["elapsed_ratio"], "to_ratio": b["elapsed_ratio"], "drop": round(d, 4)}
+            if "time_s" in a:
+                drop["time_s"] = a["time_s"]
+            drops.append(drop)
+    return sorted(drops, key=lambda x: -x["drop"])
+
+
+def analytics_retention(args: argparse.Namespace) -> None:
+    """Audience retention for one video (read-only): watch ratio by elapsed-time ratio. With --duration the
+    points also carry seconds, so the retro can map each drop to a beat (quality plan, step 20)."""
+    start_date, end_date = resolve_date_range(args.start_date, args.end_date, args.days)
+    analytics = build_analytics_client(args)
+    resp = analytics.reports().query(
+        ids="channel==MINE", startDate=start_date, endDate=end_date,
+        dimensions="elapsedVideoTimeRatio", metrics="audienceWatchRatio,relativeRetentionPerformance",
+        filters=f"video=={args.video_id}", sort="elapsedVideoTimeRatio",
+    ).execute()
+    points = []
+    for r in _rows_to_dicts(resp):
+        pt = {"elapsed_ratio": float(r.get("elapsedVideoTimeRatio", 0)),
+              "watch_ratio": float(r.get("audienceWatchRatio", 0)),
+              "relative": float(r.get("relativeRetentionPerformance", 0) or 0)}
+        if args.duration:
+            pt["time_s"] = round(pt["elapsed_ratio"] * args.duration, 2)
+        points.append(pt)
+    result = {"video_id": args.video_id, "start_date": start_date, "end_date": end_date,
+              "duration_s": args.duration, "points": points, "drops": retention_drops(points)[:8]}
+
+    def _fmt(d):
+        print(f"Retention {d['video_id']} ({d['start_date']} to {d['end_date']}): {len(d['points'])} points")
+        if not d["points"]:
+            print("  No retention data yet (it can take a few days to appear).")
+            return
+        for dr in d["drops"]:
+            at = f"{dr['time_s']:.1f}s" if "time_s" in dr else f"{dr['from_ratio']:.0%}"
+            print(f"  drop {dr['drop']:.0%} at {at}")
+
+    _emit(result, args.json, _fmt)
+
+
 # ---------------------------------------------------------------------------
 # Argument Parser Construction
 # ---------------------------------------------------------------------------
@@ -1654,6 +1773,17 @@ def build_parser() -> argparse.ArgumentParser:
     p_vid_list.add_argument("--privacy", choices=VALID_PRIVACY_STATUSES, help="Filter by privacy status.")
     p_vid_list.add_argument("--query", help="Filter locally by substring in title or description.")
     p_vid_list.set_defaults(func=videos_list)
+
+    p_vid_search = sp_vid.add_parser("search", help="Search public videos (read-only) with view velocity, for reference study and demand evidence.")
+    p_vid_search.add_argument("--query", required=True, help="Search terms.")
+    p_vid_search.add_argument("--days", type=int, default=90, help="Only videos published in the last N days (default: 90).")
+    p_vid_search.add_argument("--order", choices=("viewCount", "relevance", "date", "rating"), default="viewCount",
+                              help="search.list order before the views/day sort (default: viewCount).")
+    p_vid_search.add_argument("--limit", type=int, default=25, help="Results to fetch, 1-50 (default: 25).")
+    p_vid_search.add_argument("--max-duration", type=float, default=180.0, help="Keep videos up to N seconds (default: 180, the Shorts limit).")
+    p_vid_search.add_argument("--any-length", action="store_true", help="Do not restrict to Shorts length.")
+    p_vid_search.add_argument("--region", help="ISO 3166-1 region code, e.g. US.")
+    p_vid_search.set_defaults(func=videos_search)
 
     p_vid_get = sp_vid.add_parser("get", help="Show full metadata and processing status for a video.")
     p_vid_get.add_argument("video_id", help="YouTube video ID.")
@@ -1804,6 +1934,12 @@ def build_parser() -> argparse.ArgumentParser:
     p_an_vid.add_argument("--video-id", action="append", help="Only these video IDs (repeatable or comma-separated).")
     p_an_vid.set_defaults(func=analytics_videos)
 
+    p_an_ret = sp_an.add_parser("retention", help="Audience-retention curve for one video, with its steepest drops.")
+    _add_analytics_common(p_an_ret)
+    p_an_ret.add_argument("--video-id", required=True, help="The video to read.")
+    p_an_ret.add_argument("--duration", type=float, help="Video length in seconds, to express drops in seconds.")
+    p_an_ret.set_defaults(func=analytics_retention)
+
     p_an_geo = sp_an.add_parser("countries", help="Audience breakdown by country with Tier-1 share calculation.")
     _add_analytics_common(p_an_geo)
     p_an_geo.add_argument("--limit", type=int, default=25, help="Maximum countries to show (default: 25).")
@@ -1813,6 +1949,12 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
+    # Titles from search and channel listings can hold emoji; a Windows console (cp1252) would crash on them.
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(errors="replace")
+        except (AttributeError, ValueError):
+            pass
     parser = build_parser()
     args = parser.parse_args(argv)
     try:
