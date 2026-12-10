@@ -1,0 +1,91 @@
+<!doctype html>
+<!-- Seek-determinism fixture for the technique library (render/lib: fracture, atmosphere, light, camera moves,
+     generators). tests/integration/test_seek_determinism.py snapshots the same times in two different orders and
+     requires identical pixels. Kit copied by: cog-scenes kit <dir> -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="kit/vendor/gsap.min.js"></script>
+    <script src="kit/lib/rand.js"></script>
+    <script src="kit/lib/geom.js"></script>
+    <script src="kit/lib/springs.js"></script>
+    <script src="kit/lib/camera.js"></script>
+    <script src="kit/lib/paper.js"></script>
+    <script src="kit/lib/particles.js"></script>
+    <script src="kit/lib/counter.js"></script>
+    <script src="kit/lib/diagrams.js"></script>
+    <script src="kit/lib/gear-iris.js"></script>
+    <script src="kit/lib/rig.js"></script>
+    <script src="kit/lib/light.js"></script>
+    <script src="kit/lib/fracture.js"></script>
+    <script src="kit/lib/atmosphere.js"></script>
+    <script src="kit/lib/generators.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #101418; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      .full { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="4" data-width="1080" data-height="1920">
+      <div id="persp" class="full"><div id="stage" class="full"><div id="far" class="full"></div><div id="mid" class="full"></div></div></div>
+      <div id="whip" class="full"><svg id="hero" class="full" viewBox="0 0 1080 1920" width="1080" height="1920"></svg></div>
+      <div id="dive" class="full"></div>
+    </div>
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+        const root = document.getElementById("root"), NS = "http://www.w3.org/2000/svg";
+        const plane = (id, html) => { const s = document.createElementNS(NS, "svg"); s.setAttribute("viewBox", "0 0 1080 1920");
+          s.setAttribute("class", "full"); s.innerHTML = html; document.getElementById(id).appendChild(s); };
+        // generators + light: terrain, skyline, depth of field with haze
+        plane("far", `<path d="${CC.ridgePath(-40, 1120, { base: 900, height: 360, sharp: 0.8, seed: 3 })}" fill="#3d6b7a"/>`);
+        plane("mid", `<path d="${CC.skyline(-40, 1120, { base: 1150, seed: 4, windows: null }).d}" fill="#24485a"/>`);
+        const far = document.getElementById("far"), mid = document.getElementById("mid");
+        const dof = CC.depthOfField([{ el: far, depth: 0.3 }, { el: mid, depth: 0.6 }], { focus: 1, blur: 6, haze: "#7fa6b5", host: root });
+        CC.focusPull(tl, dof, 0.2, 3, 1, 0.3);
+        CC.stage3d(document.getElementById("stage"), [{ el: far, z: -600 }, { el: mid, z: -200 }], { perspective: 1400 });
+        CC.orbit(tl, document.getElementById("stage"), 0, 4, { from: -14, to: 14 });
+        // fracture + light filters + crowd
+        const svg = document.getElementById("hero");
+        const pane = [[300, 500], [780, 480], [800, 980], [280, 1000]];
+        const sh = CC.shards(pane, { seed: 8, count: 20, impact: [540, 740] });
+        const ck = CC.crack({ from: [540, 740], angle: -40, length: 360, seed: 5, fork: 0.25, bounds: pane });
+        const figs = CC.crowd({ seed: 5, count: 30, area: [0, 1560, 1080, 300], size: 130 });
+        const shade = CC.shade(root, { angle: -50, color: "#ffe7c4", bevel: 20 }), rim = CC.rimLight(root, { angle: -60, color: "#fff7dd" });
+        const glow = CC.glow(root, { radius: 8, strength: 1.4, color: "#5ef2ff" });
+        svg.innerHTML = `<rect y="1500" width="1080" height="420" fill="#0f1a22"/>${CC.contactShadow(540, 1510, 700)}${CC.lightPool(540, 1520, 400, 90, { color: "#ffd59a" })}
+          <circle cx="200" cy="300" r="90" fill="#d9734e" filter="${shade}"/><circle cx="880" cy="300" r="70" fill="none" stroke="#5ef2ff" stroke-width="12" filter="${glow}"/>
+          <g id="shards" filter="${rim}">${CC.shardSvg(sh, { fill: ["#f2b544", "#e89a2c", "#f7cf6e"], stroke: "#fff3d1" })}</g>
+          <g id="ck">${CC.crackSvg(ck, { stroke: "#ffffff", width: 5, under: "#6b3a00" })}</g>
+          <g id="crowd">${CC.crowdSvg(figs, { fill: (f) => CC.mix("#5d7383", "#0d1419", f.depth) })}</g>`;
+        CC.glowPulse(tl, glow, 0, 4, { from: 0.3, to: 2.2 });
+        CC.crackGrow(tl, svg.querySelector("#ck"), ck, 0.1, 0.6);
+        tl.set(svg.querySelector("#ck"), { opacity: 0 }, 0.9);
+        CC.shatter(tl, svg.querySelector("#shards"), sh, 0.9, 3.1, { impact: [540, 740], floor: 1500, seed: 4 });
+        CC.crowdDrive(tl, svg.querySelector("#crowd"), figs, 0, 4, { wave: { speed: 400, start: -100 } });
+        CC.flash(tl, root, 0.9, { peak: 0.5 });
+        // atmosphere: every effect, on two canvases
+        const c1 = CC.canvas(root, { z: 3 }), c2 = CC.canvas(root, { z: 4 });
+        const sea = CC.water(c1, { y: 1700, colors: ["#4b6f88", "#2f4f66", "#1d3447"], foam: "#d8eef7", glint: "#ffffff", seed: 2 });
+        CC.fxDrive(tl, 0, 4, [
+          CC.rays(c1, { origin: [900, -60], count: 6, opacity: 0.2, seed: 1 }), sea,
+          CC.fog(c1, { y: 1400, height: 200, opacity: 0.3, seed: 3 }),
+          CC.smoke(c2, { origin: [200, 1450], count: 14, seed: 4 }),
+          CC.sparks(c2, { origin: [540, 740], count: 30, burst: false, seed: 5 }),
+          CC.precip(c2, { kind: "rain", count: 80, seed: 6 }), CC.precip(c2, { kind: "snow", count: 40, seed: 7 }),
+        ]);
+        // camera moves: whip, dolly zoom, dive
+        CC.whip(tl, document.getElementById("whip"), 1.2, 0.5, { x: [0, 160], blur: 30 });
+        CC.dollyZoom(tl, [{ el: document.getElementById("persp"), z: 2.5 }], 1.8, 1.2, { subject: 1, amount: 1.2 });
+        const d = document.getElementById("dive"); d.style.background = "#f4ecd8";
+        plane("dive", `<path d="${CC.wavePath(0, 1080, { y: 1100, amp: 50, fillTo: 1920, seed: 3 })}" fill="#2a6f97"/>`);
+        tl.set(d, { opacity: 0 }, 0);
+        CC.dive(tl, document.getElementById("whip"), 3.0, 0.9, { origin: [540, 740], scale: 5, into: d });
+        CC.register("main", tl);
+      })();
+    </script>
+  </body>
+</html>

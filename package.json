@@ -2,7 +2,7 @@
   "name": "cog-and-code",
   "private": true,
   "type": "module",
-  "description": "Cog & Code: render kit, motion library, style families and Node tooling for HyperFrames scenes",
+  "description": "Cog & Code: render kit, technique library and Node tooling for HyperFrames scenes",
   "config": {
     "hyperframes": "0.10.23"
   },

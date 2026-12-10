@@ -1,8 +1,8 @@
-/* Finish pass shared by every family (docs/creative/brand-core.md#finish-pass):
+/* Optional finish pass (a kit option, not an obligation; the episode's direction.md decides):
    seeded fine grain (2-4% luminance), a gentle vignette (12-18%), bloom on emissive accents only.
    Markup (top of index.html, above all scenes, below captions):
      <div class="cc-finish"><div class="cc-grain"></div><div class="cc-vignette"></div></div>
-   A family grade may tint .cc-finish with --cc-grade (a translucent colour) and --cc-vignette. */
+   An episode may tint .cc-finish with --cc-grade (a translucent colour) and --cc-vignette. */
 
 .cc-finish {
   position: absolute;

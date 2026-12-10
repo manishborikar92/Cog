@@ -1,5 +1,6 @@
-/* Cog & Code brand core: colour tokens, self-hosted OFL fonts, type ramp, safe zones.
-   Spec: docs/creative/brand-core.md. Identical on every Short; families may change the base palette only. */
+/* Cog & Code render kit: default colour tokens, self-hosted OFL fonts, type ramp, safe zones.
+   Spec: docs/creative/brand-core.md. Only the safe zones and the caption size are identity; every colour and
+   font here is a default that an episode overrides in its own stylesheet (04_script/direction.md). */
 
 @font-face { font-family: "Space Grotesk"; font-weight: 400; src: url("fonts/space-grotesk-400.woff2") format("woff2"); }
 @font-face { font-family: "Space Grotesk"; font-weight: 500; src: url("fonts/space-grotesk-500.woff2") format("woff2"); }
@@ -11,7 +12,7 @@
 @font-face { font-family: "JetBrains Mono"; font-weight: 700; src: url("fonts/jetbrains-mono-700.woff2") format("woff2"); }
 
 :root {
-  /* accents: on every Short */
+  /* default palette (an episode overrides any of these) */
   --frog-emerald: #22c55e;
   --frog-emerald-deep: #10b981;
   --brass: #fbbf24;
@@ -37,6 +38,11 @@
   --safe-left: 60px;
   --caption-center-y: 1250px; /* the caption block's centre sits between y 1100 and 1400 */
 
+  /* caption colours: default to chalk, brass, cyan; set them to the episode's palette */
+  --cap-text: var(--chalk);
+  --cap-hi-a: var(--brass);
+  --cap-hi-b: var(--code-cyan);
+
   /* text legibility shadow (never a box or pill) */
   --text-shadow: 0 6px 24px rgba(4, 8, 18, 0.65);
 }
@@ -56,7 +62,7 @@
   color: var(--chalk);
   text-shadow: var(--text-shadow);
 }
-/* caption backing plates: the only caption property a family may change */
+/* caption backing plates (cog-scenes init --plate) */
 .cc-plate-paper > div,
 .cc-plate-glass > div {
   display: table;

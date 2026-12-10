@@ -1,0 +1,62 @@
+<!doctype html>
+<!-- Seek-determinism fixture for the rig's face and expression system (render/lib/rig.js): expressions, a react,
+     talk resting in the expression's mouth, and auto-blinks. tests/integration/test_seek_determinism_techlib.py
+     snapshots the same times in two orders and requires identical pixels. Kit copied by: cog-scenes kit <dir> -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="kit/vendor/gsap.min.js"></script>
+    <script src="kit/lib/rand.js"></script>
+    <script src="kit/lib/springs.js"></script>
+    <script src="kit/lib/rig.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #f3ead8; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="4" data-width="1080" data-height="1920">
+      <svg viewBox="0 0 1080 1920" width="1080" height="1920">
+        <g class="cc-char" id="engineer">
+          <rect class="b-torso" data-pivot="540 1500" x="380" y="1080" width="320" height="420" rx="60" fill="#2f5d73" />
+          <g class="b-head" data-pivot="540 1040">
+            <circle cx="540" cy="820" r="230" fill="#e9b58f" />
+            <circle class="cheek" cx="420" cy="900" r="36" fill="#e0776b" opacity="0" />
+            <circle class="cheek" cx="660" cy="900" r="36" fill="#e0776b" opacity="0" />
+            <g class="eye"><circle cx="460" cy="780" r="38" fill="#fff" /><circle class="pupil" cx="460" cy="784" r="18" fill="#1d2630" /></g>
+            <g class="eye"><circle cx="620" cy="780" r="38" fill="#fff" /><circle class="pupil" cx="620" cy="784" r="18" fill="#1d2630" /></g>
+            <rect class="lid-l" x="418" y="740" width="84" height="80" fill="#d9a07a" />
+            <rect class="lid-r" x="578" y="740" width="84" height="80" fill="#d9a07a" />
+            <rect class="brow-l" x="410" y="700" width="100" height="18" rx="9" fill="#3b2a20" />
+            <rect class="brow-r" x="570" y="700" width="100" height="18" rx="9" fill="#3b2a20" />
+            <g class="mouth">
+              <rect class="m-rest" x="490" y="930" width="100" height="14" rx="7" fill="#7a3328" />
+              <ellipse class="m-open" cx="540" cy="940" rx="46" ry="34" fill="#7a3328" opacity="0" />
+              <ellipse class="m-round" cx="540" cy="940" rx="28" ry="32" fill="#7a3328" opacity="0" />
+              <path class="m-smile" d="M478 920 Q540 990 602 920 Z" fill="#7a3328" opacity="0" />
+              <path class="m-frown" d="M488 960 Q540 910 592 960" stroke="#7a3328" stroke-width="14" fill="none" opacity="0" />
+              <rect class="m-flat" x="495" y="935" width="90" height="12" rx="6" fill="#7a3328" opacity="0" />
+            </g>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <script>
+      (function () {
+        const tl = gsap.timeline({ paused: true });
+        gsap.set(".lid-l, .lid-r", { scaleY: 0, transformOrigin: "50% 0%" });
+        const c = CC.rig(document.getElementById("engineer"));
+        c.expressions({ awed: { ".brow-l": { y: -14, rotation: 6 }, ".brow-r": { y: -14, rotation: -6 }, mouth: "round", pupils: [0, -6] } });
+        c.express(tl, "sceptical", 0.2);
+        c.express(tl, "happy", 1.2);
+        c.react(tl, "awed", 2.2, { hold: 0.5, back: "worried" });
+        c.talk(tl, [{ word: "look", start: 1.4, end: 1.7 }, { word: "at", start: 1.75, end: 1.9 }, { word: "this", start: 1.95, end: 2.1 }]);
+        c.autoBlink(tl, 0, 4, 7);
+        c.breathe(tl, 0, 4);
+        CC.register("main", tl);
+      })();
+    </script>
+  </body>
+</html>

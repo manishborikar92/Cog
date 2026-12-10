@@ -4,8 +4,8 @@
      paper  background cut paper: seeded fibre grain, lit cut edge, soft shadow onto the plane behind
      hero   hero plane: grain, warm key rim (upper right), cool fill rim (left), deeper shadow
      part   small cast shadow between puppet parts (joints read as layered paper)
-     grain  grain only (for flat fills in other families)
-     ink    slight ink bleed for line art (editorial paper, blueprint linework)
+     grain  grain only (for flat fills)
+     ink    slight ink bleed for line art
    and a 45-degree hatch pattern <prefix>-hatch for cut faces in cutaways. */
 (function () {
   const CC = (window.CC = window.CC || {});
