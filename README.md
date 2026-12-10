@@ -77,6 +77,7 @@ Open Claude Code in the repository and say what you want in plain words. The Con
 
 | You say | What happens |
 | --- | --- |
+| *Make the next Short. Use Antigravity for every stage it's allowed to run. Run any due retro first. Schedule it for 2026-12-12 9:30 PM IST.* | **The standard start.** Due retros run first, so their learnings shape the next Short. Antigravity runs research, script, thumbnail, publish and retro (stages 3, 4, 7, 9, 10); Claude Code runs audio, animation and QA, and the judges stay independent. It pauses at the script lock and the final approval, then uploads privately and goes public at the slot. The topic is the researcher's pick unless you add "about …". |
 | *Make a Short about how elevators decide which floor to stop at.* | The full run with the defaults. It pauses at the script lock (story, script, direction, the panel's top two hooks, key frames and the stand-in animatic, each already judged), then voices it (paid, once), builds it and runs QA, and pauses again with the approval packet before the scheduled private upload. |
 | *Make a Short about a hidden everyday mechanism. Stop before audio.* | Stages 1–4, then it stops at the script lock. Nothing paid happens. |
 | *Make a Short about QR codes. Animatic, then stop.* | Like the one above, but stops at the script lock with the stand-in-voice animatic (every Short gets one now) so you can judge the pacing before paying for the voice. |
