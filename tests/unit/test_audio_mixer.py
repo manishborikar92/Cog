@@ -22,7 +22,7 @@ def test_sfx_determinism_and_registry() -> None:
 
 def test_voiced_and_wordless_mix_targets(tmp_path) -> None:
     dur = 16.0
-    st = bgm.render("editorial_tick", dur, [{"start": 0, "energy": 0.5}, {"start": 7, "energy": 0.85}], seed=3)
+    st = bgm.render(bgm.EXAMPLES["editorial_tick"], dur, [{"start": 0, "energy": 0.5}, {"start": 7, "energy": 0.85}], seed=3)
     write_wav(tmp_path / "bgm.wav", st["mix"])
     bus = Bus(dur)
     for t, name in [(1.0, "latch_click"), (6.6, "whoosh"), (7.0, "reveal_hit"), (12.0, "spring_snap")]:

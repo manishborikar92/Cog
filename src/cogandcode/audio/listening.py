@@ -3,9 +3,10 @@ r"""cogandcode.audio.listening: list the SFX registry, or render the listening p
     .venv\Scripts\python.exe -m cogandcode.audio.listening list
     .venv\Scripts\python.exe -m cogandcode.audio.listening render [--out .build/audio/listening]
 
-The pack holds every registered SFX (3 seeds each), the 5 BGM presets (20 s each, with an energy lift at
-8 s and the Cog motif at the end), the motif alone and the reveal hit, plus index.html to play them in a
-browser. Output defaults to gitignored .build/audio/listening/; everything is generated in code, 0 credits.
+The pack holds every registered SFX (3 seeds each), the 5 worked BGM score examples (bgm.EXAMPLES, 20 s
+each, with an energy lift at 8 s and the channel motif at the end), the motif alone and the reveal hit, plus
+index.html to play them in a browser. The examples show what the engine can do; each episode designs its
+own score. Output defaults to gitignored .build/audio/listening/; everything is generated in code, 0 credits.
 """
 from __future__ import annotations
 
@@ -28,7 +29,7 @@ def cmd_list() -> None:
         print(f"  {s.name:<14} {s.note}")
     print(
         "\nidentity\n  reveal_hit     gear-iris swell + impact (cue t = impact time)\n"
-        "  cog_motif      the four-note Cog signature (normally placed by the BGM)"
+        "  cog_motif      the four-note channel signature (normally placed by the BGM)"
     )
     print("\nparams for every SFX: seed, pitch (x1.0), intensity (0..1), dur (s, where it applies)")
 
@@ -41,15 +42,17 @@ def cmd_render(out: Path) -> Path:
             rel = f"sfx/{s.family}/{s.name}_s{seed}.wav"
             write_wav(out / rel, sfx.render(s.name, seed=seed), peak_dbfs=-3)
             rows.append((f"SFX: {s.family}", f"{s.name} (seed {seed}): {s.note}", rel))
-    for name, label in (("cog_motif", "Cog motif"), ("reveal_hit", "reveal hit (impact at 0.35 s)")):
+    for name, label in (("cog_motif", "channel motif"), ("reveal_hit", "reveal hit (impact at 0.35 s)")):
         rel = f"identity/{name}.wav"
         write_wav(out / rel, identity.render(name, seed=0), peak_dbfs=-3)
         rows.append(("Identity", label, rel))
-    for name, p in bgm.PRESETS.items():
-        st = bgm.render(name, 20.0, [{"start": 0, "energy": 0.45}, {"start": 8, "energy": 0.85}], seed=1)
+    for name, spec in bgm.EXAMPLES.items():
+        st = bgm.render(spec, 20.0, [{"start": 0, "energy": 0.45}, {"start": 8, "energy": 0.85}], seed=1)
         rel = f"bgm/{name}.wav"
         write_wav(out / rel, st["mix"], peak_dbfs=-3)
-        rows.append(("BGM presets", f"{name}: {p['family']}, {p['mood']}, {p['bpm']} BPM", rel))
+        m = st["meta"]
+        label = f"{name}: {spec['brief']}; {m['key']}, {m['tempo']:g} BPM, {' '.join(m['chords'])}"
+        rows.append(("BGM worked examples (study, never reuse as a house sound)", label, rel))
     body, sec = [], None
     for section, label, rel in rows:
         if section != sec:
