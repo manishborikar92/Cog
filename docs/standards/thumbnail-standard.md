@@ -12,11 +12,11 @@ A professionally designed, story-specific, click-worthy 9:16 thumbnail that has 
 | | |
 | --- | --- |
 | Folder | `07_thumbnail/` |
-| Inputs | `04_script/story.md`, `script.md`, `storyboard.json`, the research dossier's claims, `06_animation/style_brief.md`, the scene kit and the episode's drawing code (`06_animation/scenes/kit`, `ep/`), the rendered draft (to know what the video shows) |
+| Inputs | `04_script/direction.md` (the episode's look), `story.md`, `script.md`, `storyboard.json`, the research dossier's claims; when they exist, the scene kit and the episode's drawing code (`06_animation/scenes/kit`, `ep/`) and the rendered draft (to know what the video shows). The stage may start right after `script_lock`, beside audio and animation; `cog-thumb check` then defers `not_a_frame` until a render exists, and QA refuses a deferred check. |
 | Outputs | `brief.md`, `concepts.md`, `designs/<a,b,c…>/index.html`, `thumbnail.json`, `thumbnail_<name>.jpg`, `thumbnail.jpg` (the pick), `thumbnail_report.json`, `preview.jpg`, `design_review.json`; the `thumbnail` asset in the database |
 | Runner | Claude Code or Antigravity (`cog-agy run <id> 7`). The reviewer always runs in a **fresh context**: a new Claude subagent, or a separate Antigravity conversation. |
 | Gate after it | none of its own: its approval criteria (section 5) are enforced by the stage contract. The owner sees the thumbnail in the `final_approval` packet. |
-| Media rule | Zero-AI. Every pixel is drawn in code (HTML/CSS/SVG/canvas in a static HyperFrames composition), reusing the brand kit and the episode's own drawn assets when useful. No generated, stock, traced or remote images. No Cog, mascot, mark or logo. |
+| Media rule | Zero-AI. Every pixel is drawn in code (HTML/CSS/SVG/canvas in a static HyperFrames composition), reusing the brand kit and the episode's own drawn assets when useful. No generated, stock, traced or remote images. No mascot, mark or logo. |
 
 ## 2. The design process
 
@@ -66,7 +66,7 @@ A professionally designed, story-specific, click-worthy 9:16 thumbnail that has 
 | `brightness`, `contrast` | major | mean luminance 0.06–0.80; luminance std ≥ 0.12 |
 | `squint_read` | major | luminance std ≥ 0.12 at 27×48 px |
 | `colourfulness` | minor | ≥ 25 (Hasler–Süsstrunk) |
-| `not_repeated` | minor | ≥ 10 bits dHash from every earlier episode's thumbnail |
+| `not_repeated` | minor | ≥ 10 bits dHash, and < 90 % colour-histogram overlap, from every earlier episode's thumbnail |
 
 ## 5. Approval criteria (independent design review)
 

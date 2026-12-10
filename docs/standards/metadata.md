@@ -44,7 +44,7 @@
 
 YouTube requires the disclosure for **realistic** synthetic or altered content: a real person's cloned voice, altered real footage, or realistic invented events.
 
-Every Cog & Code Short is clearly animated in code, and Cog's voice is an original designed narrator that imitates no real person. So the default is **`false`**.
+Every Cog & Code Short is clearly animated in code, and the narration is a licensed ElevenLabs library voice that is not presented as, and does not imitate, any specific real person. So the default is **`false`**.
 
 Set it to **`true`** if a Short ever includes:
 

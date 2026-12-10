@@ -15,7 +15,7 @@ While the channel has no data, decisions run on strategy and research alone. Per
 
 | Table or view | Holds | Written by |
 | --- | --- | --- |
-| `episodes`, `topics`, `episode_visuals` | For every Short: pillar, topic, angle, duration, style family, palette variant, signature shot, characters | `cog episode`, `cog topic`, `cog visual` |
+| `episodes`, `topics`, `episode_visuals` | For every Short: pillar, topic, angle, duration, a direction summary, the key frames' hashes, characters | `cog episode`, `cog topic`, `cog visual` |
 | `metric_snapshots` | Views, engaged views, APV, average duration, likes, subscribers gained, at 48 h, 7 d and 28 d | `cog metrics pull` (wraps `cog-yt analytics videos --video-id`) |
 | `manual_metrics` | "Stayed to watch vs swiped away", which is Studio only | `cog metrics manual` |
 | `learnings` | A heuristic plus its evidence, n and status (`hypothesis`, `rule` or `retired`) | Retro Analyst (`cog learning`) |
@@ -36,19 +36,24 @@ Tested by `tests/integration/test_pillar_rules.py`.
 
 ## Stage 3: topic scoring (`cog topic score`)
 
-The Researcher gathers **8–12 candidates** and scores the top ones from 0 to 10 on each criterion. `cog` computes the weighted total out of 100:
+The Researcher gathers **8–12 candidates**, looking for stories rather than bare mechanisms, and scores the top 5 from 0 to 10 on each criterion. **Every score cites its evidence** (`{"score": n, "evidence": "…"}`; `cog` refuses a bare number). `cog` computes the weighted total out of 100:
 
-| Criterion | Weight | Test |
-| --- | ---: | --- |
-| `curiosity` | 25 | Passes the "Wait, what? How?" Friends Test in one sentence |
-| `visual` | 20 | The mechanism can be shown mute-readably in 2.5D code animation, with no footage |
-| `evidence` | 15 | At least 2 independent reliable sources, and the claims are checkable |
-| `freshness` | 10 | A timely hook: news, search interest or an anniversary |
-| `originality` | 15 | Distance from the channel's past topics and from saturated competitor takes |
-| `feasibility` | 10 | Can be animated at high quality within one production day |
-| `policy` | 5 | No medical or financial advice, no real-person likeness, no sensitive events |
+| Criterion | Weight | Test | Evidence it cites |
+| --- | ---: | --- | --- |
+| `story` | 20 | A protagonist (a person, a team, an object with a goal), a conflict and stakes | the one-line story |
+| `curiosity` | 15 | Passes the "Wait, what? How?" Friends Test in one sentence | the sentence |
+| `spectacle` | 15 | One iconic image we can animate that would stop a scroll | the image, described |
+| `demand` | 10 | Evidence people want it: competitor Shorts on the subject and their views, search interest, comment requests, a timely hook | URLs and numbers |
+| `visual` | 10 | The mechanism can be shown mute-readably in code animation, with no footage | how it would be shown |
+| `evidence` | 10 | At least 2 independent reliable sources, and the claims are checkable | the sources |
+| `originality` | 10 | Distance from the channel's past topics and from saturated competitor takes | the `cog topic similar` result |
+| `feasibility` | 5 | Can be animated at high quality within the production rhythm | the hardest shot |
+| `policy` | 5 | No medical or financial advice, no real-person likeness, no sensitive events | the check |
 
-- The top 3 go into `topic_candidates.md`.
+Self-judged freshness is no longer a criterion; timeliness counts only inside `demand`, with evidence.
+
+- **Independent scoring:** a fresh judge scores the top 5 blind, without the Researcher's scores. The stored score per criterion is the average of the two, and disagreements of 3 or more are written down.
+- The top 5 go into `topic_candidates.md`.
 - The Researcher picks the winner, unless the prompt said "show me the topics" (which makes `topic_pick` pause).
 - A candidate scoring **under 60** is not used, even when it is the best one. Search again instead.
 
@@ -63,13 +68,12 @@ The Researcher gathers **8–12 candidates** and scores the top ones from 0 to 1
   - **`read_manually`**: trigram ≥ 0.20 or FTS ≥ 0.015. The Researcher reads the match and decides whether the **core mechanism** is the same. The reasoning goes in `topic_candidates.md`.
 - The real rule is "no repeat of a core mechanism among the last 60 Shorts". The scores only find candidates for a human-style read.
 
-**Visuals** (`cog visual check`):
+**Visuals** (`cog visual check`, measured, not taxonomic):
 
-- The same style family can't run more than **2 times in a row**.
-- The **palette variant** and the **signature shot** must differ from the last 5 Shorts.
-- A Jaccard word overlap above 0.6 counts as the same.
+- No key frame may sit within **10 bits** (dHash) of a key frame of the last 5 Shorts, and most key frames may not reuse one recent Short's palette (colour-histogram overlap ≥ 85 %). The thumbnail has the same rule against earlier thumbnails (`cog-thumb check`).
+- The check prints the last 5 direction summaries; the art-director judge reads them and fails a direction that repeats one in spirit (same palette logic, same signature move).
 
-**Exploration:** about **1 in 5** Shorts deliberately tries something new: a hook type, story pattern, style family or technique. Mark it in `story.md` as `exploration: <what>`, because learnings need contrast.
+**Exploration:** about **1 in 5** Shorts deliberately tries something new: a hook type, story pattern, visual language or technique. Mark it in `story.md` as `exploration: <what>`, because learnings need contrast.
 
 ## Learning loop
 

@@ -6,7 +6,7 @@
 
 | Asset | Allowed | Banned |
 | --- | --- | --- |
-| **Voice** (narrator Cog, speaking characters) | **ElevenLabs only**, after the script lock, as one generation run per episode | Draft or test calls on unlocked scripts; clones or imitations of real people |
+| **Voice** (the narrator, speaking characters) | **ElevenLabs only**, after the script lock, as one generation run per episode. Voices come from the ElevenLabs Voice Library (licensed by their owners for this use) or from Voice Design. | Draft or test calls on unlocked scripts; cloning a voice ourselves; any voice presented as, or imitating, a specific real person |
 | **Music and beds** | Procedural synthesis in `src/cogandcode/audio/` (numpy/scipy, Tone.js offline); vetted **CC0** local stems | Any AI music (ElevenLabs Music, Suno, Udio, …); commercial or copyrighted tracks |
 | **SFX** | Procedural synthesis in `src/cogandcode/audio/`; vetted CC0 local stems | ElevenLabs Sound Effects or any AI SFX generator |
 | **Visuals, diagrams, 3D, characters** | 100% code: HyperFrames (HTML/CSS/SVG/Canvas/GSAP/Three.js), Manim CE | Any AI image or video model; stock footage or photos |
@@ -47,7 +47,7 @@ Credits are finite, and a regeneration wastes budget. Every episode follows thes
    - audio quality (no clipping, artefacts or truncation);
    - pronunciation;
    - pacing (the hook lands in 0–2 s, and the pauses line up with the reveals);
-   - consistency with Cog's voice;
+   - consistency with the narrator's voice;
    - technical: the mixer masters the result to 48 kHz, -14 LUFS, ≤ -1 dBTP.
 
 **Corrective regeneration** is the exception. Write down the exact defect and its root cause (`--reason`), and regenerate only the faulty segments (`--only-lines S003,S007`). Never loop automated retries.
@@ -58,8 +58,8 @@ Credits are finite, and a regeneration wastes budget. Every episode follows thes
 
 | Voice | Use | How it is chosen |
 | --- | --- | --- |
-| **Narrator (Cog)** | Every Short; off-screen only | A signature voice from ElevenLabs Voice Design: curious, warm, crisp, a little playful. You approve it from the previews. It is stored with `cog voice add --role narrator`, and only one narrator can be active. |
-| **Characters** | Only for speaking story characters | Picked from library voices for each episode. Never a clone or imitation of a real person. Most Shorts need none. |
+| **Narrator** | Every Short; off-screen only | One voice chosen by the owner: a library voice or one from ElevenLabs Voice Design (paid, owner-approved from previews). It is stored with `cog voice add --role narrator`, and only one narrator can be active. Since 2026-12-10 it is the library voice "Archel – Calm, Clear Narrator" (`iLODXmmvhNvcXUUOnMgO`). |
+| **Characters** | Only for speaking story characters | Picked from library voices for each episode. Never presented as, or imitating, a specific real person. Most Shorts need none. |
 
 ## 4. Checklist before any render is accepted
 

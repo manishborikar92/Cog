@@ -12,8 +12,8 @@
 | Domain and contact | `cogandcode.com` and a dedicated business address for the public contact field. |
 | Positioning | **Hidden Mechanics & Clever Systems.** Story-driven visual explanations of the hidden engineering, physics, algorithms and design tricks inside everyday objects, buildings, apps, games and historical systems. |
 | Format | YouTube Shorts only: 9:16, 1080×1920, 60 fps. No long-form, no other platforms, no dubs (for now). |
-| Narrator | **Cog** is the narrator: one signature voice, heard and never seen. |
-| Mascot | The frog mascot "Cog" is channel branding only (profile picture, banner). It never appears in a video, and neither does any brand mark. See [brand core](../creative/brand-core.md). |
+| Narrator | One narrator voice, heard and never seen. |
+| Mascot | The frog mascot is channel branding only (profile picture, banner). It never appears in a video, and neither does any brand mark. See [brand core](../creative/brand-core.md). |
 
 **Channel description (as published):**
 
@@ -40,7 +40,7 @@ How the next pillar is chosen (deficit score, performance multiplier, run limits
 ## Production stance
 
 - Every visual, VFX, SFX and music element is made in code or is a vetted CC0 stem. ElevenLabs is used for voice only. See [asset policy](../standards/asset-policy.md).
-- **Originality architecture:** shared primitives (camera rig, captions, SFX library, families) with bespoke choreography for each Short. Each Short differs in topic, family, palette and signature shot, as checked by `cog visual check`. This is the defence against YouTube's inauthentic-content policy.
+- **Originality architecture:** shared techniques (camera rig, captions, SFX library, score engine) with a look, sound and choreography invented for each Short in its `direction.md`. Repetition is measured against recent Shorts (`cog visual check` on key frames, `cog-thumb check` on thumbnails). This is the defence against YouTube's inauthentic-content policy.
 - **Audit trail:** each episode folder (script, story, scene code, stems, captions) plus the PostgreSQL history is the record of human creative direction.
 
 ## Duration and cadence

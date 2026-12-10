@@ -1,19 +1,13 @@
-# Brand core: what every Short shares
+# Brand core: the identity every Short shares
 
-**Status:** current (plan rev 44). The code that implements this lives in `render/brand/`, and the families live in `render/families/<name>/`.
-**Related:** [style families](style-families.md) · [storytelling](storytelling.md) · [export spec](../standards/export-spec.md)
+**Status:** current (plan revision 3, section I item 3, approved 2026-12-09). The code lives in `render/brand/` (captions, safe zones, default tokens) and `src/cogandcode/audio/identity.py` (the motif).
+**Related:** [storytelling](storytelling.md) · [visual playbook](visual-playbook.md) · [export spec](../standards/export-spec.md)
 
-Each Short is built in three layers:
+The brand core is **identity, not style**. It is the short list below, and nothing else is fixed. Everything else belongs to the episode and is chosen in `04_script/direction.md`: the palette, the type pairing, the finish, the transitions and the camera language. Two Shorts should never look alike because of a rule on this page.
 
-1. The **brand core** (this page), which is identical on every Short.
-2. A curated **style family**, which gives the Short its world.
-3. A per-episode **direction** (`06_animation/style_brief.md`), which makes it unique.
+## 1. The narrator rule (hard)
 
-The brand core is what makes a Short recognisably Cog & Code without anything drawn on screen to say so.
-
-## The narrator rule (hard)
-
-**Cog is heard, never seen.** No frame of any video may contain:
+**The narrator is heard, never seen.** No frame of any video may contain:
 
 - the frog;
 - the monocle;
@@ -21,55 +15,28 @@ The brand core is what makes a Short recognisably Cog & Code without anything dr
 - the wordmark;
 - any other mascot or logo.
 
-Lines like "I" or "watch this" belong to an off-screen guide, so the visuals never show who is speaking them. Identity comes from four things:
+Lines like "I" or "watch this" belong to an off-screen guide, so the visuals never show who is speaking them. The mascot artwork in `assets/branding/` exists only for the channel profile picture and banner.
 
-- the captions;
-- the palette accents;
-- the signature transition;
-- the sound.
+## 2. The narrator's voice
 
-The mascot artwork in `assets/branding/` exists only for the channel profile picture and banner.
+Every narrated Short uses the one active narrator voice, cast through `cog-voice` (see the audio-producer skill). A wordless Short has no voice at all, never a different one.
 
-## Colour tokens
+## 3. The motif at the loop
 
-These accents appear on every Short as highlight colours, even when a family changes the base palette. The CSS variables are defined in `render/brand/tokens.css`.
+The **channel motif** is about 1 s long: four notes (root, fifth, octave, ninth) in a brass-and-cyan timbre, from `identity.py`. It lands on the **loop beat**, the last 0.5 s, on every Short. Only its key may change, to follow the episode's score. It is the channel's sonic logo.
 
-| Token | Hex | Use |
-| --- | --- | --- |
-| `--frog-emerald` / `--frog-emerald-deep` | `#22C55E` / `#10B981` | Positive states, "alive", success |
-| `--brass` / `--brass-deep` | `#FBBF24` / `#F59E0B` | Mechanism, emphasis, caption highlight A |
-| `--code-cyan` | `#38BDF8` | Data, signal, caption highlight B |
-| `--navy` | `#0B1120` | Deep base (Blueprint, night scenes) |
-| `--chalk` | `#F8FAFC` | Primary text |
-| `--slate` | `#CBD5E1` | Secondary text, labels |
+**The loop rule:** the last 0.5 s, both picture and sound, sets up frame 1. The final spoken line flows back into the opening line or the opening image.
 
-## Typography
+## 4. Caption legibility and safe zones
 
-The fonts are open-licence and self-hosted in `render/brand/fonts/`. Each one is registered with `cog asset add --origin font_ofl`.
+There is one caption component, `render/brand/captions.js`. `cog-scenes init` mounts it.
 
-| Role | Face | Notes |
-| --- | --- | --- |
-| Display | **Space Grotesk** (OFL) | Titles, big numbers, twist cards |
-| Text and captions | **Inter** (OFL) | The kinetic captions; weight 600 and 700 (mapped up to 900 in `tokens.css`) |
-| Mono | **JetBrains Mono** (OFL) | Labels, code, measurements |
+- It is driven by `05_audio/voice/voice_timeline.json` (word times). A wordless piece drives it from the beat timings.
+- Pages follow phrases: a cue never splits a number from its unit, an adjective from its noun or a comparison ("as strong as concrete"); breaks prefer punctuation and pauses, and a sentence end or a 0.6 s pause always starts a new cue (`render/brand/captions.js`).
+- Its layout is fixed: 64 px, weight 700, line height 1.1, at most 2 lines and 18 characters per line, centred in the safe area with its vertical centre between **y = 1100 and 1400**, and a soft shadow that keeps it legible on any background.
+- **Its look follows the episode.** Set `--cap-text`, `--cap-hi-a` and `--cap-hi-b` (the spoken-word highlight alternates between the two by beat) and choose a backing plate (`--plate none|paper|glass`). The colours must keep a 4.5:1 contrast against the frames behind them; the QA reviewer checks legibility on every caption frame it samples.
 
-The caption type ramp:
-
-- Caption: 64 px, weight 700, line height 1.1, at most 2 lines and 18 characters per line.
-- Label: 34 px mono.
-- Title card: 120 px display.
-
-## Kinetic captions
-
-- There is one caption component, `render/brand/captions.js`, and every family uses it.
-- It is driven by `05_audio/voice/voice_timeline.json` (word times). A wordless piece drives it from the storyboard's beat timings instead.
-- The block is centred horizontally inside the safe area, with its vertical centre between **y = 1100 and 1400**.
-- The word being spoken is highlighted in brass or cyan (alternating by beat). The other words are chalk, with a soft navy shadow so they stay legible on any background.
-- The look is the same in every family. A family may change only the backing plate (paper, glass or none).
-
-## Safe zones (1080×1920)
-
-Keep every critical visual, label and caption clear of these strips:
+Keep every critical visual, label and caption clear of these strips (1080×1920):
 
 | Edge | Clear strip | Covered by |
 | --- | --- | --- |
@@ -78,35 +45,31 @@ Keep every critical visual, label and caption clear of these strips:
 | Right | 140 px | Action icon stack |
 | Left | 60 px | Edge cut-off |
 
-A preview overlay (`render/brand/safezone.html`) draws these strips in drafts. QA checks the same numbers.
+A preview overlay (`cog-scenes init --guides`) draws these strips in drafts. QA checks the same numbers.
 
-## Signature transition: the gear-iris
+## 5. Zero-AI media and honesty
 
-- Used **once per Short, at the twist**.
-- An eight-blade gear-shaped iris closes onto a point and opens on the reveal.
-- It is a movement, not a logo: no frog and no wordmark.
-- It always carries the **reveal-hit** sound.
-- The implementation is `render/lib/gear-iris.js`.
+- Every image, motion and sound is drawn or synthesised in code. ElevenLabs is used for the voice only.
+- Nothing on screen claims more than the dossier supports, and a dramatisation is shown as one.
 
-## Finish pass
+## 6. The motion standard (a craft floor, not a style)
 
-Every family runs the same finish pass so all Shorts feel like one channel:
+What every Short shares is how *alive* it is, never how it looks. Each rule is measured or judged; the targets live in the [visual playbook's quality bar](visual-playbook.md#4-the-quality-bar).
 
-- fine grain (2–4% luminance noise, seeded);
-- a gentle vignette (12–18%);
-- bloom on emissive accents only;
-- a grade range that keeps the chalk and accent tokens recognisable.
+- **Every shot has three motions:** primary (the subject acts), secondary (something reacts: dust, a wobble, a shadow, a glint) and camera (a designed move, or at least a seeded handheld drift).
+- **Nothing holds still for more than 1.0 s.** QA measures `max_hold` on the render.
+- **A new visual idea at least every 2 s** on average. QA measures `avg_shot_len`.
+- **Every SFX hit has a visual impact** (squash, shake, flash or cut) within about 80 ms. QA measures `sfx_visual_sync`.
+- **Anticipation, follow-through and settle** on every significant move; ease, never linear, unless mechanical motion is the point.
 
-The implementation is `render/brand/finish.css` plus the family's grade.
+## Kit options (never obligations)
 
-## Sonic identity
+The kit keeps these because they are useful, not because a Short must use them. The episode's `direction.md` decides.
 
-With nothing on screen, sound carries recall.
-
-- **Cog motif:** 3–5 notes in a brass-and-cyan timbre (a plucked metallic tone with a soft digital shimmer). It lands on the **loop beat**, the last 0.5 s.
-- **Reveal hit:** one consistent timbre, paired with the gear-iris at the twist.
-- Both come from `src/cogandcode/audio/identity.py` and must sound the same on every Short. Only the key may follow the episode's BGM.
-
-## Loop rule
-
-The last 0.5 s, both visual and sound, sets up frame 1. The final spoken line flows back into the opening line or the opening image.
+| Option | Where | Note |
+| --- | --- | --- |
+| Default palette (emerald, brass, cyan, navy, chalk, slate) | `render/brand/tokens.css` | Defaults for an episode that does not override them |
+| Space Grotesk, Inter, JetBrains Mono (OFL, self-hosted) | `render/brand/fonts/` | Any other OFL face is fine; register it with `cog asset add --origin font_ofl` |
+| The gear-iris transition | `render/lib/gear-iris.js` | A movement, not a logo |
+| The reveal hit | `identity.py` (`reveal_hit`) | Pairs well with a big reveal |
+| Grain, vignette and grade finish | `render/brand/finish.css` | Tint with `--cc-grade`, `--cc-vignette` and `--cc-grain` |

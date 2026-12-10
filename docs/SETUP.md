@@ -108,20 +108,26 @@ Copy-Item .env.example .env
 ## ElevenLabs
 
 1. `[you]` Use a paid plan (Starter or Creator), because the free tier has no commercial rights.
-2. `[you]` Create the API key `cog-and-code-cli` with these scopes: Text to Speech, Voices (read and write, for Voice Design), Models (read), User (read), History (read), Pronunciation Dictionaries. Leave Sound Effects, Music and Agents **off**.
+2. `[you]` Create the API key `cog-and-code-cli` with these scopes: Text to Speech, Voices (read and write), Voice Generation (only needed for Voice Design), Models (read), User (read), History (read), Pronunciation Dictionaries. Leave Sound Effects, Music and Agents **off**.
 3. Run `.venv\Scripts\cog-voice.exe auth set-key`, then `account status`.
 
 **Credit budget:** a 60 s script costs about 900 credits, and a 45 s script about 650. Voice Design previews cost credits too.
 
-**The narrator voice:**
+**The narrator voice:** one voice you choose, registered with `cog voice add --role narrator --name <name> --voice-id <id> --model eleven_v4` (only one narrator is active). Either:
 
-1. Claude runs `voices design` once you approve (a paid gate).
-2. You pick from the previews.
-3. `voices save-design` keeps it, and `cog voice add --role narrator` registers it.
+- a Voice Library voice: add it to your ElevenLabs voices, then register its id (today: "Archel – Calm, Clear Narrator", `iLODXmmvhNvcXUUOnMgO`); or
+- a designed voice: Claude runs `voices design` once you approve (a paid gate), you pick from the previews, and `voices save-design` keeps it.
+
+**Changing ElevenLabs accounts:** voices and pronunciation dictionaries belong to one account; everything already rendered is unaffected.
+
+1. `[you]` Create the key on the new account (step 2) and run `.venv\Scripts\cog-voice.exe auth set-key`.
+2. `[you]` Add the narrator to the new account: a library voice from the Voice Library; a designed voice has to be designed again (or another voice chosen).
+3. If the voice id changed, register it with `cog voice add --role narrator`; recreate any pronunciation dictionary with `cog-voice dict create`.
+4. Run `.venv\Scripts\cog-conductor.exe preflight --stages 5`: the check "narrator voice on this ElevenLabs account" must pass before a voice run.
 
 ## Antigravity CLI
 
-Antigravity is optional. It is the runner for text stages 1–4, publishing and retros.
+Antigravity is optional. It can run research, the script, the thumbnail, publishing and retros (stages 3, 4, 7, 9 and 10), only when the prompt asks.
 
 1. `[you]` Run `agy update`, then `agy --version`. The target is 1.5.x or newer; 1.0.7 lacks headless JSON output.
 2. `[you]` Run `agy` once in the repo folder. Confirm the signed-in account is the one you want, then exit.
@@ -177,7 +183,7 @@ Antigravity is optional. It is the runner for text stages 1–4, publishing and 
 
 `cog-conductor preflight` runs every machine check from `cog preflight` (Docker, PostgreSQL, the schema, FFmpeg, Node, agy, the YouTube token), plus the project checks: the blocked skills are absent, the HyperFrames CLI and vendored kit are present, and the ElevenLabs key is present (its value is never shown). Use `.venv\Scripts\pytest.exe -m "not slow"` for fast checks, or omit `-m` for the full suite.
 
-For a full dry run, give Claude the prompt: *"Make a Short about <topic>. Stop before audio."* (see [PROMPT_BOOK.md](PROMPT_BOOK.md)).
+For a full dry run, give Claude the prompt: *"Make a Short about <topic>. Stop before audio."* (more examples in the [README](../README.md#prompts)).
 
 ## Troubleshooting
 
