@@ -32,9 +32,32 @@ STAGE_NAMES = {
     10: "retro",
 }
 PUBLISH_STAGE, RETRO_STAGE = 9, 10             # current_stage 10 = published, retros pending
-AGY_STAGES = {1, 2, 3, 4, 7, 9, 10}            # Antigravity may run these (thumbnail included)
+AUTO_STAGES = {1, 2}                         # written by cog-conductor start (no agent)
+AGY_STAGES = {3, 4, 7, 9, 10}                # Antigravity may run these (thumbnail included)
 CLAUDE_ONLY = {5: "audio", 6: "animation/VFX", 8: "QA"}
+EARLY_START = {7: 5}   # the thumbnail may start once the episode reaches stage 5 (script locked) and run beside 5-6
 GATES = ("topic_pick", "script_lock", "final_approval")
+
+# what each stage folder must hold (the code's copy of the AGENTS.md stage table; cog validate enforces it)
+STAGE_CONTRACTS = {
+    1: "channel_brief.md (automatic: cog-conductor start)",
+    2: "pillar_decision.md; pillar set in DB (automatic: cog-conductor start)",
+    3: "topic_candidates.md, research_dossier.md; topic + claims with sources in DB; topic_pick gate",
+    4: "story.md, script.md, storyboard.json, direction.md; script_lock gate (hash)",
+    5: "mix/mix.wav, voice/voice_timeline.json + captions.srt (unless wordless); assets in DB (Claude only)",
+    6: "shot_plan.md, scenes/index.html, render/draft.mp4; episode_visuals in DB (Claude only)",
+    7: "brief.md, concepts.md, 3+ designs, thumbnail.jpg; passing checks and design review; asset in DB",
+    8: "qa_report.md, checks.json; passing qa_run in DB (Claude only, fresh context)",
+    9: "metadata.json; final_approval gate; video row (unless no upload)",
+}
+
+
+def episode_readme(eid: str) -> str:
+    rows = "\n".join(f"| {STAGES[n]}/ | {n} {STAGE_NAMES[n]} | {STAGE_CONTRACTS[n]} |" for n in STAGES)
+    return (f"# {eid}\n\nEpisode folder (creative files only). State lives in PostgreSQL: `cog episode status {eid}`. "
+            "The stage table is in AGENTS.md.\n\n"
+            f"| Folder | Stage | Contract (checked by `cog validate {eid} <stage>`) |\n| --- | --- | --- |\n{rows}\n"
+            "| render/ | outputs (gitignored) | draft.mp4, picture.mp4, final.mp4 |\n")
 
 
 def cog_cmd() -> list[str]:

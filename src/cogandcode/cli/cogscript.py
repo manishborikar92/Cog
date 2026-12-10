@@ -18,7 +18,8 @@ import sys
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
-WPM = 155
+WPM = 155          # how fast the narrator actually speaks; used for the speech estimate
+BUDGET_WPM = 130   # word budget per planned minute (plan C-9): the gap to WPM is written-in silence
 BEAT_RE = re.compile(r"^##\s+(B\d{2,3})\s*[·\-|]\s*([a-z ]+?)\s*[·\-|]\s*([\d.]+)\s*s\s*$", re.I)
 SPEAKER_RE = re.compile(r"^(NARRATOR|NONE|CHARACTER:[A-Za-z][\w .'-]*?)\s*:\s*(.*)$")
 DIRECTION_RE = re.compile(r"^(ON-SCREEN|VISUAL|SFX|CAMERA|NOTE)\s*:\s*(.*)$", re.I)
@@ -101,6 +102,9 @@ def parse(text: str) -> dict:
     planned = sum(b.duration_s for b in beats)
     pause_total = sum(p for b in beats for ln in b.lines for p in ln.pauses)
     speech_s = words / WPM * 60
+    if planned and words and words / planned * 60 > BUDGET_WPM + 0.5:
+        errors.append(f"{words} words in {planned:g} s is {words / planned * 60:.0f} wpm; the budget is "
+                      f"{BUDGET_WPM} wpm (about {int(planned * BUDGET_WPM / 60)} words), with silences on the big moments")
     return {"header": header, "beats": beats, "errors": errors, "words": words,
             "planned_s": round(planned, 2), "speech_s": round(speech_s + pause_total, 2),
             "speakers": sorted({ln.speaker for b in beats for ln in b.lines if ln.speaker != "NONE"})}

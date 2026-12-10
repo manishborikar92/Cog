@@ -47,6 +47,7 @@ SUBJECT_MIN_AREA = 0.18           # the hero subject's box covers at least 18 % 
 FRAME_CORR_MAX = 0.80             # correlation with any video frame above this = a frame grab, not a design
 DISTINCT_MIN_BITS = 12            # dHash distance between concepts (64-bit): three real ideas, not three crops
 REPEAT_MIN_BITS = 10              # dHash distance to every earlier episode's thumbnail
+REPEAT_MAX_OVERLAP = 0.90         # colour-histogram overlap with any earlier thumbnail (the same palette mix)
 PASSES = {"design": 0.2, "headline": 0.5, "subject": 0.8}
 
 CRITERIA = ("stops_scroll", "single_focal_subject", "curiosity_gap", "emotion", "story_specific", "typography",
@@ -288,6 +289,24 @@ def dhash(img) -> int:
     return int("".join("1" if b else "0" for b in bits), 2)
 
 
+def colour_signature(im) -> str:
+    """A 64-bin RGB colour histogram (4 levels per channel), each bin 0-255 as 2 hex digits: the palette half
+    of the measured anti-repetition check (structure is the dHash half)."""
+    raw = im.convert("RGB").resize((64, 64)).tobytes()
+    bins = [0] * 64
+    for i in range(0, len(raw), 3):
+        bins[(raw[i] >> 6) * 16 + (raw[i + 1] >> 6) * 4 + (raw[i + 2] >> 6)] += 1
+    n = len(raw) / 3 or 1.0
+    return "".join(f"{min(255, round(c / n * 255)):02x}" for c in bins)
+
+
+def colour_overlap(a: str, b: str) -> float:
+    """Histogram intersection of two colour signatures, 0 (no shared colours) to 1 (the same palette mix)."""
+    va = [int(a[i:i + 2], 16) for i in range(0, len(a), 2)]
+    vb = [int(b[i:i + 2], 16) for i in range(0, len(b), 2)]
+    return sum(min(x, y) for x, y in zip(va, vb)) / max(1, min(sum(va), sum(vb)))
+
+
 def hamming(a: int, b: int) -> int:
     return bin(a ^ b).count("1")
 
@@ -349,6 +368,7 @@ def check(eid: str) -> dict:
     path = td / "thumbnail.jpg"
     checks: list[dict] = []
 
+    deferred: list[str] = []
     def add(cid, severity, ok, value, want):
         checks.append({"id": cid, "category": "thumbnail", "severity": severity, "ok": bool(ok),
                        "value": value, "want": want, "detail": ""})
@@ -433,23 +453,31 @@ def check(eid: str) -> dict:
         add("not_a_frame", "blocker", corr < FRAME_CORR_MAX, round(corr, 3),
             f"correlation with every video frame < {FRAME_CORR_MAX} (a designed image, not an extracted frame)")
     else:
-        add("not_a_frame", "major", False, "no render", "render/draft.mp4 or final.mp4 to compare against")
+        # the thumbnail may be built beside audio and animation (it starts after script_lock), before any render
+        # exists: the check is deferred, and stage 8 refuses a report that still has a deferred check
+        add("not_a_frame", "major", True, "deferred",
+            "no render yet: re-run cog-thumb check once render/draft.mp4 exists (QA requires it)")
+        deferred.append("not_a_frame")
 
-    mine = dhash(img)
-    dists = []
+    mine, my_col = dhash(img), colour_signature(img)
+    dists, overlaps = [], []
     for p in other_thumbnails(eid):
         try:
-            dists.append(hamming(mine, dhash(Image.open(p))))
+            with Image.open(p) as other:
+                dists.append(hamming(mine, dhash(other)))
+                overlaps.append(colour_overlap(my_col, colour_signature(other)))
         except OSError:
             continue
-    add("not_repeated", "minor", not dists or min(dists) >= REPEAT_MIN_BITS, min(dists) if dists else "first",
-        f">= {REPEAT_MIN_BITS} bits from every earlier thumbnail (dHash)")
+    ok = not dists or (min(dists) >= REPEAT_MIN_BITS and max(overlaps) < REPEAT_MAX_OVERLAP)
+    add("not_repeated", "minor", ok,
+        {"min_bits": min(dists), "max_colour_overlap": round(max(overlaps), 3)} if dists else "first",
+        f">= {REPEAT_MIN_BITS} bits (dHash) and < {REPEAT_MAX_OVERLAP:.0%} colour overlap with every earlier thumbnail")
 
     write_preview(td, spec)
     failed = [c for c in checks if not c["ok"]]
     verdict = "fail" if any(c["severity"] in ("blocker", "major") for c in failed) else "pass"
     rep = {"file": str(path.relative_to(repo_root())).replace("\\", "/"), "design": v["name"],
-           "thumbnail_sha256": sha256(path), "verdict": verdict, "checks": checks}
+           "thumbnail_sha256": sha256(path), "verdict": verdict, "deferred": deferred, "checks": checks}
     (td / "thumbnail_report.json").write_text(json.dumps(rep, indent=1), encoding="utf-8", newline="\n")
     return rep
 

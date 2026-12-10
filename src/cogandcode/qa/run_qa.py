@@ -2,7 +2,12 @@ r"""cogandcode.qa.run_qa: the automated QA suite for stage 8 (Claude Code only).
 
     cog-qa --episode <id> [--skip-hf]
     cog-qa --file final.mp4 [--scenes DIR] [--words-ref voice_timeline.json]
+           [--cues 05_audio/cues.json [--storyboard storyboard.json]]
            [--target S | --exempt-duration] [--out checks.json] [--skip-hf]
+
+Besides the spec and correctness checks it measures the engagement metrics on the rendered picture (motion
+density, held stretches, average shot length and, with cues, SFX-to-picture sync) against the quality bar
+(BAR_* below; docs/creative/visual-playbook.md section 4).
 """
 from __future__ import annotations
 
@@ -15,6 +20,7 @@ import re
 import subprocess
 import sys
 from datetime import datetime, timezone
+from itertools import pairwise
 from pathlib import Path
 
 import numpy as np
@@ -46,6 +52,38 @@ CATEGORY = {
     "true peak": "loudness",
     "duration range": "duration",
     "duration vs target": "duration",
+}
+
+# ---- Quality bar: motion and shot metrics (plan F-16 and the motion standard, E-15) ---------------------------
+# These targets come from the quality-bar section of docs/creative/visual-playbook.md (section 4: avg_shot_len,
+# max_hold, motion_density, sfx_visual_sync). They are starting points and are re-calibrated from our own
+# retention data at the 48 h retros: change the playbook first, then these numbers, never one without the other.
+BAR_AVG_SHOT_S = 2.0          # avg_shot_len: average shot length (duration / shots) <= 2.0 s           [major]
+BAR_MAX_HOLD_S = 1.0          # max_hold: no stretch longer than 1.0 s without meaningful change        [major]
+BAR_MOTION_DENSITY = 0.95     # motion_density: share of frames with visible motion ("in every frame")  [major]
+BAR_SFX_SYNC_TOL_S = 0.08     # sfx_visual_sync: a visual impact within +-80 ms of each SFX hit ...
+BAR_SFX_SYNC_SHARE = 0.80     # ... for at least 80 % of the hits (the rest is detector slack)          [major]
+
+# How the metrics see the picture (measurement settings, not targets). Every frame is decoded to a 108x192 grey
+# proxy (one proxy pixel = a 10x10 block); the caption band is masked so caption pages don't count as motion.
+PROXY_W, PROXY_H = 108, 192
+CAPTION_BAND = (1060, 1440)   # rows of the 1920-px frame around --caption-center-y (1250; brand core 1100-1400)
+MOTION_LAG_S = 0.1            # "visible motion" = change against the frame 0.1 s earlier (slow drifts count)
+MOTION_DELTA = 4              # ... in >= MOTION_AREA of the pixels by >= MOTION_DELTA grey levels (above codec noise)
+MOTION_AREA = 0.002
+HOLD_DELTA = 25               # "meaningful change" = >= HOLD_AREA of the frame (about a 200x200 px region) changed
+HOLD_AREA = 0.02              # by >= 10 % brightness against the start of the stretch; a slow push or a wiggle is not
+CUT_MIN = 0.03                # a hard cut: one frame-to-frame jump of >= 3 % mean difference ...
+CUT_RATIO = 3.0               # ... at least 3x the frames either side of it
+CUT_SPAN = 4                  # a fast transition (whip, wipe): the same test over 4-frame spans
+CUT_MERGE_S = 0.25            # detections closer than this are one cut
+IMPACT_MIN = 0.003            # a visual impact: a frame-to-frame jump of >= 0.3 % mean difference ...
+IMPACT_RATIO = 3.0            # ... and 3x the median of the 0.2 s before it (squash, shake, flash or cut)
+# SFX that are hits (sharp onsets). Beds, sweeps, risers and the motif are not checked for a visual impact.
+SFX_HITS = {
+    "metal_click", "latch_click", "gear_ratchet", "spring_snap", "latch_slide", "clock_tick", "piston_thunk",
+    "ui_pop", "ui_click", "ui_toggle", "notify_chime", "thud", "boom_soft", "glass_tink", "wood_knock", "drip",
+    "data_blip", "glitch", "confirm_beep", "error_buzz", "reveal_hit",
 }
 
 
@@ -102,6 +140,132 @@ def frame_gray(path: Path, t: float) -> np.ndarray:
     return np.frombuffer(p.stdout, dtype=np.uint8).astype(np.float32)
 
 
+def grey_frames(path: Path) -> tuple[np.ndarray, float]:
+    """Every frame of the first video stream as a PROXY_W x PROXY_H grey array (n, pixels), caption band masked."""
+    st = next(s for s in probe(path)["streams"] if s.get("codec_type") == "video")
+    num, den = (st.get("avg_frame_rate") or st.get("r_frame_rate") or "60/1").split("/")
+    fps = float(num) / float(den or 1) if float(num) else 60.0
+    p = subprocess.run(
+        ["ffmpeg", "-v", "error", "-i", str(path), "-map", "0:v:0", "-vf",
+         f"scale={PROXY_W}:{PROXY_H}:flags=area,format=gray", "-f", "rawvideo", "-"],
+        capture_output=True,
+        check=False,
+    )
+    f = np.frombuffer(p.stdout, dtype=np.uint8)
+    f = f[: f.size - f.size % (PROXY_W * PROXY_H)].reshape(-1, PROXY_H, PROXY_W)
+    keep = np.ones((PROXY_H, PROXY_W), bool)
+    keep[round(CAPTION_BAND[0] * PROXY_H / 1920) : round(CAPTION_BAND[1] * PROXY_H / 1920)] = False
+    return f[:, keep].astype(np.int16), fps
+
+
+def _spikes(c: np.ndarray, gap: int) -> list[int]:
+    """Indices where c jumps to >= CUT_MIN and >= CUT_RATIO x the values `gap` steps either side."""
+    out = []
+    for i in range(len(c)):
+        side = max(c[i - gap] if i >= gap else 0.0, c[i + gap] if i + gap < len(c) else 0.0)
+        if c[i] >= CUT_MIN and c[i] >= CUT_RATIO * side:
+            out.append(i)
+    return out
+
+
+def motion_metrics(path: Path, sfx_hits: list[tuple[float, str]] | None = None) -> dict:
+    """Motion density, held stretches, scene cuts / shot lengths and SFX-to-picture sync, measured on the render."""
+    g, fps = grey_frames(path)
+    n = len(g)
+    if n < 2:
+        return {"frames": n}
+    dur = n / fps
+    # motion density: visible change against the frame MOTION_LAG_S earlier
+    lag = max(1, round(MOTION_LAG_S * fps))
+    moving = (np.abs(g[lag:] - g[:-lag]) >= MOTION_DELTA).mean(axis=1) >= MOTION_AREA
+    density = float(moving.mean()) if moving.size else 0.0
+    # holds: stretches whose every frame stays within the meaningful-change threshold of the stretch's first frame
+    holds, a = [], 0
+    for i in range(1, n + 1):
+        if i == n or (np.abs(g[i] - g[a]) >= HOLD_DELTA).mean() >= HOLD_AREA:
+            if (i - a) / fps > BAR_MAX_HOLD_S:
+                holds.append((a / fps, (i - a) / fps))
+            a = i
+    # cuts: one-frame spikes (hard cuts) and CUT_SPAN-frame spikes (fast transitions), merged
+    c1 = np.abs(np.diff(g, axis=0)).mean(axis=1) / 255.0  # c1[i] = change from frame i to frame i+1
+    hard = {i + 1 for i in _spikes(c1, 1)}
+    hits = set(hard)
+    if n > 3 * CUT_SPAN:
+        cs = np.abs(g[CUT_SPAN:] - g[:-CUT_SPAN]).mean(axis=1) / 255.0  # cs[j] = frame j -> j+CUT_SPAN
+        hits |= {j + CUT_SPAN // 2 for j in _spikes(cs, CUT_SPAN)}
+    groups: list[list[int]] = []
+    for k in sorted(hits):
+        if groups and (k - groups[-1][-1]) / fps < CUT_MERGE_S:
+            groups[-1].append(k)
+        else:
+            groups.append([k])
+    cuts = [next((k for k in grp if k in hard), grp[len(grp) // 2]) for grp in groups]
+    edge = CUT_MERGE_S * fps  # a "shot" shorter than the merge window at either end is not a shot
+    cuts = [k for k in cuts if edge <= k <= n - edge]
+    bounds = [0.0, *(k / fps for k in cuts), dur]
+    shots = [b - a for a, b in pairwise(bounds)]
+    li = int(np.argmax(shots))
+    res = {
+        "frames": n,
+        "fps": round(fps, 3),
+        "motion_density": round(density, 3),
+        "holds": [(round(s, 2), round(d, 2)) for s, d in holds],
+        "max_hold_s": round(max((d for _, d in holds), default=0.0), 2),
+        "cuts_s": [round(k / fps, 2) for k in cuts],
+        "avg_shot_s": round(dur / len(shots), 2),
+        "longest_shot": (round(bounds[li], 2), round(bounds[li + 1], 2)),
+    }
+    if sfx_hits is not None:
+        # a visual impact at frame k (k >= 1): the k-1 -> k change jumps above IMPACT_MIN and IMPACT_RATIO x the
+        # median change over the 0.2 s before it
+        pre = max(2, round(0.2 * fps))
+        impact = np.zeros(n, bool)
+        for k in range(1, n):
+            base = float(np.median(c1[max(0, k - 1 - pre) : max(1, k - 2)]))
+            impact[k] = c1[k - 1] >= IMPACT_MIN and c1[k - 1] >= IMPACT_RATIO * base
+        tol = BAR_SFX_SYNC_TOL_S * fps
+        table = []
+        for t, name in sfx_hits:
+            lo, hi = max(1, int(np.ceil(t * fps - tol))), min(n - 1, int(np.floor(t * fps + tol)))
+            ks = [k for k in range(lo, hi + 1) if impact[k]]
+            off = min((k / fps - t for k in ks), key=abs, default=None)
+            table.append({"t": round(t, 2), "sfx": name, "impact_ms": None if off is None else round(off * 1000)})
+        res["sfx_sync"] = table
+    return res
+
+
+def sfx_hit_times(cues: Path, storyboard: Path | None = None, voice_timeline: Path | None = None) -> list[tuple[float, str]]:
+    """Picture times of the SFX hits in 05_audio/cues.json, resolved the way the audio build places them
+    (an absolute "t", or the beat start plus "offset"; beat starts from the voice timeline, else the storyboard).
+    Hits closer together than BAR_SFX_SYNC_TOL_S (a layered hit) count once."""
+    data = json.loads(cues.read_text(encoding="utf-8"))
+    starts: dict[str, float] = {}
+    if storyboard and storyboard.exists():
+        t = 0.0
+        for b in json.loads(storyboard.read_text(encoding="utf-8")).get("beats", []):
+            t = float(b["start_s"]) if b.get("start_s") is not None else t
+            starts[b["id"]] = t
+            t += float(b.get("duration_s", 0))
+    if voice_timeline and voice_timeline.exists():
+        for bid, w in (json.loads(voice_timeline.read_text(encoding="utf-8")).get("beats") or {}).items():
+            starts[bid] = float(w["start"])
+    out = []
+    for c in data.get("sfx", []):
+        if c.get("name") not in SFX_HITS:
+            continue
+        if "t" in c:
+            out.append((float(c["t"]), c["name"]))
+        elif c.get("beat") in starts:
+            out.append((starts[c["beat"]] + float(c.get("offset", 0)), c["name"]))
+    merged: list[tuple[float, str]] = []
+    for t, name in sorted(out):
+        if merged and t - merged[-1][0] < BAR_SFX_SYNC_TOL_S:
+            merged[-1] = (merged[-1][0], merged[-1][1] + "+" + name)
+            continue
+        merged.append((t, name))
+    return merged
+
+
 def read_cc_data(scenes: Path) -> dict | None:
     f = scenes / "data" / "timeline.js"
     if not f.exists():
@@ -149,6 +313,7 @@ def run(
     exempt_duration: bool = False,
     skip_hf: bool = False,
     check_registry: bool = True,
+    sfx_hits: list[tuple[float, str]] | None = None,
 ) -> dict:
     checks: list[dict] = []
 
@@ -306,6 +471,52 @@ def run(
         seam = float(np.abs(a - b).mean() / 255)
         add("loop_seam", "loop_seam", "minor", seam <= 0.12, round(seam, 3), "<= 0.12 mean difference, last frame vs frame 0")
 
+    # engagement: motion and shot metrics against the quality bar (BAR_* above; docs/creative/visual-playbook.md)
+    mm = motion_metrics(file, sfx_hits)
+    if mm.get("frames", 0) >= 2:
+        ls = mm["longest_shot"]
+        add(
+            "avg_shot_len",
+            "engagement",
+            "major",
+            mm["avg_shot_s"] <= BAR_AVG_SHOT_S,
+            mm["avg_shot_s"],
+            f"<= {BAR_AVG_SHOT_S} s average shot length",
+            f"{len(mm['cuts_s'])} cuts in {mm['frames'] / mm['fps']:.1f} s; longest shot {ls[0]:.2f}-{ls[1]:.2f}s",
+        )
+        add(
+            "max_hold",
+            "engagement",
+            "major",
+            not mm["holds"],
+            [f"{s:.2f}s for {d:.2f}s" for s, d in mm["holds"]] or "none",
+            f"no stretch > {BAR_MAX_HOLD_S} s without meaningful change",
+            f"longest {mm['max_hold_s']:.2f} s" if mm["holds"] else "",
+        )
+        add(
+            "motion_density",
+            "engagement",
+            "major",
+            mm["motion_density"] >= BAR_MOTION_DENSITY,
+            mm["motion_density"],
+            f">= {BAR_MOTION_DENSITY} of frames with visible motion",
+        )
+        if sfx_hits is not None:
+            table = mm["sfx_sync"]
+            synced = sum(r["impact_ms"] is not None for r in table)
+            miss = [f"{r['t']:.2f}s {r['sfx']}" for r in table if r["impact_ms"] is None]
+            share = synced / len(table) if table else 1.0
+            add(
+                "sfx_visual_sync",
+                "engagement",
+                "major",
+                share >= BAR_SFX_SYNC_SHARE,
+                f"{synced}/{len(table)} hits ({share:.0%})" if table else "no SFX hits",
+                f">= {BAR_SFX_SYNC_SHARE:.0%} of SFX hits with a visual impact within +-{BAR_SFX_SYNC_TOL_S * 1000:.0f} ms",
+                ("no impact at " + ", ".join(miss[:12]) + (f" and {len(miss) - 12} more" if len(miss) > 12 else ""))
+                if miss else "",
+            )
+
     failed = [c for c in checks if not c["ok"]]
     verdict = "fail" if any(c["severity"] in ("blocker", "major") for c in failed) else "pass"
     findings = [
@@ -324,6 +535,7 @@ def run(
         "verdict": verdict,
         "checks": checks,
         "findings": findings,
+        "motion": mm,
     }
 
 
@@ -338,6 +550,26 @@ def merge_thumbnail(res: dict, eid: str) -> None:
         checks = [{"id": "thumbnail_spec", "category": "thumbnail", "severity": "blocker", "ok": False,
                    "value": str(exc)[:120], "want": "07_thumbnail/thumbnail.json + thumbnail.jpg (stage 7)", "detail": ""}]
     res["checks"].extend(checks)
+    regrade(res)
+
+
+def merge_masking(res: dict, d: Path) -> None:
+    """Per-word masking (an SFX over a spoken word), the same check the audio build runs at stage 5
+    (cogandcode.audio.masking). Skipped for wordless episodes or when the stems are missing."""
+    from cogandcode.audio.masking import check_episode
+
+    r = check_episode(d)
+    if r is None:
+        return
+    masked = [f"{w.get('word', '?')}@{float(w.get('start', 0)):.2f}s" for w in r["masked"]]
+    crowded = [f"{w.get('word', '?')}@{float(w.get('start', 0)):.2f}s" for w in r["crowded"]]
+    res["checks"].append({"id": "word_masking", "category": "audio", "severity": "major", "ok": not masked,
+                          "value": ", ".join(masked) or "none", "want": "no spoken word masked by an SFX",
+                          "detail": f"{r['words_with_sfx']} words under SFX" + (f"; crowded (minor): {', '.join(crowded)}" if crowded else "")})
+    regrade(res)
+
+
+def regrade(res: dict) -> None:
     failed = [c for c in res["checks"] if not c["ok"]]
     res["verdict"] = "fail" if any(c["severity"] in ("blocker", "major") for c in failed) else "pass"
     res["findings"] = [
@@ -355,6 +587,7 @@ def episode_args(eid: str) -> dict:
     ep = episode_status(eid, root=root)["episode"]
     d = root / ep["folder_path"]
     vt = d / "05_audio" / "voice" / "voice_timeline.json"
+    cues = d / "05_audio" / "cues.json"
     return {
         "file": d / "render" / "final.mp4",
         "scenes": d / "06_animation" / "scenes",
@@ -362,6 +595,7 @@ def episode_args(eid: str) -> dict:
         "target_s": ep.get("duration_target_s"),
         "out": d / "08_qa" / "checks.json",
         "exempt": ep.get("kind") != "short",
+        "sfx_hits": sfx_hit_times(cues, d / "04_script" / "storyboard.json", vt) if cues.exists() else None,
     }
 
 
@@ -371,6 +605,8 @@ def main() -> int:
     ap.add_argument("--file", type=Path)
     ap.add_argument("--scenes", type=Path)
     ap.add_argument("--words-ref", type=Path)
+    ap.add_argument("--cues", type=Path, help="05_audio/cues.json: check each SFX hit for a visual impact")
+    ap.add_argument("--storyboard", type=Path, help="storyboard.json for beat-relative cues (default: next to cues)")
     ap.add_argument("--target", type=float)
     ap.add_argument("--exempt-duration", action="store_true")
     ap.add_argument("--out", type=Path)
@@ -390,6 +626,7 @@ def main() -> int:
         )
         if words is not None and not words.exists():
             words = None
+        hits = e["sfx_hits"]
     elif args.file:
         file, scenes, words, target, out, exempt = (
             args.file,
@@ -399,14 +636,19 @@ def main() -> int:
             args.out,
             args.exempt_duration,
         )
+        hits = None
+        if args.cues:
+            sb = args.storyboard or args.cues.parent.parent / "04_script" / "storyboard.json"
+            hits = sfx_hit_times(args.cues, sb, args.words_ref)
     else:
         ap.error("give --episode <id> or --file <video>")
     if not Path(file).exists():
         print(f"run_qa: {file} not found (run cog-finalize first)", file=sys.stderr)
         return 2
-    res = run(Path(file), scenes, words, target, exempt or args.exempt_duration, args.skip_hf, not args.no_registry)
+    res = run(Path(file), scenes, words, target, exempt or args.exempt_duration, args.skip_hf, not args.no_registry, hits)
     if args.episode:
         merge_thumbnail(res, args.episode)
+        merge_masking(res, Path(file).parent.parent)
     if out:
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps(res, indent=1), encoding="utf-8", newline="\n")

@@ -23,11 +23,11 @@ to frame 1.
 
 ## Loop design
 The last beat pulls back out of the handle to the same macro framing as B01, and the line ends mid-sentence
-("which is why there's…") so the opening "No sensor. No battery." completes it. The Cog motif sits on the
+("which is why there's…") so the opening "No sensor. No battery." completes it. The channel motif sits on the
 last 0.5 s.
 
 ## Cast
-On screen: no characters (the machine is the hero). Speaking: NARRATOR (Cog, off-screen) only.
+On screen: no characters (the machine is the hero). Speaking: NARRATOR (off-screen) only.
 
 ## Claims used
 B01 → 6 · B04 → 1 · B05 → 2, 3 · B06 → 9 · B07 → 10. Claim 8 (splashback) is not used.

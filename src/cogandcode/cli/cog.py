@@ -23,7 +23,8 @@ from pathlib import Path
 
 from cogandcode.core.db import CogError, backup_dir, connect, pg_container
 from cogandcode.core.env import load_env
-from cogandcode.core.episodes import AGY_STAGES, GATES, PUBLISH_STAGE, STAGE_NAMES, STAGES
+from cogandcode.core.episodes import (AGY_STAGES, EARLY_START, GATES, PUBLISH_STAGE, STAGE_NAMES, STAGES,
+                                      episode_readme)
 from cogandcode.core.paths import build_dir, episodes_dir, migrations_dir, repo_root
 
 ROOT = repo_root()
@@ -36,8 +37,10 @@ CONTAINER = pg_container()
 BACKUP_DIR = backup_dir()
 
 GATE_BEFORE_STAGE = {4: "topic_pick", 5: "script_lock", 9: None}  # final_approval: checked before the upload in 9  # stage N may start only after this gate passed
-RUBRIC = {"curiosity": 25, "visual": 20, "evidence": 15, "freshness": 10,
-          "originality": 15, "feasibility": 10, "policy": 5}       # plan, Stage 3 (weights in %)
+# Stage 3 rubric (plan section B, weights in %): stories, not only mechanisms. Self-judged freshness is gone;
+# timeliness now counts only inside `demand`, which needs evidence. Every score cites its evidence.
+RUBRIC = {"story": 20, "curiosity": 15, "spectacle": 15, "demand": 10, "visual": 10, "evidence": 10,
+          "originality": 10, "feasibility": 5, "policy": 5}
 PILLAR_TARGET = {"A": 0.40, "B": 0.25, "C": 0.20, "D": 0.15}
 
 
@@ -285,25 +288,6 @@ def slugify(s: str) -> str:
     return s[:48] or "untitled"
 
 
-EPISODE_README = """# {id}
-
-Episode folder (creative files only). State lives in PostgreSQL: `cog episode status {id}`.
-
-| Folder | Stage | Contract (checked by `cog validate {id} <stage>`) |
-| --- | --- | --- |
-| 01_analysis/ | 1 Channel analysis | channel_brief.md |
-| 02_pillar/ | 2 Pillar | pillar_decision.md; pillar set in DB |
-| 03_research/ | 3 Research | topic_candidates.md, research_dossier.md; topic + claims with sources in DB; topic_pick gate |
-| 04_script/ | 4 Story & script | story.md, script.md, storyboard.json; script_lock gate (hash) |
-| 05_audio/ | 5 Audio (Claude only) | mix/mix.wav, voice/voice_timeline.json + captions.srt (unless wordless); assets in DB |
-| 06_animation/ | 6 Animation & VFX (Claude only) | style_brief.md, scenes/index.html, render/draft.mp4; episode_visuals in DB |
-| 07_thumbnail/ | 7 Thumbnail (Claude or Antigravity) | brief.md, concepts.md, 3+ designs, thumbnail.jpg; passing checks and design review; asset in DB |
-| 08_qa/ | 8 QA (Claude only, fresh context) | qa_report.md, checks.json; passing qa_run in DB |
-| 09_publish/ | 9 Publishing | metadata.json; final_approval gate; video row (unless "don't publish") |
-| render/ | outputs (gitignored) | draft.mp4, picture.mp4, final.mp4 |
-"""
-
-
 def cmd_episode_new(args):
     today = now_ist().date()
     with connect() as conn, conn.cursor() as cur:
@@ -318,10 +302,12 @@ def cmd_episode_new(args):
                     "VALUES (%s,%s,%s,%s,%s,%s,%s,%s)",
                     (eid, slug, args.kind, folder.as_posix(), args.prompt, json.dumps(opts), args.duration,
                      args.pillar))
-        # gate modes from control phrases: topic pick pauses only when asked; the other two pause unless "no review needed"
+        # gate modes: the run plan's explicit modes (cog-conductor validates them); otherwise topic pick is auto
+        # and the other two pause
         modes = {"topic_pick": "pause" if opts.get("pick_topic") else "auto",
                  "script_lock": "auto" if opts.get("no_review") else "pause",
                  "final_approval": "auto" if opts.get("no_review") else "pause"}
+        modes.update({g: m for g, m in (opts.get("gates") or {}).items() if g in modes and m in ("auto", "pause")})
         for g in GATES:
             cur.execute("INSERT INTO gates (episode_id, gate, mode) VALUES (%s,%s,%s)", (eid, g, modes[g]))
         conn.commit()
@@ -329,7 +315,7 @@ def cmd_episode_new(args):
     for s in STAGES.values():
         (d / s).mkdir(parents=True, exist_ok=True)
     (d / "render").mkdir(exist_ok=True)
-    (d / "README.md").write_text(EPISODE_README.format(id=eid), encoding="utf-8", newline="\n")
+    (d / "README.md").write_text(episode_readme(eid), encoding="utf-8", newline="\n")
     out(args, {"id": eid, "folder": folder.as_posix(), "gates": modes}, f"episode created: {eid}\nfolder: {folder}")
 
 
@@ -461,14 +447,16 @@ def cmd_episode_resume(args):
 def cmd_stage_start(args):
     stage = args.stage
     if args.runner == "antigravity" and stage not in AGY_STAGES:
-        raise CogError(f"stage {stage} ({STAGE_NAMES[stage]}) is Claude Code only; Antigravity may run 1-4, 7 (thumbnail), 9 and retro (10).")
+        raise CogError(f"stage {stage} ({STAGE_NAMES[stage]}) is Claude Code only; Antigravity may run "
+                       f"{', '.join(map(str, sorted(AGY_STAGES)))} (stages 1-2 are automatic).")
     with connect() as conn, conn.cursor() as cur:
         ep = get_episode(cur, args.id)
         if stage <= PUBLISH_STAGE and not args.force:
-            if stage > ep["current_stage"]:
+            early = stage in EARLY_START and ep["current_stage"] >= EARLY_START[stage]
+            if stage > ep["current_stage"] and not early:
                 raise CogError(f"stage {stage} can't start: the episode is at stage {ep['current_stage']}. "
                                f"Validate earlier stages first (cog stage finish …).")
-            need = GATE_BEFORE_STAGE.get(stage)
+            need = GATE_BEFORE_STAGE.get(EARLY_START[stage] if early else stage)
             if need:
                 cur.execute("SELECT status FROM gates WHERE episode_id=%s AND gate=%s", (args.id, need))
                 if cur.fetchone()["status"] != "passed":
@@ -510,6 +498,15 @@ def cmd_stage_finish(args):
                     (status, json.dumps(result), args.tokens, args.cost, args.conversation, args.notes, run["id"]))
         if status == "validated" and args.stage <= PUBLISH_STAGE and ep["current_stage"] == args.stage:
             nxt = args.stage + 1
+            # a stage that ran early beside earlier ones (the thumbnail beside audio and animation) and already
+            # validated is skipped over
+            while nxt in EARLY_START:
+                cur.execute("SELECT status FROM stage_runs WHERE episode_id=%s AND stage=%s ORDER BY id DESC LIMIT 1",
+                            (args.id, nxt))
+                last = cur.fetchone()
+                if not last or last["status"] != "validated":
+                    break
+                nxt += 1
             cur.execute("UPDATE episodes SET current_stage=%s, updated_at=now() WHERE id=%s", (nxt, args.id))
             # pause on a gate that is set to pause
             gate = GATE_BEFORE_STAGE.get(nxt)
@@ -527,22 +524,37 @@ def cmd_stage_finish(args):
 
 
 # ---------------------------------------------------------------------------- contracts
-def _need_file(d: Path, rel: str, errors: list, min_chars: int = 40):
+def _need_file(d: Path, rel: str, errors: list):
+    """A contract checks that the deliverable exists and is not empty. Quality is judged by checks and judges,
+    never by byte counts or keywords (plan revision 3, section I item 8)."""
     p = d / rel
     if not p.exists():
         errors.append(f"missing {rel}")
         return None
-    if p.suffix in (".md", ".json", ".srt", ".html") and p.stat().st_size < min_chars:
-        errors.append(f"{rel} is too short to be real ({p.stat().st_size} bytes)")
+    if p.stat().st_size == 0:
+        errors.append(f"{rel} is empty")
     return p
 
 
-def _need_thumbnail(d: Path, errors: list):
-    """The stage 7 deliverable as later stages need it: the file plus a passing automated report."""
+def _need_any(d: Path, rels: tuple, errors: list):
+    """The first of several accepted names (a renamed deliverable keeps its old name valid for old episodes)."""
+    for rel in rels:
+        if (d / rel).exists():
+            return _need_file(d, rel, errors)
+    errors.append(f"missing {rels[0]}")
+    return None
+
+
+def _need_thumbnail(d: Path, errors: list, final: bool = False):
+    """The stage 7 deliverable as later stages need it: the file plus a passing automated report. From QA on
+    (final=True) no check may still be deferred: a thumbnail built beside animation is re-checked on the render."""
     _need_file(d, "07_thumbnail/thumbnail.jpg", errors)
     rep = _need_json(d, "07_thumbnail/thumbnail_report.json", errors)
     if rep is not None and rep.get("verdict") != "pass":
         errors.append("07_thumbnail/thumbnail_report.json is not 'pass' (cog-thumb check)")
+    if final and rep is not None and rep.get("deferred"):
+        errors.append(f"thumbnail checks still deferred ({', '.join(rep['deferred'])}): re-run cog-thumb check now "
+                      "that the render exists")
 
 
 def _need_thumbnail_stage(d: Path, errors: list):
@@ -550,13 +562,8 @@ def _need_thumbnail_stage(d: Path, errors: list):
     render, passing automated checks and a passing independent design review that ranked the pick first."""
     from cogandcode.cli.thumb import review_verdict  # local import: thumb pulls in numpy/PIL
 
-    brief = _need_file(d, "07_thumbnail/brief.md", errors, 400)
-    if brief:
-        t = brief.read_text(encoding="utf-8").lower()
-        for h in ("audience", "promise", "emotion", "curiosity", "subject", "title"):
-            if h not in t:
-                errors.append(f"brief.md has no '{h}' section (thumbnail-designer skill)")
-    _need_file(d, "07_thumbnail/concepts.md", errors, 600)
+    _need_file(d, "07_thumbnail/brief.md", errors)
+    _need_file(d, "07_thumbnail/concepts.md", errors)
     spec = _need_json(d, "07_thumbnail/thumbnail.json", errors)
     if spec is not None:
         designs = spec.get("designs") or []
@@ -609,19 +616,14 @@ def validate(cur, ep: dict, stage: int) -> dict:
     e: list[str] = []
     opts = ep["options"] or {}
     if stage == 1:
-        p = _need_file(d, "01_analysis/channel_brief.md", e, 300)
-        if p:
-            t = p.read_text(encoding="utf-8").lower()
-            for h in ("pillar", "learning"):
-                if h not in t:
-                    e.append(f"channel_brief.md does not mention '{h}' (see the analyst skill's template)")
+        _need_file(d, "01_analysis/channel_brief.md", e)
     elif stage == 2:
-        _need_file(d, "02_pillar/pillar_decision.md", e, 150)
+        _need_file(d, "02_pillar/pillar_decision.md", e)
         if not ep["pillar"]:
             e.append("episode pillar is not set in the database (cog episode set <id> --pillar X)")
     elif stage == 3:
-        _need_file(d, "03_research/topic_candidates.md", e, 300)
-        _need_file(d, "03_research/research_dossier.md", e, 400)
+        _need_file(d, "03_research/topic_candidates.md", e)
+        _need_file(d, "03_research/research_dossier.md", e)
         if not ep["topic_id"]:
             e.append("no topic selected in the database (cog topic select <topic_id> <episode>)")
         cur.execute("SELECT c.id, count(cs.source_id) AS n FROM claims c LEFT JOIN claim_sources cs ON cs.claim_id=c.id "
@@ -637,8 +639,11 @@ def validate(cur, ep: dict, stage: int) -> dict:
         if cur.fetchone()["n"] < 2:
             e.append("fewer than 2 independent sources (two-source rule)")
     elif stage == 4:
-        _need_file(d, "04_script/story.md", e, 300)
-        sp = _need_file(d, "04_script/script.md", e, 200)
+        _need_file(d, "04_script/story.md", e)
+        sp = _need_file(d, "04_script/script.md", e)
+        if opts.get("plan_version", 1) >= 2:
+            # the episode's north star (plan revision 3): every later stage and worker reads it first
+            _need_file(d, "04_script/direction.md", e)
         sb = _need_json(d, "04_script/storyboard.json", e)
         if sb is not None:
             beats = sb.get("beats") if isinstance(sb, dict) else None
@@ -675,8 +680,8 @@ def validate(cur, ep: dict, stage: int) -> dict:
         if cur.fetchone()["n"] == 0:
             e.append("no audio assets registered (cog asset add)")
     elif stage == 6:
-        _need_file(d, "06_animation/style_brief.md", e, 300)
-        _need_file(d, "06_animation/scenes/index.html", e, 200)
+        _need_any(d, ("06_animation/shot_plan.md", "06_animation/style_brief.md"), e)
+        _need_file(d, "06_animation/scenes/index.html", e)
         _need_file(d, "render/draft.mp4", e)
         cur.execute("SELECT count(*) AS n FROM episode_visuals WHERE episode_id=%s", (eid,))
         if cur.fetchone()["n"] == 0:
@@ -688,7 +693,7 @@ def validate(cur, ep: dict, stage: int) -> dict:
         if cur.fetchone()["n"] == 0:
             e.append("thumbnail.jpg is not registered (cog asset add … --kind thumbnail --origin code)")
     elif stage == 8:
-        _need_file(d, "08_qa/qa_report.md", e, 300)
+        _need_file(d, "08_qa/qa_report.md", e)
         _need_json(d, "08_qa/checks.json", e)
         cur.execute("SELECT verdict FROM qa_runs WHERE episode_id=%s ORDER BY id DESC LIMIT 1", (eid,))
         r = cur.fetchone()
@@ -699,7 +704,7 @@ def validate(cur, ep: dict, stage: int) -> dict:
         if cur.fetchone()["n"]:
             e.append("open blocker/major QA findings remain")
         _need_file(d, "render/final.mp4", e)
-        _need_thumbnail(d, e)
+        _need_thumbnail(d, e, final=True)
     elif stage == 9:
         md = _need_json(d, "09_publish/metadata.json", e)
         if md:
@@ -715,7 +720,7 @@ def validate(cur, ep: dict, stage: int) -> dict:
             if not md.get("thumbnail"):
                 e.append("metadata needs the thumbnail path (07_thumbnail/thumbnail.jpg)")
             e.extend(_title_repeats_thumbnail(d, t))
-        _need_thumbnail(d, e)
+        _need_thumbnail(d, e, final=True)
         g = _gate(cur, eid, "final_approval")
         if g["status"] != "passed":
             e.append("final_approval gate has not passed")
@@ -724,7 +729,7 @@ def validate(cur, ep: dict, stage: int) -> dict:
             if cur.fetchone()["n"] == 0:
                 e.append("no videos row (cog video add …) — upload not registered")
     elif stage == 10:
-        _need_file(d, "retro.md", e, 200)
+        _need_file(d, "retro.md", e)
     return {"ok": not e, "stage": stage, "errors": e}
 
 
@@ -739,6 +744,38 @@ def cmd_validate(args):
 
 
 # ============================================================================ gates
+# Visual development (plan section D): pictures before the paid voice. From plan_version 3 the script lock
+# needs a shot plan, 3 code-drawn key frames, a stand-in-voice animatic and two judge verdicts.
+VISDEV_FILES = ("06_animation/shot_plan.md", "06_animation/animatic/animatic.mp4")
+JUDGE_REVIEWS = {"04_script/panel_review.json": "scroll-panel", "04_script/art_review.json": "art-director"}
+KEYFRAMES_MIN = 3
+
+
+def visdev_problems(d: Path, opts: dict, owner: bool = False) -> list[str]:
+    """What is missing before script_lock. A judge's 'revise' verdict blocks an auto pass; the owner
+    (--by user) may still pass over it after reading the review, but never over a missing file."""
+    if opts.get("plan_version", 1) < 3:
+        return []
+    errs = []
+    for rel in VISDEV_FILES:
+        _need_file(d, rel, errs)
+    kf = d / "06_animation" / "keyframes"
+    n = len(list(kf.glob("*.png"))) if kf.is_dir() else 0
+    if n < KEYFRAMES_MIN:
+        errs.append(f"06_animation/keyframes/ has {n} PNG key frames; need {KEYFRAMES_MIN} (hook, twist, payoff)")
+    for rel, judge in JUDGE_REVIEWS.items():
+        rev = _need_json(d, rel, errs)
+        if rev is None:
+            continue
+        verdict = str(rev.get("verdict", "")).lower() if isinstance(rev, dict) else ""
+        if verdict not in ("pass", "revise"):
+            errs.append(f"{rel}: verdict must be 'pass' or 'revise' (the {judge} judge writes it)")
+        elif verdict == "revise" and not owner:
+            errs.append(f"{rel}: the {judge} judge asked for revisions; apply them and re-judge "
+                        "(or the owner may pass the gate with --by user after reading the review)")
+    return errs
+
+
 def cmd_gate(args):
     with connect() as conn, conn.cursor() as cur:
         ep = get_episode(cur, args.id)
@@ -755,6 +792,10 @@ def cmd_gate(args):
             raise CogError(f"gate {args.gate} is set to pause for the user; only --by user can pass it")
         script_hash = None
         if args.gate == "script_lock" and args.action == "pass":
+            problems = visdev_problems(episode_dir(ep), ep["options"] or {}, owner=args.by == "user")
+            if problems:
+                raise CogError("script_lock needs the visual development and the judges first (plan section D):\n  "
+                               + "\n  ".join(problems))
             sp = episode_dir(ep) / "04_script" / "script.md"
             if not sp.exists():
                 raise CogError("04_script/script.md does not exist; nothing to lock")
@@ -773,13 +814,23 @@ def cmd_gate(args):
 
 # ============================================================================ topics, claims
 def total_score(scores: dict) -> float:
+    """Weighted total out of 100. Each criterion is {"score": 0-10, "evidence": "<url or concrete fact>"}:
+    a score without its evidence is refused (plan section B)."""
     missing = [k for k in RUBRIC if k not in scores]
     if missing:
-        raise CogError(f"scores need all rubric criteria 0-10: missing {', '.join(missing)}")
-    for k, v in scores.items():
-        if k in RUBRIC and not 0 <= float(v) <= 10:
-            raise CogError(f"score {k}={v} is outside 0-10")
-    return round(sum(float(scores[k]) * w / 10 for k, w in RUBRIC.items()), 2)  # 0-100
+        raise CogError(f"scores need every rubric criterion: missing {', '.join(missing)}")
+    vals, bare = {}, []
+    for k in RUBRIC:
+        v = scores[k]
+        if not isinstance(v, dict) or not str(v.get("evidence", "")).strip():
+            bare.append(k)
+            continue
+        vals[k] = float(v.get("score", -1))
+        if not 0 <= vals[k] <= 10:
+            raise CogError(f"score {k}={v.get('score')} is outside 0-10")
+    if bare:
+        raise CogError(f"every score must cite its evidence ({{\"score\": n, \"evidence\": \"...\"}}): {', '.join(bare)}")
+    return round(sum(vals[k] * w / 10 for k, w in RUBRIC.items()), 2)  # 0-100
 
 
 def cmd_topic_add(args):
@@ -977,43 +1028,90 @@ def cmd_pillar_suggest(args):
 
 
 # ============================================================================ visuals
+VISUAL_REPEAT_MIN_BITS = 10
+COLOUR_REPEAT_OVERLAP = 0.85   # palette repeat: >= this histogram overlap with an old Short, in most key frames   # dHash distance from every key frame of the last 5 Shorts
+
+
+def colour_signature(im) -> str:
+    """See cogandcode.cli.thumb.colour_signature (one implementation for key frames and thumbnails)."""
+    from cogandcode.cli.thumb import colour_signature as sig
+    return sig(im)
+
+
+def colour_overlap(a: str, b: str) -> float:
+    from cogandcode.cli.thumb import colour_overlap as ov
+    return ov(a, b)
+
+
+def frame_hashes(paths: list) -> list[str]:
+    """Each key frame as "<64-bit dHash hex>:<colour signature>". dHash is the measure cog-thumb uses for
+    thumbnails; the colour signature catches the same palette reused with a new composition."""
+    from PIL import Image  # local import: only the visual commands need PIL
+
+    from cogandcode.cli.thumb import dhash
+    out_ = []
+    for f in paths:
+        fp = Path(f)
+        if not fp.exists():
+            raise CogError(f"no key frame {f}")
+        with Image.open(fp) as im:
+            out_.append(f"{dhash(im):016x}:{colour_signature(im)}")
+    return out_
+
+
 def cmd_visual_set(args):
+    hashes = frame_hashes(args.frames or [])
     with connect() as conn, conn.cursor() as cur:
         get_episode(cur, args.episode)
-        cur.execute("""INSERT INTO episode_visuals (episode_id, family_primary, family_secondary, palette_variant,
-                       hero_motif, signature_shot, novelty_element, on_screen_characters)
-                       VALUES (%s,%s,%s,%s,%s,%s,%s,%s)
-                       ON CONFLICT (episode_id) DO UPDATE SET family_primary=EXCLUDED.family_primary,
-                       family_secondary=EXCLUDED.family_secondary, palette_variant=EXCLUDED.palette_variant,
-                       hero_motif=EXCLUDED.hero_motif, signature_shot=EXCLUDED.signature_shot,
-                       novelty_element=EXCLUDED.novelty_element, on_screen_characters=EXCLUDED.on_screen_characters""",
-                    (args.episode, args.family, args.secondary, args.palette, args.motif, args.signature,
-                     args.novelty, args.characters or []))
+        cur.execute("""INSERT INTO episode_visuals (episode_id, direction_summary, keyframe_hashes, on_screen_characters)
+                       VALUES (%s,%s,%s,%s)
+                       ON CONFLICT (episode_id) DO UPDATE SET direction_summary=EXCLUDED.direction_summary,
+                       keyframe_hashes=EXCLUDED.keyframe_hashes, on_screen_characters=EXCLUDED.on_screen_characters""",
+                    (args.episode, args.summary, hashes, args.characters or []))
         conn.commit()
-    out(args, {"episode": args.episode}, f"visual fingerprint stored for {args.episode}")
+    out(args, {"episode": args.episode, "keyframes": len(hashes)},
+        f"visual fingerprint stored for {args.episode} ({len(hashes)} key frames)")
 
 
-def visual_check(cur, eid: str, family: str, palette: str, signature: str) -> dict:
-    cur.execute("SELECT v.episode_id, v.family_primary, v.palette_variant, v.signature_shot FROM episode_visuals v "
+def visual_check(cur, eid: str, hashes: list[str]) -> dict:
+    """Anti-repetition by measurement: no key frame may sit within VISUAL_REPEAT_MIN_BITS of a key frame of the
+    last 5 Shorts. The recent direction summaries are returned too, so the agent (or a judge) can compare intent."""
+    from cogandcode.cli.thumb import hamming
+    cur.execute("SELECT v.episode_id, v.direction_summary, v.keyframe_hashes FROM episode_visuals v "
                 "JOIN episodes e ON e.id=v.episode_id WHERE e.kind='short' AND v.episode_id<>%s "
                 "ORDER BY e.created_at DESC LIMIT 5", (eid,))
     last5 = cur.fetchall()
     problems = []
-    if len(last5) >= 2 and last5[0]["family_primary"] == last5[1]["family_primary"] == family:
-        problems.append(f"family '{family}' already ran twice in a row")
     for v in last5:
-        if v["palette_variant"].strip().lower() == palette.strip().lower():
-            problems.append(f"palette variant '{palette}' was used in {v['episode_id']} (last 5)")
-        a, b = set(v["signature_shot"].lower().split()), set(signature.lower().split())
-        if a and b and len(a & b) / len(a | b) > 0.6:
-            problems.append(f"signature shot too close to {v['episode_id']}: '{v['signature_shot']}'")
-    return {"ok": not problems, "problems": problems, "compared_with": [v["episode_id"] for v in last5]}
+        same_palette = 0
+        for k, h in enumerate(hashes):
+            dh, _, col = h.partition(":")
+            best_overlap = 0.0
+            for old in v["keyframe_hashes"] or []:
+                odh, _, ocol = old.partition(":")
+                dist = hamming(int(dh, 16), int(odh, 16))
+                if dist < VISUAL_REPEAT_MIN_BITS:
+                    problems.append(f"key frame {k + 1} is {dist} bits from a key frame of {v['episode_id']} "
+                                    f"(want >= {VISUAL_REPEAT_MIN_BITS})")
+                if col and ocol:   # older rows hold only the dHash
+                    best_overlap = max(best_overlap, colour_overlap(col, ocol))
+            same_palette += best_overlap >= COLOUR_REPEAT_OVERLAP
+        if hashes and same_palette * 2 > len(hashes):
+            problems.append(f"{same_palette} of {len(hashes)} key frames reuse the palette of {v['episode_id']} "
+                            f"(colour overlap >= {COLOUR_REPEAT_OVERLAP:.0%}); change the colour script, not just the frames")
+    return {"ok": not problems, "problems": problems, "compared_with": [v["episode_id"] for v in last5],
+            "recent_directions": [{"episode": v["episode_id"], "summary": v["direction_summary"]} for v in last5]}
 
 
 def cmd_visual_check(args):
+    hashes = frame_hashes(args.frames)
     with connect() as conn, conn.cursor() as cur:
-        r = visual_check(cur, args.episode, args.family, args.palette, args.signature)
-    out(args, r, "visual anti-repetition: " + ("PASS" if r["ok"] else "FAIL\n  - " + "\n  - ".join(r["problems"])))
+        r = visual_check(cur, args.episode, hashes)
+    text = "visual anti-repetition: " + ("PASS" if r["ok"] else "FAIL\n  - " + "\n  - ".join(r["problems"]))
+    if r["recent_directions"]:
+        text += "\nrecent directions (make yours clearly different):\n" + "\n".join(
+            f"  {x['episode']}: {x['summary']}" for x in r["recent_directions"])
+    out(args, r, text)
     if not r["ok"]:
         sys.exit(2)
 
@@ -1038,11 +1136,11 @@ def cmd_asset_add(args):
 def cmd_voice(args):
     with connect() as conn, conn.cursor() as cur:
         if args.action == "list":
-            cur.execute("SELECT id, role, name, elevenlabs_voice_id, model, active FROM voices ORDER BY role, id")
+            cur.execute("SELECT id, role, name, elevenlabs_voice_id, model, dictionary_id, active FROM voices ORDER BY role, id")
             rows = cur.fetchall()
             return out(args, rows, "\n".join(f"#{r['id']} {r['role']:<9} {r['name']:<20} {r['elevenlabs_voice_id']} "
                                              f"{r['model'] or ''} {'ACTIVE' if r['active'] else ''}" for r in rows)
-                       or "no voices yet (design the narrator first; see docs/SETUP.md, ElevenLabs)")
+                       or "no voices yet (choose the narrator first; see docs/SETUP.md, ElevenLabs)")
         if args.action == "add":
             if args.role == "narrator":
                 cur.execute("UPDATE voices SET active=false WHERE role='narrator'")
@@ -1233,7 +1331,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     st = sub.add_parser("stage", help="stage runs").add_subparsers(dest="cmd", required=True)
     p = st.add_parser("start"); p.add_argument("id"); p.add_argument("stage", type=int, choices=range(1, 11))
-    p.add_argument("--runner", default="claude", choices=["claude", "antigravity"]); p.add_argument("--conversation")
+    p.add_argument("--runner", default="claude", choices=["claude", "antigravity", "auto"]); p.add_argument("--conversation")
     p.add_argument("--notes"); p.add_argument("--force", action="store_true", help="redo an earlier stage")
     p.set_defaults(fn=cmd_stage_start)
     p = st.add_parser("finish"); p.add_argument("id"); p.add_argument("stage", type=int, choices=range(1, 11))
@@ -1249,7 +1347,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     tp = sub.add_parser("topic", help="topics and anti-repetition").add_subparsers(dest="cmd", required=True)
     p = tp.add_parser("add"); p.add_argument("--title", required=True); p.add_argument("--summary", required=True)
-    p.add_argument("--pillar", choices=list("ABCD")); p.add_argument("--scores", help="JSON of the 7 rubric scores 0-10")
+    p.add_argument("--pillar", choices=list("ABCD")); p.add_argument("--scores", help='JSON: {criterion: {"score": 0-10, "evidence": "..."}} for every rubric criterion')
     p.add_argument("--episode"); p.set_defaults(fn=cmd_topic_add)
     p = tp.add_parser("list"); p.add_argument("episode"); p.set_defaults(fn=cmd_topic_list)
     p = tp.add_parser("score"); p.add_argument("topic_id", type=int); p.add_argument("--scores", required=True)
@@ -1275,13 +1373,13 @@ def build_parser() -> argparse.ArgumentParser:
     p.set_defaults(fn=cmd_pillar_suggest)
 
     vi = sub.add_parser("visual", help="visual fingerprint and anti-repetition").add_subparsers(dest="cmd", required=True)
-    for name, fn in (("set", cmd_visual_set), ("check", cmd_visual_check)):
-        p = vi.add_parser(name); p.add_argument("episode"); p.add_argument("--family", required=True)
-        p.add_argument("--palette", required=True); p.add_argument("--signature", required=True)
-        if name == "set":
-            p.add_argument("--secondary"); p.add_argument("--motif", required=True); p.add_argument("--novelty", required=True)
-            p.add_argument("--characters", nargs="*")
-        p.set_defaults(fn=fn)
+    p = vi.add_parser("check", help="compare key frames with the last 5 Shorts (dHash)")
+    p.add_argument("episode"); p.add_argument("--frames", nargs="+", required=True, help="key frame images (PNG/JPEG)")
+    p.set_defaults(fn=cmd_visual_check)
+    p = vi.add_parser("set", help="store the episode's direction summary and key-frame hashes")
+    p.add_argument("episode"); p.add_argument("--summary", required=True, help="one paragraph from direction.md")
+    p.add_argument("--frames", nargs="*", help="key frame images (PNG/JPEG)"); p.add_argument("--characters", nargs="*")
+    p.set_defaults(fn=cmd_visual_set)
 
     p = sub.add_parser("asset", help="register a non-code file").add_subparsers(dest="cmd", required=True).add_parser("add")
     p.add_argument("path"); p.add_argument("--episode"); p.add_argument("--kind", required=True)

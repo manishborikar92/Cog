@@ -47,4 +47,4 @@ SFX: metal pin slide, spring snap, the big satisfying click
 NARRATOR: Just air, a pinhole and a spring. [pause 0.2] Which is why there's
 ON-SCREEN: just air.
 VISUAL: pull back out of the handle to the exact macro framing of B01
-SFX: Cog motif on the last half second, fuel rush bed returns
+SFX: channel motif on the last half second, fuel rush bed returns

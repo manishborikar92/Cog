@@ -43,7 +43,7 @@ def test_only_one_narrator_stays_active(db_conn, monkeypatch) -> None:
         reason=None,
     )
     with contextlib.redirect_stdout(io.StringIO()):
-        for name in ("Fixture Cog A", "Fixture Cog B"):
+        for name in ("Fixture Narrator A", "Fixture Narrator B"):
             cog.cmd_voice(argparse.Namespace(**base, action="add", role="narrator", name=name, voice_id=f"fixture-{name[-1]}"))
         cog.cmd_voice(argparse.Namespace(**base, action="add", role="character", name="Fixture Strip", voice_id="fixture-S"))
 
@@ -53,5 +53,5 @@ def test_only_one_narrator_stays_active(db_conn, monkeypatch) -> None:
         cur.execute("SELECT count(*) AS n FROM voices WHERE role='character' AND active")
         chars = cur.fetchone()["n"]
 
-    assert active == ["Fixture Cog B"]
+    assert active == ["Fixture Narrator B"]
     assert chars >= 1

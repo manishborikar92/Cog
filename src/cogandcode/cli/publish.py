@@ -275,7 +275,7 @@ def verify(eid: str) -> dict:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Stage 8 publishing helper")
+    ap = argparse.ArgumentParser(description="Stage 9 publishing helper")
     sub = ap.add_subparsers(dest="cmd", required=True)
     for name in ("plan", "dry-run", "upload", "verify"):
         p = sub.add_parser(name)

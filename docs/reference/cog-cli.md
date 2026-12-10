@@ -44,14 +44,14 @@ Run it from the repo root (PowerShell):
 
 | Stage | Must exist |
 | --- | --- |
-| 1 analysis | `01_analysis/channel_brief.md` |
-| 2 pillar | `02_pillar/pillar_decision.md`, and the episode's pillar is set |
+| 1 analysis (automatic) | `01_analysis/channel_brief.md` |
+| 2 pillar (automatic) | `02_pillar/pillar_decision.md`, and the episode's pillar is set |
 | 3 research | `topic_candidates.md`, `research_dossier.md`, a selected topic, ≥ 3 claims each with a source, ≥ 2 distinct sources |
-| 4 script | `story.md`, `script.md`, `storyboard.json` (each beat has id, speaker, text, duration_s, visual), `duration_target_s`, and a script-lock hash that matches `script.md` once the lock passes |
+| 4 script | `story.md`, `script.md`, `direction.md` (episodes planned with run plan v2), `storyboard.json` (each beat has id, speaker, text, duration_s, visual), `duration_target_s`, and a script-lock hash that matches `script.md` once the lock passes |
 | 5 audio | `script_lock` passed and its hash still matches `script.md`; `05_audio/mix/mix.wav`; at least one audio asset registered. Unless the episode is wordless: `voice/voice_timeline.json`, `voice/captions.srt` and a `voice_generations` row |
-| 6 animation | `style_brief.md`, `scenes/index.html`, `render/draft.mp4`, and an `episode_visuals` row |
-| 7 thumbnail | `07_thumbnail/brief.md` (audience, promise, emotion, curiosity, subject, title sections), `concepts.md`, ≥ 3 designs each with `designs/<name>/index.html`, `thumbnail.jpg` with a passing `thumbnail_report.json`, a passing `design_review.json` (`cog-thumb review`), and the thumbnail asset registered |
-| 8 QA | `qa_report.md`, `checks.json`, a passing latest `qa_runs` row with no open blocker or major finding in any round, `render/final.mp4`, and the passing thumbnail report |
+| 6 animation | `shot_plan.md` (or `style_brief.md` for older episodes), `scenes/index.html`, `render/draft.mp4`, and an `episode_visuals` row |
+| 7 thumbnail | `07_thumbnail/brief.md`, `concepts.md`, ≥ 3 designs each with `designs/<name>/index.html`, `thumbnail.jpg` with a passing `thumbnail_report.json`, a passing `design_review.json` (`cog-thumb review`), and the thumbnail asset registered |
+| 8 QA | `qa_report.md`, `checks.json`, a passing latest `qa_runs` row with no open blocker or major finding in any round, `render/final.mp4`, and the passing thumbnail report with no deferred check |
 | 9 publish | `metadata.json` (title 1–55 characters with no `#` that doesn't repeat the thumbnail text, `made_for_kids: false`, `synthetic_media` set, `thumbnail`), the passing thumbnail report, `final_approval` passed, and a `videos` row unless publish is `none` |
 | 10 retro | `retro.md` |
 
@@ -68,7 +68,7 @@ Run it from the repo root (PowerShell):
 | --- | --- |
 | `brief` | The stage 1 context from `v_channel_brief`: pillar mix, last 10 Shorts, performance, learnings, recent topics and visuals. |
 | `pillar suggest [--episode <id>]` | The stage 2 pick: deficit against 40/25/20/15 over the last 20 committed Shorts (in production counts), a performance multiplier (0.7–1.3, only when n ≥ 5), and the run rules. `--episode` excludes the episode being planned. |
-| `topic add --title T --summary S [--pillar] [--scores JSON] [--episode]` | Adds a candidate. The scores are the 7 rubric criteria, each 0–10. |
+| `topic add --title T --summary S [--pillar] [--scores JSON] [--episode]` | Adds a candidate. The scores are the 9 rubric criteria, each `{"score": 0–10, "evidence": "…"}`; a score without evidence is refused. |
 | `topic list <episode>` | That episode's candidates with ids, status and totals. |
 | `topic score <topic_id> --scores JSON` | Stores the scores and the weighted total (0–100). |
 | `topic similar "<text>" [--episode] [--limit]` | Compares the text with the last 60 real Shorts' topics (dry runs, trials and abandoned episodes excluded) using trigram and OR full-text similarity. It marks matches `too_close` (trigram ≥ 0.40 or FTS ≥ 0.04) or `read_manually` (≥ 0.20 or ≥ 0.015). The thresholds are calibrated by `tests/integration/test_topic_similarity.py`. |
@@ -76,8 +76,8 @@ Run it from the repo root (PowerShell):
 | `claim add <episode> --text T --source URL [--source URL…] [--publisher] [--source-title] [--confidence high\|medium\|low] [--beat]` | A fact and its sources, which QA's fact check uses. |
 | `claim list <episode>` | The claims table. |
 | `claim drop <episode> <claim_id> --reason R` | Removes a wrongly recorded claim, logging the reason in the episode history. Re-add it correctly with `claim add`. |
-| `visual check <episode> --family F --palette P --signature S` | The anti-repetition check: the same family at most twice in a row, and the palette and signature shot must differ from the last 5. |
-| `visual set <episode> --family F --palette P --signature S --motif M --novelty N [--secondary] [--characters …]` | Stores the visual fingerprint. It refuses anything that fails the check. |
+| `visual check <episode> --frames <png…>` | The measured anti-repetition check: no key frame within 10 bits (dHash) of a key frame of the last 5 Shorts, and no reuse of one Short's palette in most key frames (64-bin colour histogram, overlap ≥ 85 %). It also prints their direction summaries. |
+| `visual set <episode> --summary "…" [--frames <png…>] [--characters …]` | Stores the visual fingerprint: a one-paragraph direction summary and the key frames' hashes. |
 | `learning list\|add\|update` | Playbook heuristics. Status `rule` needs n ≥ 5. |
 
 ## Production records

@@ -1,23 +1,26 @@
 #!/usr/bin/env python3
-"""agy_run — delegate a stage to Antigravity CLI, then validate it.
+"""agy_run: a generic runner that hands one stage, or one turn, to Antigravity CLI and validates the result.
 
-Antigravity may run ONLY: 1 analysis, 2 pillar, 3 research, 4 script, 7 thumbnail, 9 publish, 10 retro.
+Antigravity may run ONLY 3 research, 4 script, 7 thumbnail, 9 publish and 10 retro (stages 1-2 are automatic).
 Audio (5), animation/VFX (6) and QA (8) are refused: Claude Code does them.
 
-Stage 7 (thumbnail) adds a design-review loop: after the designer conversation, a SEPARATE Antigravity
-conversation (fresh context, the thumbnail-critic skill) scores the designs and writes design_review.json;
-`cog-thumb review` applies the approval criteria. On "revise" the designer conversation is resumed with the
-critic's fixes, at most MAX_THUMB_ROUNDS reviews in all, then the stage contract decides.
-
-    cog-agy run <episode> <stage> [--model SLUG] [--direction "..."]
+    cog-agy run <episode> <stage> [--model SLUG] [--direction "..."] [--no-finish] [--dry-run]
+    cog-agy turn --skill <skill> --message "..." [--episode ID] [--conversation ID] [--model SLUG]
     cog-agy smoke [--model SLUG]
     cog-agy install-permissions        # project allow-list into ~/.gemini
-    cog-agy run … --dry-run             # print, don't call agy
 
-Protocol (approved plan): write <stage>/task.md -> cog stage start --runner antigravity -> agy -p … ->
-store the envelope -> cog stage finish (contract validation catches soft-denied permissions that exit 0) ->
-on failure resume the same conversation once with the error list -> otherwise exit 2 so the Conductor
-takes the stage over or reports. Never uses --dangerously-skip-permissions.
+`run` writes <stage>/task.md, starts the stage, makes one agy call, then finishes the stage (contract
+validation catches soft-denied permissions that exit 0). On a failed contract it resumes the same
+conversation once with the error list, then exits 2 so the Conductor takes the stage over or reports.
+With --no-finish it leaves the stage running and prints the conversation id, so the Conductor can run a
+review loop (plan revision 3, section H) before `cog stage finish`:
+
+    judge  = cog-agy turn --skill thumbnail-critic --episode <id> --message "review round 1 ..."  # fresh context
+    verdict: cog-thumb review <id>  ->  on revise:
+    worker = cog-agy turn --skill thumbnail-designer --conversation <worker id> --message "<the fixes>"
+
+The loop's rules (a fresh judge each round, at most 3 rounds, then ask the owner) live in the conductor
+skill, not here. Never uses --dangerously-skip-permissions. Prints one JSON object per command.
 """
 from __future__ import annotations
 
@@ -32,7 +35,7 @@ from pathlib import Path
 from urllib.parse import unquote
 
 from cogandcode.core.env import load_env
-from cogandcode.core.episodes import CLAUDE_ONLY, cog_cmd
+from cogandcode.core.episodes import AGY_STAGES, AUTO_STAGES, CLAUDE_ONLY, STAGES, STAGE_NAMES, cog_cmd
 from cogandcode.core.paths import agents_dir, repo_root
 
 ROOT = repo_root()
@@ -40,24 +43,23 @@ PY = sys.executable
 COG = cog_cmd()
 CONFIG = agents_dir(ROOT) / "antigravity" / "config.json"
 PERMISSIONS_TEMPLATE = agents_dir(ROOT) / "antigravity" / "permissions.template.json"
-ALLOWED = {1: ("analysis", "analyst"), 2: ("pillar", "analyst"), 3: ("research", "researcher"),
-           4: ("script", "writer"), 7: ("thumbnail", "thumbnail-designer"), 9: ("publish", "publisher"),
-           10: ("retro", "retro-analyst")}
-STAGE_DIRS = {1: "01_analysis", 2: "02_pillar", 3: "03_research", 4: "04_script", 7: "07_thumbnail",
-              9: "09_publish"}
-MAX_THUMB_ROUNDS = 3
-THUMB = [PY, "-m", "cogandcode.cli.thumb"]
+SKILLS = {3: "researcher", 4: "writer", 7: "thumbnail-designer", 9: "publisher", 10: "retro-analyst"}
+# Text-only judges and the playbook refresh Antigravity may run through `turn` (art-director, QA and visual
+# development need rendered frames and HyperFrames, so they stay in Claude).
+TURN_SKILLS = {"thumbnail-critic", "topic-scorer", "scroll-panel", "visual-researcher"}
+ALLOWED = {s: (STAGE_NAMES[s], SKILLS[s]) for s in AGY_STAGES}
 
 TASK_MD = """# Task for Antigravity: stage {stage} ({name}) of {episode}
 
-**Skill:** follow `.agents/skills/{skill}/SKILL.md` exactly. Read `AGENTS.md` first.
+**Skill:** follow `.agents/skills/{skill}/SKILL.md` exactly. Read `AGENTS.md` first, then the episode's
+`04_script/direction.md` when it exists (the north star every stage serves).
 
 **Inputs:** the episode folder `{folder}/`, the database through `cog` commands only
 (`.venv/Scripts/python.exe -m cogandcode.cli.cog --json episode resume {episode}`, `cog brief`, `cog claim list …`).
 
 **Direction from the prompt:** {direction}
 
-**Definition of done:** `.venv/Scripts/python.exe -m cogandcode.cli.cog validate {episode} {stage}` passes.
+**Definition of done:** {done}
 Write files only inside `{folder}/{stage_dir}/`. Write to the database only through `cog` (`.venv/Scripts/python.exe -m cogandcode.cli.cog`).
 Do not touch audio, animation, VFX or QA, and do not run git add, commit or push.
 Zero-AI media: never generate images or video with AI tools; everything visual is drawn in code.
@@ -114,7 +116,10 @@ def parse_envelope(stdout: str) -> dict:
 def cmd_run(a) -> int:
     if a.stage in CLAUDE_ONLY:
         print(f"agy_run: refused. Stage {a.stage} ({CLAUDE_ONLY[a.stage]}) is Claude Code only. "
-              f"Antigravity may run stages 1-4, 7 (thumbnail), 9 (publish) and retro (10).", file=sys.stderr)
+              f"Antigravity may run stages {', '.join(map(str, sorted(AGY_STAGES)))}.", file=sys.stderr)
+        return 3
+    if a.stage in AUTO_STAGES:
+        print(f"agy_run: stage {a.stage} is automatic (cog-conductor start writes it); nothing to delegate.", file=sys.stderr)
         return 3
     if a.stage not in ALLOWED:
         print(f"agy_run: unknown stage {a.stage}", file=sys.stderr)
@@ -125,18 +130,23 @@ def cmd_run(a) -> int:
         print(f"agy_run: no episode {a.episode}", file=sys.stderr)
         return 1
     folder = st["episode"]["folder_path"]
-    stage_dir = STAGE_DIRS.get(a.stage, "")
+    stage_dir = STAGES.get(a.stage, "")
     task = (ROOT / folder / stage_dir / "task.md") if stage_dir else (ROOT / folder / "retro_task.md")
-    task.parent.mkdir(parents=True, exist_ok=True)
-    task.write_text(TASK_MD.format(stage=a.stage, name=name, episode=a.episode, skill=skill, folder=folder,
-                                   stage_dir=stage_dir or ".", direction=a.direction or "none"), encoding="utf-8", newline="\n")
+    done = (f"your part of the stage is complete; stop and report in 10 lines or fewer (a review follows, and the "
+            f"Conductor finishes the stage)" if a.no_finish else
+            f"`.venv/Scripts/python.exe -m cogandcode.cli.cog validate {a.episode} {a.stage}` passes.")
+    task_text = TASK_MD.format(stage=a.stage, name=name, episode=a.episode, skill=skill, folder=folder,
+                                   stage_dir=stage_dir or ".", direction=a.direction or "none", done=done)
     model = resolve_model(a.model) if not a.dry_run else (a.model or cfg().get("default_model") or "<model-slug>")
     prompt = (f"Follow .agents/skills/{skill}/SKILL.md for episode {a.episode}. "
               f"Task: {task.relative_to(ROOT).as_posix()}")
     argv = agy_cmd(prompt, model, a.timeout, None)
     if a.dry_run:
-        print(json.dumps({"would_run": argv, "task": str(task.relative_to(ROOT))}, indent=1))
+        print(json.dumps({"would_run": argv, "task": task.relative_to(ROOT).as_posix(), "task_text": task_text},
+                         indent=1))
         return 0
+    task.parent.mkdir(parents=True, exist_ok=True)
+    task.write_text(task_text, encoding="utf-8", newline="\n")
     r = cog("stage", "start", a.episode, str(a.stage), "--runner", "antigravity")
     if r.returncode:
         print(r.stderr.strip(), file=sys.stderr)
@@ -153,8 +163,10 @@ def cmd_run(a) -> int:
             print(f"agy_run: agy exited {p.returncode}. The Conductor should take stage {a.stage} over.\n"
                   f"{(p.stderr or p.stdout).strip()[:800]}", file=sys.stderr)
             return 2
-        if a.stage == 7:
-            thumb_review_loop(a.episode, model, a.timeout, conversation)
+        if a.no_finish:
+            print(json.dumps({"ok": True, "stage": a.stage, "finished": False, "conversation": conversation,
+                              "report": (env.get("text") or env.get("result") or "")[-1500:]}, indent=1))
+            return 0
         fin = cog("--json", "stage", "finish", a.episode, str(a.stage), "--tokens", tokens,
                   *(["--conversation", conversation] if conversation else []))
         res = json.loads(fin.stdout or "{}")
@@ -173,28 +185,22 @@ def cmd_run(a) -> int:
     return 2
 
 
-def thumb_review_loop(episode: str, model: str, timeout: str, designer_conv: str | None) -> dict:
-    """Independent design review for stage 7: a fresh critic conversation each round (never the designer's)."""
-    verdict: dict = {}
-    for rnd in range(1, MAX_THUMB_ROUNDS + 1):
-        critic = (f"Follow .agents/skills/thumbnail-critic/SKILL.md for episode {episode}, review round {rnd}. "
-                  f"You did not design these thumbnails. Write only 07_thumbnail/design_review.json.")
-        subprocess.run(agy_cmd(critic, model, timeout, None), capture_output=True, text=True, cwd=ROOT)
-        r = subprocess.run([*THUMB, "review", episode, "--json"], capture_output=True, text=True, cwd=ROOT,
-                           encoding="utf-8", errors="replace")
-        try:
-            verdict = json.loads(r.stdout or "{}")
-        except json.JSONDecodeError:
-            verdict = {"verdict": "revise", "reasons": [(r.stderr or r.stdout).strip()[:300]]}
-        print(f"agy_run: thumbnail review round {rnd}: {verdict.get('verdict')} (mean {verdict.get('mean')})")
-        if verdict.get("verdict") == "pass" or rnd == MAX_THUMB_ROUNDS or not designer_conv:
-            return verdict
-        fixes = verdict.get("fixes") or []
-        msg = ("The independent design review asked for revisions. Apply them, rebuild with cog-thumb build and "
-               "check, then stop. Do not edit design_review.json.\nReasons:\n- " + "\n- ".join(verdict.get("reasons", []))
-               + ("\nFixes:\n- " + "\n- ".join(str(f) for f in fixes) if fixes else ""))
-        subprocess.run(agy_cmd(msg, model, timeout, designer_conv), capture_output=True, text=True, cwd=ROOT)
-    return verdict
+def cmd_turn(a) -> int:
+    """One message to Antigravity: a fresh conversation (a judge, which must never be the worker's) or a resume
+    of an existing one (the worker, with the judge's fixes). Never starts or finishes a stage."""
+    if a.skill not in set(SKILLS.values()) | TURN_SKILLS:
+        print(f"agy_run: skill '{a.skill}' is not one Antigravity may run", file=sys.stderr)
+        return 3
+    model = resolve_model(a.model)
+    prompt = (f"Follow .agents/skills/{a.skill}/SKILL.md" + (f" for episode {a.episode}" if a.episode else "") + ".\n"
+              + a.message)
+    p = subprocess.run(agy_cmd(prompt, model, a.timeout, a.conversation), capture_output=True, text=True, cwd=ROOT)
+    env = parse_envelope(p.stdout)
+    out = {"ok": p.returncode == 0, "exit": p.returncode, "skill": a.skill,
+           "conversation": env.get("conversation_id") or env.get("conversationId") or a.conversation,
+           "fresh": a.conversation is None, "report": (env.get("text") or env.get("result") or p.stderr or "")[-1500:]}
+    print(json.dumps(out, indent=1))
+    return 0 if out["ok"] else 2
 
 
 def cmd_smoke(a) -> int:
@@ -258,7 +264,13 @@ def main() -> int:
     p.add_argument("--direction", help="extra direction from the user's prompt")
     p.add_argument("--timeout", default="30m")
     p.add_argument("--dry-run", action="store_true")
+    p.add_argument("--no-finish", action="store_true",
+                   help="leave the stage running for a review loop; the Conductor runs cog stage finish")
     p.set_defaults(fn=cmd_run)
+    p = sub.add_parser("turn", help="one message: a fresh judge conversation, or a resume of a worker")
+    p.add_argument("--skill", required=True); p.add_argument("--message", required=True)
+    p.add_argument("--episode"); p.add_argument("--conversation"); p.add_argument("--model")
+    p.add_argument("--timeout", default="30m"); p.set_defaults(fn=cmd_turn)
     p = sub.add_parser("smoke")
     p.add_argument("--model")
     p.set_defaults(fn=cmd_smoke)
