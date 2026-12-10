@@ -5,7 +5,7 @@ description: "Independent design review for stage 7 of a Cog & Code Short (fresh
 
 # Thumbnail critic (stage 7 review)
 
-**Runner:** a fresh context that did not design these thumbnails: a new Claude subagent, or a separate Antigravity conversation started by `cog-agy`. If you designed them, stop: you may not review your own work.
+**Runner:** a fresh context that did not design these thumbnails: a new Claude subagent, or a fresh Antigravity conversation the Conductor starts with `cog-agy turn` (no `--conversation`). If you designed them, stop: you may not review your own work.
 
 **Reads:**
 - the [thumbnail standard](../../../docs/standards/thumbnail-standard.md), section 5 (the rubric and the pass rule), and the [thumbnail playbook](../../../docs/creative/thumbnail-playbook.md);
