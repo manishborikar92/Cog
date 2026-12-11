@@ -1,0 +1,66 @@
+{
+  "bgm": {
+    "brief": "A logic analyser humming in a dark arcade cabinet. C harmonic minor at 132 BPM, the tempo the direction asks for, so the clock feels like hardware running fast and certain. The progression leans on a Neapolitan Db, a chord that is off by one semitone from where the ear expects it. It is the musical version of a carry bit landing one place too far, and it resolves back to G every bar of four, so the bug keeps pulling the harmony home. The tight eighth-note synth bass and escapement ticks carry the clock-cycle precision of the register world. A short tight kick keeps the hook kinetic, and a warm saw pad opens with energy so the phosphor glows brighter as the mechanism tightens. Reverb is short (1.1 s) to keep the space dry, close and electronic. The energy curve jolts at the hook, settles for the clean grid explanation, then climbs through the two ADD HL, HL doublings. It drops to near silence for the 0.6 s breath after 'twice.' and slams back at full energy on the 0x03FC breach. It eases into a warmer glide for the open lane and the motif at the loop.",
+    "key": "C",
+    "mode": "harmonic_minor",
+    "tempo": 132,
+    "progression": ["Cm", "Cm", "Db", "G", "Cm", "Ab", "Fm", "G"],
+    "instruments": {
+      "pad": "saw",
+      "bass": "eighths",
+      "pulse": "ticks",
+      "drums": "tight"
+    },
+    "colour": {
+      "brightness": 0.6,
+      "reverb": 1.1
+    },
+    "sections": [
+      {"start": 0.0, "energy": 0.7},
+      {"start": 4.9, "energy": 0.45},
+      {"start": 10.4, "energy": 0.35},
+      {"start": 18.25, "energy": 0.45},
+      {"start": 27.4, "energy": 0.6},
+      {"start": 32.6, "energy": 0.82},
+      {"start": 36.4, "energy": 0.0},
+      {"start": 37.1, "energy": 1.0},
+      {"start": 42.6, "energy": 0.75},
+      {"start": 48.45, "energy": 0.7},
+      {"start": 52.0, "energy": 0.5}
+    ],
+    "motif_at": null,
+    "seed": 21,
+    "note": "Final score for the real voice (56.97 s). Section starts follow the voice timeline: the breath section starts at 36.40 so the 0.6 s smoothed energy bottoms out between the end of 'twice.' (36.59) and the impact (37.10)."
+  },
+  "sfx": [
+    {"name": "glitch", "t": 0.0, "gain_db": -6, "params": {"intensity": 0.9, "dur": 0.14}, "seed": 101, "note": "B01 HIT 0.00: H | L wall flashes red as the carry bit erupts from L (140 ms burst, ends before 'A'; frame 1, also the loop seam)"},
+    {"name": "metal_click", "t": 1.53, "gain_db": -8, "pan": -0.2, "seed": 102, "note": "B01 HIT 1.53: carry bit lands in H across the divider (gap after 'crossing')"},
+    {"name": "glass_tink", "t": 2.16, "gain_db": -8, "pan": 0.25, "params": {"pitch": 1.5}, "seed": 103, "note": "B01 HIT 2.16: magenta crosshair yanked sideways off the corridor (gap before 'broke'); crosshair sound identity"},
+    {"name": "ui_toggle", "t": 6.04, "gain_db": -10, "pan": 0.15, "seed": 104, "note": "B02 HIT 6.04: Pac-wedge turns up at the intersection (arcade turn chirp on 'up,')"},
+    {"name": "whoosh_fall", "t": 8.8, "gain_db": -9, "pan": -0.4, "params": {"dur": 0.35}, "seed": 105, "note": "B02 HIT 8.80: Pinky's capsule misses wide left (pause after 'Pinky.')"},
+    {"name": "thud", "t": 9.3, "gain_db": -9, "seed": 106, "note": "B02 HIT 9.30: NOT SKILL card slams (between 'You' and 'didn't.')"},
+    {"name": "whoosh_fall", "t": 10.33, "gain_db": -10, "params": {"dur": 0.32}, "seed": 107, "note": "B03 HIT 10.33: pull-out to the 28x36 grid (pause before 'On')"},
+    {"name": "clock_tick", "t": 13.11, "gain_db": -10, "pan": 0.2, "seed": 108, "note": "B03 HIT 13.11: grid locks in after 'grid,'"},
+    {"name": "data_blip", "t": 14.6, "gain_db": -10, "pan": -0.25, "seed": 109, "note": "B03 HIT 14.60: Blinky's red vector locks onto Pac-wedge's tile (pause after 'chases you,')"},
+    {"name": "glass_tink", "t": 18.2, "gain_db": -8, "pan": 0.3, "params": {"pitch": 1.6}, "seed": 110, "note": "B03 HIT 18.20: Pinky's crosshair snaps four tiles ahead (pause after 'ahead.')"},
+    {"name": "whoosh", "t": 18.24, "gain_db": -10, "params": {"dur": 0.4}, "seed": 111, "note": "B04 18.24-18.64: whip-dive into the 16-bit HL register bar (rising into 'In')"},
+    {"name": "latch_click", "t": 22.69, "gain_db": -7, "seed": 112, "note": "B04 HIT 22.69: X and Y latch into one register (pause after 'Y')"},
+    {"name": "boom_soft", "t": 25.62, "gain_db": -11, "seed": 113, "note": "B04 HIT 25.62: low synth pulse, the H | L divider lights (after 'register:')"},
+    {"name": "data_blip", "t": 29.57, "gain_db": -11, "pan": -0.2, "params": {"pitch": 0.8}, "seed": 114, "note": "B05 HIT 29.57: H fills with 00 (gap before 'H')"},
+    {"name": "data_stream", "t": 32.37, "gain_db": -11, "pan": 0.2, "params": {"dur": 0.35}, "seed": 115, "note": "B05 32.37-32.72: L ripples to FF (pause after 'L.')"},
+    {"name": "whoosh", "t": 34.9, "gain_db": -11, "pan": 0.2, "params": {"dur": 0.3}, "seed": 116, "note": "B05 HIT 34.90-35.20: ADD HL, HL shift 1 sweeps left (0x00FF -> 0x01FE)"},
+    {"name": "whoosh", "t": 35.47, "gain_db": -11, "pan": -0.2, "params": {"dur": 0.3, "pitch": 1.25}, "seed": 117, "note": "B05 HIT 35.47-35.77: ADD HL, HL shift 2 sweeps left (0x01FE -> 0x03FC); then silence 36.6-36.75"},
+    {"name": "reveal_hit", "t": 37.1, "gain_db": -6, "seed": 118, "note": "B06 IMPACT 37.10 (swell from 36.75): 0x03FC carry-bit breach of the byte wall (direction kit option)"},
+    {"name": "data_blip", "t": 40.43, "gain_db": -11, "pan": 0.2, "seed": 119, "note": "B06 HIT 40.43: readout flips to [03 | FC] (gap before 'zero-three-F-C')"},
+    {"name": "ui_swipe", "t": 43.3, "gain_db": -12, "pan": -0.3, "seed": 120, "note": "B06 43.30: Pac-wedge's tile position slides in under the register (gap before 'position')"},
+    {"name": "metal_click", "t": 45.23, "gain_db": -9, "pan": -0.15, "seed": 121, "note": "B06 HIT 45.23: final carry bit lands in H (gap after 'into')"},
+    {"name": "spring_snap", "t": 46.43, "gain_db": -9, "seed": 122, "note": "B06 HIT 46.43: H flips 03 -> 04 (gap before 'four,')"},
+    {"name": "ui_toggle", "t": 47.63, "gain_db": -11, "pan": -0.4, "seed": 123, "note": "B06 HIT 47.63: LARGER X = LEFT arrow (gap after 'shifts')"},
+    {"name": "whoosh_fall", "t": 48.4, "gain_db": -10, "params": {"dur": 0.32}, "seed": 124, "note": "B06 48.40-48.72: pull back out to the maze (pause before 'so Pinky')"},
+    {"name": "latch_click", "t": 50.74, "gain_db": -11, "pan": 0.15, "params": {"pitch": 1.3}, "seed": 125, "note": "B06 HIT 50.74: L-bracket up leg draws 4 up (gap after 'up,')"},
+    {"name": "spring_snap", "t": 51.79, "gain_db": -8, "pan": -0.2, "seed": 126, "note": "B06 HIT 51.79: L-bracket left leg snaps onto the empty wall (after 'left.')"},
+    {"name": "glass_tink", "t": 51.84, "gain_db": -9, "pan": -0.3, "params": {"pitch": 1.4}, "seed": 127, "note": "B06 HIT 51.84: Pinky's crosshair lands in the empty wall (crosshair identity)"},
+    {"name": "motor_whir", "t": 52.1, "gain_db": -18, "pan": 0.35, "params": {"dur": 2.1}, "seed": 128, "note": "B07 52.10-54.20: Pac-wedge glides up the amber lane (glide hum, low under the voice)"},
+    {"name": "whoosh", "t": 55.06, "gain_db": -10, "params": {"dur": 0.4}, "seed": 129, "note": "B07 55.06-55.46: camera dives back into the H | L wall (pause before 'all'); motif from 56.07 into the loop"}
+  ]
+}

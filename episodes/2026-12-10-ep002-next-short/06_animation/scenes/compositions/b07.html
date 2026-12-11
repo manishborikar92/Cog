@@ -1,0 +1,86 @@
+<!-- Sequence G (B07 loop, 52.60-56.97 s): shots 46-49 of 06_animation/shot_plan.md. Times below are episode times. -->
+<template>
+  <style>#root { position: absolute; inset: 0; }</style>
+  <div id="root" data-composition-id="b07" data-width="1080" data-height="1920">
+    <div class="ep-scene"></div>
+    <div class="ep-hud"></div>
+  </div>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="b07"]');
+      const scene = root.querySelector(".ep-scene"), hud = root.querySelector(".ep-hud");
+      const tl = gsap.timeline({ paused: true });
+      const T0 = 52.6, D = 4.37, END = 56.97, P = EP.P, T = EP.T, el = EP.el, CY0 = EP.REG.CY0;
+      const { S: MS, M } = EP.mazeScene(scene, "b07-maze");
+      const st = EP.streaks(MS, P.amber, 8);
+      const hatch = EP.tileRect(M.marks, P.coral, MS); EP.placeTile(hatch, 13, 20);
+      const RS = EP.set(scene, "b07-reg"), R = EP.buildRegister(RS);
+      const teth = el("line", { stroke: P.pink, "stroke-width": 5, "stroke-dasharray": "14 9", "stroke-linecap": "round" }, RS.world);
+      const rx = EP.cross(RS.world, P.pink, RS);
+      const [bx, by] = EP.tile(13, 20);
+      // Pinky slides off left, then holds left of her stuck crosshair (about 4.5 tiles away), joined by a short tether
+      const pinkQ = (t) => EP.prog(t, 52.6, 54.4, "power2.in"), pinkC = (t) => EP.lerp(14.6, 8.1, pinkQ(t)), pinkR = (t) => EP.lerp(17.5, 19.5, EP.prog(pinkQ(t), 0.6, 1)); // passes above the crosshair, drops only once clear of it
+      const teM = M.line(P.pink, 4);
+
+      EP.runG(tl, T0, D, (t) => {
+        const onM = t < 55.9;
+        MS.show(onM); RS.show(!onM);
+        if (onM) {
+          // the grid lifts into warm amber for the escape
+          EP.mazeTint(MS, M, "carbon", "warm", EP.prog(t, 52.6, 53.6, "power1.out"));
+          const r = EP.glideR(t).r;
+          const [px, py] = EP.pacAt(M, 17, r, -90, t, true);
+          EP.laneDraw(M, EP.lerp(0.3, 1, EP.prog(t, 52.6, 54.4, "power1.out")), 0.65 + 0.25 * Math.sin(t * 9));
+          // Pinky's crosshair stays stuck in the wall; Pinky drifts off left, near her stuck crosshair
+          const gj = Math.floor(t * 24) % 5 === 0 ? 8 : 3;
+          // Pinky, her crosshair and the hatch leave before the push would carry them into the caption band
+          const gone = 1 - EP.prog(t, 55.06, 55.14);
+          EP.crossDraw(M.xPink, bx + gj * CC.noise1(t * 50, 2), by, 1, gone, t * 30);
+          hatch.setAttribute("opacity", (0.45 + 0.12 * Math.sin(t * 10)) * gone);
+          { const gc = pinkC(t), gr = pinkR(t), dx = 13 - gc, dy = 20 - gr, n = Math.hypot(dx, dy) || 1; const [gx, gy] = EP.ghostAt(M.pinky, gc, gr, dx / n, dy / n, 0.8 * gone); EP.lineDraw(teM, [gx + 40 * dx / n, gy + 40 * dy / n], [bx - 30 * dx / n, by - 30 * dy / n], 0.6 * gone * EP.prog(t, 54.4, 54.5)); }
+          MS.world.setAttribute("opacity", 1 - EP.prog(t, 55.6, 55.85));
+          st.draw(t, EP.prog(t, 55.3, 55.55) * (1 - EP.prog(t, 55.8, 55.9)), 500, 760);
+          let cam;
+          if (t < 54.4) { const q = EP.prog(t, 52.6, 54.4); cam = { cx: px + 30, cy: py - 40, z: 2.0, r: EP.lerp(6, 3, q), sy: 820 }; }
+          else if (t < 55.06) { const q = EP.prog(t, 54.4, 55.06, "sine.inOut"); const zz = EP.lerp(0.95, 0.92, q); cam = { cx: 576, cy: EP.lerp(900, 880, q), z: zz, r: 1.5, sy: 760, k: 112 / (33 * zz) }; }
+          else {
+            const p1 = EP.prog(t, 55.06, 55.4, "power2.in"), p2 = EP.prog(t, 55.4, 55.85, "expo.in");
+            cam = { cx: px, cy: py, z: p2 > 0 ? EP.lerp(3, 30, p2) : EP.lerp(0.9, 3, p1), r: 4 * p2, sy: 760 };
+          }
+          MS.flash.setAttribute("fill", P.amber);
+          MS.flash.setAttribute("opacity", 0.1 * EP.flash(t, 55.07, 0.01, 0.2));
+          // Pinky, her crosshair, tether and hatch fade out before they would reach the caption band (screen y 1060)
+          { const scrY = (wy) => cam.sy + (wy - cam.cy) * cam.z, kk = cam.k ?? EP.actorK(cam.z), kxx = cam.kx ?? Math.max(1, 130 / (68 * cam.z));
+            const okX = EP.clamp((1060 - scrY(by + 26 * kxx)) / 30, 0, 1), okP = EP.clamp((1060 - scrY(EP.tile(pinkC(t), pinkR(t))[1] + 20 * kk)) / 30, 0, 1);
+            const mul = (e, k) => e.setAttribute("opacity", (+e.getAttribute("opacity") || 0) * k);
+            mul(M.xPink.g, okX); mul(hatch, okX); mul(teM, Math.min(okX, okP)); mul(M.pinky.g, okP); }
+          // the lane never runs into the caption band: its bottom stops at screen y 1040
+          { const ly = +M.lane.getAttribute("y"), lim = cam.cy + (1040 - cam.sy) / cam.z; M.lane.setAttribute("height", Math.max(0, Math.min(+M.lane.getAttribute("height"), lim - ly))); }
+          MS.view(cam, t, EP.shake(t, 55.06, 3, 0.2, 4));
+          return;
+        }
+        // S49: back at the H | L wall; the warm grade cools to carbon so the last frame matches frame 1
+        const tl0 = t - END; // matches b01's clock at the seam
+        const cool = EP.prog(t, 55.9, 56.7);
+        RS.ground(EP.mix("#1B160B", P.ground, cool), { grat: EP.mix("#2A2210", "#131A2B", cool) });
+        const rising = tl0 >= -0.25;
+        const p = EP.hookP(tl0);
+        EP.regSet(R, 0x00FF, rising ? { blank: 0x0080 } : {});
+        const [ox, oy] = EP.carryAt(p, EP.HOOK_H);
+        EP.carryDraw(R, p, rising ? EP.prog(tl0, -0.25, -0.2) : 0, 1 + 0.2 * Math.sin(p * Math.PI), EP.HOOK_H);
+        R.wallH.setAttribute("opacity", 1); R.wallL.setAttribute("opacity", 1);
+        // Pinky's crosshair rises below the bar on its tether, to exactly where frame 1 holds it
+        const tx = ox + 34, ty = EP.lerp(880, 800, EP.prog(t, 55.95, 56.7, "power3.out"));
+        EP.crossDraw(rx, tx, ty, 1, EP.prog(t, 55.95, 56.15), tl0 * 60);
+        const hx = rising ? ox : EP.cellC(8), hy = rising ? oy + 30 : CY0;
+        EP.lineDraw(teth, [hx, hy], [tx, ty], EP.prog(t, 55.95, 56.15));
+        const q = EP.prog(t, 55.9, END, "power2.inOut"), H = EP.HOOK_CAM;
+        const cam = { cx: 540, cy: EP.lerp(690, H.cy, q), z: EP.lerp(1.6, H.z, q), r: EP.lerp(0, H.r, q), sy: EP.lerp(760, H.sy, q), kx: EP.lerp(1, H.kx, q) };
+        RS.view(cam, tl0);
+      });
+      EP.tag(tl, hud, "WIDE OPEN", 53.85 - T0, 1.1, { color: P.amber });
+      tl.set({}, {}, D);
+      CC.register("b07", tl);
+    })();
+  </script>
+</template>

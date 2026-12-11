@@ -1,0 +1,103 @@
+<!-- Sequence A (B01 hook, 0.00-4.10 s): shots 01-04 of 06_animation/shot_plan.md. Times below are episode times. -->
+<template>
+  <style>#root { position: absolute; inset: 0; }</style>
+  <div id="root" data-composition-id="b01" data-width="1080" data-height="1920">
+    <div class="ep-scene"></div>
+    <div class="ep-hud"></div>
+  </div>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="b01"]');
+      const scene = root.querySelector(".ep-scene"), hud = root.querySelector(".ep-hud");
+      const tl = gsap.timeline({ paused: true });
+      const T0 = 0, D = 4.1, P = EP.P, el = EP.el, CY0 = EP.REG.CY0, CH = EP.REG.CH;
+
+      // ---- REG set (S01-S02) ----
+      const RS = EP.set(scene, "b01-reg"), R = EP.buildRegister(RS);
+      const wallLine = el("rect", { x: 533, y: CY0 + CH + 40, width: 14, height: 0, rx: 4, fill: P.coral, filter: RS.f("bloom") }, R.wallG);
+      const teth = el("line", { stroke: P.pink, "stroke-width": 5, "stroke-dasharray": "14 9", "stroke-linecap": "round" }, RS.world);
+      const rx = EP.cross(RS.world, P.pink, RS);
+
+      // ---- MAZE set (S03-S04) ----
+      const { S: MS, M } = EP.mazeScene(scene, "b01-maze");
+      const mteth = M.line(P.pink, 5, "16 10");
+      const hatch = EP.tileRect(M.marks, P.coral, MS);
+      EP.placeTile(hatch, 13, 20);
+      const [lx, ly] = EP.tile(17, 20), [bx, by] = EP.tile(13, 20);
+
+      const camS3 = EP.K([
+        { t: 2.16, cx: 594, cy: 560, z: 1.7, r: 2, sy: 760 },
+        { t: 2.42, cx: 594, cy: 1050, z: 1.7, r: 0, e: "expo.out" },
+        { t: 3.1, cx: 590, cy: 1046, z: 1.86, r: -1, e: "sine.inOut" },
+      ]);
+
+      EP.runG(tl, T0, D, (t) => {
+        const onR = t < 2.16;
+        RS.show(onR); MS.show(!onR);
+        if (onR) {
+          RS.ground(P.ground, { grat: "#131A2B" });
+          // S01-S02: the carry orb leaps from L over the wall and lands in H at 1.53
+          const p = EP.hookP(t), landed = t >= 1.53;
+          if (landed) EP.regSet(R, 0x01FE, { coral: 0x0100 });
+          else EP.regSet(R, 0x00FF, { blank: 0x0080 });
+          const flex = EP.flash(t, 1.53, 0.02, 0.3);
+          R.grpH.setAttribute("transform", `translate(${-6 * flex} 0)`);
+          const [ox, oy] = EP.carryAt(p, EP.HOOK_H);
+          EP.carryDraw(R, p, landed ? Math.max(0, 1 - (t - 1.53) / 0.14) : 1, 1 + 0.2 * Math.sin(p * Math.PI) + 0.3 * flex, EP.HOOK_H);
+          // the wall flashes coral at frame 1, then runs on as "this line"
+          const f = EP.flash(t, 0.0, 0.01, 0.5) + 0.7 * EP.flash(t, 1.63, 0.05, 0.4);
+          R.wall.setAttribute("fill", f > 0.2 || t > 1.6 ? P.coral : P.wallGlow);
+          R.wall.setAttribute("width", 22 + 12 * f); R.wall.setAttribute("x", 529 - 6 * f);
+                    EP.sparks(R, t, 0.0, 545, CY0 - 30, 0.8, 9);
+          if (t > 1.5) EP.sparks(R, t, 1.53, EP.cellC(7), CY0 + 20, 0.6, 19);
+          // Pinky's crosshair hangs on a tether from the orb's lower rim, then is dragged down the line
+          const hx = landed ? EP.cellC(7) : ox, hy = landed ? CY0 + CH : oy + 30;
+          const drag = EP.prog(t, 1.75, 2.16, "expo.in");
+          const tx = EP.lerp(ox + 34, EP.cellC(7) + 30, EP.prog(t, 1.4, 1.8)), ty = EP.lerp(800, 2000, drag);
+          EP.crossDraw(rx, tx, ty, 1, 1, t * 60);
+          EP.lineDraw(teth, [hx, hy], [tx, ty], 1);
+          R.wallH.setAttribute("opacity", 1); R.wallL.setAttribute("opacity", 1);
+          // camera: frame 1 framing (matched by the loop's last frame), push, then track, pull back, tilt down
+          let cam;
+          const H = EP.HOOK_CAM;
+          if (t < 0.8) { const q = EP.prog(t, 0, 0.8, "sine.out"); cam = { ...H, z: EP.lerp(2.6, 2.8, q), r: EP.lerp(-3, -1, q), cy: EP.lerp(660, 630, q) }; }
+          else if (t < 1.75) { const q = EP.prog(t, 0.8, 1.75, "power2.inOut"); cam = { ...H, cx: EP.lerp(540, 505, q), z: EP.lerp(2.8, 1.3, q), r: EP.lerp(-1, 1, q), cy: EP.lerp(630, 690, q), kx: EP.lerp(0.6, 1, q) }; }
+          else cam = { ...H, cx: 505, cy: EP.lerp(690, 1720, drag), z: EP.lerp(1.3, 1.1, drag), r: 1 + 2 * drag, kx: 1 };
+          // "this line" stops above the caption band (screen y 1060)
+          wallLine.setAttribute("height", Math.max(0, Math.min(1300 * EP.prog(t, 1.63, 2.1, "power2.in"), cam.cy + (1060 - cam.sy) / cam.z - (CY0 + CH + 40))));
+          const s1 = EP.shake(t, 0.0, 8, 0.4, 3), s2 = EP.shake(t, 1.53, 8, 0.3, 4);
+          RS.flash.setAttribute("fill", P.coral);
+          RS.flash.setAttribute("opacity", 0.1 * EP.flash(t, 0.0, 0.01, 0.3) + 0.08 * EP.flash(t, 1.53, 0.01, 0.15));
+          RS.view(cam, t, [s1[0] + s2[0], s1[1] + s2[1], s1[2]]);
+          return;
+        }
+        // S03: the crosshair is yanked off the lane into the wall block; S04: close on Pinky
+        EP.mazeTint(MS, M, "carbon");
+        const yank = EP.prog(t, 2.16, 2.32, "back.out(2.2)");
+        const cx = EP.lerp(lx, bx, yank);
+        hatch.setAttribute("opacity", 0.45 * EP.prog(t, 2.25, 2.4) + 0.15 * Math.sin(t * 9));
+        EP.crossDraw(M.xPink, cx, ly, 1 + 0.35 * EP.flash(t, 2.18, 0.02, 0.3), 1, 90 * yank + (t - 2.16) * 30);
+        EP.pacAt(M, 17, 24 - 0.3 * EP.prog(t, 2.16, 4.1), -90, t, true);
+        M.pac.g.style.display = t < 3.1 ? "" : "none";
+        const lurch = EP.prog(t, 3.2, 3.6, "back.out(2)");
+        const gc = 17 - 0.5 * lurch, gr = 14.6 + 0.6 * EP.prog(t, 2.16, 4.1);
+        const dart = t > 3.1 ? 0.25 * Math.sign(CC.noise1(t * 6, 3)) : 0;
+        const dx = bx - EP.tile(gc, gr)[0], dy = by - EP.tile(gc, gr)[1], n = Math.hypot(dx, dy);
+        const look = t > 2.22 ? [dx / n + dart, dy / n] : [0, 1];
+        const [gx, gy] = EP.ghostAt(M.pinky, gc, gr, look[0], look[1]);
+        const sq = EP.flash(t, 3.35, 0.05, 0.3);
+        M.pinky.g.setAttribute("transform", M.pinky.g.getAttribute("transform") + ` scale(${1 + 0.12 * sq} ${1 - 0.1 * sq})`);
+        EP.lineDraw(mteth, [gx, gy + 18], [cx, ly], 0.9);
+        let cam;
+        if (t < 3.1) cam = camS3(t);
+        else { const q = EP.prog(t, 3.1, 4.1, "sine.inOut"); cam = { cx: gx - 45, cy: gy + 30, z: EP.lerp(2.6, 2.9, q), r: EP.lerp(0, 2, q), sy: 560, k: 2.5 }; }
+        const sh = EP.shake(t, 2.16, 8, 0.35, 5), sh2 = EP.shake(t, 3.35, 4, 0.25, 6);
+        MS.flash.setAttribute("opacity", 0.2 * EP.flash(t, 2.17, 0.01, 0.2));
+        MS.view(cam, t, [sh[0] + sh2[0], sh[1] + sh2[1], sh[2]]);
+      });
+      EP.tag(tl, hud, "1 BIT · BROKE IT", 2.25 - T0, 1.65, { color: P.coral });
+      tl.set({}, {}, D);
+      CC.register("b01", tl);
+    })();
+  </script>
+</template>

@@ -1,0 +1,202 @@
+<!-- Sequence F (B06 payoff, 37.10-52.60 s): shots 31-45 of 06_animation/shot_plan.md. Times below are episode times. -->
+<template>
+  <style>#root { position: absolute; inset: 0; }</style>
+  <div id="root" data-composition-id="b06" data-width="1080" data-height="1920">
+    <div class="ep-scene"></div>
+    <div class="ep-hud"></div>
+  </div>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="b06"]');
+      const scene = root.querySelector(".ep-scene"), hud = root.querySelector(".ep-hud");
+      const tl = gsap.timeline({ paused: true });
+      const T0 = 37.1, D = 15.5, P = EP.P, T = EP.T, el = EP.el, CY0 = EP.REG.CY0, CH = EP.REG.CH;
+      const mono = { "font-family": "JetBrains Mono", "font-weight": 700, "text-anchor": "middle" };
+
+      // ---- REG set ----
+      const RS = EP.set(scene, "b06-reg"), R = EP.buildRegister(RS);
+      // the two carry arcs stay drawn over the wall after the breach
+      const arcs = el("g", { fill: "none", stroke: P.coral, "stroke-width": 6, "stroke-linecap": "round", opacity: 0, filter: RS.f("glow") }, RS.world);
+      [170, 200].forEach((hh) => { let d = ""; for (let q = 0; q <= 1.0001; q += 0.05) { const [x, y] = EP.carryAt(q, hh); d += (d ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1); } el("path", { d }, arcs); });
+      // the trail: start value and the two steps above the hero readout
+      const trail = el("g", { opacity: 0 }, RS.world);
+      const tStart = el("text", { ...mono, x: 540, y: 222, fill: "#8A97B8", "font-size": 56 }, trail); tStart.textContent = "0x00FF";
+      const step1 = el("text", { ...mono, x: 540, y: 272, fill: "#8A97B8", "font-size": 36 }, trail); step1.textContent = "↓ ADD HL, HL";
+      const step2 = el("text", { ...mono, x: 540, y: 314, fill: "#8A97B8", "font-size": 36 }, trail); step2.textContent = "↓ ADD HL, HL";
+      // the bridge: OFFSET marker, your tile chip, the low-byte sum row
+      const offTxt = el("text", { ...mono, x: 540, y: 528, fill: "#A9B6D6", "font-size": 40, opacity: 0 }, RS.world); offTxt.textContent = "OFFSET";
+      const chip = el("g", { opacity: 0 }, RS.world);
+      el("rect", { x: 300, y: 812, width: 480, height: 66, rx: 12, fill: "#1B160B", stroke: P.amber, "stroke-width": 4, filter: RS.f("glow") }, chip);
+      const chipT = el("text", { ...mono, x: 540, y: 860, fill: P.amber, "font-size": 40 }, chip);
+      chipT.innerHTML = 'YOUR TILE · 0x11<tspan id="b06-c18">18</tspan>';
+      const c18 = chipT.querySelector("tspan");
+      const sum = el("text", { ...mono, x: 540, y: 965, fill: P.chalk, "font-size": 46, opacity: 0 }, RS.world);
+      sum.innerHTML = '0x18 + 0xFC = 0x<tspan>1</tspan>14';
+      const arrow = el("path", { d: "M470 478 L120 478 M150 456 L120 478 L150 500", fill: "none", stroke: P.coral, "stroke-width": 10, "stroke-linecap": "round", "stroke-linejoin": "round", "stroke-dasharray": 540, "stroke-dashoffset": 540, filter: RS.f("glow") }, RS.world);
+      // the final carry's own arc: from the "1" of 0x114 over the wall into H
+      const A0 = [540 - 262 + 16.5 * 27.6, 935], A1 = [600, 430], A2 = [EP.cellC(7), CY0 + 80];
+      const bez = (q) => [(1 - q) * (1 - q) * A0[0] + 2 * q * (1 - q) * A1[0] + q * q * A2[0], (1 - q) * (1 - q) * A0[1] + 2 * q * (1 - q) * A1[1] + q * q * A2[1]];
+
+      // ---- MAZE set ----
+      const { S: MS, M } = EP.mazeScene(scene, "b06-maze");
+      const br = EP.bracket(M, MS);
+      const vPink = M.line(P.pink, 4);
+      const hatch = EP.tileRect(M.marks, P.coral, MS); EP.placeTile(hatch, 13, 20);
+      const [ix, iy] = EP.tile(17, 20), [bx, by] = EP.tile(13, 20), [px, py] = EP.tile(17, 24);
+      const ring = el("circle", { cx: ix, cy: iy, r: 26, fill: "none", stroke: P.amber, "stroke-width": 5, "stroke-dasharray": "10 8", opacity: 0, filter: MS.f("glow") }, M.marks);
+      const mchip = el("g", { opacity: 0 }, M.top);
+      el("rect", { x: -150, y: -24, width: 300, height: 44, rx: 9, fill: "#1B160B", stroke: P.amber, "stroke-width": 3, filter: MS.f("glow") }, mchip);
+      el("text", { ...mono, x: 0, y: 8, fill: P.amber, "font-size": 24 }, mchip).textContent = "YOUR TILE · 0x1118";
+      const pinkPath = EP.path([{ t: 48.55, c: 17, r: 12 }, { t: 50.4, c: 17, r: 17, e: "power1.out" }, { t: 50.9, c: 16.2, r: 17.3, e: "power2.inOut" }, { t: 52.6, c: 14.6, r: 17.5, e: "sine.out" }]);
+
+      EP.runG(tl, T0, D, (t) => {
+        const onR = (t < 42.81) || (t >= 43.3 && t < 48.55);
+        RS.show(onR); MS.show(!onR);
+        if (onR) {
+          // ---------- S31-S35: breach, trail, 0x03FC ----------
+          const landed = t >= 37.18, flipped = t >= 46.43;
+          let v = landed ? 0x03FC : 0x01FE;
+          const o = { labH: "", labL: "", coral: landed ? 0x0100 : 0x0100 };
+          if (t >= 40.43 && (t < 43.3 || t >= 45.1)) { o.labH = "H = 03"; o.labL = "L = FC"; }
+          if (t >= 46.43) { v = (0x04 << 8) | 0xFC; o.coral = 0x0400; }
+          if (t >= 46.5) o.labH = "H = 03 → 04";
+          if (t >= 46.43 && t < 46.51) { v = (t < 46.47 ? 0x02 : 0x00) << 8 | 0xFC; o.coral = 0; }
+          if (t >= 38.41 && t < 40.43) o.dim = 0.5;
+          EP.regSet(R, v, o);
+          if (t >= 39.5 && t < 40.43) R.bits.forEach((b, i) => { if (t >= 39.5 + i * 0.05) b.setAttribute("opacity", 1); });
+          if (!landed) EP.regSlide(R, EP.lerp(0.92, 1, EP.prog(t, 37.1, 37.18)), true);
+          // the carry: bursts through the wall (37.10-37.18); later, the final carry from the sum row
+          if (t < 43.3) {
+            const p = EP.lerp(0.24, 1, EP.prog(t, 37.1, 37.18, "power2.in"));
+            const sq = EP.flash(t, 37.18, 0.01, 0.2);
+            EP.carryDraw(R, p, landed ? Math.max(0, 1 - (t - 37.24) / 0.15) : 1, 1.4 + 0.5 * sq);
+          } else {
+            const q = EP.prog(t, 44.45, 45.23, "power2.inOut");
+            const [x, y] = bez(q), sq = EP.flash(t, 45.23, 0.01, 0.25);
+            const op = t < 44.45 ? 0 : t < 46.43 ? 1 : Math.max(0, 1 - (t - 46.43) / 0.1);
+            const sc = t < 45.23 ? 2 : EP.lerp(2, 1.1, EP.prog(t, 45.23, 46.4)) + 0.15 * Math.sin(t * 14);
+            R.carry.setAttribute("transform", `translate(${x} ${y}) scale(${sc * (1 + 0.3 * sq)} ${sc * (1 - 0.25 * sq)})`);
+            R.carry.setAttribute("opacity", op); R.carry.style.display = op > 0.01 ? "" : "none";
+            let d = ""; for (let k = Math.max(0, q - 0.3); k <= q + 1e-6; k += 0.03) { const [qx, qy] = bez(k); d += (d ? "L" : "M") + qx.toFixed(1) + " " + qy.toFixed(1); }
+            R.trail.setAttribute("d", d); R.trail.setAttribute("opacity", t > 44.45 && t < 45.4 ? 0.8 : 0);
+          }
+          arcs.setAttribute("opacity", t < 37.2 ? 0 : 0.75 * (1 - EP.prog(t, 40.3, 40.9)));
+          // wall: punched through, then normal; L flashes hot when the sum overflows
+          const f = EP.flash(t, 37.1, 0.01, 0.6) + 0.6 * EP.flash(t, 45.23, 0.01, 0.35);
+          R.wall.setAttribute("y", CY0 - 40); R.wall.setAttribute("height", CH + 80);
+          R.wall.setAttribute("fill", t < 37.9 || (t > 45.2 && t < 45.6) ? P.coral : P.wallGlow);
+          R.wall.setAttribute("width", 22 + 16 * f); R.wall.setAttribute("x", 529 - 8 * f);
+          R.cracks.setAttribute("opacity", 0.6 * (1 - EP.prog(t, 37.1, 37.6)));
+          R.crackPaths.forEach((q, i) => q.setAttribute("stroke-dashoffset", i < 4 ? 0 : 200));
+          const lf = EP.flash(t, 44.45, 0.03, 0.4), lg = EP.prog(t, 43.9, 44.1) * (1 - EP.prog(t, 44.3, 44.5));
+          for (let i = 8; i < 16; i++) if (lf > 0.05 || lg > 0.05) R.cells[i].setAttribute("stroke", lf > 0.05 ? EP.mix(P.wall, P.coral, lf) : EP.mix(P.wall, P.amber, lg));
+          if (t >= 41.9 && t < 42.3) for (let i = 8; i < 16; i++) { const k = EP.flash(t, 42.0 + (15 - i) * 0.02, 0.03, 0.15); if (k > 0) R.bits[i].setAttribute("fill", EP.mix(P.lampOn, P.hot, k)); }
+          if (t < 43.3) EP.sparks(R, t, 37.12, 540, CY0 - 20, 1.3, 33);
+          else EP.sparks(R, t, 45.23, EP.cellC(7), CY0 + 10, 0.9, 44);
+          // H label glows (41.5+), coral when the carry lands
+          R.labH.setAttribute("fill", t >= 45.23 ? P.coral : P.chalk);
+          R.labH.setAttribute("opacity", t >= 41.5 && t < 42.81 ? 0.8 + 0.2 * Math.sin(t * 8) : 1);
+          // readouts
+          R.big.setAttribute("y", 452);
+          const HATCH = ["????", "????", "????"];
+          R.big.textContent = t < 40.43 ? "0x" + HATCH[Math.floor(t * 20) % 3] : "0x03FC";
+          R.big.setAttribute("fill", P.coral);
+          R.big.setAttribute("opacity", t < 43.3 ? 1 : 0.55);
+          R.big.setAttribute("transform", `translate(540 410) scale(${1 + 0.25 * EP.flash(t, 40.43, 0.03, 0.3) + 0.1 * EP.flash(t, 37.15, 0.02, 0.2)}) translate(-540 -410)`);
+          trail.setAttribute("opacity", t < 38.41 ? 0 : 0.9 * (1 - EP.prog(t, 42.6, 42.81)));
+          tStart.setAttribute("opacity", EP.prog(t, 38.41, 38.55));
+          step1.setAttribute("opacity", EP.prog(t, 38.9, 39.0)); step1.setAttribute("fill", EP.mix("#8A97B8", P.hot, EP.flash(t, 38.95, 0.02, 0.3)));
+          step2.setAttribute("opacity", EP.prog(t, 39.2, 39.3)); step2.setAttribute("fill", EP.mix("#8A97B8", P.hot, EP.flash(t, 39.25, 0.02, 0.3)));
+          R.instr.setAttribute("opacity", 0);
+          // the bridge
+          offTxt.setAttribute("opacity", t >= 43.3 && t < 48.4 ? EP.prog(t, 43.4, 43.6) : 0);
+          const cin = EP.prog(t, 43.3, 43.55, "power3.out");
+          chip.setAttribute("opacity", t >= 43.3 ? cin * (1 - EP.prog(t, 44.5, 44.7)) : 0);
+          chip.setAttribute("transform", `translate(${420 * (1 - cin)} 0) scale(1 ${1 - 0.02 * EP.flash(t, 43.55, 0.01, 0.15)})`);
+          c18.setAttribute("fill", t > 43.75 ? P.hot : P.amber);
+          // the sum row assembles term by term (only whole values ever show)
+          // the sum row lands whole once the chip settles; the 1 lifts off as the carry, the row stays dimmed during the track
+          sum.setAttribute("text-anchor", "middle"); sum.setAttribute("x", 540);
+          sum.setAttribute("opacity", t < 43.5 ? 0 : EP.prog(t, 43.5, 43.6) * EP.lerp(1, 0.45, EP.prog(t, 44.45, 44.6)) * (1 - EP.prog(t, 45.3, 45.5)));
+          const sumOne = sum.querySelector("tspan");
+          sumOne.setAttribute("fill", t >= 44.3 ? P.coral : P.chalk);
+          sumOne.setAttribute("fill-opacity", t >= 44.45 ? 0 : 1);
+
+          arrow.setAttribute("stroke-dashoffset", 540 * (1 - EP.prog(t, 47.63, 47.85, "power2.out")) - (t > 47.85 ? 20 * Math.sin((t - 47.85) * 12) : 0));
+          arrow.setAttribute("opacity", t >= 47.63 ? 1 : 0);
+          // colour script: coral bloom at the breach, easing to a held glow
+          RS.ground("#1E0E14", { grat: "#2A1420", bloom: Math.max(0.24, 1 - 0.58 * EP.prog(t, 37.1, 38.2, "power2.out") - 0.18 * EP.prog(t, 41.5, 42.5)), bloomAt: [540, 680] });
+          RS.flash.setAttribute("fill", t < 37.16 ? P.hot : P.coral);
+          RS.flash.setAttribute("opacity", 0.38 * EP.flash(t, 37.1, 0.01, 0.14) + 0.1 * EP.flash(t, 40.44, 0.01, 0.15) + 0.1 * EP.flash(t, 45.24, 0.01, 0.15) + 0.1 * EP.flash(t, 46.44, 0.01, 0.15) + 0.06 * EP.flash(t, 43.31, 0.01, 0.12) + 0.06 * EP.flash(t, 47.64, 0.01, 0.12));
+          // camera
+          let cam;
+          if (t < 37.95) { const q = EP.prog(t, 37.1, 37.95, "power2.out"); cam = { cx: 540, cy: 660, z: EP.lerp(1.25, 1.15, q), r: EP.lerp(-4, -3, q), sy: 780 }; }
+          else if (t < 38.41) { const q = EP.prog(t, 37.95, 38.41, "power3.out"); cam = { cx: 540, cy: EP.lerp(660, 600, q), z: EP.lerp(1.15, 0.85, q), r: -3 + 3 * q, sy: 780 }; }
+          else if (t < 40.43) { const q = EP.prog(t, 38.41, 40.43, "sine.inOut"); cam = { cx: 540, cy: 560, z: EP.lerp(1.15, 1.3, q), r: 1.5 * q, sy: 760 }; }
+          else if (t < 41.5) { const q = EP.prog(t, 40.43, 41.5, "power1.out"); cam = { cx: 540, cy: 600, z: EP.lerp(0.92, 1.0, q), r: 0, sy: 760 }; }
+          else if (t < 43.3) { const q = EP.prog(t, 41.5, 42.81, "sine.inOut"); cam = { cx: EP.lerp(540, 565, q), cy: 600, z: EP.lerp(1.0, 1.03, q), r: EP.lerp(-3, 0, q), sy: 760 }; }
+          else if (t < 44.4) { const q = EP.prog(t, 43.3, 44.4, "sine.inOut"); cam = { cx: 540, cy: 760, z: EP.lerp(0.95, 1.0, q), r: 0, sy: 760 }; }
+          else if (t < 45.23) { const q = EP.prog(t, 44.4, 45.23, "power2.inOut"); cam = { cx: EP.lerp(560, 400, q), cy: EP.lerp(780, 700, q), z: EP.lerp(1.15, 1.35, q), r: 0, sy: 760 }; }
+          else if (t < 46.43) { const q = EP.prog(t, 45.23, 46.43, "power1.out"); cam = { cx: 285, cy: 690, z: EP.lerp(1.5, 1.62, q), r: -2, sy: 760 }; }
+          else if (t < 47.63) { const q = EP.prog(t, 46.43, 47.63, "sine.inOut"); cam = { cx: 285, cy: 690, z: EP.lerp(1.62, 1.66, q), r: -2 + q, sy: 760 }; }
+          else { const q = EP.prog(t, 47.63, 48.4, "power2.inOut"), w = EP.prog(t, 48.4, 48.55, "expo.in"); cam = { cx: EP.lerp(285, 240, q), cy: 690 - 1300 * w, z: EP.lerp(1.66, 1.72, q), r: -1 + 4 * w, sy: 760 }; }
+          const s1 = EP.shake(t, 37.1, 14, 0.7, 11), s2 = EP.shake(t, 45.23, 8, 0.3, 12), s3 = EP.shake(t, 46.43, 4, 0.25, 13), s4 = EP.shake(t, 40.43, 4, 0.25, 14), s5 = EP.shake(t, 43.3, 3, 0.2, 15), s6 = EP.shake(t, 47.63, 3, 0.2, 16);
+          RS.view(cam, t, [s1[0] + s2[0] + s3[0] + s4[0] + s5[0] + s6[0], s1[1] + s2[1] + s3[1] + s4[1] + s5[1] + s6[1], s1[2]]);
+          return;
+        }
+        // ---------- MAZE: S36 (your tile), S42-S45 (the bracket into the wall) ----------
+        EP.mazeTint(MS, M, "carbon");
+        if (t < 43.3) {
+          EP.pacAt(M, 17, 24, -90, t, true);
+          const lift = EP.prog(t, 42.85, 43.25, "back.out(1.6)");
+          mchip.setAttribute("opacity", EP.prog(t, 42.81, 42.9));
+          mchip.setAttribute("transform", `translate(${px} ${py - 30 - 70 * lift})`);
+          [M.pinky.g, M.xPink.g, ring, hatch].forEach((e) => e.setAttribute("opacity", 0));
+          br.draw(0, 0, 0); vPink.setAttribute("opacity", 0);
+          MS.ground("#0B0D14", { bloom: 0.18, bloomAt: [500, 900] });
+          MS.view({ cx: px, cy: py - 60, z: EP.lerp(2.6, 2.8, EP.prog(t, 42.81, 43.3)), r: 0, sy: 760 }, t, EP.shake(t, 42.82, 3, 0.2, 2));
+          return;
+        }
+        mchip.setAttribute("opacity", 0);
+        MS.ground("#0B0D14", { bloom: 0.3 * (1 - EP.prog(t, 48.55, 49.4)), bloomAt: [500, 900] });
+        const gr = t >= 52.1 ? EP.glideR(t).r : 24;
+        EP.pacAt(M, 17, gr, -90, t, true);
+        ring.setAttribute("opacity", 0.55 + 0.45 * Math.abs(Math.sin((t - 48.55) * 5)));
+        const pu = EP.prog(t, 49.93, 50.7, "power1.inOut"), pl = EP.prog(t, 50.81, 51.7, "power1.inOut");
+        br.draw(pu, pl, t >= 49.9 ? 1 : 0);
+        // the crosshair rides the bracket and slams into the wall block (centred inside it)
+        let cx = px, cy = py;
+        if (t >= 49.93) cy = EP.lerp(py, iy, pu);
+        if (t >= 50.81) { cx = EP.lerp(ix, bx, t < 51.79 ? pl * 0.94 : EP.prog(t, 51.79, 51.86, "back.out(2.4)") * 0.06 + 0.94); cy = iy; }
+        const slam = t >= 51.84 ? 1 : 0;
+        const gj = slam * (Math.floor(t * 24) % 5 === 0 ? 9 : 3) + 12 * EP.flash(t, 51.84, 0.01, 0.25);
+        const jx = gj * CC.noise1(t * 50, 2), jy = gj * CC.noise1(t * 47, 8);
+        const ksnap = 0.45 * EP.flash(t, 51.84, 0.01, 0.3) + 0.3 * EP.flash(t, 50.74, 0.01, 0.2);
+        EP.crossDraw(M.xPink, cx + jx, cy + jy, 1 + ksnap, t >= 49.9 ? 1 : 0, t * 30);
+        EP.crossDraw(M.xGhostA, cx - 7 + jx, cy, 1, slam * 0.45);
+        EP.crossDraw(M.xGhostB, cx + 7 - jx, cy, 1, slam * 0.45);
+        hatch.setAttribute("opacity", slam * (0.5 + 0.15 * Math.sin(t * 10)));
+        // Pinky comes down col 17, then veers left; her eyes lock on the empty wall target
+        const g = pinkPath(t), [gx0, gy0] = EP.tile(g.c, g.r);
+        let lx = g.lx, ly = g.ly;
+        if (t >= 49.93) { const dx = cx - gx0, dy = cy - gy0, nn = Math.hypot(dx, dy) || 1; lx = dx / nn; ly = dy / nn; }
+        const [gx, gy] = EP.ghostAt(M.pinky, g.c, g.r, lx, ly);
+        EP.lineDraw(vPink, [gx, gy], [bx, by], slam ? 0.7 + 0.3 * EP.flash(t, 51.9, 0.02, 0.3) : 0);
+        EP.laneDraw(M, EP.lerp(0, 0.3, EP.prog(t, 51.0, 52.6, "power1.inOut")));
+        let cam;
+        if (t < 49.45) { const q = EP.prog(t, 48.55, 48.85, "expo.out"); const [cxx, cyy] = EP.tile(15.5, 20.5); cam = { cx: cxx, cy: EP.lerp(cyy - 700, cyy, q), z: EP.lerp(1.5, 1.6, EP.prog(t, 48.55, 49.45)), r: 0, sy: 760 }; }
+        else if (t < 50.74) { const q = EP.prog(t, 49.45, 50.74, "sine.inOut"); const [cxx, cyy] = EP.tile(15.5, 21.0); cam = { cx: cxx, cy: cyy, z: EP.lerp(2.0, 2.2, q), r: 0, sy: 760 }; }
+        else if (t < 51.79) { const q = EP.prog(t, 50.74, 51.79, "power1.inOut"); const [cxx, cyy] = EP.tile(EP.lerp(15.5, 14.5, q), 21.0); cam = { cx: cxx, cy: cyy, z: EP.lerp(2.2, 2.45, q), r: -3 * q, sy: 760 }; }
+        else { const q = EP.prog(t, 51.79, 52.6, "sine.out"); const [cxx, cyy] = EP.tile(14.6, 21.0); cam = { cx: cxx, cy: cyy - 20 * q, z: EP.lerp(2.45, 2.5, q), r: -3, sy: 760 }; }
+        const s1 = EP.shake(t, 51.84, 8, 0.4, 3), s2 = EP.shake(t, 50.74, 4, 0.25, 4), s3 = EP.shake(t, 51.79, 4, 0.2, 5), s4 = EP.shake(t, 48.56, 3, 0.2, 6);
+        MS.flash.setAttribute("fill", P.coral);
+        MS.flash.setAttribute("opacity", 0.14 * EP.flash(t, 51.85, 0.01, 0.2) + 0.08 * EP.flash(t, 50.75, 0.01, 0.15) + 0.08 * EP.flash(t, 48.57, 0.01, 0.15));
+        MS.view(cam, t, [s1[0] + s2[0] + s3[0] + s4[0], s1[1] + s2[1] + s3[1] + s4[1], 0]);
+      });
+      EP.tag(tl, hud, "LARGER X = LEFT", 47.63 - T0, 1.07, { callout: true, top: 236 });
+      EP.tag(tl, hud, "4 UP, 4 LEFT", 50.8 - T0, 1.8, { callout: true, top: 236 });
+      tl.set({}, {}, D);
+      CC.register("b06", tl);
+    })();
+  </script>
+</template>

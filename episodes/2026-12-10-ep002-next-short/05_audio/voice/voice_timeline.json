@@ -1,0 +1,738 @@
+{
+ "segments": [
+  {
+   "id": "S001",
+   "beat": "B01",
+   "speaker": "NARRATOR",
+   "text": "A single bit crossing this line broke Pac-Man's smartest ghost.",
+   "pause_after": 0.0,
+   "start": 0.15,
+   "end": 4.63,
+   "words": [
+    {
+     "word": "A",
+     "start": 0.15,
+     "end": 0.31
+    },
+    {
+     "word": "single",
+     "start": 0.39,
+     "end": 0.63
+    },
+    {
+     "word": "bit",
+     "start": 0.79,
+     "end": 1.03
+    },
+    {
+     "word": "crossing",
+     "start": 1.11,
+     "end": 1.51
+    },
+    {
+     "word": "this",
+     "start": 1.63,
+     "end": 1.75
+    },
+    {
+     "word": "line",
+     "start": 1.83,
+     "end": 2.15
+    },
+    {
+     "word": "broke",
+     "start": 2.23,
+     "end": 2.55
+    },
+    {
+     "word": "Pac-Man's",
+     "start": 2.63,
+     "end": 3.27
+    },
+    {
+     "word": "smartest",
+     "start": 3.35,
+     "end": 3.91
+    },
+    {
+     "word": "ghost.",
+     "start": 3.99,
+     "end": 4.63
+    }
+   ]
+  },
+  {
+   "id": "S002",
+   "beat": "B02",
+   "speaker": "NARRATOR",
+   "text": "Every time you turned up, you thought you dodged Pinky.",
+   "pause_after": 0.3,
+   "start": 4.98,
+   "end": 8.82,
+   "words": [
+    {
+     "word": "Every",
+     "start": 4.98,
+     "end": 5.14
+    },
+    {
+     "word": "time",
+     "start": 5.3,
+     "end": 5.54
+    },
+    {
+     "word": "you",
+     "start": 5.62,
+     "end": 5.7
+    },
+    {
+     "word": "turned",
+     "start": 5.86,
+     "end": 6.02
+    },
+    {
+     "word": "up,",
+     "start": 6.1,
+     "end": 6.58
+    },
+    {
+     "word": "you",
+     "start": 6.66,
+     "end": 6.82
+    },
+    {
+     "word": "thought",
+     "start": 6.94,
+     "end": 7.06
+    },
+    {
+     "word": "you",
+     "start": 7.14,
+     "end": 7.3
+    },
+    {
+     "word": "dodged",
+     "start": 7.34,
+     "end": 7.7
+    },
+    {
+     "word": "Pinky.",
+     "start": 7.78,
+     "end": 8.82
+    }
+   ]
+  },
+  {
+   "id": "S003",
+   "beat": "B02",
+   "speaker": "NARRATOR",
+   "text": "You didn't.",
+   "pause_after": 0.0,
+   "start": 9.12,
+   "end": 10.32,
+   "words": [
+    {
+     "word": "You",
+     "start": 9.12,
+     "end": 9.28
+    },
+    {
+     "word": "didn't.",
+     "start": 9.36,
+     "end": 10.32
+    }
+   ]
+  },
+  {
+   "id": "S004",
+   "beat": "B03",
+   "speaker": "NARRATOR",
+   "text": "On a twenty-eight by thirty-six grid, Blinky chases you,",
+   "pause_after": 0.4,
+   "start": 10.67,
+   "end": 14.51,
+   "words": [
+    {
+     "word": "On",
+     "start": 10.67,
+     "end": 10.83
+    },
+    {
+     "word": "a",
+     "start": 10.87,
+     "end": 10.91
+    },
+    {
+     "word": "twenty-eight",
+     "start": 10.99,
+     "end": 11.55
+    },
+    {
+     "word": "by",
+     "start": 11.63,
+     "end": 11.87
+    },
+    {
+     "word": "thirty-six",
+     "start": 11.91,
+     "end": 12.51
+    },
+    {
+     "word": "grid,",
+     "start": 12.59,
+     "end": 13.11
+    },
+    {
+     "word": "Blinky",
+     "start": 13.15,
+     "end": 13.63
+    },
+    {
+     "word": "chases",
+     "start": 13.71,
+     "end": 14.11
+    },
+    {
+     "word": "you,",
+     "start": 14.19,
+     "end": 14.59
+    }
+   ]
+  },
+  {
+   "id": "S005",
+   "beat": "B03",
+   "speaker": "NARRATOR",
+   "text": "while Pinky ambushes four tiles ahead.",
+   "pause_after": 0.4,
+   "start": 14.91,
+   "end": 18.11,
+   "words": [
+    {
+     "word": "while",
+     "start": 14.91,
+     "end": 15.15
+    },
+    {
+     "word": "Pinky",
+     "start": 15.23,
+     "end": 15.71
+    },
+    {
+     "word": "ambushes",
+     "start": 15.87,
+     "end": 16.43
+    },
+    {
+     "word": "four",
+     "start": 16.51,
+     "end": 16.75
+    },
+    {
+     "word": "tiles",
+     "start": 16.83,
+     "end": 17.15
+    },
+    {
+     "word": "ahead.",
+     "start": 17.23,
+     "end": 18.19
+    }
+   ]
+  },
+  {
+   "id": "S006",
+   "beat": "B04",
+   "speaker": "NARRATOR",
+   "text": "In nineteen-eighty, Pac-Man's Z-eighty chip packed X and Y",
+   "pause_after": 0.3,
+   "start": 18.51,
+   "end": 22.67,
+   "words": [
+    {
+     "word": "In",
+     "start": 18.51,
+     "end": 18.67
+    },
+    {
+     "word": "nineteen-eighty,",
+     "start": 18.75,
+     "end": 19.83
+    },
+    {
+     "word": "Pac-Man's",
+     "start": 19.87,
+     "end": 20.43
+    },
+    {
+     "word": "Z-eighty",
+     "start": 20.55,
+     "end": 21.07
+    },
+    {
+     "word": "chip",
+     "start": 21.23,
+     "end": 21.39
+    },
+    {
+     "word": "packed",
+     "start": 21.47,
+     "end": 21.79
+    },
+    {
+     "word": "X",
+     "start": 22.03,
+     "end": 22.07
+    },
+    {
+     "word": "and",
+     "start": 22.11,
+     "end": 22.27
+    },
+    {
+     "word": "Y",
+     "start": 22.59,
+     "end": 22.67
+    }
+   ]
+  },
+  {
+   "id": "S007",
+   "beat": "B04",
+   "speaker": "NARRATOR",
+   "text": "into one sixteen-bit register: H and L.",
+   "pause_after": 0.5,
+   "start": 22.97,
+   "end": 27.05,
+   "words": [
+    {
+     "word": "into",
+     "start": 22.97,
+     "end": 23.29
+    },
+    {
+     "word": "one",
+     "start": 23.37,
+     "end": 23.61
+    },
+    {
+     "word": "sixteen-bit",
+     "start": 23.77,
+     "end": 24.57
+    },
+    {
+     "word": "register:",
+     "start": 24.65,
+     "end": 25.61
+    },
+    {
+     "word": "H",
+     "start": 25.69,
+     "end": 26.09
+    },
+    {
+     "word": "and",
+     "start": 26.17,
+     "end": 26.33
+    },
+    {
+     "word": "L.",
+     "start": 26.57,
+     "end": 27.05
+    }
+   ]
+  },
+  {
+   "id": "S008",
+   "beat": "B05",
+   "speaker": "NARRATOR",
+   "text": "Facing up puts zero in H and minus one in L.",
+   "pause_after": 0.4,
+   "start": 27.55,
+   "end": 32.35,
+   "words": [
+    {
+     "word": "Facing",
+     "start": 27.55,
+     "end": 27.95
+    },
+    {
+     "word": "up",
+     "start": 28.11,
+     "end": 28.51
+    },
+    {
+     "word": "puts",
+     "start": 28.59,
+     "end": 28.91
+    },
+    {
+     "word": "zero",
+     "start": 28.99,
+     "end": 29.31
+    },
+    {
+     "word": "in",
+     "start": 29.39,
+     "end": 29.55
+    },
+    {
+     "word": "H",
+     "start": 29.87,
+     "end": 30.11
+    },
+    {
+     "word": "and",
+     "start": 30.23,
+     "end": 30.35
+    },
+    {
+     "word": "minus",
+     "start": 30.55,
+     "end": 30.75
+    },
+    {
+     "word": "one",
+     "start": 30.91,
+     "end": 31.15
+    },
+    {
+     "word": "in",
+     "start": 31.23,
+     "end": 31.39
+    },
+    {
+     "word": "L.",
+     "start": 31.63,
+     "end": 32.35
+    }
+   ]
+  },
+  {
+   "id": "S009",
+   "beat": "B05",
+   "speaker": "NARRATOR",
+   "text": "To look four ahead, it doubles the register twice.",
+   "pause_after": 0.7,
+   "start": 32.75,
+   "end": 36.51,
+   "words": [
+    {
+     "word": "To",
+     "start": 32.75,
+     "end": 32.83
+    },
+    {
+     "word": "look",
+     "start": 32.91,
+     "end": 33.15
+    },
+    {
+     "word": "four",
+     "start": 33.23,
+     "end": 33.47
+    },
+    {
+     "word": "ahead,",
+     "start": 33.55,
+     "end": 34.19
+    },
+    {
+     "word": "it",
+     "start": 34.27,
+     "end": 34.35
+    },
+    {
+     "word": "doubles",
+     "start": 34.39,
+     "end": 34.75
+    },
+    {
+     "word": "the",
+     "start": 34.83,
+     "end": 34.91
+    },
+    {
+     "word": "register",
+     "start": 35.19,
+     "end": 35.47
+    },
+    {
+     "word": "twice.",
+     "start": 35.59,
+     "end": 36.59
+    }
+   ]
+  },
+  {
+   "id": "S010",
+   "beat": "B06",
+   "speaker": "NARRATOR",
+   "text": "Carry bits turn zero-zero-F-F into zero-three-F-C.",
+   "pause_after": 0.4,
+   "start": 37.21,
+   "end": 42.41,
+   "words": [
+    {
+     "word": "Carry",
+     "start": 37.21,
+     "end": 37.53
+    },
+    {
+     "word": "bits",
+     "start": 37.61,
+     "end": 37.93
+    },
+    {
+     "word": "turn",
+     "start": 38.01,
+     "end": 38.33
+    },
+    {
+     "word": "zero-zero-F-F",
+     "start": 38.41,
+     "end": 40.01
+    },
+    {
+     "word": "into",
+     "start": 40.09,
+     "end": 40.41
+    },
+    {
+     "word": "zero-three-F-C.",
+     "start": 40.61,
+     "end": 42.49
+    }
+   ]
+  },
+  {
+   "id": "S011",
+   "beat": "B06",
+   "speaker": "NARRATOR",
+   "text": "Adding your position carries one more into H—making four, which shifts left—",
+   "pause_after": 0.4,
+   "start": 42.81,
+   "end": 48.33,
+   "words": [
+    {
+     "word": "Adding",
+     "start": 42.81,
+     "end": 43.13
+    },
+    {
+     "word": "your",
+     "start": 43.21,
+     "end": 43.29
+    },
+    {
+     "word": "position",
+     "start": 43.57,
+     "end": 43.85
+    },
+    {
+     "word": "carries",
+     "start": 43.93,
+     "end": 44.33
+    },
+    {
+     "word": "one",
+     "start": 44.41,
+     "end": 44.57
+    },
+    {
+     "word": "more",
+     "start": 44.65,
+     "end": 44.89
+    },
+    {
+     "word": "into",
+     "start": 45.05,
+     "end": 45.21
+    },
+    {
+     "word": "H—making",
+     "start": 45.45,
+     "end": 46.41
+    },
+    {
+     "word": "four,",
+     "start": 46.69,
+     "end": 47.05
+    },
+    {
+     "word": "which",
+     "start": 47.13,
+     "end": 47.21
+    },
+    {
+     "word": "shifts",
+     "start": 47.37,
+     "end": 47.61
+    },
+    {
+     "word": "left—",
+     "start": 47.97,
+     "end": 48.41
+    }
+   ]
+  },
+  {
+   "id": "S012",
+   "beat": "B06",
+   "speaker": "NARRATOR",
+   "text": "so Pinky aims four up, four left.",
+   "pause_after": 0.4,
+   "start": 48.73,
+   "end": 51.77,
+   "words": [
+    {
+     "word": "so",
+     "start": 48.73,
+     "end": 48.89
+    },
+    {
+     "word": "Pinky",
+     "start": 48.97,
+     "end": 49.37
+    },
+    {
+     "word": "aims",
+     "start": 49.45,
+     "end": 49.77
+    },
+    {
+     "word": "four",
+     "start": 49.93,
+     "end": 50.17
+    },
+    {
+     "word": "up,",
+     "start": 50.25,
+     "end": 50.73
+    },
+    {
+     "word": "four",
+     "start": 50.81,
+     "end": 51.05
+    },
+    {
+     "word": "left.",
+     "start": 51.13,
+     "end": 51.77
+    }
+   ]
+  },
+  {
+   "id": "S013",
+   "beat": "B07",
+   "speaker": "NARRATOR",
+   "text": "Leaving your upward lane wide open—",
+   "pause_after": 0.5,
+   "start": 52.17,
+   "end": 54.97,
+   "words": [
+    {
+     "word": "Leaving",
+     "start": 52.17,
+     "end": 52.57
+    },
+    {
+     "word": "your",
+     "start": 52.69,
+     "end": 52.81
+    },
+    {
+     "word": "upward",
+     "start": 52.89,
+     "end": 53.21
+    },
+    {
+     "word": "lane",
+     "start": 53.29,
+     "end": 53.61
+    },
+    {
+     "word": "wide",
+     "start": 53.85,
+     "end": 54.17
+    },
+    {
+     "word": "open—",
+     "start": 54.25,
+     "end": 55.05
+    }
+   ]
+  },
+  {
+   "id": "S014",
+   "beat": "B07",
+   "speaker": "NARRATOR",
+   "text": "all because...",
+   "pause_after": 0.4,
+   "start": 55.47,
+   "end": 56.67,
+   "words": [
+    {
+     "word": "all",
+     "start": 55.47,
+     "end": 55.71
+    },
+    {
+     "word": "because...",
+     "start": 56.07,
+     "end": 56.75
+    }
+   ]
+  }
+ ],
+ "beat_starts": {
+  "B01": 0.0,
+  "B02": 4.98,
+  "B03": 10.67,
+  "B04": 18.51,
+  "B05": 27.55,
+  "B06": 37.21,
+  "B07": 52.17
+ },
+ "duration_s": 56.97,
+ "beats": {
+  "B01": {
+   "start": 0.0,
+   "end": 4.98,
+   "duration_s": 4.98
+  },
+  "B02": {
+   "start": 4.98,
+   "end": 10.67,
+   "duration_s": 5.69
+  },
+  "B03": {
+   "start": 10.67,
+   "end": 18.51,
+   "duration_s": 7.84
+  },
+  "B04": {
+   "start": 18.51,
+   "end": 27.55,
+   "duration_s": 9.04
+  },
+  "B05": {
+   "start": 27.55,
+   "end": 37.21,
+   "duration_s": 9.66
+  },
+  "B06": {
+   "start": 37.21,
+   "end": 52.17,
+   "duration_s": 14.96
+  },
+  "B07": {
+   "start": 52.17,
+   "end": 56.97,
+   "duration_s": 4.8
+  }
+ },
+ "speakers": {
+  "NARRATOR": "iLODXmmvhNvcXUUOnMgO"
+ }
+}

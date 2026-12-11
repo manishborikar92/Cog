@@ -1,0 +1,180 @@
+{
+  "judge": "art-director",
+  "round": 3,
+  "verdict": "pass",
+  "issues": [
+    {
+      "id": "F01",
+      "t": 8.8,
+      "shot": "compositions/b02.html",
+      "severity": "major",
+      "what": "S08 swerve: Pinky dives straight down the lane onto the wedge; from 8.55 to 8.85 her body overlaps the wedge's top, and she ends one tile beside it. It reads as a catch, not the script's 'misses wide left'.",
+      "fix": "Put the swerve apex at least 2 tiles (>= 200 px) left of the lane, and never let Pinky's body touch the wedge or the amber lane. Keep the apex on whoosh_fall 8.80.",
+      "status": "accepted",
+      "resolution": "Pinky dives down column 17 only to row 10.5 (above the lane) and swerves wide left; apex at 8.80 is (12.8, 12.2), about 212 px left of the lane, never touching the wedge or lane.",
+      "recheck": "round 2, verified fixed: 8.80: Pinky's apex is about 210 px left of the lane, well clear of the wedge and the amber lane; reads as a wide miss."
+    },
+    {
+      "id": "F02",
+      "t": 18.2,
+      "shot": "compositions/b03.html",
+      "severity": "major",
+      "what": "S14: the crosshair rides on Pinky's body from 17.25 to 18.15 and covers her eyes. It lands on the 4th tile at 18.20, and the dive cuts at 18.24, so the normal 'four tiles ahead' target is on screen for about 2 frames. The setup for the bug's contrast never reads.",
+      "fix": "Drop the crosshair from above, clear of Pinky's body (>= 40 px gap), and keep the landed crosshair and the four lit tiles in frame through the first ~0.35 s of the b04 dive (to ~18.6), so the snap on glass_tink 18.20 holds before the camera goes through the wedge's tile.",
+      "status": "accepted",
+      "resolution": "Pinky steps aside to (19, 20); the crosshair hovers and drops from above with about 50 px clear of her body; b04 holds the landed crosshair, four lit tiles and Pinky until 18.6, then dives.",
+      "recheck": "round 2, verified fixed: 18.20: the crosshair lands on the 4th tile with about 180 px clear of Pinky's body; 18.50: crosshair, four lit tiles and Pinky still hold before the dive."
+    },
+    {
+      "id": "F03",
+      "t": 50.0,
+      "shot": "compositions/b06.html",
+      "severity": "major",
+      "what": "S42-S45 (about 49.4-52.6): Pinky's centre sits at y ~100-180, inside the top 200 px strip under the search and status bar. The shot plan says Pinky stays below y 220.",
+      "fix": "Reframe or lower Pinky so her whole body stays below y 220 (her tether still reaches the crosshair).",
+      "status": "accepted",
+      "resolution": "Pinky's path now ends on row 17-17.5 and the camera centre is row 21.0: her body stays below y ~370 throughout 48.55-52.6.",
+      "recheck": "round 2, verified fixed: 50.0 and 52.4: Pinky's body sits at y 360-570, well below 220."
+    },
+    {
+      "id": "F04",
+      "t": 51.5,
+      "shot": "compositions/b06.html",
+      "severity": "major",
+      "what": "The payoff callout '4 UP, 4 LEFT' is placed at top 1420, right under the caption pages (from 52.17 it reads as a third caption line under 'your upward lane'). Its bottom (~1510) crosses the 1500 px safe edge into the title overlay. The shot plan puts it at the top.",
+      "fix": "Move the callout to the top of the frame (e.g. top 260-300, inside x 60-940), clear of Pinky after F03 and of the bracket.",
+      "status": "accepted",
+      "resolution": "Callout moved to the top (top 236); it clears Pinky by about 45 px and the lane now stops below it (lane growth 0.3 in b06).",
+      "recheck": "round 2, verified fixed: 51.5 and 52.4: '4 UP, 4 LEFT' sits at top ~255-320, inside x 315-765, clear of Pinky and the captions; the b06 lane stops below it (~y 585)."
+    },
+    {
+      "id": "F05",
+      "t": 54.7,
+      "shot": "compositions/b07.html",
+      "severity": "major",
+      "what": "S47 wide: Pinky stands one tile from the wedge, touching its glow, which undercuts 'wide open'. The plan has her 'still stuck left, shrinking'. In this wide the wedge is also about 90 px, under the Look's 96 px floor.",
+      "fix": "Keep Pinky at least 3 tiles away from the wedge (left, near her misdirected crosshair, or below it), and scale the wide so the wedge and Pinky are >= 96 px.",
+      "status": "accepted",
+      "resolution": "Pinky drifts left to (10.5, 18.5) near her stuck crosshair (about 4 tiles from the wedge); the wide is z 0.95-0.92 with actor scale set so the wedge is about 110 px.",
+      "recheck": "round 2, verified fixed: 54.7: Pinky is about 230 px (several tiles) from the wedge; wedge ~110 px, Pinky ~105 px (55.2: both ~95-100 px, at the floor). The wide's own new problems are F14 and F15."
+    },
+    {
+      "id": "F06",
+      "t": 1.95,
+      "shot": "compositions/b01.html",
+      "severity": "minor",
+      "what": "S02 tilt: the coral wall line ('this line') runs down through the caption band and the bottom strip to y ~1840, behind 'crossing this line', from about 1.85 to 2.16. The Look says no trace crosses 1100-1400.",
+      "fix": "End the glowing line at y 1060, or fade it out before it reaches the band.",
+      "status": "accepted",
+      "resolution": "The coral line's length is clamped so its end stays at screen y <= 1060.",
+      "recheck": "round 2, verified fixed: 1.95: the coral line ends at y ~1055, above the caption band."
+    },
+    {
+      "id": "F07",
+      "t": 3.5,
+      "shot": "compositions/b01.html",
+      "severity": "minor",
+      "what": "S04 close on Pinky: her crosshair sits at x ~25-180, past the 60 px left safe edge, and is clipped by the frame.",
+      "fix": "Shift the framing or roll so the whole crosshair sits at x >= 60.",
+      "status": "accepted",
+      "resolution": "S04 framing shifted 45 world px left of Pinky; the whole crosshair now sits at x >= 160.",
+      "recheck": "round 2, verified fixed: 3.5: the whole crosshair is at x >= 160. The shift moved it under the caption plate (see F13)."
+    },
+    {
+      "id": "F08",
+      "t": 32.9,
+      "shot": "compositions/b05.html",
+      "severity": "minor",
+      "what": "(c) 'L = FF = −1' (with 'H = 00') can be read for only 0.42 s (32.72 to the cut at 33.25). It is the one place the screen ties FF to −1.",
+      "fix": "Keep the H = 00 / L = FF = −1 labels on the bar in S27 and S28, up to 34.90 when the first shift moves the bits, then blank them as now. That gives at least 1.0 s in total. No new values.",
+      "status": "accepted",
+      "resolution": "S27 camera pulled back (z 1.0-1.05, centre x 560) so H = 00 / L = FF = -1 stay on the bar until 34.90; about 1.1 s on screen in total.",
+      "recheck": "round 2, verified fixed: 32.9 and 34.5: 'H = 00' and 'L = FF = -1' stay on the bar; readable well over 1.0 s."
+    },
+    {
+      "id": "F09",
+      "t": 36.3,
+      "shot": "compositions/b05.html",
+      "severity": "minor",
+      "what": "The 'SLOW MOTION' tag is set at top 1440, directly under the caption plate (y ~1440-1490, grazing the 1500 edge). It reads as part of the caption, not as the Look's top-left tag.",
+      "fix": "Move it to the tag slot (left 84, top 236) and nudge the 0x???? readout down or right so the two don't touch, or centre it under the bar, ending by y 1060.",
+      "status": "accepted",
+      "resolution": "SLOW MOTION is back in the tag slot (left 84, top 236); from 35.7 the 0x???? readout is pinned at screen x 650 / baseline 400, right of the wall and the orb.",
+      "recheck": "round 2, verified fixed: 36.3: SLOW MOTION is in the tag slot; the 0x???? readout sits right of the wall and orb (x 660-920), clear of the tag."
+    },
+    {
+      "id": "F10",
+      "t": 44.2,
+      "shot": "compositions/b06.html",
+      "severity": "minor",
+      "what": "(c) The sum row types in from 43.83, and '0x18 + 0xFC = 0x114' is complete for only ~0.2-0.3 s before the 1 lifts (44.42) and S38 cuts. The arithmetic that proves the extra carry can't be read.",
+      "fix": "Show the row in one piece at ~43.50, once the chip settles. Hold it complete until the orb lifts at 44.40, and keep the row (dimmed, with the 1 gone) in frame during S38's track, so it is readable for >= 1.0 s.",
+      "status": "accepted",
+      "resolution": "Sum row lands whole at 43.50, holds complete to 44.45 when the 1 lifts as the carry, then stays dimmed (the 1 blank) through S38 until 45.5.",
+      "recheck": "round 2, verified fixed: 44.1: '0x18 + 0xFC = 0x114' is whole; 44.8: it stays, dimmed, with the 1 lifted."
+    },
+    {
+      "id": "F11",
+      "t": 44.1,
+      "shot": "compositions/b06.html",
+      "severity": "minor",
+      "what": "(b) From 43.4 to 45.2, the top of the bright H | L wall cuts through the 'OFFSET' tag (through the second F). The wall is the brightest stroke, so this shows at phone size.",
+      "fix": "Lift 'OFFSET' at least 24 px clear of the wall's top (world y 566 → ~530), or move it left over H.",
+      "status": "accepted",
+      "resolution": "OFFSET lifted to world y 528, about 24 px clear of the wall top.",
+      "recheck": "round 2, verified fixed: 44.1 and 44.8: OFFSET clears the wall top by about 30 px."
+    },
+    {
+      "id": "F12",
+      "t": 48.0,
+      "shot": "compositions/b06.html",
+      "severity": "minor",
+      "what": "S41: the head of the coral 'LARGER X = LEFT' arrow lands on the 'H' of 'H = 03 → 04' and hides it.",
+      "fix": "Run the arrow ≥ 30 px above the label, or end its head left of the label.",
+      "status": "accepted",
+      "resolution": "Arrow raised to y 478 with a smaller head (it clears the label by about 40 px); LARGER X = LEFT moved up to top 236.",
+      "recheck": "round 2, verified fixed: 48.0: the arrow runs at y ~400 and its head clears 'H = 03 -> 04' by about 40 px; 'LARGER X = LEFT' sits at top ~255, inside x 230-850, nothing collides."
+    },
+    {
+      "id": "F13",
+      "t": 3.5,
+      "shot": "compositions/b01.html",
+      "severity": "minor",
+      "what": "Caused by the F07 shift. In S04 Pinky's crosshair now sits at x 160-325, y ~1090-1250, inside the 1100-1400 caption band, with its lower-right arm touching the top-left corner of the 'broke Pac-Man's' caption plate (at 3.0 it is still at y ~720-830).",
+      "fix": "Keep the S04 framing's x shift, but raise the crosshair's screen position so it ends above y 1080 (e.g. move the camera centre about 180 px down in world terms, or shorten the crosshair's drop) while captions show.",
+      "status": "accepted",
+      "resolution": "S04 keeps the x shift; the camera is now z 2.6-2.9 at screen centre y 560, so the crosshair's lowest point stays at y <= ~1035 (clear of the caption plate) and Pinky stays below the tag.",
+      "recheck": "round 3, verified fixed: 3.1, 3.5 and 4.0: the crosshair's lowest point is at y ~1035-1055, above the caption band and clear of the plate; it stays at x >= 165; Pinky stays at y 340-615 and clear of the '1 BIT · BROKE IT' tag. The b01 camera move puts nothing outside x 60-940 / y 200-1500 that matters (only maze walls run off the frame)."
+    },
+    {
+      "id": "F14",
+      "t": 55.2,
+      "shot": "compositions/b07.html",
+      "severity": "major",
+      "what": "S47 wide: the shortened amber lane still runs into the caption band. Its bottom end is at y ~1150 at 54.7 and ~1245 at 55.2, where it butts the top of the 'wide open—' caption plate. Pinky's crosshair also reaches y ~1140 at 55.2. The Look says no trace crosses 1100-1400 and actors stay above 1080.",
+      "fix": "End the lane at screen y <= 1060 throughout 54.4-55.5 (shorten its bottom, or lift the wide's framing by ~200 px), and keep Pinky and her crosshair above y 1080.",
+      "status": "accepted",
+      "resolution": "In b07 the lane's bottom is clamped to screen y 1040 in every maze shot. The wide is framed ~95 px higher (cy 900-880). Pinky, her crosshair, tether and hatch fade before they could reach y 1060, and they are gone by 55.14 as the push starts.",
+      "recheck": "round 3, verified fixed: 53.3, 54.0, 54.25, 54.7 and 55.2: the lane's bottom stays at y ~1035-1040; Pinky, her crosshair and tether sit at y <= ~970 at 54.7 and are gone by 55.2."
+    },
+    {
+      "id": "F15",
+      "t": 54.7,
+      "shot": "compositions/b07.html",
+      "severity": "minor",
+      "what": "Caused by the F05 fix. In the wide Pinky now stands on her stuck crosshair: the crosshair overlaps her lower right (54.7 and 55.2), so the two pink shapes merge into one blob at phone size and the 'misdirected target' no longer reads as a separate mark.",
+      "fix": "Keep Pinky at least one tile (>= 40 px gap at this zoom) from the crosshair, e.g. above-left of it with a short tether, so both read on their own.",
+      "status": "accepted",
+      "resolution": "Pinky passes above the crosshair, then holds at (8.1, 19.5), left of it with about a 50 px gap and a short dashed tether; she is about 8 tiles from the wedge.",
+      "recheck": "round 3, verified fixed: 54.7: Pinky sits left of her crosshair with about a 55 px gap and a short dashed tether; both read separately. The F05 spacing holds too: Pinky is ~320 px (several tiles) from the wedge, and the wedge is ~110 px at 54.7, ~135 px at 54.25 and ~100 px at 55.2 (>= 96)."
+    }
+  ],
+  "accepted": [],
+  "rulings": {
+    "a_readout_0x????": "Not an issue. '0x????' shows no value, so it meets the numbers rule (never an in-between value). It reads at once as 'unknown' and fits the breach. Holding it to 40.43, so that 0x03FC lands on the spoken word, is a deliberate beat, and the trail and the lamps keep moving underneath.",
+    "b_offset_wall": "An issue, minor, open (F11). The bright wall crossing a 40 px word shows at phone size, and the fix is a small move.",
+    "c_short_labels": "'L = FF = −1' is minor and open (F08). The sum row is minor and open (F10). 'YOUR TILE · 0x1118' is not an issue: the same chip carries on under the bar at readable size from 43.3 to ~44.5, about 1.5 s in all. 'LARGER X = LEFT' is not an issue: three large words for 1.01 s, said aloud at the same moment ('which shifts left'), with the arrow carrying the meaning (its overlap is F12).",
+    "d_pinky_left_exit": "Not an issue (round 3). Around 54.0-54.4 Pinky is cropped by the left edge and leaves the medium framing (gone at 54.25), then the pull-back to the wide reveals her again at her held spot by 54.7. It is a motivated exit driven by the camera move, about 0.3 s long, with no pop: it reads as her being left behind while Pac-Man's lane stays open, which fits the line."
+  },
+  "summary": "Round 3 (scoped re-check with hf snapshot): F13-F15 are verified fixed. The F05 spacing and the >= 96 px wedge still hold, and the b01 camera move keeps everything in the safe area. Pinky's brief left-edge exit at 54.0-54.4 is ruled a deliberate camera-driven exit, not an issue. No issue is open: pass. Round 2 (scoped re-check with hf snapshot on the current scenes): all twelve round-1 issues F01-F12 are verified fixed; the extra changes in b05 (readout and 'ADD HL, HL' moved up), b06 ('LARGER X = LEFT' moved up, lane shortened) and every number checked are clean. Three new issues come from the fixes: the S04 crosshair moved under the caption plate (F13, 3.5 s), and in the b07 wide the lane still runs into the caption band and touches the plate (F14, 55.2 s) while Pinky now sits on her own crosshair (F15, 54.7 s). Round-1 summary: A strong, coherent phosphor-bench picture. Every on-screen number matches the table, the lamps are right at every step (00|FF, 01|FE, 03|FC, 03→04, X/Y = 11/18), the breach is a real signature moment, and the loop seam matches frame 1. Five staging faults hurt the story or the safe zones: Pinky touches the wedge on the 'miss' (8.8 s) and sits beside it in the 'wide open' wide (54.7 s); the normal four-ahead snap shows for 2 frames (18.2 s); and in the bracket Pinky is under the top UI while the '4 UP, 4 LEFT' callout sits under the captions. Seven minor polish fixes follow."
+}

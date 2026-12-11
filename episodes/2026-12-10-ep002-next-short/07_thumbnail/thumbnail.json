@@ -1,0 +1,42 @@
+{
+ "working_title": "The 1980 Bug That Broke Pac-Man's Pink Ghost",
+ "pick": "b",
+ "designs": [
+  {
+   "name": "a",
+   "concept": "The Byte-Wall Breach: macro 16-bit HL register lamps with coral carry bit blasting across H | L (0x00FF to 0x03FC)",
+   "headline": [
+    "WHY UP",
+    "SAVED YOU"
+   ],
+   "accent": [
+    "SAVED",
+    "YOU"
+   ]
+  },
+  {
+   "name": "b",
+   "concept": "The 4-Tile Snap: overhead phosphor maze schematic with amber Pac-wedge escaping up while coral 4 UP, 4 LEFT bracket yanks Pinky's magenta crosshair sideways",
+   "headline": [
+    "ALWAYS",
+    "TURN UP"
+   ],
+   "accent": [
+    "TURN",
+    "UP"
+   ]
+  },
+  {
+   "name": "c",
+   "concept": "The 0x03FC Snapped Tether: giant 0x03FC logic-analyser readout yanking Pinky's magenta crosshair off-course as amber Pac-wedge slips past",
+   "headline": [
+    "NEVER",
+    "CAUGHT YOU"
+   ],
+   "accent": [
+    "CAUGHT",
+    "YOU"
+   ]
+  }
+ ]
+}

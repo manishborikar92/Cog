@@ -1,0 +1,106 @@
+<!-- Sequence C (B03 obstacle, 10.33-18.24 s): shots 10-14 of 06_animation/shot_plan.md. Times below are episode times. -->
+<template>
+  <style>#root { position: absolute; inset: 0; }</style>
+  <div id="root" data-composition-id="b03" data-width="1080" data-height="1920">
+    <div class="ep-scene"></div>
+    <div class="ep-hud"></div>
+  </div>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="b03"]');
+      const scene = root.querySelector(".ep-scene"), hud = root.querySelector(".ep-hud");
+      const tl = gsap.timeline({ paused: true });
+      const T0 = 10.33, D = 7.91, P = EP.P, T = EP.T, el = EP.el;
+      const { S, M } = EP.mazeScene(scene, "b03-maze");
+      const OX = 36, OY = 312, W = 28 * T, H = 36 * T;
+      // edge rulers: tick marks only, no digits
+      const rul = el("g", { stroke: P.chalk, "stroke-width": 3, "stroke-linecap": "round", filter: S.f("glow") }, S.world);
+      const rTop = el("path", { d: `M${OX} ${OY - 14}H${OX + W}`, "stroke-dasharray": W, "stroke-dashoffset": W }, rul);
+      const rLeft = el("path", { d: `M${OX - 14} ${OY}V${OY + H}`, "stroke-dasharray": H, "stroke-dashoffset": H }, rul);
+      const tTop = [], tLeft = [];
+      for (let c = 0; c <= 28; c++) tTop.push(el("line", { x1: OX + c * T, x2: OX + c * T, y1: OY - 24, y2: OY - 6, opacity: 0 }, rul));
+      for (let r = 0; r <= 36; r++) tLeft.push(el("line", { y1: OY + r * T, y2: OY + r * T, x1: OX - 24, x2: OX - 6, opacity: 0 }, rul));
+      const scan = el("rect", { x: OX, y: OY, width: W, height: 26, fill: P.chalk, opacity: 0, filter: S.f("bloom") }, S.world);
+      // Blinky's lock-on (dimmed blinky red, thin dotted vector; coral stays reserved for the bug)
+      const vBlinky = M.line(P.blinky, 3, "4 10");
+      const brk = el("g", { stroke: P.blinky, "stroke-width": 4, fill: "none", opacity: 0 }, M.top);
+      [[-1, -1], [1, -1], [1, 1], [-1, 1]].forEach(([sx, sy]) => el("path", { d: `M${sx * 30} ${sy * 14}V${sy * 30}H${sx * 14}` }, brk));
+      const ahead = [1, 2, 3, 4].map(() => el("rect", { x: -15, y: -15, width: 30, height: 30, rx: 5, fill: P.pink, opacity: 0, filter: S.f("glow") }, M.marks));
+      const snapRing = el("circle", { r: 26, fill: "none", stroke: P.pink, "stroke-width": 5, opacity: 0, filter: S.f("glow") }, M.marks);
+      const pc = (t) => 6 + 0.9 * (t - 10.33);
+      // Pinky comes down column 17, then steps aside up-right so her crosshair drops clear of her body
+      const pinkB = EP.path([{ t: 15.6, c: 17, r: 13 }, { t: 16.5, c: 17, r: 19, e: "power1.inOut" }, { t: 17.2, c: 19, r: 20, e: "power2.inOut" }]);
+
+      EP.runG(tl, T0, D, (t) => {
+        EP.mazeTint(S, M, "carbon");
+        const c = pc(t);
+        const [px, py] = EP.pacAt(M, c, 24, 0, t, true);
+        // grid lights in a wave (a scan line runs down the board), then locks with a chalk flash at 13.11
+        const wave = EP.prog(t, 10.45, 11.5, "power1.inOut");
+        scan.setAttribute("y", OY + wave * (H - 26)); scan.setAttribute("opacity", t > 10.45 && t < 11.55 ? 0.22 : 0);
+        const lock = EP.flash(t, 13.11, 0.01, 0.12);
+        M.grid.setAttribute("opacity", 0.3 + 0.7 * wave);
+        M.grid.setAttribute("stroke", lock > 0.3 ? P.chalk : "#1C2438");
+        M.walls.setAttribute("opacity", 0.45 + 0.55 * wave);
+        // rulers: top on "twenty-eight", left on "thirty-six"
+        const pT = EP.prog(t, 10.95, 11.6, "power2.out"), pL = EP.prog(t, 11.85, 12.5, "power2.out");
+        rTop.setAttribute("stroke-dashoffset", W * (1 - pT)); rLeft.setAttribute("stroke-dashoffset", H * (1 - pL));
+        tTop.forEach((l, i) => l.setAttribute("opacity", pT * 28 >= i ? 1 : 0));
+        tLeft.forEach((l, i) => l.setAttribute("opacity", pL * 36 >= i ? 1 : 0));
+        rul.setAttribute("opacity", 1 - EP.prog(t, 13.0, 13.3));
+        // Blinky (13.11+) behind the wedge; his vector reaches the wedge, brackets snap at 14.60
+        const bOn = t >= 13.11;
+        const bc = c - 6 + 2 * EP.prog(t, 13.11, 14.0, "power2.out");
+        const [bxx, byy] = EP.ghostAt(M.blinky, bc, 24, 1, 0, bOn ? 0.85 : 0);
+        const reach = EP.prog(t, 13.6, 14.55, "power1.inOut");
+        EP.lineDraw(vBlinky, [bxx, byy], [EP.lerp(bxx, px, reach), py], bOn && t > 13.6 && t < 15.6 ? 0.7 : 0);
+        let camZ = 1;
+        // Pinky up-right, coming down column 22 (15.60+)
+        const pOn = t >= 15.6;
+        const pg = pinkB(t), [cxT] = EP.tile(c + 4, 24);
+        const lk = pg.moving ? [pg.lx, pg.ly] : (() => { const [gx0, gy0] = EP.tile(pg.c, pg.r), dx = cxT - gx0, dy = EP.tile(0, 24)[1] - gy0, n = Math.hypot(dx, dy) || 1; return [dx / n, dy / n]; })();
+        EP.ghostAt(M.pinky, pg.c, pg.r, lk[0], lk[1], pOn ? 1 : 0);
+        // four tiles ahead light one by one (no digits)
+        ahead.forEach((g, i) => {
+          const at = 16.55 + i * 0.2, on = t >= at;
+          const [ax, ay] = EP.tile(c + i + 1, 24);
+          g.setAttribute("opacity", on ? 0.55 : 0);
+          g.setAttribute("transform", `translate(${ax} ${ay}) scale(${on ? 1 + 0.35 * EP.flash(t, at, 0.01, 0.18) : 1})`);
+        });
+        // the crosshair drops onto the 4th tile and snaps at 18.20
+        const [cx4, cy4] = EP.tile(c + 4, 24);
+        const lift = EP.prog(t, 17.85, 18.05, "power2.out"), drop = EP.prog(t, 18.05, 18.2, "power3.in");
+        const yOff = t < 18.05 ? -130 - 30 * lift : -160 * (1 - drop);
+        const snap = EP.flash(t, 18.2, 0.01, 0.3);
+        EP.crossDraw(M.xPink, cx4, cy4 + yOff, 1 + 0.4 * snap, t >= 17.4 ? 1 : 0, (1 - drop) * 90);
+        snapRing.setAttribute("cx", cx4); snapRing.setAttribute("cy", cy4);
+        snapRing.setAttribute("r", 26 + 50 * EP.prog(t, 18.2, 18.24 + 0.2));
+        snapRing.setAttribute("opacity", snap);
+        // camera
+        let cam;
+        if (t < 11.5) { const q = EP.prog(t, 10.33, 11.5, "power3.inOut"); cam = { cx: EP.lerp(px, 540, q), cy: EP.lerp(py, 960, q), z: EP.lerp(3.4, 0.78, q), r: 0, sy: EP.lerp(760, 820, q) }; }
+        else if (t < 13.11) { const q = EP.prog(t, 11.5, 13.11, "sine.inOut"); cam = { cx: 540, cy: 960, z: EP.lerp(0.78, 0.8, q), r: 1.5 * q, sy: 820 }; }
+        else if (t < 14.6) cam = { cx: px - 60, cy: py - 10, z: EP.lerp(2.0, 2.15, EP.prog(t, 13.11, 14.6)), r: 0, sy: 760 };
+        else if (t < 15.6) { const q = EP.prog(t, 14.6, 15.6, "power1.out"); cam = { cx: px, cy: py - 10, z: EP.lerp(2.6, 3.0, q), r: -1, sy: 760 }; }
+        else if (t < 17.4) {
+          const q = EP.prog(t, 15.6, 16.4, "sine.inOut"), q2 = EP.prog(t, 16.3, 16.7, "power2.inOut");
+          cam = { cx: EP.lerp(px + 3 * T, px + 2.5 * T, q2), cy: EP.lerp(py - 3 * T, py - 10, q2), z: EP.lerp(1.3, 2.0, q2), r: EP.lerp(0, 4, q) * (1 - q2), sy: 760 };
+        } else { const q = EP.prog(t, 17.4, 18.24, "sine.out"); cam = { cx: EP.tile(c + 3.0, 24)[0], cy: py - 30, z: EP.lerp(2.6, 2.85, q), r: 3 * q, sy: 760 }; }
+        camZ = cam.z * (1 + 0.02 * lock);
+        cam.z = camZ;
+        // brackets hug the wedge at the actor scale
+        const bs = t >= 14.6 ? EP.lerp(2.2, 1, EP.prog(t, 14.6, 14.75, "back.out(2)")) : 0;
+        brk.setAttribute("transform", `translate(${px} ${py}) scale(${bs * EP.actorK(cam.z)})`);
+        brk.setAttribute("opacity", t >= 14.6 && t < 16.4 ? 0.75 : 0);
+        const s1 = EP.shake(t, 14.6, 4, 0.25, 6), s2 = EP.shake(t, 18.2, 8, 0.3, 7), s3 = EP.shake(t, 13.11, 4, 0.2, 8);
+        S.flash.setAttribute("fill", P.chalk);
+        S.flash.setAttribute("opacity", 0.12 * EP.flash(t, 10.34, 0.01, 0.2) + 0.08 * lock + 0.1 * EP.flash(t, 18.21, 0.01, 0.15));
+        S.view(cam, t, [s1[0] + s2[0] + s3[0], s1[1] + s2[1] + s3[1], 0]);
+      });
+      EP.tag(tl, hud, "28 × 36 TILES", 11.95 - T0, 1.3, { color: P.chalk });
+      EP.tag(tl, hud, "4 TILES AHEAD", 17.25 - T0, 0.99, { color: P.pink });
+      tl.set({}, {}, D);
+      CC.register("b03", tl);
+    })();
+  </script>
+</template>

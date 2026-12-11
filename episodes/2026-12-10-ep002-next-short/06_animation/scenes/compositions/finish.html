@@ -1,0 +1,18 @@
+<!-- Finish pass (direction.md): CRT scanlines, phosphor beam, light grain, vignette and a warm-phosphor tint -->
+<template>
+  <style>#root { position: absolute; inset: 0; pointer-events: none; }</style>
+  <div id="root" data-composition-id="finish" data-width="1080" data-height="1920">
+    <div class="cc-finish"><div class="ep-scan"></div><div class="ep-beam"></div><div class="cc-grain"></div><div class="cc-vignette"></div></div>
+  </div>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="finish"]');
+      const tl = gsap.timeline({ paused: true });
+      const scan = root.querySelector(".ep-scan"), beam = root.querySelector(".ep-beam"), grain = root.querySelector(".cc-grain");
+      tl.fromTo(scan, { y: 0 }, { y: 8, duration: 56.97, ease: "none" }, 0);
+      for (let k = 0; k < 12; k++) tl.fromTo(beam, { y: 0 }, { y: 2440, duration: 5, ease: "none", immediateRender: false }, k * 5);
+      tl.fromTo(grain, { backgroundPosition: "0px 0px" }, { backgroundPosition: "256px 512px", duration: 56.97, ease: "steps(684)" }, 0);
+      CC.register("finish", tl);
+    })();
+  </script>
+</template>

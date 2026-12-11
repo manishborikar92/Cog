@@ -1,0 +1,4 @@
+{
+ "_note": "Narrator = the active narrator voice #99, 'Archel - Calm, Clear Narrator' (owner choice 2026-12-10). Model eleven_v4.",
+ "NARRATOR": {"voice_id": "iLODXmmvhNvcXUUOnMgO", "settings": {"stability": 0.5, "similarity_boost": 0.8, "style": 0.3, "speed": 1.0}}
+}

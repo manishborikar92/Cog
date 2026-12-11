@@ -1,0 +1,32 @@
+{"judge": "viewer", "round": 1, "verdict": "revise",
+ "retelling": "Pinky the pink ghost is supposed to aim four squares ahead of Pac-Man, but some number glitch inside the old chip means that when you face up she aims up AND to the left, so going up leaves you an escape lane... I think. I couldn't tell you why the glitch happens.",
+ "lost": [
+  {"beat": "B01", "line": "A single bit crossing this line broke Pac-Man's smartest ghost.", "why": "'This line' only makes sense if the picture tells me what the line is, and nothing I hear does. I sort of know a 'bit' is a 0 or 1, but not why one would 'cross' anything."},
+  {"beat": "B02", "line": "Every time you turned up, you thought you dodged Pinky. [pause] You didn't.", "why": "'You didn't' sounds like 'you didn't get away', but the ending says the lane was wide open, so I did get away. The on-screen 'NOT SKILL' is what it means ('she missed, you didn't outplay her'), but the spoken line says the opposite. I had to read it twice."},
+  {"beat": "B04", "line": "Pac-Man's Z-eighty chip packed X and Y into one sixteen-bit register: H and L.", "why": "Four new things in one breath: Z80, sixteen-bit, register, H and L. I don't know what a register is or why packing two numbers into one would matter. Nobody says which of H and L is left-right and which is up-down, and the payoff depends on that."},
+  {"beat": "B05", "line": "Facing up puts zero in H and minus one in L.", "why": "Why minus one for up? I can guess 'one step up', but it's not said, and I've already lost track of which letter means which direction."},
+  {"beat": "B05", "line": "To look four ahead, it doubles the register twice.", "why": "Doubling minus one twice gives minus four, which would be right. So where's the problem? The script never tells me what SHOULD happen before it shows me what goes wrong, so I can't spot the bug."},
+  {"beat": "B06", "line": "Carry bits turn zero-zero-F-F into zero-three-F-C.", "why": "This is where I'm completely gone. I don't know these number-letter codes (hex), what a 'carry bit' is, or why FF is minus one. Without a picture like 'the number spills over into the next box, like an odometer rolling over', the actual twist means nothing to me."},
+  {"beat": "B06", "line": "Adding your position carries one more into H—making four, which shifts left—so Pinky aims four up, four left.", "why": "Far too much in one breath. Why does adding my position carry anything? Why does 4 in H mean LEFT and not right? '(larger X = left)' only appears in the visual notes, not in anything I hear or read. I just have to accept 'four up, four left' because I'm told so."},
+  {"beat": "B07", "line": "Leaving your upward lane wide open—all because...", "why": "It ends hanging. If it loops back to the hook that works, but since I never understood the cause, 'all because' points at something I didn't get."}
+ ],
+ "bored": [
+  {"beat": "B03", "why": "'Twenty-eight by thirty-six grid' and Blinky chasing me are details that go nowhere. They slow things down right after a good hook."},
+  {"beat": "B05", "why": "By the second register line it feels like a computer lecture in a language I don't speak. This is where I'd swipe, around the 20 to 25 second mark, before the payoff."},
+  {"beat": "B06", "why": "The payoff is spoken in hex, so the 'reveal' doesn't land as a reveal. It's more numbers."}
+ ],
+ "jargon": [
+  {"beat": "B01", "word": "bit (crossing 'this line')"},
+  {"beat": "B04", "word": "Z80 / Z-eighty chip"},
+  {"beat": "B04", "word": "sixteen-bit"},
+  {"beat": "B04", "word": "register"},
+  {"beat": "B04", "word": "H and L (which one is X, which is Y?)"},
+  {"beat": "B05", "word": "minus one in L (why negative for up?)"},
+  {"beat": "B05", "word": "0x00FF -> 0x03FC (on-screen)"},
+  {"beat": "B06", "word": "carry bits"},
+  {"beat": "B06", "word": "zero-zero-F-F / zero-three-F-C (hex)"},
+  {"beat": "B06", "word": "03 -> 04 (LEFT) (on-screen)"}
+ ],
+ "hook": "I'd stay for a few seconds. Pac-Man plus 'smartest ghost' plus 'broke' is a good promise. But 'a single bit crossing this line' is vague when you only hear it, and B02's 'You didn't' confuses me instead of pulling me in.",
+ "tone": "Never talks down to me. The opposite problem: from B04 to B06 it talks over my head, as if I already know registers and hex. It feels like a lecture for programmers, not a story.",
+ "summary": "Great premise: a hidden glitch makes the pink ghost miss when you go up. But the explanation of WHY happens entirely in chip jargon and hex, so the twist never lands. It needs one plain picture (two boxes side by side, the up-down number overflows and spills into the left-right box) and a clear 'here's what should have happened' before the bug."}

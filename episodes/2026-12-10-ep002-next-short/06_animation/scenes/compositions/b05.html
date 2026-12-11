@@ -1,0 +1,147 @@
+<!-- Sequence E (B05 twist, 27.55-37.10 s): shots 21-30 of 06_animation/shot_plan.md. Times below are episode times. -->
+<template>
+  <style>#root { position: absolute; inset: 0; }</style>
+  <div id="root" data-composition-id="b05" data-width="1080" data-height="1920">
+    <div class="ep-scene"></div>
+    <div class="ep-hud"></div>
+  </div>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="b05"]');
+      const scene = root.querySelector(".ep-scene"), hud = root.querySelector(".ep-hud");
+      const tl = gsap.timeline({ paused: true });
+      const T0 = 27.55, D = 9.55, P = EP.P, T = EP.T, el = EP.el, CY0 = EP.REG.CY0, CH = EP.REG.CH;
+      const { S: MS, M } = EP.mazeScene(scene, "b05-maze");
+      const arrow = el("path", { fill: "none", stroke: P.amber, "stroke-width": 7, "stroke-linecap": "round", "stroke-linejoin": "round", opacity: 0, filter: MS.f("glow") }, M.top);
+      const upTiles = [1, 2, 3, 4].map(() => EP.tileRect(M.marks, P.amber, MS));
+      upTiles.forEach((r, i) => EP.placeTile(r, 17, 23 - i));
+      const [ix, iy] = EP.tile(17, 20);
+      const ring = el("circle", { cx: ix, cy: iy, r: 26, fill: "none", stroke: P.amber, "stroke-width": 5, "stroke-dasharray": "10 8", opacity: 0, filter: MS.f("glow") }, M.marks);
+      const RS = EP.set(scene, "b05-reg"), R = EP.buildRegister(RS);
+      const cursor = el("rect", { x: 0, y: CY0 - 6, width: 70, height: CH + 12, rx: 8, fill: P.amber, opacity: 0, filter: RS.f("glow") }, RS.world);
+      const [px, py] = EP.tile(17, 24);
+      const INSTR = "ADD HL, HL", HATCH = ["????", "????", "????"];
+
+      EP.runG(tl, T0, D, (t) => {
+        const onM = t < 28.72 || (t >= 33.25 && t < 34.3);
+        MS.show(onM); RS.show(!onM);
+        if (onM) {
+          EP.mazeTint(MS, M, "steel");
+          M.pinky.g.setAttribute("opacity", 0);
+          if (t < 28.72) {
+            // S21: facing up; an amber up-arrow springs out of the wedge
+            const face = EP.lerp(0, -90, EP.prog(t, 28.11, 28.21, "back.out(2)")), sq = EP.flash(t, 28.13, 0.02, 0.25);
+            EP.pacAt(M, 17, 24, face, t, true, [1 + 0.25 * sq, 1 - 0.2 * sq]);
+            const a = EP.prog(t, 28.2, 28.45, "back.out(1.6)"), top = py - 40 - 120 * a;
+            arrow.setAttribute("d", `M${px} ${py - 40}L${px} ${top}M${px - 18} ${top + 20}L${px} ${top}L${px + 18} ${top + 20}`);
+            arrow.setAttribute("opacity", t > 28.2 ? 1 : 0);
+            upTiles.forEach((r) => r.setAttribute("opacity", 0)); ring.setAttribute("opacity", 0);
+            M.xPink.g.setAttribute("opacity", 0);
+            const whip = EP.prog(t, 28.55, 28.72, "expo.in");
+            MS.view({ cx: px, cy: py - 40 - 900 * whip, z: EP.lerp(2.2, 2.4, EP.prog(t, 27.55, 28.55)), r: -3 * EP.prog(t, 27.55, 28.55), sy: 760 }, t, EP.shake(t, 28.11, 4, 0.25, 4));
+            return;
+          }
+          // S26: to look four ahead: four tiles above the wedge light, an amber ring marks the intended target
+          EP.pacAt(M, 17, 24, -90, t, true);
+          arrow.setAttribute("opacity", 0);
+          upTiles.forEach((r, i) => { const at = 33.35 + i * 0.2; r.setAttribute("opacity", t >= at ? 0.45 + 0.3 * EP.flash(t, at, 0.01, 0.2) : 0); });
+          ring.setAttribute("opacity", t >= 33.95 ? 0.6 + 0.4 * Math.abs(Math.sin((t - 33.95) * 6)) : 0);
+          ring.setAttribute("r", 26 + 10 * EP.flash(t, 33.95, 0.01, 0.3));
+          const hov = EP.prog(t, 33.4, 34.3, "sine.inOut");
+          const [hx, hy] = EP.tile(EP.lerp(19.5, 17.6, hov), EP.lerp(17.5, 19.5, hov));
+          EP.crossDraw(M.xPink, hx, hy, 1, 0.8, t * 40);
+          const q = EP.prog(t, 33.25, 34.3, "sine.inOut");
+          MS.view({ cx: px, cy: EP.tile(17, 22)[1], z: EP.lerp(2.0, 2.2, q), r: -2 * q, sy: 760, kx: 0.8 }, t);
+          return;
+        }
+        // ---- the register ----
+        const breath = EP.prog(t, 36.3, 37.1);
+        RS.ground(EP.mix("#0F1A2E", "#1E0E14", EP.prog(t, 35.8, 37.1)), { grat: "#16263F", bus: 0.55 * (1 - EP.prog(t, 35.6, 36.0)), bloom: 0.22 * EP.prog(t, 36.0, 37.1, "power2.in"), bloomAt: [540, 640] });
+        const s1on = t >= 34.95, s1done = t >= 35.2, s2on = t >= 35.5;
+        let v, o = { labH: "", labL: "" };
+        if (!s1on) {
+          // H fills 00 at 29.57; L ripples to FF at 32.37
+          let H = t < 29.57 ? 0x11 : 0x00, L = 0x18;
+          if (t >= 28.9 && t < 29.57) H = CC.rand(Math.floor(t * 30)).range(0, 255) | 0; // anticipation flicker (lamps only, no digits)
+          if (t >= 32.37) for (let k = 0; k < 8; k++) if (t >= 32.37 + 0.044 * k) L |= 1 << k;
+          v = (H << 8) | L;
+          o.labH = t >= 29.6 ? "H = 00" : "";
+          o.labL = t >= 32.72 ? "L = FF = −1" : "";
+          EP.regSet(R, v, o);
+          const lean = 6 * EP.prog(t, 34.6, 34.9, "sine.in");
+          if (lean) R.bits.forEach((b) => b.setAttribute("transform", `translate(${lean} 0)`));
+          EP.carryDraw(R, 0, 0);
+        } else if (!s2on) {
+          if (!s1done) { EP.regSet(R, 0x00FF, { ...o, blank: 0x0080 }); EP.regSlide(R, EP.prog(t, 34.95, 35.2, "power2.inOut"), true); }
+          else EP.regSet(R, 0x01FE, { ...o, coral: 0x0100 });
+          EP.carryDraw(R, EP.prog(t, 34.95, 35.2, "power2.inOut"), s1done ? Math.max(0, 1 - (t - 35.2) / 0.12) : 1, 1.2);
+        } else {
+          // shift 2: full speed, then the carry hits the wall and time slows (a dramatisation, tagged SLOW MOTION)
+          const sp = t < 35.77 ? 0.8 * EP.prog(t, 35.5, 35.77, "power2.in") : EP.lerp(0.8, 0.92, EP.prog(t, 35.77, 37.1));
+          const cp = t < 35.77 ? 0.2 * EP.prog(t, 35.5, 35.77, "power2.in") : EP.lerp(0.2, 0.24, EP.prog(t, 35.77, 37.1));
+          EP.regSet(R, 0x01FE, { ...o, coral: 0x0100, dim: t >= 36.3 ? EP.lerp(1, 0.35, EP.prog(t, 36.3, 36.6)) : null });
+          EP.regSlide(R, sp, true);
+          const tr = EP.prog(t, 35.9, 37.1, "power2.in");
+          EP.carryDraw(R, cp, 1, 1.3 + 0.12 * tr);
+          R.carry.setAttribute("transform", R.carry.getAttribute("transform") + ` translate(${(1 + 4 * tr) * CC.noise1(t * 30, 3)} ${(0.5 + 2 * tr) * CC.noise1(t * 27, 5)})`);
+        }
+        // H outline flash at 29.57; cursor scan over L before the ripple
+        const of = EP.flash(t, 29.57, 0.01, 0.3);
+        if (of > 0) for (let i = 0; i < 8; i++) R.cells[i].setAttribute("stroke", EP.mix(P.wall, P.chalk, of));
+        const cs = t >= 31.0 && t < 32.37;
+        cursor.setAttribute("opacity", cs ? 0.28 : 0);
+        if (cs) { const ph = ((t - 31.0) / 0.45) % 1; cursor.setAttribute("x", EP.lerp(EP.cellX(8) - 8, EP.cellX(15) - 8, ph)); }
+        // sweep pulses, right to left
+        const sw = (a, b) => (t >= a && t <= b ? EP.lerp(1010, 20, EP.prog(t, a, b, "power1.in")) : null);
+        const sx = sw(34.9, 35.15) ?? sw(35.47, 35.68);
+        R.sweep.setAttribute("x", sx ?? 0); R.sweep.setAttribute("opacity", sx != null ? 0.55 : 0);
+        // the wall rises against the second carry; cracks stay on the wall bar
+        const grow = EP.prog(t, 35.6, 35.85, "back.out(1.5)");
+        const wTop = CY0 - 40 - 110 * grow, wH = CH + 80 + 110 * grow - 30 * grow;
+        R.wall.setAttribute("y", wTop); R.wall.setAttribute("height", wH);
+        const scorch = s1done ? Math.max(0, 1 - (t - 35.2) / 0.4) : 0;
+        R.wall.setAttribute("fill", scorch > 0.25 || t > 35.75 ? P.coral : P.wallGlow);
+        R.wall.setAttribute("width", 22 + 10 * scorch + 4 * breath); R.wall.setAttribute("x", 529 - 5 * scorch - 2 * breath);
+        R.cracks.setAttribute("opacity", t > 36.4 ? 0.6 : 0);
+        R.crackPaths.forEach((p, i) => p.setAttribute("stroke-dashoffset", i < 4 ? 200 * (1 - EP.prog(t, 36.4 + i * 0.12, 36.9 + i * 0.12, "power2.out")) : 200));
+        EP.sparks(R, t, 35.2, EP.cellC(7), CY0 + 10, 0.6, 21);
+        // readouts: 0x00FF once the vector is in; 0x01FE on shift 1's landing; hatch (no digits) through the slow motion
+        R.big.setAttribute("y", 400);
+        R.big.textContent = t < 35.2 ? "0x00FF" : t < 35.7 ? "0x01FE" : "0x" + HATCH[Math.floor(t * 20) % 3];
+        R.big.setAttribute("fill", t < 35.7 ? P.chalk : P.coral);
+        if (t < 35.7) R.big.setAttribute("letter-spacing", 0);
+        R.big.setAttribute("opacity", t < 33.0 ? 0 : t >= 36.3 ? 0.6 : 1);
+        const pop = EP.flash(t, 33.0, 0.02, 0.3) + EP.flash(t, 35.2, 0.02, 0.25);
+        R.big.setAttribute("transform", `translate(540 400) scale(${1 + 0.2 * pop}) translate(-540 -400)`);
+        const typing = (a, b) => { const n = Math.round(INSTR.length * EP.prog(t, a, b)); return INSTR.slice(0, n) + (t >= a && t < b + 0.1 && Math.floor(t * 10) % 2 ? "▌" : ""); };
+        R.instr.setAttribute("y", 470);
+        R.instr.textContent = t < 35.47 ? typing(34.39, 34.75) : typing(35.47, 35.62);
+        R.instr.setAttribute("fill", t >= 35.47 && t < 35.8 ? P.hot : P.chalk);
+        R.instr.setAttribute("opacity", t < 34.39 || t >= 35.75 ? 0 : 1);
+        // camera
+        let cam;
+        if (t < 29.57) { const q = EP.prog(t, 28.72, 28.95, "expo.out"); cam = { cx: 285, cy: EP.lerp(470, 690, q), z: 2.3, r: 0, sy: 800 }; }
+        else if (t < 30.55) cam = { cx: 285, cy: 690, z: EP.lerp(2.3, 2.45, EP.prog(t, 29.57, 30.55)), r: 0, sy: 800 };
+        else if (t < 32.37) { const q = EP.prog(t, 30.55, 30.95, "power3.inOut"); cam = { cx: EP.lerp(285, 795, q), cy: 690, z: EP.lerp(2.45, 2.6, EP.prog(t, 30.95, 32.37)), r: q, sy: 800 }; }
+        else if (t < 34.3) { const q = EP.prog(t, 32.55, 33.0, "power3.inOut"); cam = { cx: EP.lerp(795, 540, q), cy: 690, z: EP.lerp(2.6, 0.9, q), r: 1 - q, sy: 800 }; }
+        else if (t < 34.9) { const q = EP.prog(t, 34.3, 34.9); cam = { cx: 560, cy: 600, z: EP.lerp(1.0, 1.05, q), r: -4, sy: 760 }; }
+        else if (t < 35.5) { const q = EP.prog(t, 34.9, 35.5, "sine.inOut"); cam = { cx: EP.lerp(560, 520, q), cy: 640, z: 1.0, r: 0, sy: 780 }; }
+        else if (t < 36.3) { const q = EP.prog(t, 35.5, 36.3, "power1.inOut"); cam = { cx: EP.lerp(520, 552, q), cy: EP.lerp(640, 600, q), z: EP.lerp(1.0, 2.4, q), r: 2 * q, sy: EP.lerp(780, 560, q) }; }
+        else cam = { cx: 556, cy: 600, z: EP.lerp(2.8, 3.2, EP.prog(t, 36.3, 37.1, "power1.in")), r: 2, sy: 520 };
+        // slow motion: the readout holds a steady screen line (baseline y 480), clear of the SLOW MOTION tag
+        // slow motion: the unknown readout holds a fixed screen spot right of the wall and the orb (x 650, baseline 400), clear of the SLOW MOTION tag
+        if (t >= 35.7) { R.big.setAttribute("text-anchor", "start"); R.big.setAttribute("x", cam.cx + 150 / cam.z); R.big.setAttribute("y", cam.cy + (400 - cam.sy) / cam.z); R.big.setAttribute("font-size", 72 / cam.z); R.big.setAttribute("letter-spacing", (4 * Math.sin(t * 40)) / cam.z); }
+        else { R.big.setAttribute("text-anchor", "middle"); R.big.setAttribute("x", 540); R.big.setAttribute("font-size", 92); }
+        const typ = (t >= 34.39 && t < 34.75) || (t >= 35.47 && t < 35.62) ? [2 * CC.noise1(t * 60, 4), 2 * CC.noise1(t * 57, 5), 0] : [0, 0, 0];
+        const s1 = EP.shake(t, 29.57, 4, 0.25, 2), s2 = EP.shake(t, 35.2, 4, 0.3, 7), s3 = EP.shake(t, 32.37, 3, 0.3, 9), s4 = EP.shake(t, 34.9, 3, 0.2, 10), s5 = EP.shake(t, 35.47, 3, 0.2, 11);
+        RS.flash.setAttribute("fill", P.coral);
+        RS.flash.setAttribute("opacity", 0.12 * EP.flash(t, 35.2, 0.01, 0.2) + 0.06 * EP.flash(t, 34.91, 0.01, 0.12) + 0.06 * EP.flash(t, 35.48, 0.01, 0.12) + 0.05 * EP.flash(t, 29.58, 0.01, 0.15));
+        const gt = t < 35.77 ? t : 35.77 + (t - 35.77) * 0.1;
+        RS.view(cam, t, [s1[0] + s2[0] + s3[0] + s4[0] + s5[0] + typ[0], s1[1] + s2[1] + s3[1] + s4[1] + s5[1] + typ[1], 0], gt);
+      });
+      EP.tag(tl, hud, "SLOW MOTION", 35.7 - T0, 1.35, { color: P.chalk });
+      tl.set({}, {}, D);
+      CC.register("b05", tl);
+    })();
+  </script>
+</template>

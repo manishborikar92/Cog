@@ -1,0 +1,6 @@
+[
+ {"severity": "minor", "category": "safe_zones",
+  "description": "safe_area_warnings (cog-qa): the B01 tag '1 BIT · BROKE IT' and B02 tag 'NOT SKILL' (left 84, top ~236-270) sit outside the stricter TikTok/Reels/YouTube top-left platform areas, 'H = 00' (~32.7-33.3 s) near TikTok's left edge, 'L = FF = -1' near YouTube's right edge, and a caption page 'broke Pac-Man's smartest ghost.' is flagged at its bottom edge. By eye all sit inside the brand-core strips (top 200, left 60, right 140) and captions sit in the 1100-1400 band, so this is polish for stage 6 (drop the tags to top >= 300 and inset them to x >= 120) or owner wontfix."},
+ {"severity": "minor", "category": "engagement",
+  "description": "Blind hook (0-1 s): it holds on motion and an open half-sentence, but nothing in the first second says the stakes are a game (no maze, wedge or ghost until ~2 s), so the hook rides on an abstract H|L register row. Stage 6 option: let the yanked magenta crosshair or a sliver of the maze read inside frames 0-1 s (B01 already describes the crosshair being yanked off a maze corridor)."}
+]

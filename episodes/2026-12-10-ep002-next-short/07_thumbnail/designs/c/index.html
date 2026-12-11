@@ -1,0 +1,158 @@
+<!doctype html>
+<!-- Thumbnail design c for 2026-12-10-ep002-next-short: The 0x03FC Snapped Tether -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <link rel="stylesheet" href="kit/brand/tokens.css" />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #121D36;
+        font-family: var(--font-display);
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        background:
+          radial-gradient(circle at 540px 440px, rgba(255, 59, 48, 0.36) 0%, rgba(24, 38, 70, 0.72) 45%, rgba(16, 26, 48, 0.96) 80%),
+          #121D36;
+      }
+      svg.scene {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+        display: block;
+      }
+      .headline-wrap {
+        position: absolute;
+        left: 64px;
+        right: 64px;
+        top: 660px;
+        text-align: center;
+        padding: 22px 26px;
+        background: rgba(11, 13, 20, 0.86);
+        border: 4px solid rgba(255, 79, 163, 0.7);
+        border-radius: 20px;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+      }
+      .headline-line {
+        font-family: "Space Grotesk", sans-serif;
+        font-weight: 700;
+        font-size: 130px;
+        line-height: 0.96;
+        letter-spacing: -0.025em;
+        color: #F8FAFC;
+        text-shadow: 0 8px 26px rgba(0, 0, 0, 0.9);
+        -webkit-text-stroke: 3px #0B0D14;
+        paint-order: stroke fill;
+      }
+      .headline-line.accent {
+        color: #FF4FA3;
+        text-shadow: 0 0 36px rgba(255, 79, 163, 0.65), 0 8px 26px rgba(0, 0, 0, 0.9);
+      }
+      .scanlines {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: repeating-linear-gradient(
+          0deg,
+          rgba(0, 0, 0, 0.12) 0px,
+          rgba(0, 0, 0, 0.12) 2px,
+          rgba(0, 0, 0, 0) 2px,
+          rgba(0, 0, 0, 0) 4px
+        );
+      }
+      .vignette {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: radial-gradient(circle at 540px 920px, rgba(0,0,0,0) 58%, rgba(4, 6, 12, 0.36) 100%);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1080" data-height="1920" data-fps="30">
+      <svg class="scene" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="bloom-coral" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="18" result="b" />
+            <feMerge>
+              <feMergeNode in="b" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <filter id="bloom-pink" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="18" result="b" />
+            <feMerge>
+              <feMergeNode in="b" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <filter id="bloom-amber" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="18" result="b" />
+            <feMerge>
+              <feMergeNode in="b" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <pattern id="scope-grid" width="90" height="90" patternUnits="userSpaceOnUse">
+            <path d="M 90 0 L 0 0 0 90" fill="none" stroke="#243659" stroke-width="2.5" />
+          </pattern>
+          <radialGradient id="pink-pool" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FF4FA3" stop-opacity="0.45" />
+            <stop offset="100%" stop-color="#FF4FA3" stop-opacity="0" />
+          </radialGradient>
+          <radialGradient id="amber-pool" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FFD13B" stop-opacity="0.45" />
+            <stop offset="100%" stop-color="#FFD13B" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+
+        <rect width="1080" height="1920" fill="url(#scope-grid)" />
+
+        <!-- Hero Subject: Giant 0x03FC Trigger + Snapped Magenta Crosshair + Escaping Pac-Wedge -->
+        <g data-thumb="subject">
+          <circle cx="285" cy="1195" r="240" fill="url(#pink-pool)" />
+          <circle cx="780" cy="1265" r="250" fill="url(#amber-pool)" />
+
+          <!-- Giant 0x03FC oscilloscope trigger block at top -->
+          <rect x="84" y="200" width="912" height="370" rx="26" fill="#4A1722" fill-opacity="0.92" stroke="#FF3B30" stroke-width="7" filter="url(#bloom-coral)" />
+          <text x="540" y="278" text-anchor="middle" fill="#CBD5E1" font-family="JetBrains Mono, monospace" font-weight="700" font-size="40">16-BIT HL · 0x00FF →</text>
+          <text x="540" y="472" text-anchor="middle" fill="#FFF7E8" stroke="#FF3B30" stroke-width="6" paint-order="stroke" font-family="JetBrains Mono, monospace" font-weight="700" font-size="198" filter="url(#bloom-coral)">0x03FC</text>
+          <text x="540" y="538" text-anchor="middle" fill="#FF3B30" font-family="JetBrains Mono, monospace" font-weight="700" font-size="44">4 UP, 4 LEFT</text>
+
+          <!-- Snapped tether & giant Pinky crosshair bottom-left -->
+          <line x1="360" y1="570" x2="290" y2="1150" stroke="#FF3B30" stroke-width="11" stroke-dasharray="20 14" filter="url(#bloom-coral)" />
+          <g transform="translate(285, 1195)" filter="url(#bloom-pink)">
+            <circle cx="0" cy="0" r="168" fill="rgba(255, 79, 163, 0.45)" stroke="#FF4FA3" stroke-width="15" />
+            <circle cx="0" cy="0" r="82" fill="none" stroke="#FFF7E8" stroke-width="6" />
+            <line x1="-205" y1="0" x2="205" y2="0" stroke="#FF4FA3" stroke-width="14" />
+            <line x1="0" y1="-205" x2="0" y2="205" stroke="#FF4FA3" stroke-width="14" />
+          </g>
+
+          <!-- Escaping Pac-wedge bottom-right -->
+          <path d="M 780 1450 V 1040" stroke="#FFD13B" stroke-width="12" stroke-dasharray="20 14" opacity="0.95" />
+          <polygon points="780,995 738,1065 822,1065" fill="#FFD13B" filter="url(#bloom-amber)" />
+          <g transform="translate(780, 1265)" filter="url(#bloom-amber)">
+            <circle cx="0" cy="0" r="172" fill="#FFD13B" />
+            <path d="M 0 0 L -106 -144 A 180 180 0 0 1 106 -144 Z" fill="#121D36" />
+          </g>
+        </g>
+      </svg>
+
+      <div class="headline-wrap" data-thumb="headline">
+        <div class="headline-line">NEVER</div>
+        <div class="headline-line accent">CAUGHT YOU</div>
+      </div>
+
+      <div class="scanlines"></div>
+      <div class="vignette"></div>
+    </div>
+  </body>
+</html>

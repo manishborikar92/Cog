@@ -1,0 +1,111 @@
+1
+00:00:00,150 --> 00:00:01,750
+A single bit crossing this
+
+2
+00:00:01,830 --> 00:00:03,910
+line broke Pac-Man's smartest
+
+3
+00:00:03,990 --> 00:00:04,630
+ghost.
+
+4
+00:00:04,980 --> 00:00:06,580
+Every time you turned up,
+
+5
+00:00:06,660 --> 00:00:08,820
+you thought you dodged Pinky.
+
+6
+00:00:09,120 --> 00:00:10,320
+You didn't.
+
+7
+00:00:10,670 --> 00:00:11,870
+On a twenty-eight by
+
+8
+00:00:11,910 --> 00:00:14,110
+thirty-six grid, Blinky chases
+
+9
+00:00:14,190 --> 00:00:16,750
+you, while Pinky ambushes four
+
+10
+00:00:16,830 --> 00:00:18,190
+tiles ahead.
+
+11
+00:00:18,510 --> 00:00:20,430
+In nineteen-eighty, Pac-Man's
+
+12
+00:00:20,550 --> 00:00:22,270
+Z-eighty chip packed X and
+
+13
+00:00:22,590 --> 00:00:24,570
+Y into one sixteen-bit
+
+14
+00:00:24,650 --> 00:00:25,610
+register:
+
+15
+00:00:25,690 --> 00:00:27,050
+H and L.
+
+16
+00:00:27,550 --> 00:00:29,550
+Facing up puts zero in
+
+17
+00:00:29,870 --> 00:00:31,390
+H and minus one in
+
+18
+00:00:31,630 --> 00:00:32,350
+L.
+
+19
+00:00:32,750 --> 00:00:34,350
+To look four ahead, it
+
+20
+00:00:34,390 --> 00:00:36,590
+doubles the register twice.
+
+21
+00:00:37,210 --> 00:00:40,010
+Carry bits turn zero-zero-F-F
+
+22
+00:00:40,090 --> 00:00:42,490
+into zero-three-F-C.
+
+23
+00:00:42,810 --> 00:00:44,330
+Adding your position carries
+
+24
+00:00:44,410 --> 00:00:47,050
+one more into H—making four,
+
+25
+00:00:47,130 --> 00:00:49,370
+which shifts left— so Pinky
+
+26
+00:00:49,450 --> 00:00:51,770
+aims four up, four left.
+
+27
+00:00:52,170 --> 00:00:54,170
+Leaving your upward lane wide
+
+28
+00:00:54,250 --> 00:00:56,750
+open— all because...

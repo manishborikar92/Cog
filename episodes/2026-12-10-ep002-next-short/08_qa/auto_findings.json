@@ -1,0 +1,7 @@
+[
+ {
+  "severity": "minor",
+  "category": "safe_zones",
+  "description": "safe_area_warnings: got ['#b01 > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1): <div> \"1 BIT \u00b7 BROKE IT\" is outside the safe area: TikTok (left edge), Instagram Reels (top edge), YouTube Shorts (top e', '#captions: <div> \"broke Pac-Man\\'s smartest ghost.\" is outside the safe area: TikTok (bottom edge), Instagram Reels (bottom edge), Y', '#b02 > div:nth-of-type(1) > div:nth-of-type(2) > div:nth-of-type(1): <div> \"NOT SKILL\" is outside the safe area: TikTok (left edge), Instagram Reels (top edge), YouTube Shorts (top edge).', '#b05-reg > g:nth-of-type(2) > g:nth-of-type(1) > g:nth-of-type(1) > text:nth-of-type(1): <text> \"H = 00\" is outside the safe area: TikTok (left edge).', '#b05-reg > g:nth-of-type(2) > g:nth-of-type(1) > g:nth-of-type(2) > text:nth-of-type(1): <text> \"L = FF = \u22121\" is outside the safe area: YouTube Shorts (right edge).'], want no non-caption element outside the platform safe areas"
+ }
+]

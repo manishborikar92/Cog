@@ -1,0 +1,30 @@
+{
+  "title": "Why Pac-Man's pink ghost misses when you turn up",
+  "description": "Every time you turned up in Pac-Man to dodge Pinky, an overflow in the 1980 arcade code threw her aim four tiles off course.\n\nIn the arcade original, Pinky is programmed to ambush four tiles ahead of you. Its Z80 chip packs X and Y into one 16-bit register, HL, so facing up is stored as 0x00FF (H = 00, L = FF, which means -1). To look four tiles ahead, the code doubles it twice: carry bits spill from L into H and give 0x03FC. Adding your position carries one more into H, so Pinky aims 4 tiles up and 4 tiles left, into an empty wall.\n\nSources:\n- The Pac-Man Dossier (Jamey Pittman): https://pacman.holenet.info/\n- Pac-Man Pinky's Targeting Bug (Don Hodges): https://donhodges.com/pacman_pinky_explanation.htm\n- Pac-Man (Wikipedia): https://en.wikipedia.org/wiki/Pac-Man",
+  "hashtags": [
+    "#Shorts",
+    "#PacMan",
+    "#Programming"
+  ],
+  "tags": [
+    "Pac-Man",
+    "Pinky",
+    "Z80",
+    "assembly",
+    "arcade bug",
+    "overflow bug",
+    "16-bit register",
+    "retro gaming",
+    "how it works",
+    "computer science"
+  ],
+  "category_id": "28",
+  "language": "en-US",
+  "made_for_kids": false,
+  "synthetic_media": false,
+  "captions": "05_audio/voice/captions.srt",
+  "thumbnail": "07_thumbnail/thumbnail.jpg",
+  "caption_lang": "en",
+  "notify_subscribers": true,
+  "playlist_id": null
+}

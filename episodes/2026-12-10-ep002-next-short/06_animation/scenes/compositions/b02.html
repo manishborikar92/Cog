@@ -1,0 +1,68 @@
+<!-- Sequence B (B02 stakes, 4.10-10.33 s): shots 05-09 of 06_animation/shot_plan.md. Times below are episode times. -->
+<template>
+  <style>#root { position: absolute; inset: 0; }</style>
+  <div id="root" data-composition-id="b02" data-width="1080" data-height="1920">
+    <div class="ep-scene"></div>
+    <div class="ep-hud"></div>
+  </div>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="b02"]');
+      const scene = root.querySelector(".ep-scene"), hud = root.querySelector(".ep-hud");
+      const tl = gsap.timeline({ paused: true });
+      const T0 = 4.1, D = 6.23, P = EP.P, T = EP.T, el = EP.el;
+      const { S, M } = EP.mazeScene(scene, "b02-maze");
+      const vPink = M.line(P.pink, 4);
+      const hatch = EP.tileRect(M.marks, P.coral, S);
+      EP.placeTile(hatch, 13, 20);
+      const [jx, jy] = EP.tile(17, 24), [bx, by] = EP.tile(13, 20);
+      const ring = el("circle", { cx: jx, cy: jy, r: 30, fill: "none", stroke: P.amber, "stroke-width": 5, opacity: 0, filter: S.f("glow") }, M.marks);
+      // Pinky dives down column 17 (above the lane), then swerves wide left (apex 8.80, >= 200 px left of the lane)
+      const pinkPath = EP.path([{ t: 7.0, c: 17, r: 5 }, { t: 8.45, c: 17, r: 10.5, e: "power2.in" }, { t: 8.8, c: 12.8, r: 12.2, e: "power2.out" }, { t: 9.3, c: 12.2, r: 14.2, e: "power2.out" }, { t: 10.4, c: 12.0, r: 16.6, e: "sine.out" }]);
+      const pacC = EP.K([{ t: 4.1, c: 11 }, { t: 5.85, c: 16.6, e: "none" }, { t: 6.04, c: 17, e: "power2.out" }]);
+
+      EP.runG(tl, T0, D, (t) => {
+        EP.mazeTint(S, M, "carbon");
+        // the wedge (you): right along row 24, turns up at 6.04, then climbs
+        const c = t < 6.04 ? pacC(t).c : 17;
+        const r = t < 6.04 ? 24 : 24 - 0.9 * (t - 6.04);
+        const face = EP.lerp(0, -90, EP.prog(t, 6.04, 6.14, "back.out(2)"));
+        const ant = EP.flash(t, 5.95, 0.12, 0.08), sq = EP.flash(t, 6.06, 0.02, 0.28);
+        const [px, py] = EP.pacAt(M, c, r, face, t, true, [1 + 0.3 * sq - 0.1 * ant, 1 - 0.25 * sq + 0.1 * ant]);
+        ring.setAttribute("opacity", t < 6.04 ? 0.3 + 0.6 * EP.prog(t, 5.1, 6.0) : 0.9 * (1 - EP.prog(t, 6.1, 6.8)));
+        ring.setAttribute("r", 30 + 26 * EP.prog(t, 6.04, 6.6, "power2.out"));
+        ring.setAttribute("stroke-width", 5 + 8 * EP.flash(t, 6.05, 0.02, 0.3));
+        EP.laneDraw(M, t < 6.15 ? 0 : EP.lerp(0, 0.5, EP.prog(t, 6.15, 6.9, "power2.out")) + (t > 9.3 ? 0.08 * Math.sin((t - 9.3) * 6) : 0));
+        // Pinky and her crosshair (parked in the wall since the hook)
+        const pin = t >= 6.95;
+        const gj = 3 + 4 * (Math.floor(t * 24) % 5 === 0 ? 1 : 0);
+        EP.crossDraw(M.xPink, bx + gj * CC.noise1(t * 40, 2), by + gj * CC.noise1(t * 37, 6), 1 + 0.06 * Math.sin(t * 20), 1, t * 40);
+        hatch.setAttribute("opacity", 0.4 + 0.12 * Math.sin(t * 9));
+        if (pin) {
+          const g = pinkPath(t);
+          const [gx, gy] = EP.ghostAt(M.pinky, g.c, g.r, g.lx, g.ly);
+          M.pinky.trail.setAttribute("opacity", t > 7.3 && t < 9.4 ? 0.4 : 0);
+          M.pinky.trail.setAttribute("transform", `translate(${-g.lx * 30} ${-g.ly * 30})`);
+          EP.lineDraw(vPink, [gx, gy], [bx, by], 0.75);
+        } else { M.pinky.g.setAttribute("opacity", 0); vPink.setAttribute("opacity", 0); }
+        // camera
+        let cam;
+        if (t < 5.1) cam = { cx: px + 80, cy: py - 40, z: 2.4, r: EP.lerp(-8, -6, EP.prog(t, 4.1, 5.1)), sy: 760 };
+        else if (t < 6.04) { const q = EP.prog(t, 5.1, 6.04, "sine.inOut"); cam = { cx: EP.lerp(px + 80, jx, q), cy: py - 40, z: EP.lerp(2.4, 2.9, q), r: EP.lerp(-6, -2, q), sy: 760 }; }
+        else if (t < 7.0) { const q = EP.prog(t, 6.04, 7.0, "power2.inOut"); cam = { cx: jx, cy: EP.lerp(jy - 40, jy - 3.5 * T, q), z: EP.lerp(2.9, 2.2, q), r: EP.lerp(-2, 0, q), sy: 760 }; }
+        else if (t < 9.3) {
+          const q = EP.prog(t, 7.0, 8.6, "power1.inOut"), q2 = EP.prog(t, 8.6, 9.3, "power2.out");
+          const [wx, wy] = EP.tile(17, 17), [mx, my] = EP.tile(15.2, 15.0);
+          cam = { cx: EP.lerp(wx, mx, q), cy: EP.lerp(wy, my, q), z: EP.lerp(1.05, 1.35, q) + 0.1 * q2, r: 0, sy: 640 };
+        } else { const q = EP.prog(t, 9.3, 10.33, "sine.out"); cam = { cx: bx + 60, cy: by - 20, z: EP.lerp(2.0, 2.5, q), r: EP.lerp(0, -2, q), sy: 760 }; }
+        const s1 = EP.shake(t, 6.04, 8, 0.3, 2), s2 = EP.shake(t, 8.8, 4, 0.3, 3), s3 = EP.shake(t, 9.3, 8, 0.35, 4);
+        S.flash.setAttribute("fill", P.amber);
+        S.flash.setAttribute("opacity", 0.1 * EP.flash(t, 6.05, 0.01, 0.2) + 0.08 * EP.flash(t, 9.31, 0.01, 0.15));
+        S.view(cam, t, [s1[0] + s2[0] + s3[0], s1[1] + s2[1] + s3[1], 0]);
+      });
+      EP.tag(tl, hud, "NOT SKILL", 9.3 - T0, 1.03, { color: P.pink });
+      tl.set({}, {}, D);
+      CC.register("b02", tl);
+    })();
+  </script>
+</template>

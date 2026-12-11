@@ -1,0 +1,171 @@
+{
+ "levels_db": {
+  "voice": 0.0,
+  "bgm": -9.0,
+  "sfx": -5.0
+ },
+ "inputs": {
+  "voice": "C:\\Users\\manis\\Projects\\Cog&Code\\episodes\\2026-12-10-ep002-next-short\\05_audio\\voice\\voice.wav",
+  "bgm": "C:\\Users\\manis\\Projects\\Cog&Code\\episodes\\2026-12-10-ep002-next-short\\05_audio\\bgm\\bgm.wav",
+  "sfx": "C:\\Users\\manis\\Projects\\Cog&Code\\episodes\\2026-12-10-ep002-next-short\\05_audio\\sfx\\sfx.wav"
+ },
+ "master": {
+  "raw": {
+   "I": -18.11,
+   "TP": -1.4,
+   "LRA": 2.8
+  },
+  "makeup_db": 4.48,
+  "trim_db": 0.09,
+  "final": {
+   "I": -14.0,
+   "TP": -2.7,
+   "LRA": 2.9
+  },
+  "pass": true
+ },
+ "stereo": {
+  "master": {
+   "side_mid_db": -16.36,
+   "correlation": 0.955,
+   "mono_fold_db": -0.1
+  },
+  "beds": {
+   "bgm": {
+    "before": {
+     "side_mid_db": -10.85,
+     "correlation": 0.848,
+     "mono_fold_db": -0.34
+    },
+    "gain": 0.8,
+    "after": {
+     "side_mid_db": -8.78,
+     "correlation": 0.766,
+     "mono_fold_db": -0.54
+    }
+   },
+   "sfx": {
+    "before": {
+     "side_mid_db": -11.28,
+     "correlation": 0.861,
+     "mono_fold_db": -0.31
+    },
+    "gain": 0.482,
+    "after": {
+     "side_mid_db": -6.49,
+     "correlation": 0.634,
+     "mono_fold_db": -0.88
+    }
+   }
+  },
+  "target_side_mid_db": -6.0,
+  "bgm_width_ducking": "gentle",
+  "passes": 1,
+  "probe_kbps_by_pass": [
+   373.1
+  ],
+  "aac_probe_kbps": 373.1,
+  "aac_floor_kbps": 340,
+  "aac_target_kbps": 352,
+  "pass": true
+ },
+ "ducking": {
+  "during_voice_db": 9.23,
+  "between_lines_db": 0.12,
+  "voiced_fraction": 0.723
+ },
+ "out": "C:\\Users\\manis\\Projects\\Cog&Code\\episodes\\2026-12-10-ep002-next-short\\05_audio\\mix\\mix.wav",
+ "stand_in_voice": false,
+ "bgm": {
+  "key": "C harmonic_minor",
+  "tempo": 132.0,
+  "root_midi": 60,
+  "chords": [
+   "Cm",
+   "Cm",
+   "C#",
+   "G",
+   "Cm",
+   "Ab",
+   "Fm",
+   "G"
+  ],
+  "instruments": {
+   "pad": "saw",
+   "bass": "eighths",
+   "pulse": "ticks",
+   "drums": "tight"
+  },
+  "colour": {
+   "brightness": 0.6,
+   "reverb": 1.1
+  },
+  "seed": 21,
+  "motif_at": 56.07,
+  "beat_s": 0.45454545454545453,
+  "bar_s": 1.8181818181818181,
+  "sections": [
+   {
+    "start": 0.0,
+    "energy": 0.7
+   },
+   {
+    "start": 4.9,
+    "energy": 0.45
+   },
+   {
+    "start": 10.4,
+    "energy": 0.35
+   },
+   {
+    "start": 18.25,
+    "energy": 0.45
+   },
+   {
+    "start": 27.4,
+    "energy": 0.6
+   },
+   {
+    "start": 32.6,
+    "energy": 0.82
+   },
+   {
+    "start": 36.4,
+    "energy": 0.0
+   },
+   {
+    "start": 37.1,
+    "energy": 1.0
+   },
+   {
+    "start": 42.6,
+    "energy": 0.75
+   },
+   {
+    "start": 48.45,
+    "energy": 0.7
+   },
+   {
+    "start": 52.0,
+    "energy": 0.5
+   }
+  ]
+ },
+ "masking": {
+  "words": 106,
+  "words_with_sfx": 15,
+  "masked": [],
+  "crowded": [],
+  "min_speech_snr_db": 4.0,
+  "thresholds": {
+   "masked_db": 0.0,
+   "consonant_ok_db": 6.0,
+   "crowded_db": 4.0,
+   "sfx_floor_dbfs": -50.0
+  },
+  "pass": true,
+  "voice": "C:\\Users\\manis\\Projects\\Cog&Code\\episodes\\2026-12-10-ep002-next-short\\05_audio\\mix\\stems\\voice.wav",
+  "sfx": "C:\\Users\\manis\\Projects\\Cog&Code\\episodes\\2026-12-10-ep002-next-short\\05_audio\\mix\\stems\\sfx.wav",
+  "sfx_gain_db": 0.0
+ }
+}

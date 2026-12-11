@@ -1,0 +1,238 @@
+{
+  "judge": "topic-scorer",
+  "episode_id": "2026-12-10-ep002-next-short",
+  "candidates": [
+    {
+      "id": 172,
+      "title": "The 8-bit bug that broke Pac-Man's pink ghost",
+      "rank": 1,
+      "weighted_total": 84.5,
+      "verdict": "make it",
+      "note": "Strongest combination of proven Shorts demand, character-driven bug story, and clean code-animatable Z80 math.",
+      "scores": {
+        "story": {
+          "score": 8,
+          "evidence": "Pinky tries to ambush 4 tiles ahead of Pac-Man, but a single 8-bit Z80 overflow betrays its targeting whenever Pac-Man turns Up."
+        },
+        "curiosity": {
+          "score": 8,
+          "evidence": "In original Pac-Man, turning Up makes the pink ghost aim 4 tiles sideways because of an 8-bit register overflow."
+        },
+        "spectacle": {
+          "score": 8,
+          "evidence": "Glowing arcade maze grid where Pinky's crosshair snaps 4 tiles ahead, then violently glitches 4 tiles left as hex register (00, FF) overflows."
+        },
+        "demand": {
+          "score": 10,
+          "evidence": "Verified Shorts: TD3_Na5fmIw (24,521,492 views on Pac-Man ghost AI) and lW0rRGAeQLs (55,339 views specifically noting Pinky's bug)."
+        },
+        "visual": {
+          "score": 9,
+          "evidence": "Top-down tile grid, directional vectors, and 8-bit hex register overflow are 100% code-drawable and mute-readable."
+        },
+        "evidence": {
+          "score": 9,
+          "evidence": "Confirmed via two independent technical sources: pacman.holenet.info (Pac-Man Dossier) and donhodges.com/pacman_pinky_explanation.htm."
+        },
+        "originality": {
+          "score": 7,
+          "evidence": "cog topic similar CLEAR (trgm 0.082, fts 0.000); general Pac-Man ghost AI has viral Shorts, so the Z80 overflow zoom-in differentiates it."
+        },
+        "feasibility": {
+          "score": 9,
+          "evidence": "Grid pathing and hex register bit-overflow are straightforward to build in HyperFrames."
+        },
+        "policy": {
+          "score": 10,
+          "evidence": "Clean retro-gaming computer science topic with no policy risks."
+        }
+      }
+    },
+    {
+      "id": 173,
+      "title": "The 100ms time-rewind behind getting shot behind walls",
+      "rank": 2,
+      "weighted_total": 83.0,
+      "verdict": "make it",
+      "note": "Close runner-up with top-tier personal stakes and visual clarity, slightly lower verified Shorts view counts than Pac-Man.",
+      "scores": {
+        "story": {
+          "score": 8,
+          "evidence": "A player dives safely behind cover on their screen, yet drops dead because the server rewinds time 100ms to favour the shooter."
+        },
+        "curiosity": {
+          "score": 8,
+          "evidence": "You get shot behind walls in online shooters because the server rewinds hitboxes 100ms into the past to match your killer's screen."
+        },
+        "spectacle": {
+          "score": 9,
+          "evidence": "Split-timeline freeze-frame: player safely behind a concrete wall while a glowing 100ms ghost-hitbox lingers in the open and shatters."
+        },
+        "demand": {
+          "score": 6,
+          "evidence": "Verified Shorts: 81sJwxhlHkM (16,950 views) and _64jUiLwZA0 (6,465 views); universal FPS frustration with modest Short views."
+        },
+        "visual": {
+          "score": 9,
+          "evidence": "Top-down arena with dual client/server timelines, rewind scrubber, and trailing ghost hitboxes is mute-readable in code."
+        },
+        "evidence": {
+          "score": 9,
+          "evidence": "Confirmed via Valve Developer Wiki (Lag_Compensation) and Gabriel Gambetta (lag-compensation.html)."
+        },
+        "originality": {
+          "score": 8,
+          "evidence": "cog topic similar CLEAR (trgm 0.093, fts 0.000); focused specifically on the 100ms server rewind mechanic."
+        },
+        "feasibility": {
+          "score": 9,
+          "evidence": "2D schematic arena with timeline scrub and ghost hitboxes is clean to animate."
+        },
+        "policy": {
+          "score": 10,
+          "evidence": "Clean multiplayer networking topic with no policy risks."
+        }
+      }
+    },
+    {
+      "id": 176,
+      "title": "The 0x5f3759df bit-hack that saved Quake III",
+      "rank": 3,
+      "weighted_total": 75.0,
+      "verdict": "maybe",
+      "note": "Classic engineering lore with solid sources, but modest Shorts demand and well-trodden territory.",
+      "scores": {
+        "story": {
+          "score": 7,
+          "evidence": "1999 Quake III devs hit a CPU bottleneck on 3D lighting vectors and rely on a cryptic hex constant 0x5f3759df to bypass division."
+        },
+        "curiosity": {
+          "score": 8,
+          "evidence": "Quake III ran 3D lighting in 1999 by reading a float's raw bits as an integer and subtracting them from 0x5f3759df."
+        },
+        "spectacle": {
+          "score": 8,
+          "evidence": "32-bit IEEE-754 bar splitting, shifting right by 1, and colliding with 0x5f3759df to snap a 3D corridor into real-time lighting."
+        },
+        "demand": {
+          "score": 5,
+          "evidence": "Verified Shorts: VZB_-ItN_rQ (5,120 views) and NOE8MvFYDTw (4,529 views)."
+        },
+        "visual": {
+          "score": 8,
+          "evidence": "Bit-level shift diagram, vector normalization arrows, and Newton's method curve work cleanly in code."
+        },
+        "evidence": {
+          "score": 9,
+          "evidence": "Confirmed via Quake-III-Arena q_math.c (Q_rsqrt) and Wikipedia's Fast inverse square root breakdown."
+        },
+        "originality": {
+          "score": 6,
+          "evidence": "cog topic similar CLEAR (trgm 0.108, fts 0.000), though 0x5f3759df is a heavily covered CS folklore staple."
+        },
+        "feasibility": {
+          "score": 8,
+          "evidence": "Bit-register animation plus simple vector diagram is feasible."
+        },
+        "policy": {
+          "score": 10,
+          "evidence": "Clean computer graphics history topic."
+        }
+      }
+    },
+    {
+      "id": 174,
+      "title": "Why progress bars lie to make waits feel 11% shorter",
+      "rank": 4,
+      "weighted_total": 68.5,
+      "verdict": "maybe",
+      "note": "Good curiosity hook and verified CHI 2010 paper, but weak story stakes and demand Shorts cover different progress-bar tropes.",
+      "scores": {
+        "story": {
+          "score": 5,
+          "evidence": "UX perception mechanism without a compelling protagonist or dramatic conflict."
+        },
+        "curiosity": {
+          "score": 7,
+          "evidence": "Progress bars use backward-moving ripples to trick your brain into feeling a wait is 11% shorter."
+        },
+        "spectacle": {
+          "score": 6,
+          "evidence": "Two identical 10-second loading bars racing side-by-side while backward ripples make one feel faster."
+        },
+        "demand": {
+          "score": 5,
+          "evidence": "Verified Shorts: 1wblO_-XE6o (48,058 views, German on general progress-bar lies) and ls6CW362Q-Y (3,350 views on 99% stalls, not backward ripples)."
+        },
+        "visual": {
+          "score": 8,
+          "evidence": "Easy to animate side-by-side progress bars and ripple motion in code."
+        },
+        "evidence": {
+          "score": 8,
+          "evidence": "Confirmed via Harrison et al. CHI 2010 (chrisharrison.net/index.php/Research/ProgressBars2 and ACM DOI 10.1145/1753326.1753556)."
+        },
+        "originality": {
+          "score": 8,
+          "evidence": "cog topic similar CLEAR (trgm 0.130, fts 0.003); CHI 2010 ripple angle is fresher than 99% stall videos."
+        },
+        "feasibility": {
+          "score": 10,
+          "evidence": "Very simple UI/bar animations."
+        },
+        "policy": {
+          "score": 10,
+          "evidence": "Clean HCI psychology topic."
+        }
+      }
+    },
+    {
+      "id": 175,
+      "title": "How Shazam hears one song inside a noisy bar",
+      "rank": 5,
+      "weighted_total": 68.5,
+      "verdict": "maybe",
+      "note": "Strong visual DSP concept, but lacks story stakes, has weak Shorts demand (~1.3k views), and only cites 1 fact source.",
+      "scores": {
+        "story": {
+          "score": 5,
+          "evidence": "Explains an audio matching algorithm in a noisy bar without a strong protagonist or personal stakes."
+        },
+        "curiosity": {
+          "score": 7,
+          "evidence": "Shazam ignores almost all sound in a noisy bar and matches songs by turning only the loudest frequency spikes into constellation hashes."
+        },
+        "spectacle": {
+          "score": 8,
+          "evidence": "Chaotic bar waveform dissolving into a starry constellation of frequency peaks locking onto a database track."
+        },
+        "demand": {
+          "score": 4,
+          "evidence": "Verified Shorts: hFSm76TyUEY (1,263 views) and 8UCU7UHZGiU (1,321 views); very low engagement."
+        },
+        "visual": {
+          "score": 9,
+          "evidence": "Spectrogram peaks, anchor-target pair lines, and time-offset histogram spike are great for code animation."
+        },
+        "evidence": {
+          "score": 6,
+          "evidence": "Wang03-shazam.pdf (ISMIR 2003) confirmed, but only 1 source was provided (rule requires >= 2 independent sources)."
+        },
+        "originality": {
+          "score": 8,
+          "evidence": "cog topic similar CLEAR (trgm 0.119, fts 0.003)."
+        },
+        "feasibility": {
+          "score": 8,
+          "evidence": "Spectrogram and constellation overlays are cleanly buildable in HyperFrames."
+        },
+        "policy": {
+          "score": 10,
+          "evidence": "Clean audio signal-processing topic."
+        }
+      }
+    }
+  ],
+  "pick": "The 8-bit bug that broke Pac-Man's pink ghost",
+  "why": "It pairs massive verified Shorts demand (24.5M and 55K views on Pac-Man ghost AI/Pinky) with a self-contained, mute-readable Z80 overflow twist and two rock-solid technical sources."
+}

@@ -1,0 +1,90 @@
+<!-- Sequence D (B04 obstacle, 18.24-27.55 s): shots 15-20 of 06_animation/shot_plan.md. Times below are episode times. -->
+<template>
+  <style>#root { position: absolute; inset: 0; }</style>
+  <div id="root" data-composition-id="b04" data-width="1080" data-height="1920">
+    <div class="ep-scene"></div>
+    <div class="ep-hud"></div>
+  </div>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="b04"]');
+      const scene = root.querySelector(".ep-scene"), hud = root.querySelector(".ep-hud");
+      const tl = gsap.timeline({ paused: true });
+      const T0 = 18.24, D = 9.31, P = EP.P, T = EP.T, el = EP.el, CY0 = EP.REG.CY0, CH = EP.REG.CH;
+      const { S: MS, M } = EP.mazeScene(scene, "b04-maze");
+      const st = EP.streaks(MS, P.amber, 4);
+      const CS = EP.set(scene, "b04-chip"), C = EP.buildChip(CS);
+      const RS = EP.set(scene, "b04-reg"), R = EP.buildRegister(RS);
+      const cEnd = 6 + 0.9 * (18.24 - 10.33), [px, py] = EP.tile(cEnd, 24);
+      // the landed four-ahead snap carries over from b03 and holds until 18.6
+      const ahead = [1, 2, 3, 4].map((i) => { const [ax, ay] = EP.tile(cEnd + i, 24); return el("rect", { x: -15, y: -15, width: 30, height: 30, rx: 5, fill: P.pink, opacity: 0, filter: MS.f("glow"), transform: `translate(${ax} ${ay})` }, M.marks); });
+      const [x4, y4] = EP.tile(cEnd + 4, 24), [hx0] = EP.tile(cEnd + 3.0, 24);
+      // the two loose bytes slide toward each other, pull apart, then slam into one register
+      const offK = EP.K([{ t: 21.45, k: 1 }, { t: 22.45, k: 0.55, e: "sine.out" }, { t: 22.62, k: 0.7, e: "power1.out" }, { t: 22.69, k: 0, e: "expo.in" }]);
+
+      EP.runG(tl, T0, D, (t) => {
+        const set = t < 19.3 ? 0 : t < 21.45 ? 1 : 2;
+        MS.show(set === 0); CS.show(set === 1); RS.show(set === 2);
+        if (set === 0) {
+          // S15: dive through the wedge's tile; carbon cools to steel
+          EP.mazeTint(MS, M, "carbon", "steel", EP.prog(t, 18.6, 19.2));
+          EP.pacDraw(M.pac, px, py, 0, 40 + 30 * Math.abs(Math.sin(t * 13)));
+          const keep = 1 - EP.prog(t, 18.6, 18.8);
+          const [gx0, gy0] = EP.tile(19, 20), ldx = x4 - gx0, ldy = y4 - gy0, ln = Math.hypot(ldx, ldy);
+          EP.ghostAt(M.pinky, 19, 20, ldx / ln, ldy / ln, keep);
+          ahead.forEach((g) => g.setAttribute("opacity", 0.55 * keep));
+          EP.crossDraw(M.xPink, x4, y4, 1 + 0.15 * EP.flash(t, 18.24, 0.01, 0.2), keep, 0);
+          MS.world.setAttribute("opacity", 1 - EP.prog(t, 19.0, 19.25));
+          st.draw(t, EP.prog(t, 18.8, 19.0) * (1 - EP.prog(t, 19.2, 19.3)), 500, 760);
+          const q1 = EP.prog(t, 18.6, 18.85, "power1.in"), q2 = EP.prog(t, 18.85, 19.25, "expo.in");
+          MS.flash.setAttribute("fill", P.amber); MS.flash.setAttribute("opacity", 0.1 * EP.flash(t, 18.61, 0.01, 0.2));
+          MS.view({ cx: EP.lerp(hx0, px + 6, q1), cy: EP.lerp(py - 30, py, q1), z: q2 > 0 ? EP.lerp(6, 30, q2) : EP.lerp(2.85, 6, q1), r: 3 * (1 - q1) + 2 * q1 + 8 * q2, sy: 760 }, t);
+          return;
+        }
+        if (set === 1) {
+          // S16: the Z80 schematic, traces draw on; push to the label, then down to the HL pair
+          CS.ground("#0F1A2E", { grat: "#16263F", bus: 0.75 });
+          C.traces.forEach((p, i) => p.setAttribute("stroke-dashoffset", 1200 * (1 - EP.prog(t, 19.4 + i * 0.12, 20.1 + i * 0.12, "power2.out"))));
+          const hl = EP.flash(t, 21.23, 0.04, 0.3);
+          C.pairs[3].rects.forEach((r) => { r.setAttribute("stroke", t > 20.2 ? P.amber : P.wall); r.setAttribute("stroke-width", 4 + 8 * hl); });
+          C.label.setAttribute("fill", t > 20.55 ? P.amber : P.chalk);
+          let cam;
+          if (t < 20.4) { const q = EP.prog(t, 19.3, 20.4, "power2.out"); cam = { cx: 540, cy: 680, z: EP.lerp(1.7, 1.05, q), r: EP.lerp(6, 0, q), sy: 760 }; }
+          else if (t < 20.95) { const q = EP.prog(t, 20.4, 20.95, "power2.inOut"); cam = { cx: EP.lerp(540, 330, q), cy: EP.lerp(680, 420, q), z: EP.lerp(1.05, 1.8, q), r: 0, sy: 760 }; }
+          else { const q = EP.prog(t, 20.95, 21.2, "power3.inOut"); cam = { cx: EP.lerp(330, 540, q), cy: EP.lerp(420, 900, q), z: EP.lerp(1.8, 1.3, q), r: -1.5 * q, sy: 760 }; }
+          CS.flash.setAttribute("opacity", 0.06 * hl);
+          CS.view(cam, t, EP.shake(t, 21.23, 4, 0.2, 3));
+          return;
+        }
+        // ---- REG (S17-S20) ----
+        RS.ground("#0F1A2E", { grat: "#16263F", bus: 0.55 });
+        const k = t < 22.69 ? offK(t).k : 0, joined = t >= 22.69;
+        R.grpH.setAttribute("transform", `translate(${-90 * k} ${-170 * k})`);
+        R.grpL.setAttribute("transform", `translate(${90 * k} ${170 * k})`);
+        const chase = t > 23.75 && t < 24.75;
+        EP.regSet(R, 0x1118, joined ? { labH: t < 23.7 ? "H" : "", labL: t < 23.7 ? "L" : "", subH: t < 23.7 || t > 27.0 ? "X" : "", subL: t < 23.7 || t > 27.0 ? "Y" : "" } : { labH: "X", labL: "Y" });
+        if (chase) R.bits.forEach((b, i) => { const f = EP.flash(t, 23.8 + i * 0.05, 0.04, 0.12); if (f > 0) { b.setAttribute("fill", EP.mix(b.getAttribute("fill"), P.amber, f)); b.setAttribute("filter", RS.f("glow")); } });
+        R.labH.setAttribute("opacity", 1); R.labL.setAttribute("opacity", 1);
+        // the wall shoots up on the slam, glows as the track arrives, flashes at 25.62
+        const ws = joined ? EP.prog(t, 22.69, 22.9, "back.out(2)") : 0;
+        const pulse = EP.flash(t, 25.62, 0.03, 0.5) + 0.4 * EP.prog(t, 24.8, 25.6);
+        const h = (CH + 80) * ws;
+        R.wall.setAttribute("y", CY0 + CH / 2 - h / 2); R.wall.setAttribute("height", h);
+        R.wall.setAttribute("width", 22 + 14 * pulse); R.wall.setAttribute("x", 529 - 7 * pulse);
+        R.wallH.setAttribute("opacity", EP.prog(t, 25.69, 25.8)); R.wallL.setAttribute("opacity", EP.prog(t, 26.57, 26.68));
+        EP.sparks(R, t, 25.62, 540, CY0 - 40, 0.45, 12);
+        let cam;
+        if (t < 22.69) cam = { cx: 540, cy: 690, z: EP.lerp(0.9, 0.95, EP.prog(t, 21.45, 22.69)), r: 0, sy: 800 };
+        else if (t < 23.7) { const q = EP.prog(t, 22.69, 23.2, "power2.out"); cam = { cx: 540, cy: 690, z: EP.lerp(1.3, 0.95, q), r: 0, sy: 800 }; }
+        else if (t < 25.62) { const q = EP.prog(t, 23.7, 25.62, "power1.inOut"); cam = { cx: EP.lerp(200, 540, q), cy: 700, z: EP.lerp(1.6, 2.2, q), r: EP.lerp(-6, -3, q), sy: 800 }; }
+        else { const q = EP.prog(t, 25.9, 27.0, "power2.inOut"); cam = { cx: 540, cy: EP.lerp(680, 690, q), z: EP.lerp(2.6, 0.9, q) * (1 + 0.04 * EP.flash(t, 25.62, 0.02, 0.3)), r: EP.lerp(8, 0, q), sy: EP.lerp(760, 800, q) }; }
+        RS.flash.setAttribute("opacity", 0.18 * EP.flash(t, 22.7, 0.01, 0.2) + 0.1 * EP.flash(t, 25.63, 0.01, 0.2));
+        const s1 = EP.shake(t, 22.69, 8, 0.4, 8), s2 = EP.shake(t, 25.62, 4, 0.3, 9);
+        RS.view(cam, t, [s1[0] + s2[0], s1[1] + s2[1], s1[2]]);
+      });
+      EP.tag(tl, hud, "Z80 · 16-BIT HL", 23.8 - T0, 1.7, { color: P.amber });
+      tl.set({}, {}, D);
+      CC.register("b04", tl);
+    })();
+  </script>
+</template>

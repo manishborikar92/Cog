@@ -1,0 +1,98 @@
+{
+  "episode": "2026-12-10-ep002-next-short",
+  "duration_target_s": 51,
+  "fps": 60,
+  "beats": [
+    {
+      "id": "B01",
+      "arc": "hook",
+      "speaker": "NARRATOR",
+      "text": "A single bit crossing this line broke Pac-Man's smartest ghost.",
+      "duration_s": 2.0,
+      "visual": "Macro view of a glowing H | L byte divider wall flashing red as a carry bit leaps from L into H, yanking a magenta crosshair off a dark 28x36 maze corridor",
+      "on_screen_text": "1 BIT · BROKE IT",
+      "characters": ["Pinky"],
+      "sfx": ["byte_wall_zap", "crosshair_snap"],
+      "claims": [35, 48],
+      "start_s": null
+    },
+    {
+      "id": "B02",
+      "arc": "stakes",
+      "speaker": "NARRATOR",
+      "text": "Every time you turned up, you thought you dodged Pinky. You didn't.",
+      "duration_s": 3.5,
+      "visual": "Geometric yellow Pac-wedge turns upward at a glowing intersection as Pinky's capsule silhouette misses wide left, lighting an amber escape lane straight ahead",
+      "on_screen_text": "NOT SKILL",
+      "characters": ["Pac-wedge", "Pinky"],
+      "sfx": ["arcade_turn_chirp", "miss_whoosh"],
+      "claims": [35],
+      "start_s": null
+    },
+    {
+      "id": "B03",
+      "arc": "obstacle",
+      "speaker": "NARRATOR",
+      "text": "On a twenty-eight by thirty-six grid, Blinky chases you, while Pinky ambushes four tiles ahead.",
+      "duration_s": 7.0,
+      "visual": "Pull-out to the crisp 28x36 tile grid: Blinky's red vector locks onto Pac-wedge's tile while Pinky's magenta crosshair snaps four tiles ahead of Pac-wedge moving right",
+      "on_screen_text": "28 x 36 · 4 TILES AHEAD",
+      "characters": ["Pac-wedge", "Blinky", "Pinky"],
+      "sfx": ["grid_lock_tick"],
+      "claims": [33, 34],
+      "start_s": null
+    },
+    {
+      "id": "B04",
+      "arc": "obstacle",
+      "speaker": "NARRATOR",
+      "text": "In nineteen-eighty, Pac-Man's Z-eighty chip packed X and Y into one sixteen-bit register: H and L.",
+      "duration_s": 8.0,
+      "visual": "Whip-dive into a luminous horizontal 16-bit register bar split cleanly into H (X-byte) and L (Y-byte) with a bright central divider wall",
+      "on_screen_text": "Z80 · 16-BIT HL",
+      "characters": [],
+      "sfx": ["register_latch", "low_synth_pulse"],
+      "claims": [36, 49],
+      "start_s": null
+    },
+    {
+      "id": "B05",
+      "arc": "twist",
+      "speaker": "NARRATOR",
+      "text": "Facing up puts zero in H and minus one in L. To look four ahead, it doubles the register twice.",
+      "duration_s": 11.5,
+      "visual": "Register bar lights up with 00 in H and FF (-1) in L; two ADD HL, HL shift pulses sweep left across all 16 bits, forcing carry bits to arc over the H | L divider wall",
+      "on_screen_text": "0x00FF -> 0x03FC",
+      "characters": [],
+      "sfx": ["bit_shift_whoosh", "clock_tension"],
+      "claims": [36, 48],
+      "start_s": null
+    },
+    {
+      "id": "B06",
+      "arc": "payoff",
+      "speaker": "NARRATOR",
+      "text": "Carry bits turn zero-zero-F-F into zero-three-F-C. Adding your position carries one more into H—making four, which shifts left— so Pinky aims four up, four left.",
+      "duration_s": 12.5,
+      "visual": "Register flashes [03 | FC]; adding Pac-wedge's tile position arcs one final carry bit into H, flipping 03 -> 04 (larger X = left), then pulls back to the maze where a stark L-bracket shows Pinky's crosshair jumping 4 tiles up and 4 tiles left into an empty wall",
+      "on_screen_text": "03 -> 04 (LEFT) · 4 UP, 4 LEFT",
+      "characters": ["Pac-wedge", "Pinky"],
+      "sfx": ["reveal_hit", "bracket_snap"],
+      "claims": [35, 48, 38],
+      "start_s": null
+    },
+    {
+      "id": "B07",
+      "arc": "loop",
+      "speaker": "NARRATOR",
+      "text": "Leaving your upward lane wide open— all because...",
+      "duration_s": 6.5,
+      "visual": "Pac-wedge glides freely up the glowing amber escape lane past Pinky's misdirected crosshair as the camera dives back into the H | L divider wall for frame 1",
+      "on_screen_text": "WIDE OPEN",
+      "characters": ["Pac-wedge", "Pinky"],
+      "sfx": ["glide_hum", "channel_motif"],
+      "claims": [35],
+      "start_s": null
+    }
+  ]
+}

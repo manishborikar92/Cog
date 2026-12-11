@@ -1,0 +1,197 @@
+<!doctype html>
+<!-- Thumbnail design a for 2026-12-10-ep002-next-short: The Byte-Wall Breach -->
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <link rel="stylesheet" href="kit/brand/tokens.css" />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #14223D;
+        font-family: var(--font-display);
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        background:
+          radial-gradient(circle at 540px 900px, rgba(255, 59, 48, 0.56) 0%, rgba(46, 20, 32, 0.72) 38%, rgba(20, 34, 61, 0.96) 76%),
+          #14223D;
+      }
+      svg.scene {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+        display: block;
+      }
+      .headline-wrap {
+        position: absolute;
+        left: 64px;
+        right: 64px;
+        top: 165px;
+        text-align: center;
+        padding: 24px 28px;
+        background: rgba(11, 13, 20, 0.78);
+        border: 4px solid rgba(74, 103, 148, 0.8);
+        border-radius: 22px;
+        box-shadow: 0 18px 48px rgba(0, 0, 0, 0.6);
+      }
+      .headline-line {
+        font-family: "Space Grotesk", sans-serif;
+        font-weight: 700;
+        font-size: 136px;
+        line-height: 0.98;
+        letter-spacing: -0.02em;
+        color: #F8FAFC;
+        text-shadow: 0 8px 26px rgba(0, 0, 0, 0.9);
+        -webkit-text-stroke: 3px #0B0D14;
+        paint-order: stroke fill;
+      }
+      .headline-line.accent {
+        color: #FFD13B;
+        text-shadow: 0 0 38px rgba(255, 209, 59, 0.65), 0 8px 26px rgba(0, 0, 0, 0.9);
+      }
+      .scanlines {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: repeating-linear-gradient(
+          0deg,
+          rgba(0, 0, 0, 0.12) 0px,
+          rgba(0, 0, 0, 0.12) 2px,
+          rgba(0, 0, 0, 0) 2px,
+          rgba(0, 0, 0, 0) 4px
+        );
+      }
+      .vignette {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: radial-gradient(circle at 540px 900px, rgba(0,0,0,0) 58%, rgba(4, 6, 12, 0.38) 100%);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1080" data-height="1920" data-fps="30">
+      <svg class="scene" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="bloom-coral" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="18" result="b1" />
+            <feGaussianBlur stdDeviation="5" result="b2" />
+            <feMerge>
+              <feMergeNode in="b1" />
+              <feMergeNode in="b2" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <filter id="bloom-soft" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="12" result="b" />
+            <feMerge>
+              <feMergeNode in="b" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+          <pattern id="graticule" width="90" height="90" patternUnits="userSpaceOnUse">
+            <path d="M 90 0 L 0 0 0 90" fill="none" stroke="#284775" stroke-width="2.5" opacity="0.7" />
+          </pattern>
+          <linearGradient id="wall-crack" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#4A6794" />
+            <stop offset="48%" stop-color="#FF3B30" />
+            <stop offset="52%" stop-color="#FFF7E8" />
+            <stop offset="100%" stop-color="#FF3B30" />
+          </linearGradient>
+          <radialGradient id="breach-pool" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#FF3B30" stop-opacity="0.55" />
+            <stop offset="100%" stop-color="#FF3B30" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+
+        <!-- Background graticule & bus traces -->
+        <rect width="1080" height="1920" fill="url(#graticule)" />
+        <g stroke="#2C4F82" stroke-width="5" fill="none" opacity="0.9">
+          <path d="M 0 595 H 1080 M 0 1285 H 1080" />
+          <path d="M 140 500 V 1420 M 940 500 V 1420" />
+        </g>
+
+        <!-- Hero Subject: Macro 16-bit HL Register & Coral Carry Breach -->
+        <g data-thumb="subject">
+          <circle cx="540" cy="910" r="460" fill="url(#breach-pool)" />
+          <!-- Outer register chassis -->
+          <rect x="56" y="610" width="968" height="590" rx="28" fill="#101A30" fill-opacity="0.92" stroke="#4A6794" stroke-width="7" />
+          <rect x="78" y="632" width="924" height="546" rx="20" fill="#18294A" fill-opacity="0.82" stroke="#2D4B7A" stroke-width="4" />
+
+          <!-- Byte labels -->
+          <text x="295" y="718" text-anchor="middle" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-weight="700" font-size="64">H (X)</text>
+          <text x="785" y="718" text-anchor="middle" fill="#F8FAFC" font-family="JetBrains Mono, monospace" font-weight="700" font-size="64">L (Y)</text>
+
+          <!-- H Byte: 8 phosphor lamps -->
+          <g transform="translate(105, 790)">
+            <rect x="0"   y="0" width="42" height="145" rx="8" fill="#2A3E63" stroke="#4A6794" stroke-width="3" />
+            <rect x="52"  y="0" width="42" height="145" rx="8" fill="#2A3E63" stroke="#4A6794" stroke-width="3" />
+            <rect x="104" y="0" width="42" height="145" rx="8" fill="#2A3E63" stroke="#4A6794" stroke-width="3" />
+            <rect x="156" y="0" width="42" height="145" rx="8" fill="#2A3E63" stroke="#4A6794" stroke-width="3" />
+            <rect x="208" y="0" width="42" height="145" rx="8" fill="#2A3E63" stroke="#4A6794" stroke-width="3" />
+            <rect x="260" y="0" width="42" height="145" rx="8" fill="#2A3E63" stroke="#4A6794" stroke-width="3" />
+            <rect x="312" y="0" width="42" height="145" rx="8" fill="#FF3B30" stroke="#FFF7E8" stroke-width="4" filter="url(#bloom-coral)" />
+            <rect x="364" y="0" width="42" height="145" rx="8" fill="#FFF7E8" stroke="#FF3B30" stroke-width="4" filter="url(#bloom-coral)" />
+          </g>
+
+          <!-- L Byte: 8 phosphor lamps -->
+          <g transform="translate(570, 790)">
+            <rect x="0"   y="0" width="42" height="145" rx="8" fill="#E8F1FF" stroke="#FFFFFF" stroke-width="3" filter="url(#bloom-soft)" />
+            <rect x="52"  y="0" width="42" height="145" rx="8" fill="#E8F1FF" stroke="#FFFFFF" stroke-width="3" filter="url(#bloom-soft)" />
+            <rect x="104" y="0" width="42" height="145" rx="8" fill="#E8F1FF" stroke="#FFFFFF" stroke-width="3" filter="url(#bloom-soft)" />
+            <rect x="156" y="0" width="42" height="145" rx="8" fill="#E8F1FF" stroke="#FFFFFF" stroke-width="3" filter="url(#bloom-soft)" />
+            <rect x="208" y="0" width="42" height="145" rx="8" fill="#E8F1FF" stroke="#FFFFFF" stroke-width="3" filter="url(#bloom-soft)" />
+            <rect x="260" y="0" width="42" height="145" rx="8" fill="#E8F1FF" stroke="#FFFFFF" stroke-width="3" filter="url(#bloom-soft)" />
+            <rect x="312" y="0" width="42" height="145" rx="8" fill="#2A3E63" stroke="#4A6794" stroke-width="3" />
+            <rect x="364" y="0" width="42" height="145" rx="8" fill="#2A3E63" stroke="#4A6794" stroke-width="3" />
+          </g>
+
+          <!-- Central H | L Divider Wall being breached -->
+          <path d="M 540 590 L 540 805 L 520 855 L 560 905 L 540 960 L 540 1220" fill="none" stroke="url(#wall-crack)" stroke-width="16" stroke-linecap="round" filter="url(#bloom-coral)" />
+          <circle cx="540" cy="865" r="115" fill="none" stroke="#FF3B30" stroke-width="6" opacity="0.8" filter="url(#bloom-coral)" />
+          <circle cx="540" cy="865" r="175" fill="none" stroke="#FF3B30" stroke-width="3.5" stroke-dasharray="18 14" opacity="0.65" />
+
+          <!-- Carry bit arcing from L into H -->
+          <path d="M 730 785 C 670 650, 585 650, 490 785" fill="none" stroke="#FF3B30" stroke-width="16" stroke-linecap="round" filter="url(#bloom-coral)" />
+          <path d="M 730 785 C 670 650, 585 650, 490 785" fill="none" stroke="#FFF7E8" stroke-width="6" stroke-linecap="round" />
+          <polygon points="466,810 520,788 492,754" fill="#FFF7E8" filter="url(#bloom-coral)" />
+          <circle cx="540" cy="702" r="30" fill="#FF3B30" filter="url(#bloom-coral)" />
+          <circle cx="540" cy="702" r="14" fill="#FFF7E8" />
+
+          <!-- Hex readout inside register bottom -->
+          <text x="295" y="1085" text-anchor="middle" fill="#FF3B30" font-family="JetBrains Mono, monospace" font-weight="700" font-size="88" filter="url(#bloom-coral)">03 → 04</text>
+          <text x="785" y="1085" text-anchor="middle" fill="#E8F1FF" font-family="JetBrains Mono, monospace" font-weight="700" font-size="88">0x03FC</text>
+          <text x="540" y="1152" text-anchor="middle" fill="#CBD5E1" font-family="JetBrains Mono, monospace" font-weight="700" font-size="40">16-BIT HL · FROM 0x00FF</text>
+        </g>
+
+        <!-- Bottom supporting cue: Pac-wedge & Pinky crosshair snapped off -->
+          <g transform="translate(0, 1340)">
+          <circle cx="275" cy="85" r="95" fill="#FFD13B" filter="url(#bloom-soft)" />
+          <path d="M 275 85 L 214 -2 A 98 98 0 0 1 336 -2 Z" fill="#14223D" />
+          <g transform="translate(785, 85)" filter="url(#bloom-soft)">
+            <circle cx="0" cy="0" r="82" fill="rgba(255, 79, 163, 0.42)" stroke="#FF4FA3" stroke-width="12" />
+            <line x1="-110" y1="0" x2="110" y2="0" stroke="#FF4FA3" stroke-width="10" />
+            <line x1="0" y1="-110" x2="0" y2="110" stroke="#FF4FA3" stroke-width="10" />
+          </g>
+          <path d="M 395 85 H 665" stroke="#FF3B30" stroke-width="8" stroke-dasharray="14 10" />
+          <text x="530" y="48" text-anchor="middle" fill="#FFF7E8" font-family="JetBrains Mono, monospace" font-weight="700" font-size="44">4 UP, 4 LEFT</text>
+        </g>
+      </svg>
+
+      <div class="headline-wrap" data-thumb="headline">
+        <div class="headline-line">WHY UP</div>
+        <div class="headline-line accent">SAVED YOU</div>
+      </div>
+
+      <div class="scanlines"></div>
+      <div class="vignette"></div>
+    </div>
+  </body>
+</html>

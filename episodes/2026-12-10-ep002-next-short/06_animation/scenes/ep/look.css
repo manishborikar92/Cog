@@ -1,0 +1,74 @@
+/* 2026-12-10-ep002: phosphor oscilloscope / logic-analyzer schematic (04_script/direction.md).
+   Episode palette, type and caption colours. Every pixel is drawn in code. */
+:root {
+  --ground: #0B0D14;
+  --grid: #1C2438;
+  --wall: #334466;
+  --amber: #FFD13B;
+  --pink: #FF4FA3;
+  --coral: #FF3B30;
+  --hot: #FFF7E8;
+  --blinky: #FF5A36;
+  --inky: #3BE8FF;
+  --chalk: #F8FAFC;
+
+  --cap-text: #F8FAFC;
+  --cap-hi-a: #FFD13B;
+  --cap-hi-b: #FF4FA3;
+
+  --cc-grain: 0.04;
+  --cc-vignette: 0.25;
+  --cc-grade: rgba(255, 176, 96, 0.035); /* "warm-phosphor" as a translucent tint */
+}
+
+.ep-scene { position: absolute; inset: 0; overflow: hidden; background: var(--ground); }
+.ep-scene svg.ep-set { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+.ep-hud { position: absolute; inset: 0; pointer-events: none; }
+
+/* readout tags: oscilloscope channel labels, top safe area */
+.ep-tag {
+  position: absolute;
+  left: 84px;
+  top: 236px;
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 700;
+  font-size: 40px;
+  letter-spacing: 0.06em;
+  color: var(--chalk);
+  padding: 8px 18px 8px 22px;
+  border-left: 6px solid currentColor;
+  background: rgba(11, 13, 20, 0.55);
+  text-shadow: 0 0 14px currentColor;
+  white-space: nowrap;
+  opacity: 0;
+}
+.ep-callout {
+  position: absolute;
+  left: 0;
+  width: 1080px;
+  text-align: center;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 78px;
+  letter-spacing: 0.01em;
+  color: var(--coral);
+  text-shadow: 0 0 10px rgba(255, 59, 48, 0.9), 0 0 34px rgba(255, 59, 48, 0.55), 0 6px 24px rgba(4, 8, 18, 0.8);
+  opacity: 0;
+}
+.ep-callout b { color: var(--hot); font-weight: 700; }
+
+/* finish: CRT scanlines over the kit's grain and vignette */
+.ep-scan {
+  position: absolute;
+  inset: -8px 0 0 0;
+  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.16) 0px, rgba(0, 0, 0, 0.16) 2px, rgba(0, 0, 0, 0) 2px, rgba(0, 0, 0, 0) 4px);
+  mix-blend-mode: multiply;
+}
+.ep-beam {
+  position: absolute;
+  left: 0;
+  width: 1080px;
+  height: 260px;
+  top: -260px;
+  background: linear-gradient(180deg, rgba(255, 220, 160, 0) 0%, rgba(255, 220, 160, 0.045) 50%, rgba(255, 220, 160, 0) 100%);
+}

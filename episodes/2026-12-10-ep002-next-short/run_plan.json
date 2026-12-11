@@ -1,0 +1,61 @@
+{
+ "plan_version": 3,
+ "prompt": "Make the next Short. Use Antigravity for every stage it's allowed to run. Run any due retro first. Schedule it for 2026-12-10 9:30 PM IST.",
+ "kind": "short",
+ "topic_hint": null,
+ "pillar": null,
+ "duration_s": null,
+ "stop_after": null,
+ "wordless": false,
+ "animatic": false,
+ "gates": {
+  "topic_pick": "auto",
+  "script_lock": "pause",
+  "final_approval": "pause"
+ },
+ "publish": {
+  "mode": "schedule",
+  "at_ist": null
+ },
+ "stages": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "runners": {
+  "1": "auto",
+  "2": "auto",
+  "3": "antigravity",
+  "4": "antigravity",
+  "5": "claude",
+  "6": "claude",
+  "7": "antigravity",
+  "8": "claude",
+  "9": "antigravity"
+ },
+ "paid_or_public": [
+  "ElevenLabs voice generation (stage 5, once, after script_lock)",
+  "YouTube scheduled upload (stage 9, once, after final_approval)"
+ ],
+ "notes": [
+  "Retro check run first: none due (ep001 48 h retro due 2026-12-11 21:30 IST).",
+  "Owner chose (in chat, 2026-12-10) to run the full pipeline now and pick the publish slot at final_approval; the asked-for 2026-12-10 21:30 IST slot was set aside as too close (6 h, same-day research)."
+ ],
+ "summary": "stages 1-9 (1-2 automatic); Claude runs all but 3, 4, 7, 9 (Antigravity); gates: topic_pick auto, script_lock pause, final_approval pause | Retro check run first: none due (ep001 48 h retro due 2026-12-11 21:30 IST). Owner chose (in chat, 2026-12-10) to run the full pipeline now and pick the publish slot at final_approval; the asked-for 2026-12-10 21:30 IST slot was set aside as too close (6 h, same-day research).",
+ "episode": {
+  "id": "2026-12-10-ep002-next-short",
+  "folder": "episodes/2026-12-10-ep002-next-short",
+  "gates": {
+   "topic_pick": "auto",
+   "script_lock": "pause",
+   "final_approval": "pause"
+  }
+ },
+ "pillar_chosen": "B"
+}

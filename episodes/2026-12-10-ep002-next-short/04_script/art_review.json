@@ -1,0 +1,226 @@
+{
+  "judge": "art-director",
+  "round": 3,
+  "verdict": "pass",
+  "scores": {
+    "hook_frame": {
+      "score": 8,
+      "why": "hook.png and the animatic at 0.0 s: big H and L either side of the wall, the coral '1' in its own bubble mid-leap, the magenta crosshair on its tether. The cropped '· 1 µs/div' label is gone. One leftover crop: a lone grey 'Y' (from 'Y-byte') is cut by the right edge at about y 930."
+    },
+    "staging": {
+      "score": 8,
+      "why": "S03 at 1.6 s: '1 BIT · BROKE IT' now sits mid-right, clear of the tether and Pinky. S30 (34.0 s) has one hero readout (0x03FC) with a small dimmed trail above it. S31 and S32 each read once: the '+ 11 | + 18 · YOUR TILE' row and the carry arc, then H 00000011 → 00000100 with a leftward arrow. Nits: in payoff.png and at about 42.6 s the '4 UP · 4 LEFT' callout sits across a wall-block outline. In S25 (about 27.0–27.5 s) a large cropped '1 µs/div' trace label sits just above the caption band."
+    },
+    "subject_light": {
+      "score": 8,
+      "why": "The subjects stay emissive on tinted grounds. Under the bridge the coral glow is held low enough that the coral carry, the bits and the arrow still separate from the ground. Nothing is murky."
+    },
+    "shot_rhythm": {
+      "score": 8,
+      "why": "39 shots in 51.0 s, a planned average of 1.31 s, lengths from 0.6 to 3.2 s. S31 (3.2 s) is the longest, but it carries five actions 0.5–0.9 s apart under a continuous push, and the frames sampled at 0.5 s intervals change every time. The new read cadence holds at about 1–1.5 s."
+    },
+    "motion_design": {
+      "score": 8,
+      "why": "The bridge has its own motion grammar: the type-in, the rows sliding up, the L glow, the carry arc with sparks, then the bit flip and the arrow draw-on before a whip out. Every hit still has a reaction. The bracket legs now draw on the spoken 'four up' and 'four left' in the stand-in."
+    },
+    "set_pieces": {
+      "score": 8,
+      "why": "Four set pieces on cadence: the hook breach, the dive into the Z80, the double shift into the 32.0 s coral bloom, and the bridge plus bracket snap into the amber escape. The bridge makes SP4 stronger, because the last carry is now part of the snap."
+    },
+    "colour_script": {
+      "score": 9,
+      "why": "Carbon maze (0–12.5 s), steel register (13–31 s), coral bloom (32 s), a held coral glow under the bridge, a residual fade back to carbon for the bracket, warm amber from 44.5 s, then carbon at the loop seam. Coral is still reserved for the carry, the breach, the bridge carry and the bracket."
+    },
+    "originality": {
+      "score": 8,
+      "why": "Clearly unlike ep001 (an arctic diorama with a crack polyline), the only recent direction in the brief. The bridge adds a new composition, the addition row under the bar, with no repeat inside the Short."
+    },
+    "story_fit": {
+      "score": 8,
+      "why": "The round-2 gap is closed on screen. H · 03 stays up through the spoken 'zero-three-F-C' (34–35 s), 'Adding your position' plays over '+ 11 | + 18 · YOUR TILE', 'one more into H—making four' plays over the carry landing and 03 → 04, and 'which shifts left' plays over 'LARGER X = LEFT'. The bracket follows. Two labels still invite a careful viewer to trip; see rulings (a) and (b)."
+    }
+  },
+  "mean": 8.1,
+  "brand_core_violations": [],
+  "previous_fixes_check": [
+    {
+      "fix": 1,
+      "topic": "S31–S32 bracket sync (round-2 ruling a)",
+      "status": "addressed in the stand-in; stays binding in stage 6",
+      "evidence": "In the animatic the up leg draws under 'aims four up' (about 42.2 s), and the left leg and wall slam come under 'four left' (about 43.1 s). The '4 UP · 4 LEFT' callout arrives with the legs. These are still even-spread word estimates, so it must be re-locked to voice_timeline.json in stage 6, and QA must check it."
+    },
+    {
+      "fix": 2,
+      "topic": "S29–S30: hero 0x03FC with a dimmed trail; register held through 'zero-three-F-C' (round-2 ruling b)",
+      "status": "fixed",
+      "evidence": "At 33.5–35.0 s, 0x03FC is the only hero readout. 'START 0x00FF → ×2 0x01FE' sits above it, small and dimmed, and the readout never drops back. H · 03 / L · FC stays on the bar while 'zero-zero-F-F into zero-three-F-C' is captioned."
+    },
+    {
+      "fix": 3,
+      "topic": "S03 tag overlap and the frame-1 cropped label",
+      "status": "fixed (minor leftover)",
+      "evidence": "At 1.6 s the tag is clear of the tether and Pinky. The '· 1 µs/div' label is hidden in frame 1, but a lone cropped 'Y' at the right edge remains (stage-6 polish)."
+    },
+    {
+      "fix": 4,
+      "topic": "Owner note: claim 5 and the final carry",
+      "status": "addressed by the script",
+      "evidence": "B06 now names the final carry ('Adding your position carries one more into H—making four, which shifts left'), sourced to Hodges claim #38 via an archived copy, and the visuals show it. The arithmetic checks out with the episode's own bytes: L 0x18 + 0xFC = 0x114, which carries 1, and H 0x11 + 0x03 + 1 = 0x15, so X goes up by 4 and Y goes down by 4."
+    }
+  ],
+  "rulings": {
+    "a_bridge_effective_offset": "Honest, and clear enough to pass, with one stage-6 tightening. Showing the effective offset (H 03 + carry 1 = 04 over L FC) rather than the full sum 0x1514 is a fair simplification: it is exactly the quantity the narration names, the bit flip 00000011 → 00000100 is literally '03 plus one carry', and 'X +4 · LEFT' says what it means. The one trip: the '+ 11 | + 18 · YOUR TILE' row sits under the bar just before H reads 04, so a viewer doing the sum sees 03 + 11 = 04. Stage 6: fade the '+ 11 | + 18' row out before the flip (it already starts fading, so finish it by the flip). Label the change as the offset, not as register contents, for example 'OFFSET · 03 + 1 → 04' or a small 'offset' tag beside 'H · 03 → 04'. Optionally add 'Y −4 · UP' under L (FC = −4), so both bracket legs are grounded. Do not show 0x1514.",
+    "b_s16_x17_vs_larger_x_left": "It must change. As drawn, S16 says the wedge is at X = 17, the maze counts columns left to right, and the bugged target lands 4 columns to the left (13), which contradicts the spoken 'larger X = left' for anyone who checks. Drop it rather than flip it. Remove the decimal subs 'X = 17' and 'Y = 24' in S16–S18 (keep 'X · 0x11', 'Y · 0x18' and 'X-byte / Y-byte'). The narration never says 17 or 24, the bridge row's '+ 11 | + 18' stays consistent with the hex, and flipping would also mean re-wiring the S09 edge counters and every tile reference. Fixing it in stage 6 is acceptable: it removes a label, changes no script word, timing or claim, and does not touch the script hash. It is binding, and QA should confirm that no decimal X coordinate appears on screen."
+  },
+  "fixes": [
+    "Stage 6, S16–S18 (visual worker, binding): drop the 'X = 17' / 'Y = 24' decimal subs and keep the hex labels (ruling b). QA checks that no decimal X coordinate is on screen.",
+    "Stage 6, S31–S32 (visual worker, binding): the '+ 11 | + 18 · YOUR TILE' row is fully gone before H flips. Label the flip as the offset ('OFFSET · 03 + 1 → 04' or an 'offset' tag), and keep 'X +4 · LEFT'. Optional: 'Y −4 · UP' under L. Never show the full sum (ruling a).",
+    "Stage 6, all B06 sync (binding, carried from round 2): re-time to voice_timeline.json. Hold H · 03 until the spoken 'zero-three-F-C' ends. Land the final carry and the 03 → 04 flip on 'making four', the arrow on 'left', the up leg on 'up' and the left leg plus the wall slam on 'left' (within about 0.15 s), with the callout arriving alongside the legs. QA checks these.",
+    "Stage 6 polish (visual worker): S01, hide or move the cropped 'Y' at the right edge of frame 1 (and the matching S39 end frame, so the loop seam still matches). S25, fade the large cropped '1 µs/div' trace label during the push. S33–S34, move the '4 UP · 4 LEFT' callout into a corridor, or give it a plate, so it does not straddle a wall-block outline."
+  ],
+  "history": [
+    {
+      "judge": "art-director",
+      "round": 2,
+      "verdict": "pass",
+      "scores": {
+        "hook_frame": {
+          "score": 8,
+          "why": "Frame 1 (hook.png and the animatic at 0.0 s) shows a big H and L either side of the wall, the coral carry bit in mid-leap and the magenta crosshair on its tether, with no glyph overlap. You can read '1 bit vs a ghost' in under 1 s. One small cost: the cropped '· 1 µs/div' trace label at the bottom left competes a little."
+        },
+        "staging": {
+          "score": 8,
+          "why": "The register wides (15.5–20 s, 22–26 s) are pushed in, so the bar fills the width and the labels are large: X · 0x11 / X = 17, H · 01, L · FE. The maze wides now scale the actors about 2× with light pools (7.2 s, 42.6 s and 46–47 s pass the squint test). Small nits: at about 1.6 s the tether and Pinky cross the '1 BIT · BROKE IT' tag, and the bracket is small in the 42–43 s wide."
+        },
+        "subject_light": {
+          "score": 8,
+          "why": "The subjects are emissive on tinted grounds: steel for the register, a coral radial behind the breach, an amber-lit grid for the escape. That adds the value separation and depth round 1 lacked. Nothing is murky."
+        },
+        "shot_rhythm": {
+          "score": 8,
+          "why": "There are 40 shots with a planned average of 1.25 s, lengths from 0.6 to 2.3 s and no planned hold. The animatic shows a new read about every 1–1.5 s, and the slow motion at 28.8–32 s keeps moving (the carry crawls, the trace stretches, the bloom grows)."
+        },
+        "motion_design": {
+          "score": 8,
+          "why": "The REG wides that were a fade-up plus drift in round 1 now push, roll or track. Every hit has a reaction (shake, flash, sparks or squash). The S26–S28 stall has a clear time-stretch cue: the tag, the 10 ns/div trace and a near-frozen graticule."
+        },
+        "set_pieces": {
+          "score": 8,
+          "why": "Four set pieces land on cadence: the hook breach, the dive into the Z80, the double shift into the 32.0 s coral bloom breach (now the strongest moment) and the bracket snap into the amber escape."
+        },
+        "colour_script": {
+          "score": 9,
+          "why": "Round-1 fix applied and clearly visible: carbon maze (0–12.5 s), cool steel register world (13–31 s), the coral bloom at 32–35 s, the residual fade back to carbon for the bracket, a warm amber lift from 43.5 s, then carbon again at 49.5 s to meet the loop seam. Coral is still reserved for the carry, the breach and the bracket."
+        },
+        "originality": {
+          "score": 8,
+          "why": "Unlike ep001's arctic diorama. The register shots are now told apart by palette, angle and framing, and the cracks stay a minor detail."
+        },
+        "story_fit": {
+          "score": 7,
+          "why": "Every value on screen is now true, and 'H · 03' leaves at 35.2 s, so the bracket at 37.3 s plays on a maze with no register value. Two stand-in timing mismatches remain, both deferred to stage 6. (1) The spoken 'zero-zero-F-F into zero-three-F-C' (about 35–36.5 s) lands over the maze after the register has left. (2) The bracket's legs (37.4/38.0 s) arrive 1–3.5 s before 'four tiles up … four tiles left' (about 38.5–43 s). Also, the S30 replay is a brief step backwards (see the ruling)."
+        }
+      },
+      "mean": 8.0,
+      "brand_core_violations": [],
+      "previous_fixes_check": [
+        {
+          "fix": 1,
+          "topic": "H = 03 against '4 tiles left'",
+          "status": "fixed (fallback route)",
+          "evidence": "H · 03 / L · FC is on screen only from 32.0 to 35.2 s. The bracket and '4 UP · 4 LEFT' start at 37.3 s with no register value in frame, and Inky is cut. The final carry step was not sourced and the line was not reworded ('That overflow shifts…'). Claim 5 stays imprecise: that is a researcher and owner note, not a visual blocker."
+        },
+        {
+          "fix": 2,
+          "topic": "true values only, plus a slow-motion cue",
+          "status": "fixed",
+          "evidence": "H · 01 / L · FE shows throughout the S26–S28 stall. The 33.1–35.2 s readout steps only through 0x00FF, 0x01FE and 0x03FC. The register shows X · 0x11 (X = 17) and Y · 0x18 (Y = 24). 'SLOW MOTION · ONE INSTRUCTION' is tagged from about 28.9 s."
+        },
+        {
+          "fix": 3,
+          "topic": "staging of the register and maze wides, plus label size",
+          "status": "fixed",
+          "evidence": "The register wides are pushed in to z 1.12 or more, with labels of about 38 px or more. The maze actors are about 2× in the S09, S13, S35 and S38 wides."
+        },
+        {
+          "fix": 4,
+          "topic": "colour script",
+          "status": "fixed",
+          "evidence": "direction.md now specifies carbon → steel → coral bloom → warm amber, and the animatic shows each one on the planned beats."
+        },
+        {
+          "fix": 5,
+          "topic": "S01 hook frame",
+          "status": "fixed",
+          "evidence": "The '1' sits in its own bubble above the wall, H and L are labelled, and the tether runs down to the crosshair in frame 1."
+        }
+      ],
+      "rulings": {
+        "a_bracket_ahead_of_line": "Deferring is acceptable, because every window is re-timed to voice_timeline.json in stage 6 and the stand-in timings will not survive. But it is a binding stage-6 requirement, not a nicety. In the stand-in the gap is 1–3.5 s, not 'slightly'. Lock the up leg's draw to the word 'up' and the left leg's draw plus the wall slam to 'left' (within about 0.15 s). Bring the '4 UP · 4 LEFT' callout in with the legs, not before the line. QA (stage 8) should check this sync.",
+        "b_s30_replay": "Honest, because all three are real states, but as staged it is briefly confusing. At about 33.0 s the hero readout drops back to 0x00FF under an 'ADD HL, HL ×2' label while the bar below still reads 03|FC, so for about 1 s the readout and the register disagree. Stage-6 fix: keep 0x03FC as the hero readout and show the history as a small, dimmed trail with step labels (for example '0x00FF → ×2 0x01FE → ×4 0x03FC'), or drop the replay. Also time it so 'zero-zero-F-F' and 'zero-three-F-C' are spoken while the register is still on screen. The 0.8 s pause plus 'That overflow shifts Pinky's target…' still clears H 03 well before 'four tiles left'."
+      },
+      "fixes": [
+        "Stage 6, S31–S32 (visual worker): re-time to the real voice. Up leg on 'up', left leg and wall slam on 'left', and the callout with the legs (ruling a).",
+        "Stage 6, S29–S30 (visual worker): keep 0x03FC as the hero readout and show 0x00FF → 0x01FE as a dimmed, step-labelled trail. Hold the register until the spoken 'zero-three-F-C' ends, then whip out (ruling b).",
+        "Stage 6, S03 at about 1.6 s and S01 (visual worker, polish): move the '1 BIT · BROKE IT' tag clear of the tether and Pinky, and fade or move the cropped '· 1 µs/div' trace label at the bottom of frame 1.",
+        "Owner note (director and researcher, optional): claim 5 still says 'combined with the tile-offset math' without the final carry, and the line 'That overflow shifts…' leans on it. It is visually safe now, but a sourced tightening would remove the last sceptic trip."
+      ]
+    },
+    {
+      "judge": "art-director",
+      "round": 1,
+      "verdict": "revise",
+      "scores": {
+        "hook_frame": {
+          "score": 7,
+          "why": "Frame 1 has a carry bit already in mid-leap over a lit coral wall, so it is moving at 0.0 s. But the frame is an abstract, cropped register: only an 'L' floats at top right, there is no H label and no hint of the ghost. The '1' glyph on the bit also collides with the ghosted '0' in the cell under it, so the question takes more than 1 s to read."
+        },
+        "staging": {
+          "score": 6,
+          "why": "The close shots read well: the payoff bracket, the twist key frame's wall and bits, and the S12 snap. The wide register shots (S16, S18, S22–S24, S26 in the animatic) shrink the bar to a thin strip in the upper third, and their labels (H · 11, X-byte, CH1 · HL BUS) sit well under 28 px. In the wide maze shots (S09, S13, S35, S38) the wedge and ghosts shrink to dots and fail the squint test and the 40 % subject-fill target."
+        },
+        "subject_light": {
+          "score": 7,
+          "why": "The subjects are emissive (amber digits and lane, coral wall, magenta crosshair) on a lit tile grid, so nothing is murky like Short #1. But the register wides leave about 60 % of the frame near-black and empty, and there is almost no depth layering beyond the graticule."
+        },
+        "shot_rhythm": {
+          "score": 8,
+          "why": "40 shots in 50 s, a planned average of 1.25 s, lengths from 0.6 to 2.3 s and no planned hold. The animatic confirms a new read about every 1–1.5 s."
+        },
+        "motion_design": {
+          "score": 7,
+          "why": "Every shot has camera drift, a roll or a push, and the SFX hits are paired with a squash, shake or flash. A few REG wides (S22, S23) are still a fade-up plus drift, with no secondary reaction."
+        },
+        "set_pieces": {
+          "score": 8,
+          "why": "Four set pieces land on the planned cadence: the hook breach, the dive with bit-streaks into the Z80 (13–20 s), the double-shift breach (26–33 s) and the bracket snap with the lane opening (37–43 s). Each is distinct and memorable."
+        },
+        "colour_script": {
+          "score": 6,
+          "why": "The accent discipline is good: coral appears only on the carry, the breach and the bracket. But the ground stays the same CRT carbon for all 50 s. The direction's energy curve (analytical, then tension, then release) never shows up as a palette move, and the amber lane is the only warm release."
+        },
+        "originality": {
+          "score": 8,
+          "why": "It is clearly unlike ep001's arctic ice diorama, and the code-drawn treatment is original: an octagon wedge, skirtless capsules, a seeded block maze and a register-file schematic. Inside the Short, though, the many flat wide register strips look alike, and S27's cracks echo ep001's crack novelty."
+        },
+        "story_fit": {
+          "score": 6,
+          "why": "The mute test mostly passes. But at the payoff the frames show 'H · 03' and then a '4 LEFT' bracket, a visible 3 ≠ 4 that the script never explains. The readout scramble at 33–35 s flashes values that never existed (0x0FF4, 0x0216). At 15.5–18 s the labels 'X · 11 / Y · 18' are hex with no base marker, so they look like a mismatch with the wedge's tile (17,24)."
+        }
+      },
+      "mean": 7.0,
+      "brand_core_violations": [],
+      "rulings": {
+        "h03_vs_four_left": "The frames are honest but not clear. 0x03FC (H = 03) really is the register after two ADD HL, HL, but a viewer who sees H = 03 and then '4 LEFT' sees a contradiction, and the script line 'Carry bits spill into H' implies the spill alone makes the four. The dossier only says 'combined with the tile-offset math' (claim 5 is imprecise). The likely mechanism (unverified: the Hodges page refused the connection during this review) is that adding 0x03FC to Pac-Man's position wraps the Y byte (FC = −4) and carries one more into X, which makes +4. Owner: the director, with the researcher tightening claim 5 against Hodges. Either add one short sourced beat or line showing the final carry (03 → 04 when the offset is added to the position), or reword so the narration doesn't pin the four on the H = 03 value. Then the visual worker animates whichever the script locks. If it cannot be sourced, the visual worker should take the 'H · 03' readout off screen during the bracket (S31–S34).",
+        "carry_at_the_wall_S26_S28": "It reads as honest, as a slow-motion beat. The carry that crosses on the second shift (bit 7 of L into bit 8) is real, and nothing in the narration claims the CPU paused. Two details break the honesty and must go: the transient 'H · 0?' label (show the true H · 01 until the breach), and the shift-1 carry crossing instantly (S24) while the shift-2 carry stalls, with no visual cue that S26–S28 is time slowed. Add a subtle slow-motion treatment (for example a time-stretch ramp on the trace) so the stall reads as a magnified instant rather than a mechanism. Keep the cracks to a short secondary detail, as planned."
+      },
+      "fixes": [
+        "B06 / S29–S34 (director + researcher, then visual worker): settle 'H = 03' against '4 tiles left'. Source the final step (adding the offset to the position carries one more into X) and either show it as a beat (H 03 → 04 as the bracket's left leg draws) or reword the line so the four is not pinned on the doubling alone. Until then, keep the 'H · 03' readout off screen during the bracket.",
+        "S26–S30 and S16–S18 (visual worker): show only true values. Replace 'H · 0?' with H · 01 until the breach. Make the 33.1–35.2 s readout scramble cycle only real states (0x00FF → 0x01FE → 0x03FC) or plain glyph noise, never other hex values such as 0x0FF4 or 0x0216. Label X · 11 / Y · 18 as 0x11 / 0x18 (or show 17 / 24). Add a slow-motion cue to the S26–S28 stall.",
+        "Staging (visual worker): push the wide register shots S16, S18, S22, S23, S24 and S26 to at least about 1.1–1.2 zoom, or crop to the active byte pair, and raise every label to at least 28 px. In the maze wides S09, S13, S35 and S38, enlarge the actors, or follow each wide with a close, so that the wedge and ghosts pass the 27×48 squint test.",
+        "Colour script (director in direction.md, visual worker applies it): give the ground a palette move along the energy curve, for example a cool steel-blue register world for B04–B05, a coral-hot bloom at the 32.0 s breach, then a warm amber lift of the whole grid for the B07 escape. The coral accent stays reserved as it is now.",
+        "S01 hook frame (visual worker): fix the '1' glyph on the carry bit overlapping the ghosted '0' beneath it. Put the H label (or the magenta tether running down toward the maze) in frame 1, so that '1 bit vs a ghost' reads within 1 s without the narration."
+      ]
+    }
+  ]
+}

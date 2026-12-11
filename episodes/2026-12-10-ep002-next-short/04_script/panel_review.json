@@ -1,0 +1,414 @@
+{
+  "judge": "scroll-panel",
+  "round": 3,
+  "phase": "script",
+  "selected_hook": {
+    "angle": "B",
+    "hook": 2
+  },
+  "verdict": "pass",
+  "top_two": [
+    {
+      "angle": "B",
+      "hook": 2,
+      "predicted_stay_rate": "3/3"
+    },
+    {
+      "angle": "C",
+      "hook": 5,
+      "predicted_stay_rate": "3/3"
+    }
+  ],
+  "swipe_points": {
+    "commuter": null,
+    "generalist": null,
+    "sceptic": null
+  },
+  "swipe_reasons": {
+    "commuter": "Watches to the end; 2.0 s hook, relatable 'NOT SKILL' stakes by 5.5 s, and tight 51.0 s pacing.",
+    "generalist": "Watches to the end; B06 now bridges 03 -> 04 via the position-addition carry and notes larger X = left, resolving the earlier 36.0 s math confusion.",
+    "sceptic": "Watches to the end; B06 reconciles 0x03FC with 4 tiles left (carry from adding Pac-Man's position flips 03 -> 04, and larger X shifts left) with no unintroduced detours."
+  },
+  "gates": {
+    "hook": {
+      "pass": true,
+      "why": "B01 is 2.0 s, opens mid-action on the glowing H | L byte divider wall and carry-bit leap, and delivers Angle B Hook 2 in frame 1 with no intro."
+    },
+    "stakes": {
+      "pass": true,
+      "why": "B02 (2.0-5.5 s) frames the bug in the viewer's own terms ('Every time you turned up, you thought you dodged Pinky. You didn't.') by 5.5 s."
+    },
+    "escalation": {
+      "pass": true,
+      "why": "B01-B06 each open a new question before closing the last (why turning up misses -> 4-tile ambush -> packed HL register -> doubling -1 twice -> position carry 03 -> 04 left)."
+    },
+    "one_story": {
+      "pass": true,
+      "why": "100% focused on Pinky's upward-direction overflow bug; Blinky in B03 only sets the 28x36 baseline."
+    },
+    "no_teaser": {
+      "pass": true,
+      "why": "The full 0x00FF -> 0x03FC overflow, position-carry 03 -> 04 bridge, and upward escape lane payoff are delivered inside this 51.0 s Short."
+    },
+    "word_budget": {
+      "pass": true,
+      "why": "cogscript reports 106 words over 51.0 s (124.7 wpm <= 130 wpm) with written-in pauses (0.3-0.7 s) on the key reveals."
+    }
+  },
+  "round2_fix_checks": [
+    {
+      "fix": "In B06, add a brief verbal and visual bridge reconciling why H = 03 produces 4 tiles left (e.g., flipped X-axis / 1-tile offset) so [03 | FC] does not look like a math error next to '4 UP · 4 LEFT'.",
+      "status": "fixed",
+      "evidence": "B06 narration now states 'Adding your position carries one more into H—making four, which shifts left—so Pinky aims four up, four left' paired with ON-SCREEN '03 -> 04 (LEFT) · 4 UP, 4 LEFT' and VISUAL 'flipping 03 -> 04 (larger X = left)'."
+    }
+  ],
+  "viewer_confusion": {
+    "issue": null,
+    "would_trip_viewer": false,
+    "why": "The carry from adding Pac-Man's position (03 -> 04) and the coordinate convention (larger X = left) are both stated verbally and shown visually in B06."
+  },
+  "fixes": [],
+  "history": [
+    {
+      "judge": "scroll-panel",
+      "round": 2,
+      "phase": "script",
+      "selected_hook": {
+        "angle": "B",
+        "hook": 2
+      },
+      "verdict": "revise",
+      "top_two": [
+        {
+          "angle": "B",
+          "hook": 2,
+          "predicted_stay_rate": "3/3"
+        },
+        {
+          "angle": "C",
+          "hook": 5,
+          "predicted_stay_rate": "3/3"
+        }
+      ],
+      "swipe_points": {
+        "commuter": null,
+        "generalist": 36.0,
+        "sceptic": 36.0
+      },
+      "swipe_reasons": {
+        "commuter": "Watches to the end; fast 2.0 s hook, relatable 'NOT SKILL' stakes by 5 s, and tight 50 s pacing.",
+        "generalist": "Still trips at 36.0 s (B06) because [03 | FC] is shown right before 'four tiles up and four tiles left' with no bridge explaining why H = 03 means 4 left.",
+        "sceptic": "Inky detour is gone, but still trips at 36.0 s (B06) on the unbridged math mismatch (0xFC = -4 makes sense, while H = 03 looks like +3, not 4 left)."
+      },
+      "gates": {
+        "hook": {
+          "pass": true,
+          "why": "B01 is 2.0 s, opens mid-action on the glowing H | L byte divider wall and carry-bit leap, and delivers Angle B Hook 2 in frame 1 with no intro."
+        },
+        "stakes": {
+          "pass": true,
+          "why": "B02 (2.0-5.5 s) puts the stakes in the viewer's own terms ('Every time you turned up, you thought you dodged Pinky. You didn't.') by 5.5 s."
+        },
+        "escalation": {
+          "pass": true,
+          "why": "B01-B05 each open a new question before closing the last (why turning up misses -> 4-tile ambush -> packed HL register -> doubling -1 twice)."
+        },
+        "one_story": {
+          "pass": true,
+          "why": "Inky aside and cyan vector were cut from B06; Blinky in B03 only sets the 28x36 baseline before staying 100% on Pinky's upward bug."
+        },
+        "no_teaser": {
+          "pass": true,
+          "why": "The full 0x00FF -> 0x03FC overflow payoff and upward escape lane are delivered inside this 50 s Short."
+        },
+        "word_budget": {
+          "pass": true,
+          "why": "cogscript reports 102 words over 50.0 s (122.4 wpm <= 130 wpm) with written-in pauses (0.3-0.8 s) on the key reveals."
+        }
+      },
+      "round1_fix_checks": [
+        {
+          "fix": "In B06, add a brief verbal and visual bridge reconciling why H = 03 produces 4 tiles left.",
+          "status": "not_fixed",
+          "evidence": "B06 still jumps directly from 'zero-three-F-C' and '[03 | FC]' to 'four tiles up and four tiles left' with no verbal or visual explanation of how H = 03 maps to 4 left."
+        },
+        {
+          "fix": "In B06, cut '—Inky too' and Inky's cyan vector from the payoff.",
+          "status": "fixed",
+          "evidence": "B06 narration, ON-SCREEN, and VISUAL now focus solely on Pinky's target and crosshair."
+        }
+      ],
+      "viewer_confusion": {
+        "issue": "Register readout shows H = 03 while bracket and narration say '4 tiles left'.",
+        "would_trip_viewer": true,
+        "why": "B04-B05 teach that H is X and L is Y, and doubling -1 (0xFF) twice yields -4 (0xFC). Seeing [03 | FC] next to '4 UP · 4 LEFT' without a bridge still makes generalists and sceptics think the math is wrong (3 != 4, +3 != left)."
+      },
+      "fixes": [
+        "In B06, add a brief verbal and visual bridge reconciling why H = 03 produces 4 tiles left (e.g., flipped X-axis / 1-tile offset) so [03 | FC] does not look like a math error next to '4 UP · 4 LEFT'."
+      ]
+    },
+    {
+      "judge": "scroll-panel",
+      "round": 1,
+      "phase": "script",
+      "selected_hook": {
+        "angle": "B",
+        "hook": 2
+      },
+      "verdict": "revise",
+      "top_two": [
+        {
+          "angle": "B",
+          "hook": 2,
+          "predicted_stay_rate": "3/3"
+        },
+        {
+          "angle": "C",
+          "hook": 5,
+          "predicted_stay_rate": "3/3"
+        }
+      ],
+      "swipe_points": {
+        "commuter": null,
+        "generalist": 36.0,
+        "sceptic": 36.0
+      },
+      "swipe_reasons": {
+        "commuter": "Watches to the end; fast 2.0 s hook, relatable 'NOT SKILL' stakes by 5 s, and tight 50 s pacing.",
+        "generalist": "Trips at 36.0 s (B06) when the readout shows H = 03 while the narration and bracket claim '4 tiles left' with no explanation of why +3 in H means 4 left.",
+        "sceptic": "Trips at 36.0 s (B06) on the apparent math contradiction (0x03FC has H = 03, not 04 or -4) and the unintroduced 'Inky too' aside."
+      },
+      "gates": {
+        "hook": {
+          "pass": true,
+          "why": "B01 is 2.0 s, opens mid-action on the glowing H | L divider wall and carry-bit leap, and delivers Angle B Hook 2 in frame 1 with no intro."
+        },
+        "stakes": {
+          "pass": true,
+          "why": "B02 (2.0-5.5 s) frames the bug in the viewer's own terms ('Every time you turned up, you thought you dodged Pinky. You didn't.') by ~5 s."
+        },
+        "escalation": {
+          "pass": true,
+          "why": "Each beat from B01 to B05 opens the next question (why turning up misses -> 4-tile ambush -> Z80 packed HL -> doubling -1 twice) before resolving in B06."
+        },
+        "one_story": {
+          "pass": false,
+          "why": "B06 drops in '—Inky too' and Inky's cyan vector without ever introducing Inky or explaining Inky's targeting, creating a late detour."
+        },
+        "no_teaser": {
+          "pass": true,
+          "why": "The full 0x00FF -> 0x03FC overflow payoff and upward escape lane are delivered inside this 50 s Short."
+        },
+        "word_budget": {
+          "pass": true,
+          "why": "cog-script reports 97 words over 50.0 s (116.4 wpm <= 130 wpm) with written-in pauses (0.3-0.8 s) on the key reveals."
+        }
+      },
+      "viewer_confusion": {
+        "issue": "Register readout shows H = 03 while bracket and narration say '4 tiles left'.",
+        "would_trip_viewer": true,
+        "why": "B04-B05 explicitly teach that H is X and L is Y, and that doubling -1 (0xFF) twice yields -4 (0xFC). Seeing [03 | FC] right next to '4 UP · 4 LEFT' makes curious generalists and sceptics think the math is wrong (3 != 4, and +3 != left).",
+        "what_script_should_do": "Reconcile 03 vs 4 left in B06 in one brief phrase (e.g., explain the 1-tile base/axis offset that turns H = 03 into 4 tiles left) or avoid foregrounding '03' as a raw mismatch against '4 left' without a visual/verbal bridge."
+      },
+      "fixes": [
+        "In B06, add a brief verbal and visual bridge reconciling why H = 03 produces 4 tiles left (e.g., naming the flipped X-axis / 1-tile offset), so [03 | FC] does not look like a math error next to '4 UP · 4 LEFT'.",
+        "In B06, cut '—Inky too' and Inky's cyan vector from the payoff so the Short stays 100% on Pinky's one story."
+      ],
+      "hooks_round0": {
+        "judge": "scroll-panel",
+        "round": 0,
+        "phase": "hooks",
+        "verdict": "pass",
+        "angle_ranking": [
+          "B",
+          "C",
+          "A"
+        ],
+        "top_two": [
+          {
+            "angle": "B",
+            "hook": 2,
+            "predicted_stay_rate": "3/3"
+          },
+          {
+            "angle": "C",
+            "hook": 5,
+            "predicted_stay_rate": "3/3"
+          }
+        ],
+        "hook_ranking": [
+          {
+            "angle": "B",
+            "hook": 2,
+            "stay": 3,
+            "panellists": {
+              "commuter": "stay",
+              "generalist": "stay",
+              "sceptic": "stay"
+            },
+            "line": "A single bit crossing this line broke Pac-Man's smartest ghost."
+          },
+          {
+            "angle": "C",
+            "hook": 5,
+            "stay": 3,
+            "panellists": {
+              "commuter": "stay",
+              "generalist": "stay",
+              "sceptic": "stay"
+            },
+            "line": "Two assembly instructions—that's all it took to break Pac-Man's pink ambusher."
+          },
+          {
+            "angle": "B",
+            "hook": 1,
+            "stay": 2,
+            "panellists": {
+              "commuter": "swipe",
+              "generalist": "stay",
+              "sceptic": "stay"
+            },
+            "line": "Multiplying negative one by four in nineteen-eighty gave Pac-Man one thousand and twenty."
+          },
+          {
+            "angle": "B",
+            "hook": 4,
+            "stay": 2,
+            "panellists": {
+              "commuter": "swipe",
+              "generalist": "stay",
+              "sceptic": "stay"
+            },
+            "line": "How did a two-byte register turn a straight ambush into a diagonal miss?"
+          },
+          {
+            "angle": "A",
+            "hook": 1,
+            "stay": 2,
+            "panellists": {
+              "commuter": "stay",
+              "generalist": "stay",
+              "sceptic": "swipe"
+            },
+            "line": "You never actually outsmarted Pac-Man's pink ghost."
+          },
+          {
+            "angle": "A",
+            "hook": 2,
+            "stay": 2,
+            "panellists": {
+              "commuter": "stay",
+              "generalist": "stay",
+              "sceptic": "swipe"
+            },
+            "line": "Turn up in Pac-Man, and the deadliest ambusher in the maze goes completely blind."
+          },
+          {
+            "angle": "A",
+            "hook": 3,
+            "stay": 2,
+            "panellists": {
+              "commuter": "stay",
+              "generalist": "stay",
+              "sceptic": "swipe"
+            },
+            "line": "Why did turning upward in Pac-Man suddenly make the pink ghost miss?"
+          },
+          {
+            "angle": "A",
+            "hook": 5,
+            "stay": 2,
+            "panellists": {
+              "commuter": "stay",
+              "generalist": "stay",
+              "sceptic": "swipe"
+            },
+            "line": "Four tiles up, four tiles left—one hidden glitch saved your high score for decades."
+          },
+          {
+            "angle": "C",
+            "hook": 1,
+            "stay": 2,
+            "panellists": {
+              "commuter": "stay",
+              "generalist": "stay",
+              "sceptic": "swipe"
+            },
+            "line": "Pinky was built to ambush you four tiles ahead—until you face up."
+          },
+          {
+            "angle": "C",
+            "hook": 3,
+            "stay": 2,
+            "panellists": {
+              "commuter": "stay",
+              "generalist": "stay",
+              "sceptic": "swipe"
+            },
+            "line": "Watch the pink ghost's brain break the instant Pac-Man looks up."
+          },
+          {
+            "angle": "A",
+            "hook": 4,
+            "stay": 1,
+            "panellists": {
+              "commuter": "swipe",
+              "generalist": "stay",
+              "sceptic": "swipe"
+            },
+            "line": "Pac-Man's pink ghost is programmed to cut you off—except in one direction it aims at nothing."
+          },
+          {
+            "angle": "B",
+            "hook": 3,
+            "stay": 1,
+            "panellists": {
+              "commuter": "swipe",
+              "generalist": "stay",
+              "sceptic": "swipe"
+            },
+            "line": "Pac-Man's pink ghost doesn't have bad aim—its sixteen-bit math just overflows."
+          },
+          {
+            "angle": "C",
+            "hook": 2,
+            "stay": 1,
+            "panellists": {
+              "commuter": "swipe",
+              "generalist": "stay",
+              "sceptic": "swipe"
+            },
+            "line": "Every Pac-Man ghost has a job, and one tiny assembly shortcut ruined Pinky's."
+          },
+          {
+            "angle": "C",
+            "hook": 4,
+            "stay": 1,
+            "panellists": {
+              "commuter": "swipe",
+              "generalist": "stay",
+              "sceptic": "swipe"
+            },
+            "line": "Why do three Pac-Man ghosts work as designed, while Pinky aims at an empty wall?"
+          },
+          {
+            "angle": "B",
+            "hook": 5,
+            "stay": 0,
+            "panellists": {
+              "commuter": "swipe",
+              "generalist": "swipe",
+              "sceptic": "swipe"
+            },
+            "line": "When you pack two numbers into one register, one overflow can wreck an entire arcade classic."
+          }
+        ],
+        "notes": [
+          "Angle B (B2) and Angle C (C5) are the only hooks that hold all three panellists at 1 s, because both pair immediate visual motion with a concrete hardware/assembly twist for the sceptic.",
+          "Open check for Angle C (C4): Inky also shares the upward-direction target offset bug in Pac-Man, so claiming three ghosts work as designed risks failing accuracy/sceptic scrutiny if used."
+        ],
+        "fixes": []
+      }
+    }
+  ]
+}

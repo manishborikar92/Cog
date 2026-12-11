@@ -1,0 +1,10 @@
+Every time you turned up in Pac-Man to dodge Pinky, an overflow in the 1980 arcade code threw her aim four tiles off course.
+
+In the arcade original, Pinky is programmed to ambush four tiles ahead of you. Its Z80 chip packs X and Y into one 16-bit register, HL, so facing up is stored as 0x00FF (H = 00, L = FF, which means -1). To look four tiles ahead, the code doubles it twice: carry bits spill from L into H and give 0x03FC. Adding your position carries one more into H, so Pinky aims 4 tiles up and 4 tiles left, into an empty wall.
+
+Sources:
+- The Pac-Man Dossier (Jamey Pittman): https://pacman.holenet.info/
+- Pac-Man Pinky's Targeting Bug (Don Hodges): https://donhodges.com/pacman_pinky_explanation.htm
+- Pac-Man (Wikipedia): https://en.wikipedia.org/wiki/Pac-Man
+
+#Shorts #PacMan #Programming
