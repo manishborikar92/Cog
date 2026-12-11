@@ -7,7 +7,7 @@ r"""cogandcode.qa.run_qa: the automated QA suite for stage 8 (Claude Code only).
 
 Besides the spec and correctness checks it measures the engagement metrics on the rendered picture (motion
 density, held stretches, average shot length and, with cues, SFX-to-picture sync) against the quality bar
-(BAR_* below; docs/creative/visual-playbook.md section 4).
+(BAR_* below; docs/creative/creative-bible.md section 7).
 """
 from __future__ import annotations
 
@@ -55,7 +55,7 @@ CATEGORY = {
 }
 
 # ---- Quality bar: motion and shot metrics (plan F-16 and the motion standard, E-15) ---------------------------
-# These targets come from the quality-bar section of docs/creative/visual-playbook.md (section 4: avg_shot_len,
+# These targets come from docs/creative/creative-bible.md (section 7, "What the checks measure": avg_shot_len,
 # max_hold, motion_density, sfx_visual_sync). They are starting points and are re-calibrated from our own
 # retention data at the 48 h retros: change the playbook first, then these numbers, never one without the other.
 BAR_AVG_SHOT_S = 2.0          # avg_shot_len: average shot length (duration / shots) <= 2.0 s           [major]
@@ -67,7 +67,7 @@ BAR_SFX_SYNC_SHARE = 0.80     # ... for at least 80 % of the hits (the rest is d
 # How the metrics see the picture (measurement settings, not targets). Every frame is decoded to a 108x192 grey
 # proxy (one proxy pixel = a 10x10 block); the caption band is masked so caption pages don't count as motion.
 PROXY_W, PROXY_H = 108, 192
-CAPTION_BAND = (1060, 1440)   # rows of the 1920-px frame around --caption-center-y (1250; brand core 1100-1400)
+CAPTION_BAND = (1060, 1440)   # rows of the 1920-px frame around --caption-center-y (1250; creative bible 1100-1400)
 MOTION_LAG_S = 0.1            # "visible motion" = change against the frame 0.1 s earlier (slow drifts count)
 MOTION_DELTA = 4              # ... in >= MOTION_AREA of the pixels by >= MOTION_DELTA grey levels (above codec noise)
 MOTION_AREA = 0.002
@@ -471,7 +471,7 @@ def run(
         seam = float(np.abs(a - b).mean() / 255)
         add("loop_seam", "loop_seam", "minor", seam <= 0.12, round(seam, 3), "<= 0.12 mean difference, last frame vs frame 0")
 
-    # engagement: motion and shot metrics against the quality bar (BAR_* above; docs/creative/visual-playbook.md)
+    # engagement: motion and shot metrics against the quality bar (BAR_* above; docs/creative/creative-bible.md section 7)
     mm = motion_metrics(file, sfx_hits)
     if mm.get("frames", 0) >= 2:
         ls = mm["longest_shot"]

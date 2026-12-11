@@ -1,6 +1,5 @@
 {
-  "_doc": "Antigravity CLI defaults for agy_run.py. Set default_model to a slug printed by `agy models` (docs/SETUP.md, Antigravity).",
-  "default_model": "gemini-4-hydrogen-medium",
-  "allowed_stages": [1, 2, 3, 4, 8, 9],
+  "_doc": "Antigravity CLI defaults for agy_run.py. Set default_model to a slug printed by `agy models` (docs/SETUP.md, Antigravity). Which stages Antigravity may run is enforced in code (AGY_STAGES).",
+  "default_model": "gemini-4-hydrogen-high",
   "print_timeout": "30m"
 }

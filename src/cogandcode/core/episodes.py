@@ -33,8 +33,8 @@ STAGE_NAMES = {
 }
 PUBLISH_STAGE, RETRO_STAGE = 9, 10             # current_stage 10 = published, retros pending
 AUTO_STAGES = {1, 2}                         # written by cog-conductor start (no agent)
-AGY_STAGES = {3, 4, 7, 9, 10}                # Antigravity may run these (thumbnail included)
-CLAUDE_ONLY = {5: "audio", 6: "animation/VFX", 8: "QA"}
+AGY_STAGES = {3, 7, 9, 10}                   # Antigravity may run these; never the script (4)
+CLAUDE_ONLY = {4: "the script", 5: "audio", 6: "animation/VFX", 8: "QA"}
 EARLY_START = {7: 5}   # the thumbnail may start once the episode reaches stage 5 (script locked) and run beside 5-6
 GATES = ("topic_pick", "script_lock", "final_approval")
 

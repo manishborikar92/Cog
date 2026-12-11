@@ -1,6 +1,6 @@
-"""conductor.py: the Conductor's deterministic half (plan revision 3, sections H and I).
+"""conductor.py: the producer's deterministic half: run plan, preflight, start.
 
-The Conductor agent reads the owner's prompt and writes a run plan as JSON. This module validates that plan,
+The producer reads the owner's prompt and writes a run plan as JSON. This module validates that plan,
 fills the defaults and enforces the rules the agent may not bend (routing, gates, paid and public steps). It
 also checks the machine before a run, creates the episode and writes stages 1-2 itself (they are a
 transcription of `cog brief` and `cog pillar suggest`, so no agent runs them).
@@ -33,7 +33,7 @@ ROOT = repo_root()
 COG = cog_cmd()
 IST = ZoneInfo("Asia/Kolkata")
 RHYTHM_MIN = dt.timedelta(hours=24)  # plan step 17: no same-day research-to-publish
-PLAN_VERSION = 3  # 3: visual development and judge verdicts before script_lock (plan section D)
+PLAN_VERSION = 3  # 3: the viewer's cold read before script_lock; pictures come after the voice
 GATE_NAMES = ("topic_pick", "script_lock", "final_approval")
 
 TEMPLATE = {
@@ -46,13 +46,12 @@ TEMPLATE = {
     "duration_s": "40-180 or null (null: the story chooses, 40-60 s by default)",
     "stop_after": "1-9 or null (the last stage to run, e.g. 4 for 'script only')",
     "wordless": "true | false (no narration: music, SFX and captions only)",
-    "animatic": "true | false (stop at script_lock with the stand-in-voice animatic, before the paid voice; every episode gets one)",
     "gates": {"topic_pick": "auto | pause (default auto)",
               "script_lock": "auto | pause (default pause; auto only when the owner says no review is needed)",
               "final_approval": "auto | pause (default pause; pause whenever the owner wants to approve the upload)"},
     "publish": {"mode": "schedule | none (none: metadata and packet only, no upload)",
                 "at_ist": "YYYY-MM-DD HH:MM in IST, or null (null: the publisher proposes the next free day 18:00)"},
-    "runners": {"<stage number>": "antigravity (only when the owner asks; allowed for 3, 4, 7, 9, 10)"},
+    "runners": {"<stage number>": "antigravity (allowed for 3, 7, 9, 10)"},
     "notes": ["<anything the owner asked for that has no field, in one line each>"],
 }
 
@@ -91,14 +90,12 @@ def normalise(raw: dict, now: dt.datetime | None = None) -> dict:
             notes.append(f"{duration:.0f} s is outside 40-180 s; the story will choose a length inside it.")
             duration = None
 
-    wordless, animatic = bool(raw.get("wordless")), bool(raw.get("animatic"))
+    wordless = bool(raw.get("wordless"))
     stop = raw.get("stop_after")
     if stop is not None:
         if not isinstance(stop, int) or not 1 <= stop <= PUBLISH_STAGE:
             errs.append(f"stop_after: {stop!r} is not a stage 1-{PUBLISH_STAGE} or null")
             stop = None
-    if animatic:
-        stop = min(stop or 4, 4)
 
     gates = {"topic_pick": "auto", "script_lock": "pause", "final_approval": "pause"}
     for g, m in (raw.get("gates") or {}).items():
@@ -127,7 +124,7 @@ def normalise(raw: dict, now: dt.datetime | None = None) -> dict:
                 errs.append(f"publish.at_ist: {at} IST is in the past; YouTube would publish at once")
             elif slot - now < RHYTHM_MIN and mode == "schedule" and kind != "dry_run":
                 notes.append(f"The slot is {(slot - now).total_seconds() / 3600:.0f} h away. The production rhythm is two days "
-                             "(day 1: research to the approved animatic; day 2: build, QA and packet); a same-day slot "
+                             "(day 1: research to the locked script; day 2: voice, build, QA and packet); a same-day slot "
                              "squeezes the build. Use a buffered Short if one is ready, or a later slot.")
         if mode == "none":
             errs.append("publish.at_ist is set but publish.mode is none")
@@ -142,7 +139,7 @@ def normalise(raw: dict, now: dt.datetime | None = None) -> dict:
         if r not in ("claude", "antigravity") or s_ not in STAGE_NAMES:
             errs.append(f"runners.{s_}: '{r}' is not claude or antigravity for a stage 1-10")
         elif r == "antigravity" and s_ in CLAUDE_ONLY:
-            notes.append(f"Antigravity can't run {CLAUDE_ONLY[s_]} (stage {s_}); Claude Code runs it (AGENTS.md routing).")
+            notes.append(f"Antigravity can't run {CLAUDE_ONLY[s_]} (stage {s_}); the producer does it (AGENTS.md).")
         elif r == "antigravity" and s_ not in AGY_STAGES:
             notes.append(f"Stage {s_} ({STAGE_NAMES[s_]}) is automatic; no runner is needed.")
         else:
@@ -162,7 +159,7 @@ def normalise(raw: dict, now: dt.datetime | None = None) -> dict:
         if gates["final_approval"] == "auto":
             notes.append("final_approval is auto: the Short uploads after a clean QA round without asking you.")
     plan = {"plan_version": PLAN_VERSION, "prompt": prompt, "kind": kind, "topic_hint": raw.get("topic_hint") or None,
-            "pillar": pillar, "duration_s": duration, "stop_after": stop, "wordless": wordless, "animatic": animatic,
+            "pillar": pillar, "duration_s": duration, "stop_after": stop, "wordless": wordless,
             "gates": gates, "publish": {"mode": mode, "at_ist": at or None}, "stages": stages,
             "runners": {s: runners[s] for s in stages}, "paid_or_public": paid_public, "notes": notes}
     plan["summary"] = summary_line(plan)
@@ -174,7 +171,7 @@ def episode_options(plan: dict) -> dict:
     o = {"plan_version": PLAN_VERSION, "gates": plan["gates"], "publish": plan["publish"]["mode"]}
     if plan["publish"]["at_ist"]:
         o["publish_at"] = plan["publish"]["at_ist"]
-    for k in ("stop_after", "wordless", "animatic", "topic_hint"):
+    for k in ("stop_after", "wordless", "topic_hint"):
         if plan.get(k):
             o[k] = plan[k]
     agy = {str(s): r for s, r in plan["runners"].items() if r == "antigravity"}
@@ -316,7 +313,7 @@ def channel_brief_md(eid: str, brief: dict, plan: dict) -> str:
             f"## Pillar mix (last 20 vs target 40/25/20/15)\nA {pct('A')} · B {pct('B')} · C {pct('C')} · D {pct('D')}"
             f"  (n = {n})\n\n## Last Shorts\n| date | pillar | topic | engaged views | APV |\n| --- | --- | --- | --- | --- |\n"
             f"{rows}\n\n## Learnings that apply\n{learn}\n\n## Recent topics (avoid repeating)\n{recent}\n\n"
-            f"## Recent looks (make this one clearly different)\n{looks}\n\n## Prompt direction\n> {plan['prompt']}\n")
+            f"## Recent Shorts' set pieces (the house style is shared; vary the subject, set pieces and signature shot)\n{looks}\n\n## Prompt direction\n> {plan['prompt']}\n")
 
 
 def pillar_md(eid: str, sug: dict, chosen: str, override: bool) -> str:
@@ -354,7 +351,7 @@ def load_plan(path: str) -> dict:
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Conductor helper: validate the run plan, preflight, start an episode")
+    ap = argparse.ArgumentParser(description="Producer helper: validate the run plan, preflight, start an episode")
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("template", help="print a blank run plan with every field explained")
     p = sub.add_parser("plan", help="validate and normalise a run plan"); p.add_argument("--plan", required=True)

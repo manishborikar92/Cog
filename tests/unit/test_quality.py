@@ -1,12 +1,12 @@
-"""Phase 2 (quality plan sections B, C, D, G): the evidence-cited rubric, the word budget, the visual-development
-gate before script_lock, the production-rhythm note and the retention-drop finder. All offline."""
+"""Quality checks: the evidence-cited rubric, the word budget, the script review before script_lock, the
+production-rhythm note and the retention-drop finder. All offline."""
 import datetime as dt
 import json
 
 import pytest
 
 from cogandcode.cli import cogscript
-from cogandcode.cli.cog import RUBRIC, CogError, total_score, visdev_problems
+from cogandcode.cli.cog import RUBRIC, CogError, lock_problems, total_score
 from cogandcode.cli.conductor import IST, normalise
 from cogandcode.cli.yt import retention_drops
 
@@ -15,7 +15,7 @@ NOW = dt.datetime(2026, 12, 10, 12, 0, tzinfo=IST)
 
 def test_rubric_needs_evidence_for_every_score():
     assert sum(RUBRIC.values()) == 100
-    assert {"story", "spectacle", "demand"} <= set(RUBRIC) and "freshness" not in RUBRIC
+    assert {"story", "clarity", "spectacle", "demand"} <= set(RUBRIC) and "freshness" not in RUBRIC
     good = {k: {"score": 10, "evidence": "x"} for k in RUBRIC}
     assert total_score(good) == 100
     with pytest.raises(CogError, match="evidence"):
@@ -40,30 +40,21 @@ def test_word_budget_is_130_wpm():
     assert not any("budget" in e for e in ok["errors"])          # 100 words in 47 s = 128 wpm
 
 
-def _visdev(tmp_path, panel="pass", art="pass", frames=3):
-    (tmp_path / "06_animation" / "keyframes").mkdir(parents=True)
-    (tmp_path / "06_animation" / "animatic").mkdir()
-    (tmp_path / "04_script").mkdir()
-    (tmp_path / "06_animation" / "shot_plan.md").write_text("shots", encoding="utf-8")
-    (tmp_path / "06_animation" / "animatic" / "animatic.mp4").write_bytes(b"\0" * 10)
-    for i in range(frames):
-        (tmp_path / "06_animation" / "keyframes" / f"k{i}.png").write_bytes(b"\0" * 10)
-    if panel:
-        (tmp_path / "04_script" / "panel_review.json").write_text(json.dumps({"verdict": panel}), encoding="utf-8")
-    if art:
-        (tmp_path / "04_script" / "art_review.json").write_text(json.dumps({"verdict": art}), encoding="utf-8")
+def _scripted(tmp_path, read="pass"):
+    (tmp_path / "04_script").mkdir(parents=True)
+    if read:
+        (tmp_path / "04_script" / "viewer_read.json").write_text(json.dumps({"verdict": read}), encoding="utf-8")
     return tmp_path
 
 
-def test_visdev_gate(tmp_path):
+def test_script_lock_needs_the_viewer_read(tmp_path):
     v3 = {"plan_version": 3}
-    assert visdev_problems(tmp_path, {"plan_version": 2}) == []           # older episodes are untouched
-    assert visdev_problems(_visdev(tmp_path / "a"), v3) == []
-    probs = visdev_problems(_visdev(tmp_path / "b", art=None, frames=2), v3)
-    assert any("keyframes" in p for p in probs) and any("art_review" in p for p in probs)
-    revise = _visdev(tmp_path / "c", panel="revise")
-    assert any("revisions" in p for p in visdev_problems(revise, v3))     # blocks an auto pass
-    assert visdev_problems(revise, v3, owner=True) == []                  # the owner may pass over it
+    assert lock_problems(tmp_path, {"plan_version": 2}) == []             # older episodes are untouched
+    assert lock_problems(_scripted(tmp_path / "a"), v3) == []              # no pictures needed before the voice
+    assert any("viewer_read" in p for p in lock_problems(_scripted(tmp_path / "b", read=None), v3))
+    revise = _scripted(tmp_path / "c", read="revise")
+    assert any("fresh read" in p for p in lock_problems(revise, v3))      # blocks an auto pass
+    assert lock_problems(revise, v3, owner=True) == []                    # the owner may pass over it
 
 
 def test_same_day_slot_gets_a_rhythm_note():

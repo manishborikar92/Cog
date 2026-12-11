@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""cogscript: parse a Cog & Code script.md (docs/creative/storytelling.md#script-format).
+"""cogscript: parse a Cog & Code script.md (.agents/skills/writer/SKILL.md, step 6).
 
 Used by cogandcode.cli.elevenlabs (preflight --cog-script, cast) and the writer's checks, so every tool
 reads the same beats. Standard library only.

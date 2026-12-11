@@ -37,10 +37,11 @@ CONTAINER = pg_container()
 BACKUP_DIR = backup_dir()
 
 GATE_BEFORE_STAGE = {4: "topic_pick", 5: "script_lock", 9: None}  # final_approval: checked before the upload in 9  # stage N may start only after this gate passed
-# Stage 3 rubric (plan section B, weights in %): stories, not only mechanisms. Self-judged freshness is gone;
-# timeliness now counts only inside `demand`, which needs evidence. Every score cites its evidence.
-RUBRIC = {"story": 20, "curiosity": 15, "spectacle": 15, "demand": 10, "visual": 10, "evidence": 10,
-          "originality": 10, "feasibility": 5, "policy": 5}
+# Stage 3 rubric (weights in %): stories a smart viewer with no background can retell (`clarity`, the dinner-table
+# test), not only mechanisms. Timeliness counts only inside `demand`, which needs evidence. Every score cites its
+# evidence.
+RUBRIC = {"story": 20, "clarity": 20, "curiosity": 15, "spectacle": 10, "demand": 10, "visual": 10,
+          "evidence": 5, "originality": 5, "feasibility": 3, "policy": 2}
 PILLAR_TARGET = {"A": 0.40, "B": 0.25, "C": 0.20, "D": 0.15}
 
 
@@ -259,7 +260,7 @@ def cmd_preflight(args):
         checks["youtube_token"] = {"ok": False, "detail": f"no token at {tok}"}
     sk = ROOT / ".claude" / "skills"
     checks["skills_junction"] = {
-        "ok": sk.exists() and (sk / "conductor" / "SKILL.md").is_file(),
+        "ok": sk.exists() and (sk / "producer" / "SKILL.md").is_file(),
         "detail": str(sk.resolve()) if sk.exists() else "missing: run cmd /c mklink /J .claude\\skills .agents\\skills",
     }
     if checks["postgres"]["ok"]:
@@ -277,7 +278,7 @@ def cmd_preflight(args):
         for k, v in checks.items():
             flag = "ok " if v["ok"] else ("WARN" if k not in required else "FAIL")
             print(f"[{flag}] {k}: {v['detail']}")
-        print("preflight:", "PASS" if ok else "FAIL (the Conductor stops here)")
+        print("preflight:", "PASS" if ok else "FAIL (the producer stops here)")
     if not ok:
         sys.exit(1)
 
@@ -559,9 +560,7 @@ def _need_thumbnail(d: Path, errors: list, final: bool = False):
 
 def _need_thumbnail_stage(d: Path, errors: list):
     """Stage 7 contract (docs/standards/thumbnail-standard.md): brief, 3+ distinct designed concepts, the picked
-    render, passing automated checks and a passing independent design review that ranked the pick first."""
-    from cogandcode.cli.thumb import review_verdict  # local import: thumb pulls in numpy/PIL
-
+    render and passing automated checks. The owner judges the design at final_approval (no separate critic)."""
     _need_file(d, "07_thumbnail/brief.md", errors)
     _need_file(d, "07_thumbnail/concepts.md", errors)
     spec = _need_json(d, "07_thumbnail/thumbnail.json", errors)
@@ -573,11 +572,6 @@ def _need_thumbnail_stage(d: Path, errors: list):
             if not (d / "07_thumbnail" / "designs" / v.get("name", "?") / "index.html").exists():
                 errors.append(f"design '{v.get('name')}' has no designs/{v.get('name')}/index.html")
     _need_thumbnail(d, errors)
-    rev = _need_json(d, "07_thumbnail/design_review.json", errors)
-    if rev is not None:
-        ok, why = review_verdict(rev, spec or {})
-        if not ok:
-            errors.append("design review does not pass: " + "; ".join(why))
 
 
 def _title_repeats_thumbnail(d: Path, title: str) -> list:
@@ -744,35 +738,25 @@ def cmd_validate(args):
 
 
 # ============================================================================ gates
-# Visual development (plan section D): pictures before the paid voice. From plan_version 3 the script lock
-# needs a shot plan, 3 code-drawn key frames, a stand-in-voice animatic and two judge verdicts.
-VISDEV_FILES = ("06_animation/shot_plan.md", "06_animation/animatic/animatic.mp4")
-JUDGE_REVIEWS = {"04_script/panel_review.json": "scroll-panel", "04_script/art_review.json": "art-director"}
-KEYFRAMES_MIN = 3
+# The script lock needs the fresh viewer's cold read of the script (from plan_version 3; the `viewer` agent writes
+# it). Pictures come after the voice, so nothing visual is required here.
+SCRIPT_REVIEW = "04_script/viewer_read.json"
 
 
-def visdev_problems(d: Path, opts: dict, owner: bool = False) -> list[str]:
-    """What is missing before script_lock. A judge's 'revise' verdict blocks an auto pass; the owner
-    (--by user) may still pass over it after reading the review, but never over a missing file."""
+def lock_problems(d: Path, opts: dict, owner: bool = False) -> list[str]:
+    """What is missing before script_lock. A 'revise' verdict blocks an auto pass; the owner (--by user) may
+    still pass over it after reading the review, but never over a missing review."""
     if opts.get("plan_version", 1) < 3:
         return []
-    errs = []
-    for rel in VISDEV_FILES:
-        _need_file(d, rel, errs)
-    kf = d / "06_animation" / "keyframes"
-    n = len(list(kf.glob("*.png"))) if kf.is_dir() else 0
-    if n < KEYFRAMES_MIN:
-        errs.append(f"06_animation/keyframes/ has {n} PNG key frames; need {KEYFRAMES_MIN} (hook, twist, payoff)")
-    for rel, judge in JUDGE_REVIEWS.items():
-        rev = _need_json(d, rel, errs)
-        if rev is None:
-            continue
+    errs: list[str] = []
+    rev = _need_json(d, SCRIPT_REVIEW, errs)
+    if rev is not None:
         verdict = str(rev.get("verdict", "")).lower() if isinstance(rev, dict) else ""
         if verdict not in ("pass", "revise"):
-            errs.append(f"{rel}: verdict must be 'pass' or 'revise' (the {judge} judge writes it)")
+            errs.append(f"{SCRIPT_REVIEW}: verdict must be 'pass' or 'revise' (the viewer agent writes it)")
         elif verdict == "revise" and not owner:
-            errs.append(f"{rel}: the {judge} judge asked for revisions; apply them and re-judge "
-                        "(or the owner may pass the gate with --by user after reading the review)")
+            errs.append(f"{SCRIPT_REVIEW}: the viewer got lost or found jargon; fix the script and get a fresh read "
+                        "(or the owner may pass the gate with --by user after reading it)")
     return errs
 
 
@@ -792,9 +776,9 @@ def cmd_gate(args):
             raise CogError(f"gate {args.gate} is set to pause for the user; only --by user can pass it")
         script_hash = None
         if args.gate == "script_lock" and args.action == "pass":
-            problems = visdev_problems(episode_dir(ep), ep["options"] or {}, owner=args.by == "user")
+            problems = lock_problems(episode_dir(ep), ep["options"] or {}, owner=args.by == "user")
             if problems:
-                raise CogError("script_lock needs the visual development and the judges first (plan section D):\n  "
+                raise CogError("script_lock needs the viewer's cold read first:\n  "
                                + "\n  ".join(problems))
             sp = episode_dir(ep) / "04_script" / "script.md"
             if not sp.exists():

@@ -1,4 +1,4 @@
-"""cogandcode.audio.identity: the channel's sonic identity (docs/creative/brand-core.md#sonic-identity).
+"""cogandcode.audio.identity: the channel's sonic identity (docs/creative/creative-bible.md#6-sound).
 
 * channel motif (cog_motif): four notes (root, fifth, octave, ninth; short-short-short-long) in a brass-and-cyan timbre:
   a metallic FM pluck (brass) doubled an octave up by a soft detuned sine shimmer (cyan). It lands on

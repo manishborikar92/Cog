@@ -11,16 +11,13 @@ Audio (5), animation/VFX (6) and QA (8) are refused: Claude Code does them.
 
 `run` writes <stage>/task.md, starts the stage, makes one agy call, then finishes the stage (contract
 validation catches soft-denied permissions that exit 0). On a failed contract it resumes the same
-conversation once with the error list, then exits 2 so the Conductor takes the stage over or reports.
-With --no-finish it leaves the stage running and prints the conversation id, so the Conductor can run a
-review loop (plan revision 3, section H) before `cog stage finish`:
+conversation once with the error list, then exits 2 so the producer takes the stage over or reports.
+With --no-finish it leaves the stage running and prints the conversation id, so the producer can send
+follow-ups to the same worker before `cog stage finish`:
 
-    judge  = cog-agy turn --skill thumbnail-critic --episode <id> --message "review round 1 ..."  # fresh context
-    verdict: cog-thumb review <id>  ->  on revise:
-    worker = cog-agy turn --skill thumbnail-designer --conversation <worker id> --message "<the fixes>"
+    worker = cog-agy turn --skill thumbnail-designer --conversation <worker id> --message "<the change>"
 
-The loop's rules (a fresh judge each round, at most 3 rounds, then ask the owner) live in the conductor
-skill, not here. Never uses --dangerously-skip-permissions. Prints one JSON object per command.
+Never uses --dangerously-skip-permissions. Prints one JSON object per command.
 """
 from __future__ import annotations
 
@@ -43,10 +40,10 @@ PY = sys.executable
 COG = cog_cmd()
 CONFIG = agents_dir(ROOT) / "antigravity" / "config.json"
 PERMISSIONS_TEMPLATE = agents_dir(ROOT) / "antigravity" / "permissions.template.json"
-SKILLS = {3: "researcher", 4: "writer", 7: "thumbnail-designer", 9: "publisher", 10: "retro-analyst"}
-# Text-only judges and the playbook refresh Antigravity may run through `turn` (art-director, QA and visual
-# development need rendered frames and HyperFrames, so they stay in Claude).
-TURN_SKILLS = {"thumbnail-critic", "topic-scorer", "scroll-panel", "visual-researcher"}
+SKILLS = {3: "researcher", 7: "thumbnail-designer", 9: "publisher", 10: "retro-analyst"}
+# Besides the stage skills, `turn` may run the playbook refresh. Reviews stay in Claude (the viewer and
+# frame-reviewer agents) or with the owner.
+TURN_SKILLS = {"visual-researcher"}
 ALLOWED = {s: (STAGE_NAMES[s], SKILLS[s]) for s in AGY_STAGES}
 
 TASK_MD = """# Task for Antigravity: stage {stage} ({name}) of {episode}
@@ -113,6 +110,32 @@ def parse_envelope(stdout: str) -> dict:
     return {"status": "UNKNOWN", "conversation_id": m.group(1) if m else None, "text": s[-2000:]}
 
 
+def envelope_report(env: dict) -> str:
+    """The worker's reply. agy >= 1.5 puts it in "response"; older builds used "text" or "result"."""
+    return str(env.get("response") or env.get("text") or env.get("result") or "").strip()
+
+
+def envelope_ok(returncode: int, env: dict) -> bool:
+    """agy can exit 0 when a turn ends badly; a JSON envelope's status must also say SUCCESS."""
+    status = str(env.get("status") or "UNKNOWN").upper()
+    return returncode == 0 and status in ("SUCCESS", "UNKNOWN")
+
+
+REPORT_NUDGE = ("Report now, in 10 lines or fewer: done or blocked, the files you wrote, and any open question. "
+                "Do no further work and don't paste file contents.")
+
+
+def report_or_nudge(env: dict, model: str, conversation: str | None, run=subprocess.run) -> tuple[str, dict]:
+    """agy can end a turn with an empty reply (for example after waiting on its own background task). Then ask
+    the same conversation once for the report, so the producer never has to reverse-engineer the files."""
+    report = envelope_report(env)
+    if report or not conversation:
+        return report, {}
+    p = run(agy_cmd(REPORT_NUDGE, model, "10m", conversation), capture_output=True, text=True, cwd=ROOT)
+    nudge = parse_envelope(p.stdout)
+    return (envelope_report(nudge) or "(no report: agy returned an empty reply twice)"), (nudge.get("usage") or {})
+
+
 def cmd_run(a) -> int:
     if a.stage in CLAUDE_ONLY:
         print(f"agy_run: refused. Stage {a.stage} ({CLAUDE_ONLY[a.stage]}) is Claude Code only. "
@@ -133,7 +156,7 @@ def cmd_run(a) -> int:
     stage_dir = STAGES.get(a.stage, "")
     task = (ROOT / folder / stage_dir / "task.md") if stage_dir else (ROOT / folder / "retro_task.md")
     done = (f"your part of the stage is complete; stop and report in 10 lines or fewer (a review follows, and the "
-            f"Conductor finishes the stage)" if a.no_finish else
+            f"producer finishes the stage)" if a.no_finish else
             f"`.venv/Scripts/python.exe -m cogandcode.cli.cog validate {a.episode} {a.stage}` passes.")
     task_text = TASK_MD.format(stage=a.stage, name=name, episode=a.episode, skill=skill, folder=folder,
                                    stage_dir=stage_dir or ".", direction=a.direction or "none", done=done)
@@ -157,15 +180,19 @@ def cmd_run(a) -> int:
         env = parse_envelope(p.stdout)
         conversation = env.get("conversation_id") or env.get("conversationId") or conversation
         tokens = json.dumps(env.get("usage") or env.get("tokens") or {})
-        if p.returncode != 0:
+        if not envelope_ok(p.returncode, env):
             cog("stage", "finish", a.episode, str(a.stage), "--failed", "--notes",
-                f"agy exit {p.returncode}: {(p.stderr or p.stdout).strip()[:300]}", "--tokens", tokens)
-            print(f"agy_run: agy exited {p.returncode}. The Conductor should take stage {a.stage} over.\n"
+                f"agy exit {p.returncode} status {env.get('status')}: {(p.stderr or p.stdout).strip()[:300]}",
+                "--tokens", tokens)
+            print(f"agy_run: agy exited {p.returncode} (status {env.get('status')}). The producer should take "
+                  f"stage {a.stage} over.\n"
                   f"{(p.stderr or p.stdout).strip()[:800]}", file=sys.stderr)
             return 2
         if a.no_finish:
+            report, extra = report_or_nudge(env, model, conversation)
             print(json.dumps({"ok": True, "stage": a.stage, "finished": False, "conversation": conversation,
-                              "report": (env.get("text") or env.get("result") or "")[-1500:]}, indent=1))
+                              "report": report[-1500:], "usage": env.get("usage") or {}, "nudge_usage": extra},
+                             indent=1))
             return 0
         fin = cog("--json", "stage", "finish", a.episode, str(a.stage), "--tokens", tokens,
                   *(["--conversation", conversation] if conversation else []))
@@ -175,7 +202,7 @@ def cmd_run(a) -> int:
             return 0
         errors = res.get("errors", ["validation failed"])
         if attempt == 2 or not conversation:
-            print("agy_run: stage still invalid after resume; Conductor takes over or reports:\n  - "
+            print("agy_run: stage still invalid after resume; the producer takes over or reports:\n  - "
                   + "\n  - ".join(errors), file=sys.stderr)
             return 2
         cog("stage", "start", a.episode, str(a.stage), "--runner", "antigravity", "--conversation", conversation,
@@ -196,17 +223,21 @@ def cmd_turn(a) -> int:
               + a.message)
     p = subprocess.run(agy_cmd(prompt, model, a.timeout, a.conversation), capture_output=True, text=True, cwd=ROOT)
     env = parse_envelope(p.stdout)
-    out = {"ok": p.returncode == 0, "exit": p.returncode, "skill": a.skill,
-           "conversation": env.get("conversation_id") or env.get("conversationId") or a.conversation,
-           "fresh": a.conversation is None, "report": (env.get("text") or env.get("result") or p.stderr or "")[-1500:]}
+    conversation = env.get("conversation_id") or env.get("conversationId") or a.conversation
+    ok = envelope_ok(p.returncode, env)
+    report, extra = (report_or_nudge(env, model, conversation) if ok
+                     else (envelope_report(env) or p.stderr.strip(), {}))
+    out = {"ok": ok, "exit": p.returncode, "status": env.get("status"), "skill": a.skill,
+           "conversation": conversation, "fresh": a.conversation is None, "report": report[-1500:],
+           "usage": env.get("usage") or {}, "nudge_usage": extra}
     print(json.dumps(out, indent=1))
-    return 0 if out["ok"] else 2
+    return 0 if ok else 2
 
 
 def cmd_smoke(a) -> int:
     model = resolve_model(a.model)
     p = subprocess.run(agy_cmd("Reply with AGY_OK", model, "5m", None), capture_output=True, text=True, cwd=ROOT)
-    ok = p.returncode == 0 and "AGY_OK" in p.stdout
+    ok = envelope_ok(p.returncode, parse_envelope(p.stdout)) and "AGY_OK" in p.stdout
     print(json.dumps({"ok": ok, "exit": p.returncode, "stdout": p.stdout.strip()[-400:],
                       "stderr": p.stderr.strip()[-400:]}, indent=1))
     return 0 if ok else 1
@@ -265,7 +296,7 @@ def main() -> int:
     p.add_argument("--timeout", default="30m")
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--no-finish", action="store_true",
-                   help="leave the stage running for a review loop; the Conductor runs cog stage finish")
+                   help="leave the stage running for follow-ups; the producer runs cog stage finish")
     p.set_defaults(fn=cmd_run)
     p = sub.add_parser("turn", help="one message: a fresh judge conversation, or a resume of a worker")
     p.add_argument("--skill", required=True); p.add_argument("--message", required=True)

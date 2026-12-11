@@ -36,10 +36,9 @@ def test_run_plan_rules() -> None:
     assert sum("Antigravity can't run" in n for n in r["notes"]) == 3 and all(chr(10) not in n for n in r["notes"])
     assert _plan(runners={"7": "antigravity"})["runners"][7] == "antigravity"
 
-    # stop points, animatic and nothing paid before the voice
+    # stop points, and nothing paid before the voice
     r = _plan(stop_after=4)
     assert r["stages"] == [1, 2, 3, 4] and not r["paid_or_public"]
-    assert _plan(animatic=True)["stop_after"] == 4
 
     # publishing: a slot in the past is refused, a dry run never uploads, 'none' means no upload
     assert _plan(publish={"mode": "schedule", "at_ist": "2026-12-09 21:30"})["publish"]["at_ist"] == "2026-12-09 21:30"
