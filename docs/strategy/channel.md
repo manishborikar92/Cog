@@ -1,7 +1,7 @@
 # Channel strategy: Cog & Code (`@cogandcode`)
 
 **Status:** current. Updated 2026-12-08 from the approved system plan (rev 44), which wins over any older document.
-**Related:** [decision rules](decision-rules.md) · [brand core](../creative/brand-core.md) · [storytelling](../creative/storytelling.md) · [export spec](../standards/export-spec.md) · [asset policy](../standards/asset-policy.md)
+**Related:** [decision rules](decision-rules.md) · [creative bible](../creative/creative-bible.md) · [export spec](../standards/export-spec.md) · [asset policy](../standards/asset-policy.md)
 
 ## Identity
 
@@ -13,7 +13,7 @@
 | Positioning | **Hidden Mechanics & Clever Systems.** Story-driven visual explanations of the hidden engineering, physics, algorithms and design tricks inside everyday objects, buildings, apps, games and historical systems. |
 | Format | YouTube Shorts only: 9:16, 1080×1920, 60 fps. No long-form, no other platforms, no dubs (for now). |
 | Narrator | One narrator voice, heard and never seen. |
-| Mascot | The frog mascot is channel branding only (profile picture, banner). It never appears in a video, and neither does any brand mark. See [brand core](../creative/brand-core.md). |
+| Mascot | The frog mascot is channel branding only (profile picture, banner). It never appears in a video, and neither does any brand mark. See the [creative bible](../creative/creative-bible.md). |
 
 **Channel description (as published):**
 
@@ -24,7 +24,7 @@
 | Pillar | Target share | Focus | Example ideas |
 | --- | :---: | --- | --- |
 | **A**: Hidden everyday engineering and failures | 40% | Cutaway mechanics, everyday devices, real engineering stories | Why gas pumps shut off without a sensor; how a mechanical watch ticks without batteries; why bridges fail from resonance |
-| **B**: Secret tricks in apps, games and algorithms | 25% | Reconstructed UIs, game physics, CS and AI mechanisms | Why progress bars lie; how map routing answers in 200 ms; how noise-cancelling headphones erase sound |
+| **B**: Secret tricks in the apps and games you use | 25% | Reconstructed UIs, game moments, the hidden trick behind something everyone has used | Why progress bars lie; how map routing answers in 200 ms; how noise-cancelling headphones erase sound |
 | **C**: "What if" and counterintuitive physics or maths | 20% | Thought experiments, probability paradoxes, geometric proofs | The probability paradox that breaks casinos; what happens if a submarine hull cracks at 4,000 m |
 | **D**: Clever loopholes and historical system hacks | 15% | Narrative micro-stories of workarounds and design flaws | The tiny design flaw that cost millions; the junk mail that legally outsmarted a bank |
 
@@ -32,7 +32,9 @@ How the next pillar is chosen (deficit score, performance multiplier, run limits
 
 ## Audience and language
 
-- Global English-speaking curious viewers: tech-curious general audience, students, engineers, gamers, designers.
+- **Smart, curious adults with no background in the subject**, anywhere English is spoken. Every Short must work for a viewer who has never studied the topic, and still reward one who has.
+- **Mature, never childish.** Respect the viewer's intelligence, not their vocabulary: keep the depth, drop the jargon (one technical term at most, and only with a vivid everyday picture). Lead with a human story: someone who wanted something, a surprising failure or trick, real stakes. The tone is confident, witty and cinematic; never cute, never talking down, never a lecture.
+- **The dinner-table test:** a viewer can retell the Short to a friend in one sentence, and the friend leans in.
 - Aim for **40% or more Tier-1 viewers** (US, UK, Canada, Australia, EU).
 - Neutral, crisp, conversational global English in narration, titles, descriptions and `.srt` captions.
 - **Seed hygiene:** never share new Shorts with local friends or family for first views, and skip channel "warm-up" routines.
@@ -40,14 +42,14 @@ How the next pillar is chosen (deficit score, performance multiplier, run limits
 ## Production stance
 
 - Every visual, VFX, SFX and music element is made in code or is a vetted CC0 stem. ElevenLabs is used for voice only. See [asset policy](../standards/asset-policy.md).
-- **Originality architecture:** shared techniques (camera rig, captions, SFX library, score engine) with a look, sound and choreography invented for each Short in its `direction.md`. Repetition is measured against recent Shorts (`cog visual check` on key frames, `cog-thumb check` on thumbnails). This is the defence against YouTube's inauthentic-content policy.
+- **Originality architecture:** one shared house style and technique kit (creative bible, section 4), with an original story, subject drawings, set pieces, signature shot and score for each Short, all made in code. Thumbnails are checked against earlier ones (`cog-thumb check`). Original stories and code-made visuals are the defence against YouTube's inauthentic-content policy.
 - **Audit trail:** each episode folder (script, story, scene code, stems, captions) plus the PostgreSQL history is the record of human creative direction.
 
 ## Duration and cadence
 
 | Item | Rule |
 | --- | --- |
-| Duration | Flexible **40–180 s**, chosen for each story. The default band is 40–60 s: one mechanism, one twist. Going past 60 s needs two or more real reveals, plus a written retention plan (see [storytelling](../creative/storytelling.md)). |
+| Duration | Flexible **40–180 s**, chosen for each story. The default band is 40–60 s: one mechanism, one twist. Going past 60 s needs two or more real reveals, plus a written retention plan (see [storytelling](../creative/creative-bible.md)). |
 | Cadence | The first Short is the system test. After it, **one Short per day**, with a buffer of 1–2 finished Shorts. |
 | Time zone | Times without a zone mean **IST (Asia/Kolkata, UTC+05:30)**. Uploads are scheduled in UTC. |
 | Publishing | Every Short stops for your approval before upload, unless your prompt says **"no review needed"**. QA always runs. |

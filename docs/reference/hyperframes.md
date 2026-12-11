@@ -35,9 +35,9 @@ node $env:USERPROFILE\.claude\skills\hyperframes\scripts\plugin-cli.mjs <command
 ```text
 render/                    the render kit (source of truth, tracked; no node_modules or build caches)
   vendor/                  gsap.min.js, three/ (module + core + LICENSE), MANIFEST.json
-  brand/                   tokens.css (default tokens + fonts/), captions.js, safezone.html, finish.css (optional)
-  lib/                     techniques, never looks: rand.js, geom.js, springs.js, camera.js, paper.js,
-                           particles.js, counter.js, diagrams.js, gear-iris.js, rig.js, light.js, fracture.js,
+  brand/                   tokens.css (house tokens + fonts/), house.css, captions.js, safezone.html, finish.css
+  lib/                     techniques, plus house.js (the house look): rand.js, geom.js, springs.js, camera.js, paper.js,
+                           particles.js, counter.js, diagrams.js, gear-iris.js, rig.js, light.js, fracture.js, house.js (the house style),
                            atmosphere.js, generators.js (classic scripts, in LIB_ORDER) and hero3d.mjs (ES module)
   tools/vendor.mjs         copies pinned runtime deps from root node_modules/ into render/vendor/ and brand/fonts/
 tests/fixtures/seek/       the Three.js and GSAP seek-determinism fixtures
@@ -91,7 +91,7 @@ Three.js scenes import `./kit/vendor/three/three.module.js` and draw only from `
 rim and fill lights, soft shadows and distance fog; add meshes with `st.add`, animate in `st.frame((t) => …)`,
 move the camera with `camPath(camera, t, keys)`, then `st.bind()`.
 
-The library holds techniques, never finished looks: every colour, scale, seed and shape comes from the caller
+The library holds techniques; `house.js` and `house.css` hold the one house look (creative bible, section 4). Elsewhere every colour, scale, seed and shape comes from the caller
 (defaults are neutral greys), and each episode draws its own objects in its own `ep/*.js`. Effects that are
 drawn per frame (shatter, atmosphere, crowds, focus pulls, dolly-zoom) run through `CC.drive`, so they are pure
 functions of seek time; anything simulated is computed once at build time and sampled. Their seek tests are

@@ -68,7 +68,7 @@ The approval packet shows the flag, so the owner decides. Disclosure does not re
 2. Run `cog-publish dry-run <id>`. It runs `cog-yt videos upload --dry-run` and checks that the payload is private, carries the UTC `publishAt` (so it goes public at the slot) and is not made for kids. It also validates the thumbnail file with `cog-yt videos thumbnail --dry-run`. It makes **no API write**. `tests/unit/test_publish_dry_run.py` proves the conversion and the no-write guarantee.
 3. **Gate (public): `final_approval`.**
    - In **pause** mode, show the packet and wait for the owner's clear yes in chat. Then run `cog gate pass <id> final_approval --by user`.
-   - In **no-review** mode, the Conductor passes it after a clean QA round.
+   - In **no-review** mode, the producer passes it after a clean QA round.
    - An episode with the option `"publish": "none"` never uploads.
 4. Run `cog-publish upload <id> --yes`. It refuses unless `final_approval` has passed. It uploads (with captions), saves `09_publish/upload_receipt.json`, verifies the video with `cog-yt videos get` (private, with the right `publishAt`), and registers it with `cog video add`, which also sets the 48 h and 7 d retro due times. **Only then** does it apply the custom thumbnail (`thumbnails.set`, after processing), writing `09_publish/thumbnail_receipt.json`. A thumbnail failure never repeats the upload; the receipt holds the one retry command.
 5. Run `cog stage finish <id> 9`. It needs the metadata (with `thumbnail`), a passing thumbnail report, the gate and the `videos` row.

@@ -1,7 +1,7 @@
 # Decision rules: pillar, topic, anti-repetition, learning
 
 **Status:** current (plan rev 44). `cogandcode.cli.cog` implements these rules, and `tests/` checks them.
-**Related:** [channel strategy](channel.md) · [storytelling](../creative/storytelling.md)
+**Related:** [channel strategy](channel.md) · [creative bible](../creative/creative-bible.md)
 
 Every creative decision is made against three things:
 
@@ -36,25 +36,25 @@ Tested by `tests/integration/test_pillar_rules.py`.
 
 ## Stage 3: topic scoring (`cog topic score`)
 
-The Researcher gathers **8–12 candidates**, looking for stories rather than bare mechanisms, and scores the top 5 from 0 to 10 on each criterion. **Every score cites its evidence** (`{"score": n, "evidence": "…"}`; `cog` refuses a bare number). `cog` computes the weighted total out of 100:
+Antigravity's researcher gathers **6–8 candidates**, looking for stories rather than bare mechanisms, and scores the top 5 from 0 to 10 on each criterion. **Every score cites its evidence** (`{"score": n, "evidence": "…"}`; `cog` refuses a bare number). `cog` computes the weighted total out of 100:
 
 | Criterion | Weight | Test | Evidence it cites |
 | --- | ---: | --- | --- |
 | `story` | 20 | A protagonist (a person, a team, an object with a goal), a conflict and stakes | the one-line story |
-| `curiosity` | 15 | Passes the "Wait, what? How?" Friends Test in one sentence | the sentence |
-| `spectacle` | 15 | One iconic image we can animate that would stop a scroll | the image, described |
+| `clarity` | 20 | **The dinner-table test:** a smart adult with no background in the subject can retell it in one sentence, and a friend would lean in. **A score under 7 drops the candidate**, whatever its total | the one-sentence pitch, with no jargon |
+| `curiosity` | 15 | Passes the "Wait, what? How?" test in one sentence | the sentence |
+| `spectacle` | 10 | One iconic image we can animate that would stop a scroll | the image, described |
 | `demand` | 10 | Evidence people want it: competitor Shorts on the subject and their views, search interest, comment requests, a timely hook | URLs and numbers |
-| `visual` | 10 | The mechanism can be shown mute-readably in code animation, with no footage | how it would be shown |
-| `evidence` | 10 | At least 2 independent reliable sources, and the claims are checkable | the sources |
-| `originality` | 10 | Distance from the channel's past topics and from saturated competitor takes | the `cog topic similar` result |
-| `feasibility` | 5 | Can be animated at high quality within the production rhythm | the hardest shot |
-| `policy` | 5 | No medical or financial advice, no real-person likeness, no sensitive events | the check |
+| `visual` | 10 | The idea can be shown mute-readably in code animation, with no footage | how it would be shown |
+| `evidence` | 5 | At least 2 independent reliable sources, and the claims are checkable | the sources |
+| `originality` | 5 | Distance from the channel's past topics and from saturated competitor takes | the `cog topic similar` result |
+| `feasibility` | 3 | Can be animated at high quality within the production rhythm | the hardest shot |
+| `policy` | 2 | No medical or financial advice, no real-person likeness, no sensitive events | the check |
 
 Self-judged freshness is no longer a criterion; timeliness counts only inside `demand`, with evidence.
 
-- **Independent scoring:** a fresh judge scores the top 5 blind, without the Researcher's scores. The stored score per criterion is the average of the two, and disagreements of 3 or more are written down.
+- The producer turns the 3 strongest candidates into one-sentence pitches for the owner (`topic_pick`), or picks one itself when the run plan sets `topic_pick` to auto.
 - The top 5 go into `topic_candidates.md`.
-- The Researcher picks the winner, unless the prompt said "show me the topics" (which makes `topic_pick` pause).
 - A candidate scoring **under 60** is not used, even when it is the best one. Search again instead.
 
 ## Anti-repetition
@@ -68,16 +68,13 @@ Self-judged freshness is no longer a criterion; timeliness counts only inside `d
   - **`read_manually`**: trigram ≥ 0.20 or FTS ≥ 0.015. The Researcher reads the match and decides whether the **core mechanism** is the same. The reasoning goes in `topic_candidates.md`.
 - The real rule is "no repeat of a core mechanism among the last 60 Shorts". The scores only find candidates for a human-style read.
 
-**Visuals** (`cog visual check`, measured, not taxonomic):
-
-- No key frame may sit within **10 bits** (dHash) of a key frame of the last 5 Shorts, and most key frames may not reuse one recent Short's palette (colour-histogram overlap ≥ 85 %). The thumbnail has the same rule against earlier thumbnails (`cog-thumb check`).
-- The check prints the last 5 direction summaries; the art-director judge reads them and fails a direction that repeats one in spirit (same palette logic, same signature move).
+**Visuals:** the house style is shared on purpose, so the look does not have to change between Shorts. What must differ is the subject, the set pieces and the signature shot; `story.md` and `direction.md` name them, and `cog visual set` records a one-paragraph summary per Short. Thumbnails keep their measured rule against earlier thumbnails (`cog-thumb check`, `not_repeated`).
 
 **Exploration:** about **1 in 5** Shorts deliberately tries something new: a hook type, story pattern, visual language or technique. Mark it in `story.md` as `exploration: <what>`, because learnings need contrast.
 
 ## Learning loop
 
 1. The Publisher registers the upload (`cog video add`), which sets the retros due at +48 h and +7 d.
-2. On the next prompt, the Conductor sees the due retro (`cog episode list` and `db status`) and runs the Retro Analyst. It pulls metrics with `cog metrics pull`, writes `retro.md`, and adds or updates `learnings`.
+2. On the next prompt, the producer sees the due retro (`cog episode list` and `db status`) and runs the Retro Analyst. It pulls metrics with `cog metrics pull`, writes `retro.md`, and adds or updates `learnings`.
 3. A learning starts as a `hypothesis`. It becomes a `rule` only when n ≥ 5 (`cog` refuses otherwise). It is `retired` when later data contradicts it.
 4. Every ideation stage reads the current learnings through `cog brief`. Rules are applied by default. Hypotheses are tested on purpose, as exploration.

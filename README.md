@@ -17,27 +17,28 @@ Cog & Code (`@cogandcode`) explains the engineering, physics, algorithms and des
 ## How it works
 
 ```text
-prompt ──► Conductor ──► 1 analysis ─► 2 pillar ─► 3 research ─► 4 story, script, direction ──[script_lock]──┐
-           (run plan,     (automatic)  (automatic)  worker+judge   director worker + judges                     │
-            gates, paid    ◄──────────────────── PostgreSQL state (via cog) ──────────────────────────────────┤
-            and public                                                                                         ▼
-            calls)      10 retro ◄── 9 publish ◄──[final_approval]── 8 QA ◄── 6 animation ◄── 5 audio
-                                                                         ◄── 7 thumbnail (beside 5–6)
+prompt ──► producer ──► 1–2 brief, pillar ─► 3 research ──[topic_pick]──► 4 story, script ──[script_lock]──┐
+           (Claude main    (automatic)        (Antigravity)                 (producer + viewer)              │
+            session)        ◄──────────────── PostgreSQL state (via cog) ───────────────────────────────────┤
+                                                                                                           ▼
+           10 retro ◄── 9 publish ◄──[final_approval]── 8 QA ◄── 6 animation ◄── 5 audio
+           (Antigravity)  (Antigravity + producer)      (auto)    (producer + frame-reviewer)  (producer)
+                                                                  ◄── 7 thumbnail (Antigravity, beside 6)
 ```
 
-The **Conductor** (Claude Code) reads your prompt, writes the run plan, holds every gate and makes every paid or public call itself. Each stage's production goes to a fresh **worker** (a Claude subagent, or Antigravity where allowed and asked), and every artifact is reviewed by an independent **judge** that didn't make it. Stages 1–2 are automatic. The stage table, the routing rules and the roles live in [AGENTS.md](AGENTS.md#how-a-short-is-made).
+The **producer** (the Claude main session, one fresh session per Short) writes the story, script and direction, builds the sound and the picture, runs the automated QA, holds every gate and makes every paid or public call itself. Fresh eyes come from two agents, the `viewer` (a cold read of the script) and the `frame-reviewer` (the draft, frame by frame), and from you at the three gates. **Antigravity** does the support work: research gathering, the thumbnail, metadata and retros. The stage table and the roles live in [AGENTS.md](AGENTS.md#how-a-short-is-made).
 
-Each stage follows the same three steps: `cog stage start`, then the work, then `cog stage finish`. The finish step validates the stage's contract (its files, hashes, gates, measured checks and judge verdicts) before the episode moves on.
+Each stage follows the same three steps: `cog stage start`, then the work, then `cog stage finish`, which validates the stage's contract (its files, hashes, gates and measured checks) before the episode moves on.
 
-**Every Short has its own look and sound.** There are no style families or presets. The director worker invents the palette, light, camera language, set pieces and score for each story in `04_script/direction.md`, and anti-repetition is measured against recent Shorts. What every Short shares is identity only: the narrator is heard and never seen, one narrator voice, the motif at the loop, legible captions inside the safe zones, and zero-AI media ([brand core](docs/creative/brand-core.md)).
+**One house style.** Every Short is built from the channel's polished house style and component kit, so quality compounds from one Short to the next. Each episode varies the accent colour, the subjects, the set pieces and its signature shot. The storytelling bar, the style and the sound are in the [creative bible](docs/creative/creative-bible.md).
 
 ## Architecture
 
 | Component | Location | Role |
 | --- | --- | --- |
 | Agent entry point | [`AGENTS.md`](AGENTS.md) (with `CLAUDE.md` and `GEMINI.md` forwarding to it) | Hard rules, routing, defaults and the docs map for every agent |
-| Role skills | [`.agents/skills/`](.agents/skills/) | One procedure per role: conductor, analyst (automatic), researcher, writer (director), audio-producer, animator, thumbnail-designer, thumbnail-critic, qa-reviewer, publisher, retro-analyst |
-| Conductor | `src/cogandcode/cli/conductor.py` (`cog-conductor`) | Validates the agent-written run plan (routing, gates, paid and public steps), runs the preflight checks, starts the episode and writes stages 1–2 |
+| Skills and agents | [`.agents/skills/`](.agents/skills/), [`.claude/agents/`](.claude/agents/) | The producer skill and the stage how-tos (researcher, writer, audio-producer, animator, thumbnail-designer, publisher, retro-analyst, visual-researcher); the `viewer` and `frame-reviewer` agents |
+| Run plan | `src/cogandcode/cli/conductor.py` (`cog-conductor`) | Validates the producer's run plan (routing, gates, paid and public steps), runs the preflight checks, starts the episode and writes stages 1–2 |
 | State and contracts | `src/cogandcode/cli/cog.py` (`cog`), `db/migrations/` | PostgreSQL 18 (`pgvector/pgvector:0.8.6-pg18`): episodes, gates, stage runs, topics (`pg_trgm` similarity), claims, assets, visual fingerprints, voice ledger, QA, videos, metrics, learnings |
 | Script format | `src/cogandcode/cli/cogscript.py` (`cog-script`) | One parser for timed-beat scripts, shared by the writer, the voice caster and the checks |
 | Voice | `src/cogandcode/cli/elevenlabs.py` (`cog-voice`) | Preflight, lockfile-guarded casting, a word-level voice timeline |
@@ -45,7 +46,7 @@ Each stage follows the same three steps: `cog stage start`, then the work, then 
 | Picture | [`render/`](render/), `src/cogandcode/cli/scenes.py` (`cog-scenes`) | Pinned HyperFrames, GSAP and Three.js, the caption engine and safe zones, default tokens, and a technique library (camera, parallax, rigs, particles, diagrams); each episode draws its own objects in `ep/*.js` |
 | QA | [`src/cogandcode/qa/`](src/cogandcode/qa/) (`cog-qa`, `cog-spec`, `cog-finalize`) | Export-spec check, automated QA suite, delivery encode |
 | Publishing | `src/cogandcode/cli/publish.py` (`cog-publish`), `src/cogandcode/cli/yt.py` (`cog-yt`) | Approval packet, IST→UTC scheduling, private upload, verification |
-| Antigravity bridge | `src/cogandcode/cli/agy_run.py` (`cog-agy`), `.agents/antigravity/` | A generic runner: one stage or one turn (a judge, or a resumed worker) in Antigravity under an allow-list |
+| Antigravity bridge | `src/cogandcode/cli/agy_run.py` (`cog-agy`), `.agents/antigravity/` | A generic runner: one stage, or a follow-up turn in the same conversation, in Antigravity under an allow-list |
 | Tests | [`tests/`](tests/) | `pytest` suite (`unit/`, `integration/`, `fixtures/`) |
 
 ## Getting started
@@ -73,22 +74,21 @@ Configuration starts from [`.env.example`](.env.example): copy it to `.env` and 
 
 ## Prompts
 
-Open Claude Code in the repository and say what you want in plain words. The Conductor reads your intent, writes the run plan (`cog-conductor template` shows every field), has the code validate it, and tells you the plan in one line before it starts. There is no phrase grammar to learn. These are examples:
+Open Claude Code in the repository and say what you want in plain words. The producer reads your intent, writes the run plan (`cog-conductor template` shows every field), has the code validate it, and tells you the plan in one line before it starts. There is no phrase grammar to learn. These are examples:
 
 | You say | What happens |
 | --- | --- |
-| *Make the next Short. Use Antigravity for every stage it's allowed to run. Run any due retro first. Schedule it for YYYY-MM-DD 9:30 PM IST.* | **The standard start.** Due retros run first, so their learnings shape the next Short. Antigravity runs research, script, thumbnail, publish and retro (stages 3, 4, 7, 9, 10); Claude Code runs audio, animation and QA, and the judges stay independent. It pauses at the script lock and the final approval, then uploads privately and goes public at the slot. The topic is the researcher's pick unless you add "about …". |
-| *Make a Short about how elevators decide which floor to stop at.* | The full run with the defaults. It pauses at the script lock (story, script, direction, the panel's top two hooks, key frames and the stand-in animatic, each already judged), then voices it (paid, once), builds it and runs QA, and pauses again with the approval packet before the scheduled private upload. |
+| *Make the next Short. Use Antigravity for every stage it's allowed to run. Run any due retro first. Schedule it for YYYY-MM-DD 9:30 PM IST.* | **The standard start.** Due retros run first, so their learnings shape the next Short. Antigravity gathers research, designs the thumbnail, writes the metadata and runs retros (stages 3, 7, 9, 10); the producer writes the script and builds the sound and picture. It pauses at the script lock and the final approval, then uploads privately and goes public at the slot. The topic is the researcher's pick unless you add "about …". |
+| *Make a Short about how elevators decide which floor to stop at.* | The full run with the defaults. It pauses at the script lock (the story, the script, the runner-up hook and the viewer's cold read), then voices it (paid, once), builds the picture to the voice, reviews it frame by frame, runs QA, and pauses again with the approval packet before the scheduled private upload. |
 | *Make a Short about a hidden everyday mechanism. Stop before audio.* | Stages 1–4, then it stops at the script lock. Nothing paid happens. |
-| *Make a Short about QR codes. Animatic, then stop.* | Like the one above, but stops at the script lock with the stand-in-voice animatic (every Short gets one now) so you can judge the pacing before paying for the voice. |
 | *Make a pillar B Short about why progress bars lie, 45 seconds, show me the topics.* | Pins the pillar and duration, and pauses after research so you pick the topic. |
 | *Make a Short about tides, no review needed, schedule it for 2026-12-20 18:30.* | Runs end to end without pausing; the upload is private and goes public automatically at 18:30 IST. |
 | *Make our next Short but don't publish yet; we plan to schedule it for 9:30 PM today.* | Holds at the final approval; on your yes it is uploaded and goes public automatically at 21:30 IST. |
 | *…, don't upload it.* | Stage 9 writes the metadata and the approval packet, but nothing is uploaded. |
 | *…, wordless.* | No voice: music, SFX and captions only. |
-| *…, use Antigravity for research and the thumbnail.* | Stages 3 and 7 run in Antigravity. Audio, animation and QA are always Claude Code; asking for them is declined in one line. |
+| *…, use Antigravity for research and the thumbnail.* | Stages 3 and 7 run in Antigravity. The script, audio, animation and QA are always the producer's; asking Antigravity for them is declined in one line. |
 | *Continue the door closer Short.* / *Where were we?* | Resumes from the database (`cog episode resume`). |
-| *The script is good, lock it.* / *Approved, upload it.* | The Conductor passes the gate (`--by user`) and continues. |
+| *The script is good, lock it.* / *Approved, upload it.* | The producer passes the gate (`--by user`) and continues. |
 | *Redo the script for ep004: the hook is too slow.* | Re-runs stage 4 with your note. The new script needs a new lock, and every later stage re-validates. |
 | *What's the status of my Shorts?* | `cog episode list`, plus the next action for each open episode. |
 | *Run the retros that are due.* | Pulls the 48 h and 7 d metrics, writes `retro.md` and updates the learnings. |
@@ -100,9 +100,9 @@ Paid voice generation happens once, after the script lock. Every upload is priva
 | Situation | Say or do |
 | --- | --- |
 | A stage failed its contract | "Fix stage N for `<id>`". `cog validate <id> N` lists exactly what is missing. |
-| Antigravity failed a stage (exit 2) | Nothing to do: the Conductor takes it over with a Claude worker. |
+| Antigravity failed a stage (exit 2) | Nothing to do: the producer takes the stage over. |
 | You rejected a gate | "Redo the script/topic with: …". The stage re-runs from your note. |
-| QA escalated after 3 rounds, or a review hit its round limit | Read the report, then say what to change, or approve one more round. |
+| QA or a review is still failing after 2 rounds | Read the report, then say what to change, or approve one more round. |
 | The voice has a genuine defect | "Fix line S00N": one corrective pass (`cog-voice cast --only-lines`), never a full re-cast. |
 | The upload time is wrong | "Reschedule `<id>` to 2026-12-21 18:00". It needs your yes, then runs `cog-yt videos schedule`. |
 | The database is down | `docker start local-postgres`, then `.venv\Scripts\cog.exe preflight` |
@@ -131,13 +131,12 @@ Each Short gets a folder, `episodes/<YYYY-MM-DD>-epNNN-<slug>/`. Its `README.md`
 run_plan.json  the validated run plan
 01_analysis/   channel_brief.md                         (automatic)
 02_pillar/     pillar_decision.md                       (automatic)
-03_research/   topic_candidates.md, research_dossier.md, blind_scores.json (the topic-scorer judge)
-04_script/     angles.md, story.md, script.md, storyboard.json, direction.md (the episode's north star),
-               panel_review.json (scroll panel), art_review.json (art director)
+03_research/   topic_candidates.md, research_dossier.md
+04_script/     angles.md, story.md, script.md, storyboard.json, direction.md, viewer_read.json (the viewer)
 05_audio/      cues.json, voice/ (lines, timeline, captions), sfx/, bgm/, mix/
-06_animation/  shot_plan.md, keyframes/ (hook, twist, payoff), animatic/ (stand-in voice, before the lock),
+06_animation/  shot_plan.md, frame_review.json (the frame reviewer),
                scenes/ (HyperFrames project, with ep/ for the episode's own drawing code)
-07_thumbnail/  brief.md, concepts.md, designs/, thumbnail.jpg, thumbnail_report.json, design_review.json
+07_thumbnail/  brief.md, concepts.md, designs/, thumbnail.jpg, thumbnail_report.json
 08_qa/         checks.json, findings.json, qa_report.md
 09_publish/    metadata.json, approval_packet.md, upload_plan.json, upload_receipt.json
 render/        draft.mp4, picture.mp4, final.mp4   (gitignored)
@@ -164,12 +163,11 @@ Scripts, timelines, scene code and reports are tracked in git. Renders, `.wav` s
 
 | Topic | Document |
 | --- | --- |
-| Rules, stages, roles and routing (for agents) | [AGENTS.md](AGENTS.md) |
+| Rules, stages and roles (for agents) | [AGENTS.md](AGENTS.md) |
 | Machine setup | [docs/SETUP.md](docs/SETUP.md) |
 | Channel strategy and KPIs | [docs/strategy/channel.md](docs/strategy/channel.md) |
 | Pillar, topic and learning rules | [docs/strategy/decision-rules.md](docs/strategy/decision-rules.md) |
-| Story arc and script format | [docs/creative/storytelling.md](docs/creative/storytelling.md) |
-| Brand core (identity) and kit options | [docs/creative/brand-core.md](docs/creative/brand-core.md) |
+| Storytelling, house style and sound | [docs/creative/creative-bible.md](docs/creative/creative-bible.md) |
 | Export spec, asset policy, QA, metadata | [docs/standards/](docs/standards/) |
 | CLI references | [docs/reference/](docs/reference/) |
 

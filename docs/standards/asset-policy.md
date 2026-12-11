@@ -34,7 +34,7 @@ Every non-code file that reaches a render is registered:
 Credits are finite, and a regeneration wastes budget. Every episode follows these steps:
 
 1. **Research the model first.** Before you format the script for TTS, check the current official ElevenLabs docs for the latest suitable speech model. Confirm the model ID, the supported tags and pause syntax, the pronunciation controls and the character limits. Never assume an older model's conventions still apply.
-2. **Lock the script.** `04_script/script.md` passes the script gates in [storytelling](../creative/storytelling.md#script-gates). Then `cog-voice preflight` passes (length, syntax, quota). Then `cog gate pass <id> script_lock` stores the script's hash.
+2. **Lock the script.** `04_script/script.md` passes the script checks in the [writer skill](../../.agents/skills/writer/SKILL.md). Then `cog-voice preflight` passes (length, syntax, quota). Then `cog gate pass <id> script_lock` stores the script's hash.
 3. **Gate.** Generation spends credits, so it is a paid gate. It runs only after the script lock passes. It also needs your approval, unless the prompt said "no review needed" for this episode.
 4. **One run per episode.** `cog-voice cast` generates every line with its assigned voice in one run (always try `--dry-run` first: it costs 0 credits). It writes:
    - `05_audio/voice/segments/` and the assembled `voice.wav`;
@@ -50,7 +50,7 @@ Credits are finite, and a regeneration wastes budget. Every episode follows thes
    - consistency with the narrator's voice;
    - technical: the mixer masters the result to 48 kHz, -14 LUFS, ≤ -1 dBTP.
 
-**Corrective regeneration** is the exception. Write down the exact defect and its root cause (`--reason`), and regenerate only the faulty segments (`--only-lines S003,S007`). Never loop automated retries.
+**Corrective regeneration** happens only when the owner asks for it. Write down the exact defect and its root cause (`--reason`), and regenerate only the faulty segments (`--only-lines S003,S007`). Never loop automated retries.
 
 **Stand-in voice.** `cogandcode.audio.build render --stand-in-voice` mixes procedural babble on the beat timings so an animatic can be heard before the paid run. It is never delivered: the mix report marks it, and stage 5 validation needs the real `voice_timeline.json` and a `voice_generations` row.
 

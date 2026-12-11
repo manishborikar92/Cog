@@ -50,7 +50,7 @@ Run it from the repo root (PowerShell):
 | 4 script | `story.md`, `script.md`, `direction.md` (episodes planned with run plan v2), `storyboard.json` (each beat has id, speaker, text, duration_s, visual), `duration_target_s`, and a script-lock hash that matches `script.md` once the lock passes |
 | 5 audio | `script_lock` passed and its hash still matches `script.md`; `05_audio/mix/mix.wav`; at least one audio asset registered. Unless the episode is wordless: `voice/voice_timeline.json`, `voice/captions.srt` and a `voice_generations` row |
 | 6 animation | `shot_plan.md` (or `style_brief.md` for older episodes), `scenes/index.html`, `render/draft.mp4`, and an `episode_visuals` row |
-| 7 thumbnail | `07_thumbnail/brief.md`, `concepts.md`, ≥ 3 designs each with `designs/<name>/index.html`, `thumbnail.jpg` with a passing `thumbnail_report.json`, a passing `design_review.json` (`cog-thumb review`), and the thumbnail asset registered |
+| 7 thumbnail | `07_thumbnail/brief.md`, `concepts.md`, ≥ 3 designs each with `designs/<name>/index.html`, `thumbnail.jpg` with a passing `thumbnail_report.json`, and the thumbnail asset registered |
 | 8 QA | `qa_report.md`, `checks.json`, a passing latest `qa_runs` row with no open blocker or major finding in any round, `render/final.mp4`, and the passing thumbnail report with no deferred check |
 | 9 publish | `metadata.json` (title 1–55 characters with no `#` that doesn't repeat the thumbnail text, `made_for_kids: false`, `synthetic_media` set, `thumbnail`), the passing thumbnail report, `final_approval` passed, and a `videos` row unless publish is `none` |
 | 10 retro | `retro.md` |
@@ -76,7 +76,7 @@ Run it from the repo root (PowerShell):
 | `claim add <episode> --text T --source URL [--source URL…] [--publisher] [--source-title] [--confidence high\|medium\|low] [--beat]` | A fact and its sources, which QA's fact check uses. |
 | `claim list <episode>` | The claims table. |
 | `claim drop <episode> <claim_id> --reason R` | Removes a wrongly recorded claim, logging the reason in the episode history. Re-add it correctly with `claim add`. |
-| `visual check <episode> --frames <png…>` | The measured anti-repetition check: no key frame within 10 bits (dHash) of a key frame of the last 5 Shorts, and no reuse of one Short's palette in most key frames (64-bin colour histogram, overlap ≥ 85 %). It also prints their direction summaries. |
+| `visual check <episode> --frames <png…>` | Optional since v4 (the house style is shared on purpose). The measured anti-repetition check: no key frame within 10 bits (dHash) of a key frame of the last 5 Shorts, and no reuse of one Short's palette in most key frames (64-bin colour histogram, overlap ≥ 85 %). It also prints their direction summaries. |
 | `visual set <episode> --summary "…" [--frames <png…>] [--characters …]` | Stores the visual fingerprint: a one-paragraph direction summary and the key frames' hashes. |
 | `learning list\|add\|update` | Playbook heuristics. Status `rule` needs n ≥ 5. |
 

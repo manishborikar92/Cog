@@ -1,8 +1,8 @@
 # Visual playbook
 
-**Status:** the researched craft knowledge behind every Short's look and motion (plan section A). The director worker applies it in `04_script/direction.md`, the art-director judge grades against it, and QA measures the quality bar (section 4).
-**Maintained by:** the pipeline itself, through the [visual-researcher skill](../../.agents/skills/visual-researcher/SKILL.md): a refresh every 10 Shorts or monthly, and the 48 h retro re-calibrates section 4 from our own retention data (section 7). The owner is never required.
-**Related:** [brand core](brand-core.md) (identity only) · [storytelling](storytelling.md) · [thumbnail playbook](thumbnail-playbook.md) · [QA standard](../standards/qa-standard.md)
+**Status:** research notes, not required reading. The binding craft rules and measured targets are in the [creative bible](creative-bible.md); this page keeps the evidence behind them: sources, the reference study log, patterns seen working and to avoid, and our own data.
+**Maintained by:** the [visual-researcher skill](../../.agents/skills/visual-researcher/SKILL.md) (every 10 Shorts or monthly) and the retros (section 7). When the evidence here changes a rule, the rule is updated in the creative bible.
+**Related:** [creative bible](creative-bible.md) · [thumbnail playbook](thumbnail-playbook.md) · [QA standard](../standards/qa-standard.md)
 
 ## 1. Evidence, stated honestly
 
@@ -16,62 +16,7 @@ There are three kinds of evidence here, and they are not equal:
 
 ## 2. Craft principles, each as a rule we can check
 
-### 2.1 Shot grammar
-
-- **A new visual idea at least every 2 s.** A "visual idea" is a cut, a camera move that changes what we see, a reveal or a transformation, not a wiggle. *Check:* average shot length ≤ 2.0 s and no hold over 1.0 s (QA metrics).
-  - *Observed (reference study, section 3.1):* 4 of 10 studied Shorts ran long continuous takes (one shot of about 4 s or more, up to the whole 31 s) and kept them alive with state changes: a new speed tier, a counter crossing a value, a new scale level. Such a change fits the definition above when it changes what the viewer reads. QA's cut-based check doesn't detect it yet (see the note under section 4).
-- **Vary shot length.** Variation, not only speed, is what film editing converged on (Cutting's 1/f finding; contested, so treat it as a hint). Mix 0.5–1 s punches with 2–3 s moves; never a metronome. *Check:* the shot plan's lengths are not all within ±20 % of each other.
-- **Scale ladder.** Every sequence moves through at least two scales: wide (where are we), medium (what is happening), close (the detail that matters). The twist is usually a close-up or an extreme scale jump.
-- **Screen direction holds.** Something moving left-to-right keeps moving that way across the cut, unless the reversal is the point.
-
-### 2.2 Staging and silhouette
-
-- **One read per shot.** The viewer's eye lands on one subject; everything else supports or recedes. *Check:* blur the frame to 27×48 px — the subject still reads as a shape (the same squint test the thumbnail uses).
-- **The subject fills the frame in hero shots:** its box covers ≥ 40 % of the frame.
-- **Silhouette first.** A pose or object must read as a solid black shape. Overlapping limbs and parts in front of the body fail.
-- **Depth in every shot:** at least a foreground, the subject plane and a background, separated by value, scale, haze or parallax.
-
-### 2.3 Motion (the twelve principles, applied)
-
-From the Disney animators' twelve principles (Thomas and Johnston, *The Illusion of Life*), the ones that matter most at 60 fps on a phone:
-
-- **Anticipation → action → follow-through and settle** on every significant move. Nothing starts or stops dead.
-- **Ease, never linear,** except mechanical motion that is meant to feel mechanical.
-- **Arcs** for anything organic or thrown.
-- **Secondary action:** while the primary thing moves, something reacts (dust, a wobble, a shadow, a glint).
-- **Squash and stretch** sized to the material: big for soft things, a 2–4 % flex for "solid" ones, none for glass until it breaks.
-- **Exaggeration for clarity:** a force that matters should look like it matters.
-
-*The motion standard (QA):* every shot has primary motion, secondary motion and camera motion; every SFX hit has a visual impact (squash, shake, flash or cut) within about 80 ms; holds are capped at 1.0 s.
-
-### 2.4 Camera language
-
-- **Push in** to raise tension or focus; **pull out** to reveal scale or consequence.
-- **Whip pan** for a fast change of place or idea; **dolly-zoom** for a disorienting realisation; **dive-through** to go inside a thing; **orbit** to show an object in three dimensions.
-- **Handheld drift** (a small seeded wander) keeps "still" shots alive; it is the default for any shot without a designed move.
-- **Low angle** makes a thing powerful; **high angle** makes it small or vulnerable.
-
-### 2.5 Colour and light for mood
-
-- **Two or three colour masses per frame:** a dominant field, a subject colour that contrasts with it, and one accent. The accent marks what matters and is used nowhere else in that shot. *Observed:* 5 of 10 studied Shorts flashed one accent colour on the part being named, at the moment it was named (section 5, pattern 8).
-- **Value carries depth and focus;** hue carries meaning. The brightest value and the highest contrast go on the subject.
-- **One motivated key light** per scene, a rim to separate the subject, and atmosphere (fog, light shafts, particles) to show the light.
-- **Colour script:** the palette moves with the energy curve. A cold, desaturated stretch makes a warm reveal land; a palette that never changes flattens the story.
-- **Darkness is a choice, not a default.** A night or dark palette needs bright, lit subjects; a frame whose mean luminance is low and whose subject is not lit reads as murky on a phone (Short #1's lesson). *Observed:* 3 of 10 studied Shorts had a dark stretch. In each one the story motivated the dark (night traffic, re-entry, underground), the stretch lasted under about 20 s, and the subject stayed bright or emissive (tail lights, plasma glow). The other 7 stayed mid- to high-key (section 3.1).
-
-### 2.6 Kinetic type and on-screen text
-
-- **Coherence and signalling** (Mayer): remove what doesn't serve the idea, and cue what matters (an arrow, a highlight, a label that appears at the moment it's spoken).
-- **Captions stay** even though Mayer's redundancy principle argues against duplicating narration as text: most Shorts are watched without sound at first, and the redundancy evidence is the weakest of the principles (8 of 12 tests). But nothing else on screen repeats the narration word for word.
-- **Labels and numbers** are ≥ 28 px, appear on the beat they are spoken, and leave before they become clutter.
-
-### 2.7 Retention structure for short-form
-
-- **The first frame is the hook.** The first 1–2 s decide whether a viewer stays (creator consensus, unverified). Frame 1 shows the question in motion: no logo, no title card, no slow fade-in. *Observed:* 8 of 10 studied Shorts were already moving at 0.0 s. 3 of 10 also showed the question as text in frame 1: 2 laid it over the moving subject, and 1 used a text card on black that lasted under 1 s (section 3.1).
-- **A human or character stake by 5 s.** Someone who wants something, fears something or is fooled by something. *Observed:* 4 of 10 studied Shorts showed a person or hands by 1.4 s, and 4 of 10 made the viewer the protagonist ("you", or a point-of-view camera). 3 of 10 had no character at all, and one Short did both of the first two. See the note under section 4.
-- **One "wow" set piece every 12–15 s:** a moment built to be remembered (a transformation, a scale reveal, a destruction, an impossible object).
-- **Each beat opens a new question** before it closes the last one.
-- **The loop:** the last 0.5 s sets up frame 1, so a replay feels like a continuation. *Observed:* 3 of 10 studied Shorts closed a clear visual loop. The two series-format Shorts ended on a real-world reveal or an end card instead.
+Moved to the [creative bible](creative-bible.md), sections 3 and 5, where the producer reads them.
 
 ## 3. Studying references
 
@@ -108,20 +53,7 @@ Medians: 4.5 changes in the first 10 s and about 2.2 s per change. There was no 
 
 ## 4. The quality bar
 
-The measurable targets. QA measures the ones marked *auto* on every render; the art-director judge and the QA reviewer judge the rest. The retro re-calibrates them (section 7).
-
-| Id | Target | Measured by | Evidence |
-| --- | --- | --- | --- |
-| `avg_shot_len` | average shot length ≤ 2.0 s | auto (`cog-qa`, scene cuts) | creator rule of thumb (cut every 2–4 s), tightened for animation; film ASL trend |
-| `max_hold` | no stretch longer than 1.0 s without meaningful change | auto (`cog-qa`, frame difference) | our Short #1 diagnosis (tween in, then hold) |
-| `motion_density` | visible motion in essentially every frame | auto (`cog-qa`) | motion standard |
-| `sfx_visual_sync` | every SFX hit has a visual impact within ±80 ms | auto (`cog-qa`) | motion standard |
-| `hook_frame1` | frame 1 shows the question in motion | judge (art director, QA blind test) | creator consensus on the first 1–2 s |
-| `stake_by_5s` | a human or character stake by 5 s | judge | storytelling practice |
-| `set_piece_every` | one set piece every 12–15 s | shot plan + judge | creator rule of thumb |
-| `subject_fill` | hero-shot subject box ≥ 40 % of the frame | judge (key frames) | staging practice |
-| `narration_wpm` | ≤ 130 wpm, with planned silences on the big moments | auto (`cog-script` estimate) | explainer planning range 130–150 wpm, lower end for dense material ([Typecast](https://typecast.ai/learn/words-per-minute-voice-over-script-length/)) |
-| `not_murky` | lit subjects; no dark, low-contrast hero frames | judge (key frames) | Short #1's lesson |
+The targets moved to the [creative bible](creative-bible.md#7-what-the-checks-measure), section 7. The evidence on them stays here; the retros decide any change.
 
 **Note from the reference study** (2026-12-10, 10 Shorts, observational, section 3.1). No target has changed; the retros decide.
 
@@ -145,7 +77,7 @@ The measurable targets. QA measures the ones marked *auto* on every render; the 
 8. **One accent colour flags the part being named, on the word** — evidence: 5 of 10, e.g. Engineer Explain in hindi, ~172k/day (the columns go red, later the rails go orange), Stumblework (red on the active part), Zack D. Films (a yellow outline), Logibu (a red arrow) and The Universe Disagrees (a ring around one car) — apply the accent rule of 2.5, timed to the narration (signalling, 2.6).
 9. **The colour script follows the problem** — evidence: 3 of 10, e.g. The Universe Disagrees, ~306k/day (day turns to night as the jam peaks, mean luma from ~130 down to ~35, then dusk for the fix), OutwardAnimates (blue Earth, then dark with a plasma glow, then a white flash at impact) and Logibu (a daylight lawn, then dark earth underground) — darken for the crisis while keeping the subject emissive or rim-lit, then brighten or flash for the payoff.
 10. **The payoff is the familiar real thing, revealed as the sum of the steps** — evidence: 5 of 10, e.g. Logibu (the model gives way to a field of real pumpjacks), Zack D. Films (the toy as everyone knows it), Stumblework, Odd Tilt and Engineer Explain in hindi — end on the recognisable object. Ours stays code-drawn (hard rule 1: no footage), so the "real" moment has to be a pull-out to full scale or a shift in style.
-11. **Short, modest captions** — evidence: 7 of 10 burned in captions, every one showing 1–4 words at a time at a modest size, centred or lower-middle; none filled the screen, and Logibu tints one keyword — our brand captions (phrase pages and a highlight colour, [brand core](brand-core.md)) already match. We don't need giant captions; tint the key noun in the shot's accent colour.
+11. **Short, modest captions** — evidence: 7 of 10 burned in captions, every one showing 1–4 words at a time at a modest size, centred or lower-middle; none filled the screen, and Logibu tints one keyword — our brand captions (phrase pages and a highlight colour, [creative bible](creative-bible.md#captions-and-safe-zones)) already match. We don't need giant captions; tint the key noun in the shot's accent colour.
 12. **Loop by matching the last frame to the first** — evidence: 3 of 10, e.g. Engineer Explain in hindi (it ends on the same wide view of the building it opened on), 8BitEngineering (it returns to the engine under its title) and OutwardAnimates (a black end card runs into the black opening card) — this is the loop rule of 2.7; the series-format Shorts skipped it.
 
 ## 6. Patterns to avoid

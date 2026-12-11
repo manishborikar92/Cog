@@ -142,7 +142,7 @@ Antigravity is optional. It can run research, the script, the thumbnail, publish
 - Project instructions: `CLAUDE.md` → `AGENTS.md`.
 - Skills: `.agents\skills\`, reached through the `.claude\skills` junction.
 - Recommended models:
-  - the strongest available model for the Conductor, the Animator and the QA Reviewer;
+  - the strongest available model for the producer session and the two review agents (set in `.claude/agents/`);
   - a faster model is fine for read-only research subagents.
 - Blocked in this project: the `media-use` and `style-sampling` skills (see `AGENTS.md`).
 

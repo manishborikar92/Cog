@@ -1,16 +1,9 @@
 # QA standard (stage 8)
 
-**Status:** binding. QA is **Claude Code only**, run by the [qa-reviewer skill](../../.agents/skills/qa-reviewer/SKILL.md) in a **fresh subagent**, so the reviewer never grades its own animation work.
-**Related:** [export spec](export-spec.md) · [asset policy](asset-policy.md) · [brand core](../creative/brand-core.md) · [storytelling](../creative/storytelling.md) · [visual playbook](../creative/visual-playbook.md)
+**Status:** binding. QA is automated and run by the producer ([producer skill](../../.agents/skills/producer/SKILL.md), section 5). The judgment came earlier: the `viewer` read the script, the `frame-reviewer` reviewed the draft frame by frame, and the owner approves the final video. QA measures the delivery file and confirms nothing changed since the frame review.
+**Related:** [export spec](export-spec.md) · [asset policy](asset-policy.md) · [creative bible](../creative/creative-bible.md)
 
-Stage 8 has four parts:
-
-1. Make the delivery file.
-2. Run the automated suite.
-3. Run the engagement tests: QA grades excellence, not only correctness.
-4. Run the reviewer's own tests.
-
-It records one QA round per pass in the database (`qa_runs`, `qa_findings`). The stage passes only when the latest round is `pass` and no blocker or major finding is still open.
+Stage 8 makes the delivery file, runs the automated suite, takes one brief look, and records one round per pass in the database (`qa_runs`, `qa_findings`). The stage passes only when the latest round is `pass` and no blocker or major finding is still open.
 
 ## 1. Delivery file
 
@@ -39,12 +32,12 @@ It writes `08_qa/checks.json` (every check with its value) and `08_qa/auto_findi
 | `audio_gaps` | No digital silence (below −55 dB) of 0.5 s or more, except in the first and last 0.25 s | major |
 | `caption_sync` | The words in the scenes' `data/timeline.js` match `voice_timeline.json` within 40 ms, and the picture lasts past the last word | major |
 | `safe_zones` | `hyperframes check` shows 0 errors (lint, runtime, layout, motion, contrast, craft, audio) | blocker |
-| | Any non-caption element outside the platform safe areas is listed for the reviewer | minor |
+| | Any non-caption element outside the platform safe areas is listed for the producer | minor |
 | `provenance` | No remote URL or `fetch` in any scene file; every media file in the project is registered in `assets` | blocker |
-| `loop_seam` | The last frame against frame 0 (mean difference ≤ 0.12). The reviewer judges whether the loop works. | minor |
-| `engagement` | `avg_shot_len`, `max_hold`, `motion_density` and `sfx_visual_sync`, measured on the render against the quality bar ([section 3](#3-engagement-major)) | major |
+| `loop_seam` | The last frame against frame 0 (mean difference ≤ 0.12). The frame reviewer judges whether the loop works. | minor |
+| `engagement` | `avg_shot_len`, `max_hold`, `motion_density` and `sfx_visual_sync`, measured on the render against the targets in the [creative bible](../creative/creative-bible.md#7-what-the-checks-measure) ([section 3](#3-engagement-metrics-cog-qa-category-engagement)) | major |
 
-The suite's verdict is **fail** when any blocker or major check fails. `checks.json` also carries a `motion` block (the cut times, every hold, the SFX sync table) for the reviewer.
+The suite's verdict is **fail** when any blocker or major check fails. `checks.json` also carries a `motion` block (the cut times, every hold, the SFX sync table) for the producer.
 
 Why caption sync is checked on data: the render is a pure function of `data/timeline.js` (the seek-determinism test proves it), so matching data means the burned-in captions are in sync with the voice. Drift appears when the voice changes and `cog-scenes data` was not run.
 
@@ -53,13 +46,9 @@ Why caption sync is checked on data: the render is a pure function of `data/time
 - a clean fixture render passes;
 - each planted defect fails on the check that names it: wrong fps, a loudness miss, a black stretch, a silence gap, caption drift, a remote media URL, a 1.3 s hold (`max_hold`), too few cuts (`avg_shot_len`) and SFX hits away from any visual impact (`sfx_visual_sync`).
 
-## 3. Engagement (major)
+## 3. Engagement metrics (`cog-qa`, category `engagement`)
 
-A Short can pass every check above and still be forgettable: correct, clean, sourced and basic (Short #1). This section grades whether a viewer will stay. **Every failure here is major**, so the round fails until the Short meets the bar. The targets come from the quality bar in the [visual playbook](../creative/visual-playbook.md#4-the-quality-bar) and are re-calibrated at the retros.
-
-### Automated metrics (`cog-qa`, category `engagement`)
-
-All four are measured on `render/final.mp4` itself: every frame is scaled to a 108×192 grey proxy, and the caption band (y 1060–1440) is masked so caption pages never count as motion. The thresholds live in one block of `BAR_*` constants in `src/cogandcode/qa/run_qa.py`; change the playbook first, then the constants.
+All four are measured on `render/final.mp4` itself: every frame is scaled to a 108×192 grey proxy, and the caption band (y 1060–1440) is masked so caption pages never count as motion. The thresholds live in one block of `BAR_*` constants in `src/cogandcode/qa/run_qa.py`; change the creative bible first, then the constants.
 
 | Check | Measures | Bar |
 | --- | --- | --- |
@@ -68,48 +57,33 @@ All four are measured on `render/final.mp4` itself: every frame is scaled to a 1
 | `motion_density` | The share of frames with **visible motion** (≥ 0.2 % of the frame changed against the frame 0.1 s earlier, so slow camera drifts count). | ≥ 0.95 |
 | `sfx_visual_sync` | Each SFX **hit** in `05_audio/cues.json` (sharp onsets such as `thud`, `glass_tink`, `reveal_hit`; beds, sweeps and risers are skipped; layered hits count once) has a visual impact, a sudden frame-to-frame jump of ≥ 3× the change in the 0.2 s before, within ±80 ms. Skipped when there is no `cues.json` (`--cues` in file mode). | ≥ 80 % of hits |
 
-The two metrics work together: `motion_density` catches a picture that stops; `max_hold` catches one that only drifts. Each failed check lists the times to fix, so the animator knows where to add a cut, a move or an impact.
+The two metrics work together: `motion_density` catches a picture that stops; `max_hold` catches one that only drifts. Each failed check lists the times to fix, so the producer knows where to add a cut, a move or an impact.
 
 For calibration, Short #1 (`2026-12-09-ep001-next-short`) measures an average shot of 5.0 s (10 cuts, longest shot 10 s), 8 holds over 1.0 s (longest 1.4 s), motion density 0.96 (a slow push almost everywhere) and 10 of 28 SFX hits with a visual impact: it fails three of the four, as intended.
 
-### Reviewer engagement tests
+## 4. The brief look
 
-| Test | Pass when |
-| --- | --- |
-| **Hook strength (blind)** | Judged **before you read the script or the direction**, from the first second only (frames at 0, 0.25, 0.5, 0.75 and 1.0 s at phone width, then up to 2 s; the captions carry what is said). The question is "would you swipe at 1 s?" Pass only if frame 1 already shows something in motion that raises a question, and you would keep watching. A statement over an abstract object, a slow build or an empty frame fails. |
-| **Stakes clarity** | By about 5 s a viewer can say who or what is at risk, and why it matters to them: a person, a character or a consequence, not only a premise. |
-| **Visual variety** | No composition repeats as the default shot (for example "object on a plinth with a label" beat after beat). Shot sizes, angles and set pieces change with the energy curve in `direction.md`; a set piece lands about every 12–15 s. |
-| **Motion standard** | Every shot has primary motion (the subject acts), secondary motion (follow-through, particles, small things reacting) and camera motion. Every SFX hit gets a visual impact (squash, shake, flash or cut). Holds are capped at 1.0 s. Confirm the automated metrics by watching, and check the misses they list. |
+The producer looks once at a 6×4 contact sheet of `render/final.mp4` and at its first second at phone width (about 390 px), and confirms:
 
-A metric the reviewer believes is a false alarm (for example a deliberate 1.2 s still beat before the twist that `direction.md` plans) is still recorded as major, with the reason in `qa_report.md`; only the owner can waive it. Nobody lowers a bar inside a round: the retro re-calibrates it.
+- it matches the draft the frame reviewer passed (no missing shot, no broken composition);
+- the captions read in one glance, and nothing important sits behind the platform UI;
+- no frog, monocle, mark, wordmark, mascot or logo appears in any frame;
+- the thumbnail (`07_thumbnail/thumbnail.jpg`) still shows only what the video shows; `cog-qa` merges its automated checks into `checks.json` (category `thumbnail`).
 
-## 4. Reviewer tests
-
-The reviewer watches `render/final.mp4` (and frames from `snapshot`) with no knowledge of how it was made. Each test is pass or fail with a note.
-
-| Test | Pass when |
-| --- | --- |
-| **Hook** | The first 2 s pose a question or show a surprising image, and the first spoken line lands by 0.5–2 s. Nothing is spent on a logo, intro or "in this video". |
-| **Mute** | With the sound off, the captions and visuals still tell the story. The twist is visible, not only heard. |
-| **Narrative** | The 6-step arc (hook, stakes, obstacle, twist, payoff, loop) is there, and the twist is a real reveal. |
-| **Fact** | Every factual line in `script.md` maps to a claim in `cog claim list <id>` with a source. Nothing on screen contradicts a claim. |
-| **Craft** | It delivers the look, set pieces and energy curve that `04_script/direction.md` promises, and the shot plan. Characters act (anticipation, settle, blink), and the motion standard in [section 3](#3-engagement-major) holds. Labels are 28 px or larger, and nothing important sits in the safe-zone strips. **No mascot or logo appears in any frame.** |
-| **Audio** | The voice is clear over the bed (ducking ≥ 8 dB in `mix_report.json`), the hit points in the score spec land on their picture moments, the motif plays in the last 0.5 s, and no SFX masks a word (automated as `word_masking`, the same check the audio build runs at stage 5: speech-band SNR under 0 dB with consonant SNR under +6 dB is masked, major; under +4 dB is crowded, minor). `stand_in_voice` is false. |
-| **Phone** | The whole Short has been watched at phone size (about 390 px wide). The captions read in one glance, and the key action is visible behind the platform UI. |
-| **Thumbnail** | `07_thumbnail/thumbnail.jpg` passes the automated checks (merged into `checks.json`, category `thumbnail`) and the reviewer test in the [thumbnail standard](thumbnail-standard.md): you would tap it, it reads at shelf size (180 px), it shows only what the video shows, and the bottom 20 % is clear. No mascot or logo. It was designed and approved in stage 7; QA confirms it still matches the final video. A mismatch or a failed check is **major**, owned by stage 7. |
+A metric the producer believes is a false alarm (for example a deliberate still beat before the twist that `direction.md` plans) is still recorded as major, with the reason in `qa_report.md`; only the owner can waive it. Nobody lowers a bar inside a round: the retro re-calibrates it.
 
 ## Severity and verdict
 
 | Severity | Meaning | Effect |
 | --- | --- | --- |
 | **blocker** | Breaks the spec, the policy or a hard rule (wrong format, remote media, a mascot on screen, a false fact) | The round fails. It must be fixed. |
-| **major** | Clearly hurts the Short or misses the engagement bar (a hook you would swipe, no clear stakes, an average shot of 5 s, a 1.4 s hold, SFX hits with nothing on screen, captions out of sync, a masked line) | The round fails. It must be fixed. |
+| **major** | Clearly hurts the Short (a failed engagement metric, captions out of sync, a masked line, a missing shot) | The round fails. It must be fixed, or the owner waives it. |
 | **minor** | Polish | It is recorded, and the owner may accept it (`wontfix`) |
 
 Recording a round:
 
-1. Merge `auto_findings.json` with the reviewer's findings into `08_qa/findings.json`.
-2. Write `08_qa/qa_report.md`: the verdict, every test with its note, and the fixes asked for.
+1. Merge `auto_findings.json` with the brief look's findings into `08_qa/findings.json`.
+2. Write a short `08_qa/qa_report.md`: the verdict, the failed checks, the findings, and the fixes with the stage that owns each.
 3. Run `cog qa record <id> --verdict pass|fail --checks 08_qa/checks.json --findings 08_qa/findings.json`.
 
-On a fail, the owning stage fixes the problem: the animator (stage 6) or the audio producer (stage 5). QA then runs again in a **new** fresh subagent. After **3 failed rounds**, record `escalated` and stop for the owner.
+On a fail, the producer fixes the problem in the stage that owns it (6 for the picture, 5 for the sound, 7 for the thumbnail), re-renders, and runs QA again. After **2 failed rounds**, the producer stops for the owner.

@@ -29,7 +29,7 @@ The key lives in `%USERPROFILE%\.config\cog-and-code\elevenlabs_api_key`, or in 
 | `voices design --description "…" (--text "…" \| --text-file F \| --auto-text) --out-dir .build\voice_design\narrator [--model eleven_ttv_v3] [--seed N]` | **Narrator setup only (paid, owner-approved).** ElevenLabs Voice Design: three previews from a description. Preview text must be 100–1000 characters. It writes `preview_N.mp3` (gitignored) and `previews.json` with each `generated_voice_id`. |
 | `voices save-design --generated-voice-id ID --name "<name>" --description "…" [--not-selected id2,id3]` | Keeps the chosen preview as a library voice and prints its `voice_id`. Then register it with `cog voice add --role narrator --name <name> --voice-id <id> --model <model>`. |
 | `cast --script episodes\<id>\04_script\script.md --cast episodes\<id>\05_audio\cast.json --out-dir episodes\<id>\05_audio\voice` | **The standard path, after the script lock.** One locked run that voices every segment with its speaker's voice (see below). It refuses to run when `metadata.json` exists. |
-| `cast … --allow-regenerate --only-lines S003,S007 --reason "<root cause>"` | A corrective pass. It regenerates only the named segments and reuses the rest (their text must be unchanged). |
+| `cast … --allow-regenerate --only-lines S003,S007 --reason "<root cause>"` | A corrective pass, only when the owner asks for it. It regenerates only the named segments and reuses the rest (their text must be unchanged). |
 | `generate --script … --voice-id … --out-dir …` | The original single-voice command. It stays for ad-hoc narration, but episodes use `cast`, which writes the beat timeline. |
 
 ### What `cast` does
@@ -86,5 +86,5 @@ A value is a voice id, or an object with `voice_id`, optional `settings` (`stabi
 | 403 on output format | Use `mp3_44100_128` on Starter. |
 | Preflight fails on `<break>` | Replace the tag with punctuation or `[pause N]`. |
 | `cast` says a voice is missing | Add the speaker's key to `cast.json` exactly as tagged, for example `CHARACTER:Strip`. |
-| Lockfile blocks a run | Correct. Use `--allow-regenerate --only-lines … --reason …` only for a documented defect. |
+| Lockfile blocks a run | Correct. Fix it in the mix; a corrective pass (`--allow-regenerate --only-lines … --reason …`) runs only when the owner asks for it. |
 | `--only-lines` says a segment changed | The script changed after the cast. That needs a re-lock and a full cast, not a partial one. |

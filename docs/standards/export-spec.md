@@ -16,7 +16,7 @@
 | Loudness | Integrated **-14 LUFS** (the mixer aims for ±0.5; QA accepts ±1), true peak **≤ -1.0 dBTP** |
 | Duration | Matches `duration_target_s` within ±10%, and stays inside 40–180 s (trials and dry runs are exempt) |
 | Captions | A clean English `captions.srt` is uploaded with every Short, alongside the burned-in kinetic captions |
-| Safe zones | Top 200, bottom 420, right 140, left 60 px; captions centred in y 1100–1400 (see [brand core](../creative/brand-core.md#safe-zones-1080x1920)) |
+| Safe zones | Top 200, bottom 420, right 140, left 60 px; captions centred in y 1100–1400 (see the [creative bible](../creative/creative-bible.md#captions-and-safe-zones)) |
 
 ## Reference encode
 

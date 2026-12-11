@@ -1,6 +1,6 @@
 # Thumbnail playbook
 
-**Status:** the researched design knowledge behind stage 7. The [thumbnail standard](../standards/thumbnail-standard.md) makes it binding; the [thumbnail-designer](../../.agents/skills/thumbnail-designer/SKILL.md) and [thumbnail-critic](../../.agents/skills/thumbnail-critic/SKILL.md) skills apply it.
+**Status:** the researched design knowledge behind stage 7. The [thumbnail standard](../standards/thumbnail-standard.md) makes it binding; the [thumbnail-designer](../../.agents/skills/thumbnail-designer/SKILL.md) skill applies it.
 **Maintained by:** the pipeline itself. The 48 h retro adds what our own click-through data teaches (section 7), and the designer may refresh section 6 with new research when a story needs it.
 
 ## 1. What a thumbnail is for
