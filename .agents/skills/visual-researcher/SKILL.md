@@ -11,7 +11,7 @@ description: "Maintains the Cog & Code visual playbook (docs/creative/visual-pla
 
 - Every 10 Shorts or once a month, whichever comes first.
 - When a retro finds a retention drop the playbook doesn't explain.
-- When the Conductor asks (for example before an episode in a visual world the playbook doesn't cover).
+- When the producer asks (for example before an episode in a visual world the playbook doesn't cover).
 
 ## Steps
 
@@ -24,7 +24,7 @@ description: "Maintains the Cog & Code visual playbook (docs/creative/visual-pla
    - Every claim carries its source link, and the evidence note in section 1 stays honest.
    - New patterns go in section 5 with where they came from.
    - Change a section 4 target only with a reason: new research, or our own retention data (section 7). Never loosen a target just because a Short failed it.
-5. **Report** to the Conductor in 10 lines or fewer: what changed, which targets moved and why, and anything the QA metrics (`src/cogandcode/qa/run_qa.py`) or the art-director judge should now check differently.
+5. **Report** to the producer in 10 lines or fewer: what changed, which targets moved and why, and anything the QA metrics (`src/cogandcode/qa/run_qa.py`) or the frame-reviewer should now check differently, and any rule in the creative bible the evidence now changes.
 
 ## Done when
 

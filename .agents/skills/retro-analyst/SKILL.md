@@ -11,7 +11,7 @@ description: "Post-publish retro (48 h and 7 d) for a Cog & Code Short: pulls me
 
 ## When it runs
 
-`cog video add` sets two retros, one at +48 h and one at +7 d. The Conductor runs this skill when `cog episode list` shows a retro whose due time has passed.
+`cog video add` sets two retros, one at +48 h and one at +7 d. The producer runs it (in Antigravity, `cog-agy run <id> 10`) when `cog episode list` shows a retro whose due time has passed.
 
 ## Steps
 

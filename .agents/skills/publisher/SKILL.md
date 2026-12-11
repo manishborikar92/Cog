@@ -5,7 +5,7 @@ description: "Stage 9 of a Cog & Code Short: writes metadata, presents the appro
 
 # Publisher (stage 9)
 
-**Runner:** Claude Code or Antigravity.
+**Runner:** Antigravity writes the metadata and the approval packet (`cog-agy run <id> 9 --no-finish`); the producer checks them, runs the dry run, holds `final_approval` and makes the one upload. Antigravity never uploads.
 
 **Reads:**
 - `04_script/script.md` and `story.md`, plus the claims (`cog claim list <id>`);
@@ -36,7 +36,7 @@ Read `AGENTS.md` first; its hard rules apply. **Uploading is a public action.** 
    - `metadata.json` must name `"thumbnail": "07_thumbnail/thumbnail.jpg"` with a passing `thumbnail_report.json` ([thumbnail standard](../../../docs/standards/thumbnail-standard.md)).
 4. **Gate (public): `final_approval`.**
    - **Pause mode:** show the owner `09_publish/approval_packet.md` (title, schedule in IST and UTC, flags, description, tags) and the path to `render/final.mp4`, then wait for a clear yes in chat. On the yes, run `cog gate pass <id> final_approval --by user`. Any change they ask for goes back to step 2.
-   - **No-review mode:** the Conductor passes the gate after a clean QA round.
+   - **No-review mode:** the producer passes the gate after a clean QA round.
 5. **Upload:** `pub upload <id> --yes`. It:
    - refuses unless the gate has passed;
    - uploads with captions;
