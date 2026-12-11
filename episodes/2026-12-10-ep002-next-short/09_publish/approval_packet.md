@@ -10,7 +10,7 @@
 | Made for kids | no |
 | Altered or synthetic content | no |
 | Captions | `05_audio/voice/captions.srt` |
-| Gates | topic_pick passed, script_lock passed, final_approval pending |
+| Gates | topic_pick passed, script_lock passed, final_approval passed |
 
 ## Description
 
