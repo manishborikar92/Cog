@@ -175,6 +175,7 @@ def typing(seed=0, pitch=1.0, intensity=0.6, dur=1.2, rate=11):
     while pos < dur - 0.06:
         c = ui_click(seed + int(pos * 1000), pitch * r.uniform(0.85, 1.15), intensity)
         i = int(pos * SR)
+        c = c[: len(out) - i]   # a click near the end is longer than the time left; trim it to fit
         out[i:i + len(c)] += c * r.uniform(0.5, 1)
         pos += r.exponential(1 / rate) + 0.02
     return out

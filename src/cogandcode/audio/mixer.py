@@ -36,7 +36,7 @@ TARGET_I = -14.0
 TARGET_TP = -1.0
 LEVELS = {"voice": 0.0, "bgm": -9.0, "sfx": -5.0}
 LEVELS_WORDLESS = {"bgm": -2.0, "sfx": -3.0}
-DUCK = "threshold=0.05:ratio=3:attack=12:release=380:knee=3:makeup=1"
+DUCK = "threshold=0.04:ratio=3:attack=12:release=380:knee=3:makeup=1"
 WIDTH_TARGET_DB = -6.0      # bed side/mid after the width stage: an ordinary music image (the BGM engine gives about -7.5)
 WIDTH_MAX_GAIN = 0.8        # cap on the decorrelated side added (x mid above 300 Hz): stays gentle
 WIDTH_HP_HZ = 300           # the decorrelated side stays above this, so the low end remains mono
