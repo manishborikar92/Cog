@@ -1,0 +1,14 @@
+<template>
+  <style>#root { position: absolute; inset: 0; pointer-events: none; }</style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920"></div>
+  <script>
+    (function () {
+      const tl = gsap.timeline({ paused: true });
+      const root = document.querySelector('[data-composition-id="captions"]');
+      const D = window.CC_DATA;
+      CC.captions(tl, root, CC.wordsFromBeats(D.beats), { beats: D.beats, plate: "none" });
+      tl.set({}, {}, D.duration);
+      CC.register("captions", tl);
+    })();
+  </script>
+</template>

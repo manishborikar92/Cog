@@ -1,4 +1,4 @@
-/* render/lib/gear-iris.js: the signature transition (docs/creative/brand-core.md#signature-transition-the-gear-iris).
+/* render/lib/gear-iris.js: the signature transition (docs/creative/creative-bible.md#4-the-house-style).
    Once per Short, at the twist. An eight-tooth gear-shaped aperture closes onto a point, holds, and opens on
    the reveal. It is a movement, never a logo. Pair it with the reveal_hit cue in 05_audio/cues.json: the
    impact lands at `at` (the moment the iris is fully closed).

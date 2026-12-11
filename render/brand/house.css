@@ -1,0 +1,49 @@
+/* render/brand/house.css: the house style's components (docs/creative/creative-bible.md, section 4).
+   Pairs with render/lib/house.js. Colours come only from the tokens in tokens.css. */
+
+/* the lit set (CC.stage) */
+.cc-stage { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.cc-stage > * { position: absolute; inset: 0; }
+.cc-stage-ground {
+  background:
+    radial-gradient(ellipse var(--pool-rx) var(--pool-ry) at var(--pool-x) var(--pool-y),
+      color-mix(in srgb, var(--key) 17%, var(--ink-1)) 0%, var(--ink-1) 62%, var(--ink-0) 100%);
+}
+.cc-stage-dust { opacity: 0.32; mix-blend-mode: screen; }
+
+/* the accent ring that flags a part (CC.flag) */
+.cc-flag-ring { fill: none; stroke: var(--accent); stroke-width: 6; stroke-linecap: round;
+  filter: drop-shadow(0 0 10px var(--accent-glow)); }
+.cc-flag-ghost { fill: none; stroke: var(--accent); stroke-width: 3; }
+
+/* the house label (CC.tag): an accent tick, then the words */
+.cc-tag {
+  position: absolute; display: flex; align-items: center; gap: 16px;
+  font-family: var(--font-text); font-weight: 600; font-size: var(--type-label); letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--paper); text-shadow: var(--text-shadow); white-space: nowrap;
+}
+.cc-tag > i { display: block; width: 6px; height: 1.15em; background: var(--accent); border-radius: 3px;
+  transform-origin: 50% 100%; box-shadow: 0 0 14px var(--accent-glow); }
+.cc-tag.is-signal > i { background: var(--signal); box-shadow: 0 0 14px color-mix(in srgb, var(--signal) 45%, transparent); }
+
+/* a callout: one strong phrase, used at most twice a Short */
+.cc-callout {
+  position: absolute; font-family: var(--font-display); font-weight: 700; font-size: var(--type-callout);
+  line-height: 0.98; letter-spacing: -0.03em; color: var(--paper); text-shadow: var(--text-shadow);
+}
+.cc-callout em { font-style: normal; color: var(--accent); }
+.cc-callout.is-signal em { color: var(--signal); }
+
+/* a live readout: the number that carries the escalation */
+.cc-readout {
+  position: absolute; font-family: var(--font-mono); font-weight: 700; font-size: 88px; line-height: 1;
+  font-variant-numeric: tabular-nums; color: var(--paper); text-shadow: var(--text-shadow);
+}
+.cc-readout small { display: block; margin-top: 10px; font-family: var(--font-text); font-weight: 600;
+  font-size: 30px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--paper-2); }
+
+/* cutaway linework: the inside of a thing, drawn as a clean technical section */
+.cc-line { fill: none; stroke: var(--paper-3); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.cc-line.is-lit { stroke: var(--paper); }
+.cc-line.is-accent { stroke: var(--accent); }
+.cc-line.is-signal { stroke: var(--signal); }

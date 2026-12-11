@@ -30,7 +30,7 @@ from cogandcode.core.paths import render_dir, repo_root
 ROOT = repo_root()
 RENDER = render_dir(ROOT)
 HF_VERSION = hyperframes_version(ROOT)
-LIB_ORDER = ["rand", "geom", "springs", "camera", "paper", "particles", "counter", "diagrams", "gear-iris", "rig", "light", "fracture", "atmosphere", "generators"]
+LIB_ORDER = ["rand", "geom", "springs", "camera", "paper", "particles", "counter", "diagrams", "gear-iris", "rig", "light", "fracture", "atmosphere", "generators", "house"]
 W, H, FPS = 1080, 1920, 60
 
 
@@ -64,6 +64,7 @@ def head_tags(three: bool = False) -> str:
     <meta name="viewport" content="width={W}, height={H}" />
     <link rel="stylesheet" href="kit/brand/tokens.css" />
     <link rel="stylesheet" href="kit/brand/finish.css" />
+    <link rel="stylesheet" href="kit/brand/house.css" />
     <script src="kit/vendor/gsap.min.js"></script>
 {libs}
     <script src="kit/brand/captions.js"></script>

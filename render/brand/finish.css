@@ -1,5 +1,5 @@
-/* Optional finish pass (a kit option, not an obligation; the episode's direction.md decides):
-   seeded fine grain (2-4% luminance), a gentle vignette (12-18%), bloom on emissive accents only.
+/* The house finish (every Short): seeded fine grain (3%), a vignette (22%) that darkens the stage edges,
+   bloom on emissive accents only.
    Markup (top of index.html, above all scenes, below captions):
      <div class="cc-finish"><div class="cc-grain"></div><div class="cc-vignette"></div></div>
    An episode may tint .cc-finish with --cc-grade (a translucent colour) and --cc-vignette. */
@@ -15,7 +15,7 @@
 .cc-grain {
   position: absolute;
   inset: 0;
-  opacity: var(--cc-grain, 0.035);
+  opacity: var(--cc-grain, 0.03);
   mix-blend-mode: overlay;
   /* procedural noise tile, seed fixed: generated in code, not an image file */
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='256' height='256'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='7' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='256' height='256' filter='url(%23n)'/></svg>");
@@ -24,7 +24,7 @@
 .cc-vignette {
   position: absolute;
   inset: 0;
-  background: radial-gradient(ellipse 78% 62% at 50% 46%, rgba(0, 0, 0, 0) 58%, rgba(3, 6, 14, var(--cc-vignette, 0.15)) 100%);
+  background: radial-gradient(ellipse 78% 62% at 50% 46%, rgba(0, 0, 0, 0) 58%, rgba(3, 5, 10, var(--cc-vignette, 0.22)) 100%);
 }
 /* bloom: only on things that emit light (lamps, signals, sparks) */
 .cc-emissive {

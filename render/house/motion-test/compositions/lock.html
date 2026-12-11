@@ -1,0 +1,93 @@
+<!-- House-style motion test (10 s): hero shot, accent flag and tag, whip cut to a cutaway, a live readout,
+     the fault beat, a push-in with a measurement, and a whip back to the hero for the loop. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .cam, .shake, .shot, .zoom { position: absolute; inset: 0; }
+    .hud { position: absolute; inset: 0; z-index: 20; }
+  </style>
+  <div id="root" data-composition-id="lock" data-width="1080" data-height="1920">
+    <div class="cam"><div class="shake">
+      <div class="shot hero-a"></div>
+      <div class="shot cut"><div class="zoom" data-layout-allow-overflow></div></div>
+      <div class="shot hero-b"></div>
+    </div></div>
+    <div class="hud">
+      <div class="cc-tag t-keyhole" style="left:110px;top:290px"><i></i><span>Keyhole</span></div>
+      <div class="cc-tag t-shear" style="left:140px;top:1022px"><i></i><span>Shear line</span></div>
+      <div class="cc-tag is-signal t-fault" style="left:140px;top:470px"><i></i><span>Too high</span></div>
+      <div class="cc-readout r-pins" style="left:140px;top:320px"><b>0/5</b><small>pins at the line</small></div>
+      <div class="cc-readout r-mm" style="left:120px;top:404px;color:var(--signal)"><b>0.0</b><small>mm too high</small></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="lock"]');
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => root.querySelector(s);
+      const D = 10, signal = CC.tok("--signal"), accent = CC.tok("--accent");
+
+      // the lit set and the living camera
+      CC.stage(root, { pool: [540, 820, 600, 720], floor: 1080, dust: 40, seed: 7 }).drive(tl, 0, D);
+      CC.drift(tl, $(".cam"), D, { push: 0.035, amp: 6, seed: 3 });
+
+      // S1 hero (0-2.6): the lock lands, the accent flags the keyhole on the word
+      const hostA = $(".hero-a"), svgA = EP.svg(hostA), A = EP.padlock(hostA, svgA);
+      tl.fromTo(A.g, { y: -26 }, { y: 0, duration: 0.24, ease: "power2.in", immediateRender: true }, 0);
+      tl.to(A.g, { scaleY: 0.97, scaleX: 1.02, svgOrigin: "540 1074", duration: 0.07, ease: "power2.out" }, 0.24);
+      tl.to(A.g, { scaleY: 1, scaleX: 1, svgOrigin: "540 1074", duration: 0.34, ease: CC.springEase({ zeta: 0.4, cycles: 2 }) }, 0.31);
+      CC.flag(tl, svgA, { cx: 540, cy: 827, r: 104, at: 0.9, off: 2.45 });
+      CC.tag(tl, $(".t-keyhole"), 1.0, { off: 2.45 });
+
+      // S2 cutaway (2.6-6.0): the key lifts each pin to the shear line
+      const hostC = $(".cut .zoom"), svgC = EP.svg(hostC), C = EP.cutaway(hostC, svgC);
+      CC.whipCut(tl, $(".hero-a"), $(".cut"), 2.6, 0.42, { dir: "left" });
+      const keyX = (t) => { const u = CC.clamp((t - 3.0) / 1.3, 0, 1); return -900 * Math.pow(1 - u, 3); };
+      const over = (t) => (t < 5.2 ? 0 : 30 * (1 - Math.pow(1 - CC.clamp((t - 5.2) / 0.12, 0, 1), 3)));
+      const pinsB = $(".r-pins b");
+      CC.drive(tl, 0, D, (t) => {
+        const kx = keyX(t), tip = 930 + kx;
+        C.key.parentNode.setAttribute("transform", `translate(${kx.toFixed(1)} 0)`);
+        let n = 0;
+        C.pins.forEach((p, i) => {
+          const u = CC.clamp((tip - p.x) / 80, 0, 1), e = 1 - Math.pow(1 - u, 3);
+          let lift = p.rise * e + (i === 2 ? over(t) : 0);
+          if (i === 2 && t > 5.3) lift += CC.noise1(t * 9, 4) * 1.2;          // the over-set pin trembles
+          if (u >= 1 && !(i === 2 && t >= 5.2)) n++;
+          p.keyPin.parentNode.setAttribute("transform", `translate(0 ${(-lift).toFixed(1)})`);
+          p.driver.parentNode.setAttribute("transform", `translate(0 ${(-lift).toFixed(1)})`);
+          p.spring.setAttribute("d", EP.springPath(p.x, 604, 960 - p.L - 90 - lift));
+        });
+        pinsB.textContent = `${n}/5`;
+        pinsB.style.color = t >= 5.2 ? signal : "";
+      });
+      tl.fromTo($(".r-pins"), { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out", immediateRender: true }, 3.0);
+      tl.to(C.shear, { attr: { stroke: accent }, duration: 0.2 }, 4.1);
+      CC.tag(tl, $(".t-shear"), 4.15, { off: 5.25 });
+
+      // the fault (5.2): one pin overshoots, everything says so at once
+      tl.to(C.pins[2].keyPin, { attr: { fill: signal }, duration: 0.06 }, 5.2);
+      tl.to(C.shear, { attr: { stroke: signal }, duration: 0.06 }, 5.2);
+      CC.fault(tl, { host: root, cam: $(".shake"), at: 5.2, amp: 12 });
+      CC.tag(tl, $(".t-fault"), 5.3, { off: 6.45 });
+
+      // S4 push-in (6.3-9.0): the gap, measured
+      tl.to($(".r-pins"), { opacity: 0, duration: 0.2 }, 6.25);
+      CC.isolate(tl, C.pins.filter((p, i) => i !== 2).map((p) => p.stack), 6.3, { to: 0.22 });
+      tl.to($(".cut .zoom"), { scale: 2.4, y: -90, transformOrigin: "540px 790px", duration: 0.55, ease: "power3.inOut" }, 6.3);
+      const hud = EP.svg($(".hud"));
+      const br = EP.el("path", { d: "M 690 628 h 22 M 701 628 V 700 M 690 700 h 22", class: "cc-line is-signal", "stroke-width": 5 }, hud);
+      CC.drawOn(tl, br, 6.9, 0.3, "power2.out");
+      tl.fromTo($(".r-mm"), { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.25, ease: "power2.out", immediateRender: true }, 6.95);
+      CC.counter(tl, $(".r-mm b"), { from: 0, to: 0.5, at: 6.95, dur: 0.6, decimals: 1 });
+      tl.to([br, $(".r-mm")], { opacity: 0, duration: 0.18 }, 8.98);
+
+      // S5 hero (9.0-10): back to the lock, matching frame 1 for the loop
+      const hostB = $(".hero-b"), svgB = EP.svg(hostB); EP.padlock(hostB, svgB);
+      CC.whipCut(tl, $(".cut"), $(".hero-b"), 9.0, 0.4, { dir: "up" });
+
+      tl.set({}, {}, D);
+      CC.register("lock", tl);
+    })();
+  </script>
+</template>

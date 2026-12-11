@@ -1,6 +1,6 @@
-/* Cog & Code render kit: default colour tokens, self-hosted OFL fonts, type ramp, safe zones.
-   Spec: docs/creative/brand-core.md. Only the safe zones and the caption size are identity; every colour and
-   font here is a default that an episode overrides in its own stylesheet (04_script/direction.md). */
+/* Cog & Code house style: colour tokens, self-hosted OFL fonts, type ramp, safe zones.
+   Spec: docs/creative/creative-bible.md, section 4. The house palette is shared by every Short; an episode sets
+   only --accent (the thing to watch) in its own stylesheet. The safe zones and the caption size are fixed. */
 
 @font-face { font-family: "Space Grotesk"; font-weight: 400; src: url("fonts/space-grotesk-400.woff2") format("woff2"); }
 @font-face { font-family: "Space Grotesk"; font-weight: 500; src: url("fonts/space-grotesk-500.woff2") format("woff2"); }
@@ -12,23 +12,44 @@
 @font-face { font-family: "JetBrains Mono"; font-weight: 700; src: url("fonts/jetbrains-mono-700.woff2") format("woff2"); }
 
 :root {
-  /* default palette (an episode overrides any of these) */
+  /* the stage: deep ink, darkest at the edges */
+  --ink-0: #06090f;            /* deepest: vignette edge, letterbox */
+  --ink-1: #0c111c;            /* the ground */
+  --ink-2: #151c2b;            /* the floor, panels, cutaway backs */
+  --ink-3: #242d41;            /* dim structure: guides, grid, unlit parts */
+
+  /* paper: neutral subjects, labels and captions */
+  --paper: #f3eee4;            /* warm white: text and lit highlights */
+  --paper-2: #b9c0cc;          /* secondary text, metal mid-tones */
+  --paper-3: #6f7789;          /* tertiary lines, shadow side of neutrals */
+
+  /* the light */
+  --key: #ffdca4;              /* warm key, upper left */
+  --rim: #93c6ff;              /* cool rim, right */
+
+  /* meaning */
+  --signal: #ff5b4f;           /* what goes wrong: the fault, the danger, the bug. Fixed. */
+  --accent: #ffb23f;           /* the thing to watch: the hero part, "you". The episode sets it. */
+  --accent-glow: color-mix(in srgb, var(--accent) 45%, transparent);
+
+  /* aliases kept for older kit code and episodes */
+  --navy: var(--ink-1);
+  --ink: var(--ink-0);
+  --chalk: var(--paper);
+  --slate: var(--paper-2);
+  --brass: var(--accent);
+  --brass-deep: var(--accent);
+  --code-cyan: var(--rim);
   --frog-emerald: #22c55e;
   --frog-emerald-deep: #10b981;
-  --brass: #fbbf24;
-  --brass-deep: #f59e0b;
-  --code-cyan: #38bdf8;
-  --navy: #0b1120;
-  --chalk: #f8fafc;
-  --slate: #cbd5e1;
-  --ink: #070b14;
 
   /* type */
-  --font-display: "Space Grotesk", "Inter", sans-serif;
-  --font-text: "Inter", sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
+  --font-display: "Space Grotesk", "Inter", sans-serif;   /* callouts and titles, 700, tight */
+  --font-text: "Inter", sans-serif;                       /* labels, 600 */
+  --font-mono: "JetBrains Mono", monospace;               /* numbers and readouts, 700 */
   --type-caption: 64px;
-  --type-label: 34px;
+  --type-label: 36px;
+  --type-callout: 84px;
   --type-title: 120px;
 
   /* safe zones (1080x1920) */
@@ -38,13 +59,13 @@
   --safe-left: 60px;
   --caption-center-y: 1250px; /* the caption block's centre sits between y 1100 and 1400 */
 
-  /* caption colours: default to chalk, brass, cyan; set them to the episode's palette */
-  --cap-text: var(--chalk);
-  --cap-hi-a: var(--brass);
-  --cap-hi-b: var(--code-cyan);
+  /* captions: warm white, the spoken word in the accent, alternating with the rim colour by beat */
+  --cap-text: var(--paper);
+  --cap-hi-a: var(--accent);
+  --cap-hi-b: var(--rim);
 
   /* text legibility shadow (never a box or pill) */
-  --text-shadow: 0 6px 24px rgba(4, 8, 18, 0.65);
+  --text-shadow: 0 4px 18px rgba(3, 5, 10, 0.75), 0 1px 2px rgba(3, 5, 10, 0.6);
 }
 
 .cc-title {
@@ -52,14 +73,16 @@
   font-weight: 700;
   font-size: var(--type-title);
   line-height: 1;
-  letter-spacing: -0.02em;
-  color: var(--chalk);
+  letter-spacing: -0.03em;
+  color: var(--paper);
   text-shadow: var(--text-shadow);
 }
 .cc-label {
-  font-family: var(--font-mono);
+  font-family: var(--font-text);
+  font-weight: 600;
   font-size: var(--type-label);
-  color: var(--chalk);
+  letter-spacing: 0.01em;
+  color: var(--paper);
   text-shadow: var(--text-shadow);
 }
 /* caption backing plates (cog-scenes init --plate) */
@@ -76,7 +99,7 @@
 }
 .cc-plate-paper > div:nth-child(2) { transform: rotate(0.8deg); }
 .cc-plate-glass > div {
-  background: rgba(11, 17, 32, 0.42);
+  background: rgba(12, 17, 28, 0.55);
   border-radius: 14px;
 }
 

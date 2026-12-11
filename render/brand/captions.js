@@ -1,4 +1,4 @@
-/* render/brand/captions.js: the one kinetic caption component (docs/creative/brand-core.md#kinetic-captions).
+/* render/brand/captions.js: the one kinetic caption component (docs/creative/creative-bible.md#captions-and-safe-zones).
    It is identity (legibility, safe zones), so its layout is fixed. Its look follows the episode: the backing
    plate (none | paper | glass) and the colours --cap-text, --cap-hi-a and --cap-hi-b (set them in the
    episode's stylesheet; they fall back to chalk, brass and cyan).

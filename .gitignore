@@ -38,6 +38,11 @@ episodes/**/*.wav
 episodes/**/06_animation/scenes/kit/*
 !episodes/**/06_animation/scenes/kit/KIT.json
 
+# The house-style motion test: its kit copy and its render are rebuildable (cog-scenes kit, hf render)
+render/house/motion-test/kit/*
+!render/house/motion-test/kit/KIT.json
+render/house/samples/*.mp4
+
 # Reference media clips (keep SHORTLIST.md tracked, ignore heavy binary clips)
 assets/reference/shortlist/**/*.mp4
 assets/reference/shortlist/**/*.jpg
