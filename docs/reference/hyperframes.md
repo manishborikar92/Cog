@@ -28,7 +28,7 @@ node $env:USERPROFILE\.claude\skills\hyperframes\scripts\plugin-cli.mjs <command
 | `timeline --json [dir]` | What plays when |
 | `snapshot --review [dir]` / `snapshot --at 1.5,3.2` | Frame stills for review |
 | `preview [dir]` | Studio preview. The HyperFrames desktop app can edit the same files. |
-| `render [dir] --quality draft\|delivery --fps 60 --output <file>` | `draft` for animatics and reviews, `delivery` for the final picture. FFmpeg then makes the delivery file. |
+| `render [dir] --quality draft\|delivery --fps 30 --output <file>` | `draft` for animatics and reviews, `delivery` for the final picture. FFmpeg then makes the delivery file. |
 
 ## Project layout
 
@@ -109,7 +109,7 @@ or `render/brand`.
 - No `Date.now()`, no unseeded `Math.random()` (use `render/lib/rand.js`), no network fetches, no timers, no `repeat: -1`.
 - Assets are referenced by relative path only. **No remote URLs:** QA's provenance check fails them.
 - Fonts come only from `render/brand/fonts/`, through `@font-face`.
-- 1080×1920 at 60 fps, and every composition declares it.
+- 1080×1920 at 30 fps (pipeline v5; 60 before), and every composition declares it. Animatics are 540×960 at 30 fps.
 
 ## Blocked skills
 

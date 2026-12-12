@@ -11,7 +11,7 @@
 | Separate channel | `Sutradhar Chronicles` (`@sutradharchronicles`) stays separate. No merging, rebranding or cross-promotion. |
 | Domain and contact | `cogandcode.com` and a dedicated business address for the public contact field. |
 | Positioning | **Hidden Mechanics & Clever Systems.** Story-driven visual explanations of the hidden engineering, physics, algorithms and design tricks inside everyday objects, buildings, apps, games and historical systems. |
-| Format | YouTube Shorts only: 9:16, 1080×1920, 60 fps. No long-form, no other platforms, no dubs (for now). |
+| Format | YouTube Shorts only: 9:16, 1080×1920, 30 fps. No long-form, no other platforms, no dubs (for now). |
 | Narrator | One narrator voice, heard and never seen. |
 | Mascot | The frog mascot is channel branding only (profile picture, banner). It never appears in a video, and neither does any brand mark. See the [creative bible](../creative/creative-bible.md). |
 

@@ -28,7 +28,7 @@ def test_run_plan_rules() -> None:
     r = _plan()
     assert r["gates"] == {"topic_pick": "auto", "script_lock": "pause", "final_approval": "pause"}
     assert r["stages"] == list(range(1, 10)) and r["runners"][1] == r["runners"][2] == "auto"
-    assert r["plan_version"] == 3 and len(r["paid_or_public"]) == 2
+    assert r["plan_version"] == 5 and len(r["paid_or_public"]) == 2
 
     # routing: Antigravity is declined for audio, animation and QA in one line each
     r = _plan(runners={"3": "antigravity", "5": "antigravity", "6": "antigravity", "8": "antigravity"})
@@ -60,7 +60,7 @@ def test_run_plan_rules() -> None:
 
     # what the episode row stores: explicit gates, so cog episode new can't drift from the plan
     o = episode_options(_plan(gates={"script_lock": "auto"}, publish={"at_ist": "2026-12-20 18:30"}))
-    assert o["gates"]["script_lock"] == "auto" and o["publish_at"] == "2026-12-20 18:30" and o["plan_version"] == 3
+    assert o["gates"]["script_lock"] == "auto" and o["publish_at"] == "2026-12-20 18:30" and o["plan_version"] == 5
 
 
 def test_cli_layers_refuse_antigravity_for_claude_only_stages(root_dir) -> None:

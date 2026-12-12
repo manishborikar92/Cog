@@ -1,0 +1,273 @@
+<!-- ep003 town sequence (0-65.71 s): the tabletop town, its traffic, the bridge, the camera and the readout.
+     Shots S1-S7 and S8b of 06_animation/shot_plan.md; the NY card (S8a) is its own composition above this one. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .whip, .drift, .cam, .shake, .persp, .tilt, .hud { position: absolute; inset: 0; }
+    .persp { perspective: 1700px; perspective-origin: 540px 760px; }
+    .tilt { transform-origin: 540px 1100px; transform-style: preserve-3d; }
+    .cars { position: absolute; inset: 0; }
+    .hud { z-index: 20; }
+    .tw-label { font-family: var(--font-text); font-weight: 600; font-size: 36px; letter-spacing: 0.08em;
+      fill: var(--paper); paint-order: stroke; stroke: rgba(6,9,15,0.85); stroke-width: 8px; }
+    .tw-min { font-family: var(--font-mono); font-weight: 700; font-size: 44px; fill: var(--paper);
+      paint-order: stroke; stroke: rgba(6,9,15,0.9); stroke-width: 9px; }
+    .tw-accent { fill: var(--accent); }
+    .tw-signal { fill: var(--signal); }
+    .r-trip b { display: inline-block; transform-origin: 0% 60%; }
+    .r-trip .unit { font-size: 44px; margin-left: 10px; color: var(--paper-2); }
+    .r-delta { position: absolute; left: 104px; top: 474px; font-family: var(--font-mono); font-weight: 700; font-size: 52px;
+      color: var(--signal); text-shadow: var(--text-shadow); }
+    .r-cars { position: absolute; left: 104px; top: 474px; font-family: var(--font-text); font-weight: 600; font-size: 30px;
+      letter-spacing: 0.08em; color: var(--paper-2); text-shadow: var(--text-shadow); }
+    .callout-cmp { left: 520px; top: 330px; font-size: 96px; }
+    .callout-cmp em.sig { color: var(--signal); }
+  </style>
+  <div id="root" data-composition-id="town" data-width="1080" data-height="1920">
+    <div class="whip">
+      <div class="drift"><div class="cam"><div class="shake"><div class="persp"><div class="tilt">
+        <div class="board"></div>
+        <canvas class="cars" width="1080" height="1920"></canvas>
+        <div class="over"></div>
+        <canvas class="cars top" width="1080" height="1920"></canvas>
+      </div></div></div></div></div>
+      <div class="hud">
+        <div class="cc-readout r-trip" style="left:100px;top:316px"><b>65</b><span class="unit">MIN</span><small>trip home</small></div>
+        <div class="r-delta">+15 MIN</div>
+        <div class="r-cars">4,000 CARS</div>
+        <div class="cc-callout callout-cmp"><em class="sig">40</em> &lt; 45</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="town"]');
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => root.querySelector(s);
+      const D = window.CC_DATA.duration, T = EP.T, C = CC.clamp, Lp = CC.lerp;
+      const accent = CC.tok("--accent"), signal = CC.tok("--signal"), paper = CC.tok("--paper");
+      const W = 6.84;   // the content switch under the whip-out blur
+
+      // the lit set, the living camera, the board
+      CC.stage(root, { pool: [540, 760, 620, 760], floor: 1190, dust: 40, seed: 11 }).drive(tl, 0, D);
+      root.insertBefore(root.querySelector(".cc-stage"), root.firstChild);
+      CC.drift(tl, $(".drift"), D, { push: 0.0, amp: 6, seed: 5 });
+      const svg = EP.svg($(".board")), town = EP.town($(".board"), svg);
+      const over = EP.svg($(".over")), br = EP.bridge($(".over"), over, town.lit);
+      town.prev = br.prev;
+      const NS = "http://www.w3.org/2000/svg";
+      const ring = (x, y, col) => { const c = document.createElementNS(NS, "circle"); c.setAttribute("cx", x); c.setAttribute("cy", y);
+        c.setAttribute("fill", "none"); c.setAttribute("stroke", col); c.setAttribute("stroke-width", 6); c.setAttribute("opacity", 0); over.appendChild(c); return c; };
+      const rings = [
+        { el: ring(...EP.N.S, accent), at: T.r1 }, { el: ring(...EP.N.S, accent), at: T.r2 },
+        { el: ring(...EP.N.S, paper), at: T.split }, { el: ring(...EP.N.A, accent), at: T.lock }, { el: ring(...EP.N.B, accent), at: T.lock },
+      ];
+      const defTag = document.createElementNS(NS, "text");
+      defTag.setAttribute("class", "tw-min tw-signal"); defTag.setAttribute("x", 330); defTag.setAttribute("y", 846); defTag.textContent = "85 MIN";
+      over.appendChild(defTag);
+      const homeFlag = CC.flag(tl, over, { cx: EP.N.H[0], cy: EP.N.H[1], r: 54, at: T.arrive, off: 34.0 });
+      tl.set(homeFlag, { opacity: 0 }, 0); tl.set(homeFlag, { opacity: 1 }, T.arrive - 0.01); tl.set(homeFlag, { opacity: 0 }, 34.3);
+
+      const cv = $(".cars"), g = cv.getContext("2d"), g2 = $(".cars.top").getContext("2d");
+      const trip = $(".r-trip"), tripB = $(".r-trip b"), delta = $(".r-delta"), cars = $(".r-cars"), cmp = $(".callout-cmp");
+
+      // ---------------------------------------------------------- camera (keys on the real voice clock)
+      const K = [ // t, focus x, focus y, scale, target x, target y, ease into this key
+        [0, 540, 730, 1.4, 540, 680], [2.82, 540, 730, 1.4, 540, 680], [3.6, 757, 829, 2.4, 540, 800, "io3"],
+        [6.74, 757, 829, 2.45, 540, 800], [7.2, 540, 730, 1.0, 540, 740, "expo"], [18.33, 540, 730, 1.0, 540, 740],
+        [22.91, 540, 730, 1.06, 540, 740], [25.1, 540, 730, 1.18, 540, 720, "io3"], [29.93, 540, 730, 1.2, 540, 720],
+        [30.7, 490, 670, 1.21, 540, 710, "io3"], [31.6, 540, 730, 1.21, 540, 710, "io3"], [32.8, 590, 800, 1.2, 540, 720, "io3"],
+        [33.8, 540, 730, 1.12, 540, 745, "io3"], [41.04, 540, 730, 1.1, 540, 745],
+        [41.05, 540, 690, 1.35, 540, 600], [45.4, 540, 730, 0.92, 540, 735, "io3"], [54.15, 540, 730, 0.96, 540, 735],
+        [61.09, 540, 730, 0.96, 540, 735], [63.4, 540, 730, 1.4, 540, 680, "io3"], [D, 540, 730, 1.4, 540, 680],
+      ];
+      const TILT = [[0, 24], [6.74, 24], [7.2, 20, "expo"], [41.04, 20], [41.05, 48], [45.4, 6, "io3"], [61.09, 6], [63.4, 24, "io3"], [D, 24]];
+      const EASE = { io: (u) => u * u * (3 - 2 * u), io3: (u) => (u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2),
+        expo: (u) => (u === 0 ? 0 : u === 1 ? 1 : u < 0.5 ? Math.pow(2, 20 * u - 10) / 2 : (2 - Math.pow(2, -20 * u + 10)) / 2) };
+      const keyAt = (keys, t, n) => {
+        let i = 1; while (i < keys.length - 1 && keys[i][0] <= t) i++;
+        const a = keys[i - 1], b = keys[i], u = EASE[b[n] || "io"](C((t - a[0]) / ((b[0] - a[0]) || 1e-6), 0, 1));
+        return a.slice(1, n).map((v, j) => Lp(v, b[j + 1], u));
+      };
+      const cam = $(".cam"), tilt = $(".tilt");
+      // whip-out blur (S2 -> S3)
+      tl.fromTo(cam, { filter: "blur(0px)" }, { filter: "blur(16px)", duration: 0.1, ease: "power2.in", immediateRender: true }, 6.74);
+      tl.to(cam, { filter: "blur(0px)", duration: 0.32, ease: "power2.out" }, 6.84);
+
+      // impacts
+      CC.kick(tl, $(".shake"), T.slam, { amp: 14, dur: 0.42, seed: 2 });
+      CC.flash(tl, root, T.slam, { color: accent, peak: 0.2, dur: 0.4 });
+      CC.kick(tl, $(".shake"), 6.4, { amp: 5, dur: 0.3, seed: 4 });
+      CC.kick(tl, $(".shake"), T.lock, { amp: 10, dur: 0.36, seed: 6 });
+      CC.flash(tl, root, T.lock, { color: accent, peak: 0.14, dur: 0.35 });
+      CC.fault(tl, { host: root, cam: $(".shake"), at: T.hit, amp: 16, seed: 9 });
+      CC.kick(tl, $(".shake"), T.back, { amp: 6, dur: 0.3, seed: 8 });
+      CC.labelIn(tl, cmp, T.callout);
+      tl.set(cmp, { opacity: 0 }, 0); tl.set(cmp, { opacity: 1 }, T.callout); tl.to(cmp, { opacity: 0, duration: 0.25 }, 40.75);
+      // whip to the NY card and back
+      CC.whip(tl, $(".whip"), T.ny, 0.4, { x: [0, -1300], blur: 40 });
+      CC.whip(tl, $(".whip"), 60.69, 0.4, { x: [1300, 0], blur: 40 });
+
+      // ---------------------------------------------------------- helpers
+      const win = (t, a, b, f) => (t < a || t >= b ? 0 : Math.min(1, (t - a) / (f || 0.18), (b - t) / 0.12));
+      const pop = (t, at) => { const u = t - at; return u < 0 ? 0 : u > 0.5 ? 1 : 1 + 0.35 * Math.exp(-u * 9) * Math.sin(u * 22) * (u > 0.05 ? 1 : 0) - (u < 0.08 ? 1 - u / 0.08 : 0); };
+      const mix = (c1, c2, u) => { const h = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)); const a = h(c1), b = h(c2);
+        return "#" + a.map((v, i) => Math.round(Lp(v, b[i], u)).toString(16).padStart(2, "0")).join(""); };
+      const setO = (e, o) => e.setAttribute("opacity", o.toFixed(3));
+      const show = (t, spans) => spans.reduce((m, [a, b, f]) => Math.max(m, win(t, a, b, f)), 0);
+      const youAt = (t) => {   // the amber car: where you are, if on screen
+        if (t >= 1.0 && t < W) { const z = EP.zigAt(1208 + 16 * (t - 2)); return { x: z.pt[0], y: z.pt[1], a: z.a }; }
+        if (t >= T.you && t < 33.4) {
+          const u = t - T.you, legs = [["n1", 1.2], ["br", 0.6], ["n2", 1.2]];
+          let v = u; for (const [id, d] of legs) { if (v < d) { const s = EP.R[id], p = EP.at(s, v / d); return { x: p[0], y: p[1], a: EP.ang(s) }; } v -= d; }
+          return { x: EP.N.H[0], y: EP.N.H[1], a: EP.ang(EP.R.n2), fade: 1 - (t - 32.95) / 0.45 };
+        }
+        if (t >= 47.0 && t < T.ny + 0.4) {
+          let u = 0;
+          if (t >= T.defect && t < 52.6) u = 0.22 * (1 - Math.pow(1 - C((t - T.defect) / 1.5, 0, 1), 3));
+          else if (t >= 52.6) u = 0.22 * (1 - EASE.io3(C((t - 52.6) / 0.8, 0, 1)));
+          if (t < T.defect) { const p = EP.at(EP.R.n1, 0.95); return { x: p[0], y: p[1], a: EP.ang(EP.R.n1) }; }
+          const p = EP.at(EP.R.h1, u); return { x: p[0], y: p[1], a: EP.ang(EP.R.h1) };
+        }
+        return null;
+      };
+
+      // ---------------------------------------------------------- the frame
+      CC.drive(tl, 0, D, (t) => {
+        // camera
+        const [fx, fy, s, qx, qy] = keyAt(K, t, 6);
+        gsap.set(cam, { x: qx - 540 - s * (fx - 540), y: qy - 960 - s * (fy - 960), scale: s, transformOrigin: "540px 960px" });
+        gsap.set(tilt, { rotationX: keyAt(TILT, t, 2)[0] });
+
+        const rebuilt = t >= W && t < T.split;            // S3: the town builds itself
+        const L = EP.load(t), ld = Math.max(L, EP.demoLoad(t));
+        // roads: draw-on in S3
+        const p1 = !rebuilt ? 1 : EP.ramp(t, T.r1, 9.3, 0, 1), p2 = !rebuilt ? 1 : EP.ramp(t, T.r2, 11.6, 0, 1);
+        const pr = { n1: p1, h1: p1, h2: p2, n2: p2 };
+        for (const id in town.roads) {
+          const r = town.roads[id], p = pr[id];
+          r.strokes.forEach((st, i) => {
+            if (i === 1 && id[0] === "h") { setO(st, 0.7 * p); return; }
+            st.style.strokeDasharray = `${r.len} ${r.len}`; st.style.strokeDashoffset = `${(r.len * (1 - p)).toFixed(1)}`;
+            st.style.visibility = p > 0.002 ? "visible" : "hidden";   // round caps would draw a dot on an undrawn road
+          });
+        }
+        // narrow-street load overlays (warm with load; accent while the bridge is announced)
+        ["n1", "n2"].forEach((id) => {
+          const l = id === "n1" ? ld : L, o = town.roads[id].load;
+          const hot = C((l - 0.25) / 0.75, 0, 1);
+          let col = mix("#6f7789", "#8f2a26", hot), w = 12 + 10 * hot;
+          const acc = win(t, 25.99, 27.3, 0.15);
+          if (acc > 0) { col = mix(col, accent, acc); w = Lp(w, 18, acc); }
+          if (id === "n1" && t >= 13.42 && t < 13.8) w += 10 * Math.exp(-(t - 13.42) * 10);
+          o.setAttribute("stroke", col); o.setAttribute("stroke-width", w.toFixed(1));
+          o.style.filter = hot > 0.5 || acc > 0 ? `drop-shadow(0 0 ${(14 * Math.max(hot, acc)).toFixed(1)}px ${acc > 0 ? accent : signal})` : "none";
+        });
+        // highway glow: lit up on "highway", steps down as cars leave, lit and empty in the payoff
+        let hg = 0.06;
+        if (rebuilt) hg = t < T.hwyLit ? 0 : 0.14 + 0.2 * Math.exp(-(t - T.hwyLit) * 2);
+        else if (t >= T.split && t < T.ratchet) hg = 0.1;
+        else if (t >= T.ratchet && t < T.payoff) hg = 0.04;
+        else if (t >= T.payoff) hg = 0.15;
+        const open = t >= T.hit - 0.02 && t < T.ny + 0.4 ? C((t - T.hit) / 0.5, 0, 1) : 0;
+        ["h1", "h2"].forEach((id) => { const r = town.roads[id];
+          r.glow.setAttribute("stroke", open > 0 ? "#93c6ff" : "#f3eee4"); setO(r.glow, Lp(hg, 0.3, open));
+          r.strokes[1].setAttribute("stroke", open > 0 ? "#f3eee4" : "#9aa3b3");
+          const sw = town.sweep[id], u = C((t - T.hwyLit) / 0.9, 0, 1);
+          setO(sw, rebuilt && t >= T.hwyLit && u < 1 ? Math.sin(u * Math.PI) : 0);
+          sw.style.strokeDashoffset = (120 - u * (r.len + 120)).toFixed(1); });
+        // nodes and labels
+        const nodeO = { S: rebuilt ? pop(t, 7.06) : 1, H: rebuilt ? pop(t, 7.46) : 1, A: rebuilt ? pop(t, 8.75) : 1, B: rebuilt ? pop(t, 11.05) : 1 };
+        for (const k in town.nodes) { const n = town.nodes[k], p = EP.N[k], sc = Math.max(nodeO[k], 0);
+          n.setAttribute("transform", `translate(${p[0]} ${p[1]}) scale(${Math.max(sc, 0.001).toFixed(3)}) translate(${-p[0]} ${-p[1]})`); setO(n, sc > 0.02 ? 1 : 0); }
+        const s2 = t >= 2.9 && t < W ? 1 - C((t - 2.9) / 0.3, 0, 1) : 1;   // S2 push-in: only the car and the jam
+        const low = 1 - C((s - 1.22) / 0.15, 0, 1);   // lower labels would sit in the caption band when zoomed in
+        setO(town.lab.S, (rebuilt ? C((t - 7.06) / 0.2, 0, 1) : 1) * s2); setO(town.lab.H, (rebuilt ? C((t - 7.46) / 0.2, 0, 1) : 1) * s2 * low);
+        // leg tags
+        const nm = EP.narrowMin(t);
+        ["n1", "n2"].forEach((id) => { const e = town.tags[id]; e.textContent = nm;
+          e.setAttribute("class", "tw-min" + (nm > 30 ? " tw-signal" : ""));
+          setO(e, show(t, [[19.6, T.ny + 0.4]]) * s2 * (id === "n2" ? low : 1)); });
+        ["h1", "h2"].forEach((id) => setO(town.tags[id], show(t, [[T.tag45, T.ny + 0.4, 0.08]]) * s2 * (id === "h1" ? low : 1)));
+        const tp = t >= T.tag45 && t < T.tag45 + 0.5 ? pop(t, T.tag45) : 1;
+        ["h1", "h2"].forEach((id) => { const e = town.tags[id], x = +e.getAttribute("x"), y = +e.getAttribute("y");
+          e.setAttribute("transform", `translate(${x} ${y}) scale(${tp.toFixed(3)}) translate(${-x} ${-y})`); });
+        // zig-zag preview (S5)
+        setO(town.prev, win(t, T.preview, 29.6, 0.2));
+        setO(br.ghost, win(t, 24.55, T.lock + 0.1, 0.25) * (0.7 + 0.3 * Math.sin(t * 6)));
+        town.prev.style.strokeDashoffset = (-40 * t).toFixed(1);
+        // the bridge
+        const bh = EP.bridgeH(t), placed = bh < 4;
+        const bs = 1 + bh / 2200;
+        br.g.setAttribute("transform", `translate(540 730) scale(${bs.toFixed(4)}) translate(-540 -730) translate(0 ${(-bh).toFixed(1)})`);
+        setO(br.g, bh > 1500 ? 0 : 1);
+        setO(br.shadow, bh > 1500 ? 0 : 0.5 * Math.max(0.15, 1 - bh / 400));
+        br.shadow.setAttribute("rx", (330 + bh * 0.4).toFixed(1));
+        setO(br.tag, show(t, [[1.35, W], [27.6, T.lift]]) * s2);
+        // rings
+        rings.forEach((r) => { const u = t - r.at; if (u < 0 || u > 0.7) { setO(r.el, 0); return; }
+          r.el.setAttribute("r", (30 + 90 * (1 - Math.pow(1 - u / 0.7, 2))).toFixed(1)); setO(r.el, 0.9 * (1 - u / 0.7)); });
+        setO(defTag, win(t, T.buzz, T.ny + 0.4, 0.05));
+        const dp = pop(t, T.buzz); defTag.setAttribute("transform", `translate(330 846) scale(${Math.max(dp, 0).toFixed(3)}) translate(-330 -846)`);
+
+        // cars
+        g.clearRect(0, 0, 1080, 1920); g2.clearRect(0, 0, 1080, 1920);
+        const layer = t < W ? 1 - C((t - 6.74) / 0.1, 0, 1) : t < T.split ? 0 : 1;
+        const freeze = t >= T.freeze && t < T.ny + 0.4 ? 0.7 : 1;
+        if (layer > 0) {
+          g.globalAlpha = layer; g2.globalAlpha = layer;
+          for (const c of EP.stream(t)) {
+            if (c.on === "br" && !placed) continue;
+            const red = (c.on[0] === "n" || c.on === "br") && L > 0.6;
+            EP.drawCar(c.on === "br" ? g2 : g, c, red ? signal : paper, (red ? 10 : 6) * freeze);
+          }
+          for (const c of EP.hookJam(t)) {
+            if (c.on === "br" && !placed) continue;
+            EP.drawCar(c.on === "br" ? g2 : g, c, signal, 9);
+          }
+        }
+        g.globalAlpha = 1; g2.globalAlpha = 1;
+        if (rebuilt) { g.globalAlpha = 1 - C((t - 13.7) / 0.5, 0, 1);
+          for (const c of EP.demo(t)) EP.drawCar(g, c, mix(paper, signal, C((t - 12.2) / 1.2, 0, 1)), 8);
+          g.globalAlpha = 1; }
+        const aw = t >= 14.4 && t < 19.6 ? Math.min(C((t - 14.4) / 0.5, 0, 1), 1 - C((t - 18.8) / 0.8, 0, 1)) : 0;
+        if (aw > 0) { g.globalAlpha = aw;
+          ["h1", "h2"].forEach((id, hi) => { const sg = EP.R[id], a = EP.ang(sg);
+            for (let k = 0; k < 9; k++) { const u = ((k / 9 + (t - 14.4) / 2.25 + hi * 0.05) % 1 + 1) % 1, p = EP.at(sg, u), lane = k % 2 ? 13 : -13;
+              EP.drawCar(g, { x: p[0] - Math.sin(a) * lane, y: p[1] + Math.cos(a) * lane, a }, paper, 6); } });
+          g.globalAlpha = 1; }
+        const you = youAt(t);
+        if (you) {
+          let len = 30, wid = 15;
+          if (t >= 6.4 && t < 6.75) { const u = (t - 6.4) / 0.35; len = 30 - 7 * Math.sin(u * Math.PI); wid = 15 + 3 * Math.sin(u * Math.PI); }
+          const yr = Math.max(win(t, 3.3, W, 0.25), win(t, T.you, 33.2, 0.2), win(t, 49.4, 53.6, 0.25));
+          if (yr > 0) { g2.save(); g2.globalAlpha = yr * 0.75; g2.fillStyle = "#080b12"; g2.beginPath(); g2.arc(you.x, you.y, 27, 0, Math.PI * 2); g2.fill(); g2.restore(); }   // ink disc: separates you from the gold deck
+          if (yr > 0) { g2.save(); g2.globalAlpha = yr; g2.strokeStyle = accent; g2.lineWidth = 3; g2.shadowColor = accent; g2.shadowBlur = 12;
+            g2.beginPath(); g2.arc(you.x, you.y, 30 + 2 * Math.sin(t * 5), 0, Math.PI * 2); g2.stroke(); g2.restore(); }
+          g2.globalAlpha = you.fade == null ? 1 : C(you.fade, 0, 1);
+          EP.drawCar(g2, you, accent, 22, len, wid, "#f3eee4");
+          g2.globalAlpha = 1;
+        }
+
+        // HUD readout
+        let v = 65, red = false;
+        if (t >= T.snap && t < W) { v = 80; red = true; }
+        else if (t >= 19.4 && t < T.settle) v = Math.round(EP.ramp(t, 19.4, T.settle, 40, 65, (u) => 1 - Math.pow(1 - u, 2)));
+                else if (t >= T.hit && t < T.lift) { v = 80; red = true; }
+        else if (t >= T.lift) { v = Math.round(EP.ramp(t, T.lift, 65.3, 80, 65)); red = v > 72; }
+        tripB.textContent = v; tripB.style.color = red ? signal : "";
+        const rs = t >= T.snap && t < T.snap + 0.5 ? pop(t, T.snap) : t >= T.hit && t < T.hit + 0.5 ? pop(t, T.hit) * 1.08
+          : t >= T.settle && t < T.settle + 0.5 ? 1 + 0.08 * Math.exp(-(t - T.settle) * 6) : 1;
+        gsap.set(tripB, { scale: Math.max(rs, 0.6) });
+        const ro = show(t, [[-1, W], [19.4, T.you, 0.3], [T.hit - 0.02, D + 1, 0.02]]);
+        trip.style.opacity = ro.toFixed(3);
+        delta.style.opacity = win(t, 4.5, W, 0.12).toFixed(3);
+        gsap.set(delta, { scale: t < 4.95 ? Math.max(pop(t, 4.5), 0) : 1, transformOrigin: "0% 50%" });
+        cars.style.opacity = (show(t, [[19.9, T.you, 0.3], [T.hit - 0.02, 64.6, 0.02]])).toFixed(3);
+      });
+
+      tl.set({}, {}, D);
+      CC.register("town", tl);
+    })();
+  </script>
+</template>

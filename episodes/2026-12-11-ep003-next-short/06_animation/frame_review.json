@@ -1,0 +1,154 @@
+{
+ "judge": "frame-reviewer",
+ "round": 2,
+ "verdict": "revise",
+ "issues": [
+  {
+   "id": "F01",
+   "t": 31.3,
+   "shot": "compositions/town (S6, 29.93-33.0)",
+   "severity": "major",
+   "what": "The twist's key action, 'One driver takes it, and gets home early', is hard to read. The amber 'you' car is about 25 px, has no ring and the camera does not follow it (the shot plan says it should). While it crosses the bridge (about 31.1-31.7 s) it disappears completely, because it is amber on an amber bridge. The viewer sees a dot go down the left street and then reappear on the right street.",
+   "fix": "Draw the you-car and its ring above the bridge. One way: add a second canvas (e.g. canvas.you) after div.over inside .tilt and draw youAt() plus the ring there. Another: draw bridge-segment cars into a canvas above .over. Check stills at 31.3/31.45/31.6: the ringed amber car (dark outline, paper rim) must be visible on the bridge deck the whole way across.",
+   "status": "open",
+   "recheck": "Still open. The ring, the follow push and the paper rim are in, and the car reads clearly on the left street (30.5 s) and on the right street (32.4 s). On the bridge (about 31.2-31.7 s) the car and its ring are gone again. Stills at 31.35 and 31.55 s show only a faint amber glow peeking past the bridge edge. Cause: town.html draws the you-car and ring on canvas.cars, and .over (holding the bridge, EP.bridge) sits above that canvas, so the bridge hides the car. The same layering also hides every car on the bridge ('br' stream cars)."
+  },
+  {
+   "id": "F02",
+   "t": 16.5,
+   "shot": "compositions/town (S3, 13.7-18.33)",
+   "severity": "major",
+   "what": "Dead stretch on 'And a highway: forty-five minutes, always'. From 15.3 to 18.3 s the picture is nearly frozen: the measured frame difference is about 0.04/255, against about 0.25 when cars flow. The highways never light up on 'highway' (13.9 s), and no traffic shows the 'always 45' idea. The red left narrow street from the previous line stays the brightest thing on screen, so the eye goes to the wrong road.",
+   "fix": "On 'highway' (13.9 s), run a light sweep or rim glow along both wide highways. While the 45 tags pop, send a steady stream of cars down the highways at one constant speed, so 'always' reads as unchanging speed. Drain and cool the left narrow street by about 14 s, as the shot plan says.",
+   "status": "fixed",
+   "recheck": "Fixed. A light sweep runs down both highways on 'highway' (14.0-14.4 s), the left narrow street drains and cools, and a steady stream of cars at one speed runs on both highways through 18 s. Stills at 14.2, 16.5 and 18.0 s confirm it."
+  },
+  {
+   "id": "F03",
+   "t": 25.6,
+   "shot": "compositions/town (S5, 22.91-27.47)",
+   "severity": "minor",
+   "what": "Nothing new happens from 22.9 to 25.5 s ('Then the city adds a free shortcut'): the planned push 1.06 -> 1.2 does not show. Then the bridge pops in whole, with no cables for one frame, inside the top 200 px strip at about 25.6 s, about 450 ms after the motor whir at 25.15 s.",
+   "fix": "Start the push toward the middle at 22.9 s. Lower the cables into frame first at 25.15 s, on the whir, then ease the bridge in from above the frame edge, with no pop.",
+   "status": "open"
+  },
+  {
+   "id": "F04",
+   "t": 26.1,
+   "shot": "compositions/town (S5)",
+   "severity": "minor",
+   "what": "As the bridge descends it passes over the 'TRIP HOME' readout and the START label (26.0-26.4 s), so the text is briefly struck through.",
+   "fix": "Put the readout layer above the bridge, or bring the bridge down along a path that clears the readout (start it lower or narrower).",
+   "status": "open"
+  },
+  {
+   "id": "F05",
+   "t": 1.5,
+   "shot": "compositions/town (S1, S5-S8b)",
+   "severity": "minor",
+   "what": "The left cable cuts through '65 MIN / TRIP HOME', '4,000 CARS' and the left leg tag, and the right cable cuts through the '45' tag and '40 < 45'. It recurs at 1.5, 38.0, 50.6 and 65.4 s.",
+   "fix": "Move the cable anchors so they clear the labels, or draw the readout, tags and callout above the cables with a small ink backing.",
+   "status": "open"
+  },
+  {
+   "id": "F06",
+   "t": 41.6,
+   "shot": "compositions/town (S1, S7 start, S8b)",
+   "severity": "minor",
+   "what": "In the close and low framings, the HOME node and the bottom of the diamond sit inside the caption band (y 1100-1400), under the caption text. This happens at 0-2.8 s, 41.0-43.0 s and 61.1-65.6 s. The shot plan promised the band would stay clear.",
+   "fix": "Raise the board about 120-150 px in those framings, or trim the scale, so the HOME node clears y 1100.",
+   "status": "open"
+  },
+  {
+   "id": "F07",
+   "t": 1.5,
+   "shot": "compositions/town (S1-S2)",
+   "severity": "minor",
+   "what": "The hook shows four numbers at once (65, 40, 45, 0 MIN) before any of them is explained. The red 40 and the 45 are unexplained symbols in the first 2 s, and they compete with the one idea, '0 MIN'.",
+   "fix": "Hide the leg tags during S1-S2. Keep only the bridge's 0 MIN tag and the readout (65 -> 80, +15).",
+   "status": "open"
+  },
+  {
+   "id": "F08",
+   "t": 28.6,
+   "shot": "compositions/town (S5, 28.0-29.3)",
+   "severity": "minor",
+   "what": "The direction note from the viewer read asks for a path preview: a car or dotted accent path tracing narrow street -> bridge -> narrow street. It is not visible at 28.0-29.3 s.",
+   "fix": "Add the dotted accent path, START -> A -> bridge -> B -> HOME, drawing once in the silence after 'right?'.",
+   "status": "open"
+  },
+  {
+   "id": "F09",
+   "t": 46.0,
+   "shot": "compositions/town (S7 signature)",
+   "severity": "minor",
+   "what": "In the signature shot the highways are empty but not 'lit': they stay the same flat grey as before, so the contrast between the empty highways and the red jam is undersold.",
+   "fix": "At the 45.4 s hit, give both empty highways a clean cool rim or paper glow (no cars, lane dashes bright), so they read as open road nobody takes.",
+   "status": "open"
+  },
+  {
+   "id": "F10",
+   "t": 51.8,
+   "shot": "compositions/town (S7, 49.9-53.75)",
+   "severity": "minor",
+   "what": "The car that noses onto the highway at A is a tiny amber dot. It is gone by the time the 85 MIN tag lands, so the tag sits on an empty road and 'switching back' is hard to see.",
+   "fix": "Ring the car. Hold it on the highway stub while the 85 tag pops red, then slide it back into the jam after the tag has been read (about 52.6 s).",
+   "status": "open"
+  },
+  {
+   "id": "F11",
+   "t": 65.38,
+   "shot": "compositions/town (S8b loop seam)",
+   "severity": "minor",
+   "what": "The loop seam matches well (bridge hovering, 65 MIN, the same framing), but '4,000 CARS' is shown in the last frame and missing from frame 0, so it pops at the loop.",
+   "fix": "Show '4,000 CARS' in frame 0 as well, or fade it out before 65.0 s.",
+   "status": "open"
+  },
+  {
+   "id": "F12",
+   "t": 59.0,
+   "shot": "compositions/ny (S8a)",
+   "severity": "minor",
+   "what": "The '42ND ST' label is crossed by an avenue line and touches the left barrier. After the closure the street disappears instead of 'going dark', so the closed road is not visibly there.",
+   "fix": "Keep a dark, unlit 42nd Street strip between the barriers after 55.1 s, and move the label just above it, clear of the avenue line.",
+   "status": "open"
+  },
+  {
+   "id": "F17",
+   "t": 30.9,
+   "shot": "compositions/town (S6 follow push)",
+   "severity": "minor",
+   "what": "New with the F01 follow push. From 30.5 to 31.1 s the push crops the right side of the board and the bridge at the frame edge, and the bottom node sits under the caption. The HOME label is missing from about 30.9 to 32.6 s, so the car's destination is unlabeled during 'gets home early'.",
+   "fix": "Keep the HOME label visible through S6 (it is the payoff word). Ease the follow so the bottom node stays above y 1100.",
+   "status": "open"
+  },
+  {
+   "id": "F18",
+   "t": 25.9,
+   "shot": "compositions/town (S5 bridge descent)",
+   "severity": "minor",
+   "what": "F04 is still visible. As the bridge comes down at about 25.9 s it passes over '65 MIN / TRIP HOME' and START for a few frames.",
+   "fix": "Same as F04: put the HUD above the bridge, or start the descent below the readout.",
+   "status": "open"
+  }
+ ],
+ "accepted": [
+  {
+   "id": "F13",
+   "why": "The leg tags and the readout pass through in-between values while counting (22-39, 43-64, 79-67). These are live counters, and every value they settle on (0, 20, 40, 45, 65, 80, +15, 85, 4,000, 1990, 40 < 45) is in the numbers table. Accuracy is clean."
+  },
+  {
+   "id": "F14",
+   "why": "The readout is hidden from 33.0 to 45.4 s and reappears straight at 80 instead of rolling up from 65. The slam on the 'Eighty' hit reads better than a roll."
+  },
+  {
+   "id": "F15",
+   "why": "46.5-50.5 s is very still (frame difference about 0.07). The direction asks for 'a heavy, stuck stillness' here, and the drift and red crawl keep it alive."
+  },
+  {
+   "id": "F16",
+   "why": "Hit sync checked: slam 0.02, readout snap 2.55, route draws 8.36/10.66, 45 tags 15.17, lock flash 27.47, arrival ring 32.98, reveal flash 45.4, 85 tag 51.76, avenue flip 58.32 and bridge lift 63.62 all land on a visible impact. No narrator, logo or mascot appears anywhere."
+  }
+ ],
+ "summary": "Round 2: F02 is fixed (the highway setup now sweeps and flows), and the touched minors (F03, F09, F10, F11) look good. F01 stays open: the hero car is drawn under the bridge layer, so it still vanishes on the bridge during the twist's key move. This goes to the owner if the producer does not fix it."
+}

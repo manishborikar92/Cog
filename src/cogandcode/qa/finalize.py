@@ -14,9 +14,9 @@ import subprocess
 import sys
 from pathlib import Path
 
-from cogandcode.core.episodes import episode_status
+from cogandcode.core.episodes import delivery_fps, episode_status
 from cogandcode.core.paths import repo_root
-from cogandcode.qa.check_spec import check
+from cogandcode.qa.check_spec import FPS, GOP_S, check
 
 
 def duration(path: Path) -> float:
@@ -29,7 +29,8 @@ def duration(path: Path) -> float:
     return float(p.stdout.strip())
 
 
-def encode_cmd(picture: Path, mix: Path, out: Path, dur: float) -> list[str]:
+def encode_cmd(picture: Path, mix: Path, out: Path, dur: float, fps: int = FPS) -> list[str]:
+    gop = str(round(fps * GOP_S))
     return [
         "ffmpeg",
         "-y",
@@ -53,7 +54,7 @@ def encode_cmd(picture: Path, mix: Path, out: Path, dur: float) -> list[str]:
         "-pix_fmt",
         "yuv420p",
         "-r",
-        "60",
+        str(fps),
         "-b:v",
         "12M",
         "-maxrate",
@@ -61,9 +62,9 @@ def encode_cmd(picture: Path, mix: Path, out: Path, dur: float) -> list[str]:
         "-bufsize",
         "24M",
         "-g",
-        "30",
+        gop,
         "-keyint_min",
-        "30",
+        gop,
         "-sc_threshold",
         "0",
         "-bf",
@@ -101,15 +102,15 @@ def encode_cmd(picture: Path, mix: Path, out: Path, dur: float) -> list[str]:
 
 
 def finalize(
-    picture: Path, mix: Path, out: Path, target_s: float | None = None, exempt_duration: bool = False
+    picture: Path, mix: Path, out: Path, target_s: float | None = None, exempt_duration: bool = False, fps: int = FPS
 ) -> dict:
     for p in (picture, mix):
         if not p.exists():
             raise SystemExit(f"finalize: {p} not found")
     out.parent.mkdir(parents=True, exist_ok=True)
     dur = duration(picture)
-    subprocess.run(encode_cmd(picture, mix, out, dur), check=True)
-    res = check(out, False, target_s, exempt_duration)
+    subprocess.run(encode_cmd(picture, mix, out, dur, fps), check=True)
+    res = check(out, False, target_s, exempt_duration, fps)
     return {
         "out": str(out),
         "duration_s": round(duration(out), 3),
@@ -118,7 +119,7 @@ def finalize(
     }
 
 
-def episode_paths(eid: str) -> tuple[Path, Path, Path, float | None]:
+def episode_paths(eid: str) -> tuple[Path, Path, Path, float | None, int]:
     root = repo_root()
     ep = episode_status(eid, root=root)
     ep = ep.get("episode", ep)
@@ -131,7 +132,8 @@ def episode_paths(eid: str) -> tuple[Path, Path, Path, float | None]:
             file=sys.stderr,
         )
         pic = d / "render" / "draft.mp4"
-    return pic, d / "05_audio" / "mix" / "mix.wav", d / "render" / "final.mp4", ep.get("duration_target_s")
+    return (pic, d / "05_audio" / "mix" / "mix.wav", d / "render" / "final.mp4", ep.get("duration_target_s"),
+            delivery_fps(ep.get("options")))
 
 
 def main() -> int:
@@ -140,16 +142,17 @@ def main() -> int:
     ap.add_argument("--episode")
     ap.add_argument("--target", type=float)
     ap.add_argument("--exempt-duration", action="store_true", help="non-short trials and dry runs")
+    ap.add_argument("--fps", type=int, help=f"the delivery frame rate (default: the episode's; {FPS} without one)")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
     if args.episode:
-        pic, mix, out, target = episode_paths(args.episode)
-        target = args.target or target
+        pic, mix, out, target, fps = episode_paths(args.episode)
+        target, fps = args.target or target, args.fps or fps
     elif len(args.files) == 3:
-        (pic, mix, out), target = args.files, args.target
+        (pic, mix, out), target, fps = args.files, args.target, args.fps or FPS
     else:
         ap.error("give --episode <id> or picture.mp4 mix.wav out.mp4")
-    r = finalize(pic, mix, out, target, args.exempt_duration)
+    r = finalize(pic, mix, out, target, args.exempt_duration, fps)
     if args.json:
         print(json.dumps(r, indent=1))
     else:

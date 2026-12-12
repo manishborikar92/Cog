@@ -1,0 +1,89 @@
+<!-- ep003 S8a (54.15-61.09 s): the real-world proof. A clean Manhattan-style grid; 42nd Street closes on "closed"
+     and the avenues around it go from jammed to flowing on the click at 58.32. -->
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .nwhip, .ndrift, .npersp, .ntilt { position: absolute; inset: 0; }
+    .npersp { perspective: 1700px; perspective-origin: 540px 760px; }
+    .ntilt { transform-origin: 540px 1100px; }
+    .ny-label { font-family: var(--font-text); font-weight: 600; font-size: 36px; letter-spacing: 0.08em;
+      fill: var(--paper); paint-order: stroke; stroke: rgba(6,9,15,0.85); stroke-width: 8px; }
+  </style>
+  <div id="root" data-composition-id="ny" data-width="1080" data-height="1920">
+    <div class="nwhip">
+      <div class="ndrift"><div class="npersp"><div class="ntilt">
+        <div class="grid"></div>
+        <canvas class="ncars" width="1080" height="1920" style="position:absolute;inset:0"></canvas>
+      </div></div></div>
+      <div class="cc-tag t-ny" style="left:100px;top:300px"><i></i><span>New York · 1990</span></div>
+    </div>
+  </div>
+  <script>
+    (function () {
+      const root = document.querySelector('[data-composition-id="ny"]');
+      const tl = gsap.timeline({ paused: true });
+      const $ = (s) => root.querySelector(s);
+      const D = 6.94, CLOSE = 0.96, FLIP = 4.17, C = CC.clamp;
+      const signal = CC.tok("--signal"), paper = CC.tok("--paper"), accent = CC.tok("--accent");
+      CC.stage(root, { pool: [540, 760, 620, 760], floor: 1190, dust: 30, seed: 21 }).drive(tl, 0, D);
+      root.insertBefore(root.querySelector(".cc-stage"), root.firstChild);
+      CC.drift(tl, $(".ndrift"), D, { push: 0.03, amp: 5, seed: 7 });
+      gsap.set($(".ntilt"), { rotationX: 16 });
+
+      const host = $(".grid"), svg = EP.svg(host), lit = CC.lit(host, { bevel: 10, strength: 0.85, ambient: 0.45 });
+      const el = EP.el;
+      svg.insertAdjacentHTML("beforeend", CC.contactShadow(540, 1150, 900, { h: 46, color: "#000", opacity: 0.55 }));
+      el("rect", { x: 100, y: 300, width: 880, height: 850, rx: 46, fill: "#121a29", stroke: "#2a3447", "stroke-width": 3, filter: lit }, svg);
+      const AV = [190, 330, 470, 610, 750, 890], ST = [370, 455, 540, 625, 740, 855, 940, 1025], ROW42 = 740;
+      // city blocks between the streets
+      for (let i = 0; i < AV.length - 1; i++) for (let j = 0; j < ST.length - 1; j++)
+        el("rect", { x: AV[i] + 24, y: ST[j] + 18, width: AV[i + 1] - AV[i] - 48, height: ST[j + 1] - ST[j] - 36, rx: 8,
+          fill: "#1a2335", filter: lit, opacity: 0.9 }, svg);
+      const avs = AV.map((x) => el("line", { x1: x, y1: 330, x2: x, y2: 1080, stroke: "#3a4458", "stroke-width": 26, "stroke-linecap": "round" }, svg));
+      const sts = ST.map((y) => el("line", { x1: 150, y1: y, x2: 930, y2: y, stroke: "#2b3346", "stroke-width": y === ROW42 ? 30 : 14, "stroke-linecap": "round" }, svg));
+      const row = sts[ST.indexOf(ROW42)];
+      const lab = el("text", { x: 540, y: ROW42 + 11, class: "ny-label", "text-anchor": "middle", style: "font-size:30px" }, svg); lab.textContent = "42ND STREET";
+      const bars = [150, 930].map((x) => el("rect", { x: x - 16, y: ROW42 - 36, width: 32, height: 72, rx: 6, fill: signal, opacity: 0 }, svg));
+
+      CC.tag(tl, $(".t-ny"), 0.45);
+      CC.whip(tl, $(".nwhip"), 0, 0.4, { x: [1300, 0], blur: 40 });
+      CC.whip(tl, $(".nwhip"), 6.54, 0.4, { x: [0, -1300], blur: 40 });
+      CC.kick(tl, $(".ndrift"), FLIP, { amp: 6, dur: 0.3, seed: 3 });
+
+      const cv = $(".ncars"), g = cv.getContext("2d");
+      CC.drive(tl, 0, D, (t) => {
+        const closed = C((t - CLOSE) / 0.35, 0, 1), flow = C((t - FLIP) / 0.25, 0, 1);
+        row.setAttribute("stroke", closed > 0 ? "#05070b" : "#2b3346");
+        row.setAttribute("stroke-width", (30 + 18 * closed).toFixed(1));
+        lab.setAttribute("opacity", closed.toFixed(3));
+        bars.forEach((b) => b.setAttribute("opacity", closed.toFixed(3)));
+        const pulse = t >= FLIP && t < FLIP + 0.6 ? Math.exp(-(t - FLIP) * 6) : 0;
+        avs.forEach((a) => { a.setAttribute("stroke", flow > 0 ? "#465068" : "#3a4458"); a.setAttribute("stroke-width", (26 + 10 * pulse).toFixed(1)); });
+        g.clearRect(0, 0, 1080, 1920);
+        // avenue traffic: jammed (slow, red, packed) until the flip, then flowing (fast, paper, spaced)
+        AV.forEach((x, i) => {
+          const dir = i % 2 ? 1 : -1, n = 18;
+          for (let k = 0; k < n; k++) {
+            const sp = flow < 1 ? 22 : 150, base = (k / n) * 750 + (i * 97) % 120;
+            const off = t < FLIP ? 22 * t : 22 * FLIP + 150 * (t - FLIP);
+            let y = ((base + dir * off) % 750 + 750) % 750 + 330;
+            if (flow < 1 && k % 3 === 2) continue;           // gaps only open up as traffic flows
+            const col = flow > 0.5 ? paper : signal;
+            EP.drawCar(g, { x: x + (dir > 0 ? 6 : -6), y, a: dir > 0 ? Math.PI / 2 : -Math.PI / 2 }, col, flow > 0.5 ? 6 : 9, 18, 9);
+          }
+        });
+        // 42nd Street traffic: red and crawling, gone once the street is closed
+        if (closed < 1) {
+          g.globalAlpha = 1 - closed;
+          for (let k = 0; k < 22; k++) {
+            const x = ((k * 36 + 18 * t) % 780) + 150;
+            EP.drawCar(g, { x, y: ROW42, a: 0 }, signal, 9, 18, 9);
+          }
+          g.globalAlpha = 1;
+        }
+      });
+      tl.set({}, {}, D);
+      CC.register("ny", tl);
+    })();
+  </script>
+</template>

@@ -40,6 +40,15 @@ def test_word_budget_is_130_wpm():
     assert not any("budget" in e for e in ok["errors"])          # 100 words in 47 s = 128 wpm
 
 
+def test_fast_pace_arm_allows_165_wpm():
+    fast = _script(13, 10, 5.0).replace("duration_target_s: 50", "duration_target_s: 50 · pace: fast")
+    assert not any("budget" in e for e in cogscript.parse(fast)["errors"])     # 130 words in 50 s = 156 wpm
+    too_fast = _script(14, 10, 5.0).replace("duration_target_s: 50", "duration_target_s: 50 · pace: fast")
+    assert any("budget" in e for e in cogscript.parse(too_fast)["errors"])     # 168 wpm
+    bad = _script(10, 10, 5.0).replace("duration_target_s: 50", "duration_target_s: 50 · pace: brisk")
+    assert any("pacing A/B" in e for e in cogscript.parse(bad)["errors"])
+
+
 def _scripted(tmp_path, read="pass"):
     (tmp_path / "04_script").mkdir(parents=True)
     if read:
@@ -62,7 +71,7 @@ def test_same_day_slot_gets_a_rhythm_note():
     assert any("two days" in n for n in same_day["notes"])
     later = normalise({"prompt": "p", "publish": {"mode": "schedule", "at_ist": "2026-12-12 21:30"}}, now=NOW)
     assert not any("two days" in n for n in later["notes"])
-    assert same_day["plan_version"] == 3
+    assert same_day["plan_version"] == 5
 
 
 def test_retention_drops_finds_the_steepest_falls():
@@ -106,3 +115,36 @@ def test_colour_half_of_the_visual_check(tmp_path):
     assert not any("palette" in p for p in visual_check(_Cur(rows), "ep002", new_palette)["problems"])
     legacy = [{"episode_id": "ep001", "direction_summary": "x", "keyframe_hashes": [h.split(":")[0] for h in old]}]
     assert not any("palette" in p for p in visual_check(_Cur(legacy), "ep002", same_palette)["problems"])
+
+
+def _v5_picture(d, plan=True, motion="PASS", review="pass"):
+    """Stages 4b and 4c of a v5 episode, from the pilot's real scene plan (it passes plan_check)."""
+    from pathlib import Path
+    pilot = Path(__file__).resolve().parents[2] / "episodes" / "2026-12-11-dry001-v5-pilot"
+    (d / "04b_animatic" / "standin").mkdir(parents=True, exist_ok=True)
+    if plan:   # the plan reads its word clock from 04b_animatic/standin/words_aligned.json
+        for rel in ("04_script/scene_plan.json", "04b_animatic/standin/words_aligned.json"):
+            (d / rel).write_text((pilot / rel).read_text(encoding="utf-8"), encoding="utf-8")
+    (d / "04b_animatic" / "animatic.mp4").write_bytes(b"\0")
+    if motion:
+        (d / "04b_animatic" / "motion.json").write_text(json.dumps({"verdict": motion}), encoding="utf-8")
+    if review:
+        (d / "04b_animatic" / "frame_review.json").write_text(json.dumps({"verdict": review}), encoding="utf-8")
+    return d
+
+
+def test_v5_script_lock_needs_the_plan_and_the_animatic(tmp_path):
+    v5 = {"plan_version": 5}
+    assert lock_problems(_v5_picture(_scripted(tmp_path / "a")), v5) == []
+    assert any("scene_plan" in p for p in lock_problems(_v5_picture(_scripted(tmp_path / "b"), plan=False), v5))
+    assert any("motion gate" in p for p in lock_problems(_v5_picture(_scripted(tmp_path / "c"), motion="FAIL"), v5))
+    revise = _v5_picture(_scripted(tmp_path / "d"), review="revise")
+    assert any("blockers or majors" in p for p in lock_problems(revise, v5))
+    assert lock_problems(revise, v5, owner=True) == []                    # the owner locks on the animatic
+    assert lock_problems(_scripted(tmp_path / "e"), {"plan_version": 3}) == []   # v3 episodes are untouched
+
+
+def test_delivery_fps_moves_to_30_in_v5():
+    from cogandcode.core.episodes import delivery_fps
+    assert delivery_fps({"plan_version": 5}) == 30
+    assert delivery_fps({"plan_version": 3}) == 60 and delivery_fps(None) == 60

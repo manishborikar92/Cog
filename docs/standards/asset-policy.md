@@ -1,19 +1,19 @@
-# Asset policy: zero-AI media and paid voice
+# Asset policy: zero AI-generated media and paid voice
 
-**Status:** binding for every developer and agent (Claude Code and Antigravity). It replaces `audio_and_asset_production_rules.md`, which is now deleted and still available in git history.
+**Status:** binding for every developer and agent (Claude Code and Antigravity). Updated for pipeline v5 (plan of record D3, 2026-12-12): **licensed, human-made CC0 and royalty-free assets are now allowed**, each with its licence recorded; AI-generated media stays banned.
 
 ## 1. What may make what
 
 | Asset | Allowed | Banned |
 | --- | --- | --- |
 | **Voice** (the narrator, speaking characters) | **ElevenLabs only**, after the script lock, as one generation run per episode. Voices come from the ElevenLabs Voice Library (licensed by their owners for this use) or from Voice Design. | Draft or test calls on unlocked scripts; cloning a voice ourselves; any voice presented as, or imitating, a specific real person |
-| **Music and beds** | Procedural synthesis in `src/cogandcode/audio/` (numpy/scipy, Tone.js offline); vetted **CC0** local stems | Any AI music (ElevenLabs Music, Suno, Udio, …); commercial or copyrighted tracks |
-| **SFX** | Procedural synthesis in `src/cogandcode/audio/`; vetted CC0 local stems | ElevenLabs Sound Effects or any AI SFX generator |
-| **Visuals, diagrams, 3D, characters** | 100% code: HyperFrames (HTML/CSS/SVG/Canvas/GSAP/Three.js), Manim CE | Any AI image or video model; stock footage or photos |
+| **Music and beds** | Human-composed tracks from a curated library under CC0 or a royalty-free licence that allows YouTube use (for example the YouTube Audio Library); procedural synthesis in `src/cogandcode/audio/` | Any AI music (ElevenLabs Music, Suno, Udio, …); tracks without a recorded licence |
+| **SFX** | Human-recorded CC0 or royalty-free library sounds, tagged in the studio library; procedural synthesis in `src/cogandcode/audio/` | ElevenLabs Sound Effects or any AI SFX generator |
+| **Visuals, 3D sets, characters, diagrams** | Code: HyperFrames (HTML/CSS/SVG/Canvas/GSAP/Three.js), Manim CE; human-made CC0 or royalty-free 3D kits and art parts (for example Kenney, Quaternius, Open Peeps), assembled and lit by us | Any AI image, video or 3D model; stock footage or photos |
 | **VFX, transitions, grading** | GSAP, SVG and CSS filters, Canvas, GLSL shaders, FFmpeg filtergraphs | AI VFX, AI upscalers or frame interpolators, external paid video APIs |
 | **Fonts** | Open-licence (OFL), self-hosted in `render/brand/fonts/` | Remote font CDNs at render time; unlicensed fonts |
 
-**Hard rule:** ElevenLabs is used for spoken voice only. No agent calls ElevenLabs, or any other AI or paid media API, for images, video, music, SFX or VFX.
+**Hard rule:** ElevenLabs is used for spoken voice only. No agent calls ElevenLabs, or any other AI or paid media API, for images, video, music, SFX or VFX. **Every library or kit is downloaded only after the owner approves it by name**, and a refused download is never routed around.
 
 **Skills that break this rule are blocked for this project.** The globally installed `media-use` and `style-sampling` skills can fetch or generate AI or stock media. Agents in this repo must never invoke them (see `AGENTS.md`). Remote media URLs in scene code fail QA.
 
@@ -25,9 +25,9 @@ Every non-code file that reaches a render is registered:
 .venv\Scripts\cog.exe asset add <path> --episode <id> --kind <sfx|bgm|stem|font|voice> --origin <code|cc0_stem|elevenlabs|font_ofl> --licence "<licence and source URL>"
 ```
 
-- `origin` must be one of `code`, `cc0_stem`, `elevenlabs` or `font_ofl`. Nothing else is accepted.
+- `origin` must be one of `code`, `cc0_stem`, `elevenlabs` or `font_ofl` today. Phase 1c (plan of record §5 step 5) adds the origins for human-made library files (CC0 and royalty-free kits, SFX and music) through a database migration, before the first one reaches a render.
 - The SHA-256 of each file is stored. QA's provenance check fails a render that uses an unregistered or remote file.
-- CC0 stems live only in `assets/audio/cc0/`. Each one has a sidecar `.json` with its source URL, licence and download date.
+- CC0 stems live only in `assets/audio/cc0/`. Each one has a sidecar `.json` with its source URL, licence and download date. The studio libraries keep the same sidecar for every file.
 
 ## 3. Voice generation protocol
 
@@ -52,14 +52,14 @@ Credits are finite, and a regeneration wastes budget. Every episode follows thes
 
 **Corrective regeneration** happens only when the owner asks for it. Write down the exact defect and its root cause (`--reason`), and regenerate only the faulty segments (`--only-lines S003,S007`). Never loop automated retries.
 
-**Stand-in voice.** `cogandcode.audio.build render --stand-in-voice` mixes procedural babble on the beat timings so an animatic can be heard before the paid run. It is never delivered: the mix report marks it, and stage 5 validation needs the real `voice_timeline.json` and a `voice_generations` row.
+**Stand-in voice.** The stage 4c animatic is voiced by the free local Windows speech voice (`render/spike/v5-pilot/tools/standin_voice.ps1`), so the owner judges the timing before the paid run; `cogandcode.audio.build render --stand-in-voice` (procedural babble) is the fallback. A stand-in is never delivered: the mix report marks it, and stage 5 validation needs the real `voice_timeline.json` and a `voice_generations` row.
 
 ### Voice cast
 
 | Voice | Use | How it is chosen |
 | --- | --- | --- |
 | **Narrator** | Every Short; off-screen only | One voice chosen by the owner: a library voice or one from ElevenLabs Voice Design (paid, owner-approved from previews). It is stored with `cog voice add --role narrator`, and only one narrator can be active. Since 2026-12-10 it is the library voice "Archel – Calm, Clear Narrator" (`iLODXmmvhNvcXUUOnMgO`). |
-| **Characters** | Only for speaking story characters | Picked from library voices for each episode. Never presented as, or imitating, a specific real person. Most Shorts need none. |
+| **Characters** | Speaking story characters | The recurring cast's voices are made once with Voice Design (a paid step the owner approves, plan of record O6) and kept fixed; until then, library voices. Never presented as, or imitating, a specific real person. |
 
 ## 4. Checklist before any render is accepted
 
@@ -67,6 +67,6 @@ Credits are finite, and a regeneration wastes budget. Every episode follows thes
 - [ ] The latest ElevenLabs model docs were checked before the script was formatted for TTS.
 - [ ] The script lock passed (hash stored) before the single generation run.
 - [ ] Voice was generated once, its lockfile and `voice_generations` row exist, and it passed the five checks.
-- [ ] Every SFX, bed, animation and transition is procedural, or is a registered CC0 stem.
+- [ ] Every SFX, bed, kit, art part, animation and transition is code, or a registered human-made CC0 or royalty-free file with its licence.
 - [ ] Every non-code file has an `assets` row, and the scene code references no remote URL.
 - [ ] Script, story, scene source, stems and captions are in the episode folder.

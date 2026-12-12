@@ -1,0 +1,49 @@
+{
+ "plan_version": 3,
+ "prompt": "Start the pilot",
+ "kind": "dry_run",
+ "topic_hint": null,
+ "pillar": null,
+ "duration_s": null,
+ "stop_after": 4,
+ "wordless": false,
+ "gates": {
+  "topic_pick": "pause",
+  "script_lock": "pause",
+  "final_approval": "pause"
+ },
+ "publish": {
+  "mode": "none",
+  "at_ist": null
+ },
+ "stages": [
+  1,
+  2,
+  3,
+  4
+ ],
+ "runners": {
+  "1": "auto",
+  "2": "auto",
+  "3": "antigravity",
+  "4": "claude"
+ },
+ "paid_or_public": [],
+ "notes": [
+  "Step A of the approved v5 workflow (docs/proposals/2026-12-11-production-workflow.md): the story pilot.",
+  "Hard story filters: a real person with stakes; one concrete, strange, showable act or object; a hidden reason revealed at the end; at most one number; no puzzles, paradoxes or textbook explanations; 2+ independent sources.",
+  "Picture test: the signature shot must be stageable in the current library (a town or city: streets, shops, houses, roads, trees, people).",
+  "Ends at an animatic with a local stand-in voice, watched by the owner before script_lock. No paid voice, no upload."
+ ],
+ "summary": "stages 1-4 (1-2 automatic); Claude runs all but 3 (Antigravity); gates: topic_pick pause, script_lock pause, final_approval pause; stops after stage 4 (script); no upload | Step A of the approved v5 workflow (docs/proposals/2026-12-11-production-workflow.md): the story pilot. Hard story filters: a real person with stakes; one concrete, strange, showable act or object; a hidden reason revealed at the end; at most one number; no puzzles, paradoxes or textbook explanations; 2+ independent sources. Picture test: the signature shot must be stageable in the current library (a town or city: streets, shops, houses, roads, trees, people). Ends at an animatic with a local stand-in voice, watched by the owner before script_lock. No paid voice, no upload.",
+ "episode": {
+  "id": "2026-12-11-dry001-v5-pilot",
+  "folder": "episodes/2026-12-11-dry001-v5-pilot",
+  "gates": {
+   "topic_pick": "pause",
+   "script_lock": "pause",
+   "final_approval": "pause"
+  }
+ },
+ "pillar_chosen": "D"
+}

@@ -5,7 +5,8 @@ r"""cogandcode.qa.check_spec: verify a video file against the export spec (docs/
     cog-spec <file.mp4> --target 55 [--exempt-duration] [--json]
 
 A delivery file must meet every row of the spec. A draft (an animatic, a review render) only
-has to have the right picture: 1080x1920, H.264 4:2:0, a constant 60 fps, and audio if it has any.
+has to have the right picture: 1080x1920, H.264 4:2:0, a constant frame rate (30 fps from pipeline v5, 60 before;
+`--fps`), and audio if it has any.
 Exit code 0 when every check passes, 1 otherwise. `check()` is imported by cogandcode.qa.run_qa.
 """
 from __future__ import annotations
@@ -19,12 +20,12 @@ import sys
 from fractions import Fraction
 from pathlib import Path
 
-W, H, FPS = 1080, 1920, 60
+W, H, FPS = 1080, 1920, 30         # v5 delivers at 30 fps (D13); v3 episodes pass fps=60
 LUFS, LUFS_TOL, TP_MAX = -14.0, 1.0, -1.0
 VBR_MBPS = (2.0, 16.5)            # target ~12 Mbps, maxrate 16M; flat animation comes in lower (VBR), so only
                                   # a broken encode (< 2) or one over the maxrate fails
 AUDIO_KBPS = (340, 400)           # 384k AAC-LC
-GOP_FRAMES = 30
+GOP_S = 0.5                       # a keyframe at least every half second (30 frames at 60 fps, 15 at 30)
 DUR_MIN, DUR_MAX, DUR_TOL = 40.0, 180.0, 0.10
 
 
@@ -86,7 +87,8 @@ def _rate(s: str | None) -> Fraction:
         return Fraction(0)
 
 
-def check(path: Path, draft: bool = False, target_s: float | None = None, exempt_duration: bool = False) -> list[dict]:
+def check(path: Path, draft: bool = False, target_s: float | None = None, exempt_duration: bool = False,
+          fps: int = FPS) -> list[dict]:
     """Return [{"check", "ok", "value", "want"}] for one file."""
     path = Path(path)
     info = probe(path)
@@ -107,8 +109,8 @@ def check(path: Path, draft: bool = False, target_s: float | None = None, exempt
     add("video codec", v.get("codec_name") == "h264", v.get("codec_name"), "h264")
     add("pixel format", v.get("pix_fmt") == "yuv420p", v.get("pix_fmt"), "yuv420p")
     r, avg = _rate(v.get("r_frame_rate")), _rate(v.get("avg_frame_rate"))
-    add("frame rate", r == FPS and abs(float(avg) - FPS) < 0.01, f"r {v.get('r_frame_rate')}, avg {v.get('avg_frame_rate')}",
-        f"{FPS} constant")
+    add("frame rate", r == fps and abs(float(avg) - fps) < 0.01, f"r {v.get('r_frame_rate')}, avg {v.get('avg_frame_rate')}",
+        f"{fps} constant")
     if a is not None:
         add("audio sample rate", a.get("sample_rate") == "48000", a.get("sample_rate"), "48000")
     if draft:
@@ -124,7 +126,8 @@ def check(path: Path, draft: bool = False, target_s: float | None = None, exempt
     add("video bitrate", VBR_MBPS[0] <= mbps <= VBR_MBPS[1], round(mbps, 2), f"<= 16 Mbps maxrate (target 12, floor {VBR_MBPS[0]})")
     add("b-frames", int(v.get("has_b_frames") or 0) >= 1, v.get("has_b_frames"), "2 (-bf 2)")
     gaps = keyframe_gaps(path)
-    add("GOP", bool(gaps) and max(gaps) <= GOP_FRAMES, f"max {max(gaps) if gaps else 'n/a'} frames", f"<= {GOP_FRAMES}")
+    gop = round(fps * GOP_S)
+    add("GOP", bool(gaps) and max(gaps) <= gop, f"max {max(gaps) if gaps else 'n/a'} frames", f"<= {gop}")
     order, elst = atoms(path)
     faststart = "moov" in order and "mdat" in order and order.index("moov") < order.index("mdat")
     add("faststart", faststart, " ".join(order[:6]), "moov before mdat")
@@ -153,12 +156,13 @@ def main() -> int:
     ap.add_argument("--draft", action="store_true", help="only the picture checks (draft renders)")
     ap.add_argument("--target", type=float, help="the episode's duration_target_s")
     ap.add_argument("--exempt-duration", action="store_true", help="non-short trials and dry runs")
+    ap.add_argument("--fps", type=int, default=FPS, help=f"the delivery frame rate (default {FPS}; 60 for pre-v5 episodes)")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
     if not args.file.exists():
         print(f"check_spec: {args.file} not found", file=sys.stderr)
         return 2
-    res = check(args.file, args.draft, args.target, args.exempt_duration)
+    res = check(args.file, args.draft, args.target, args.exempt_duration, args.fps)
     ok = all(r["ok"] for r in res)
     if args.json:
         print(json.dumps({"file": str(args.file), "mode": "draft" if args.draft else "delivery", "pass": ok, "checks": res}, indent=1))

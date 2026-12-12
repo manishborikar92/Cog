@@ -33,7 +33,8 @@ ROOT = repo_root()
 COG = cog_cmd()
 IST = ZoneInfo("Asia/Kolkata")
 RHYTHM_MIN = dt.timedelta(hours=24)  # plan step 17: no same-day research-to-publish
-PLAN_VERSION = 3  # 3: the viewer's cold read before script_lock; pictures come after the voice
+PLAN_VERSION = 5  # 3: the viewer's cold read before script_lock; 5: pipeline v5 (scene plan 4b and animatic 4c before
+                 # script_lock, 30 fps delivery; docs/proposals/2026-12-12-v5-plan-of-record.md)
 GATE_NAMES = ("topic_pick", "script_lock", "final_approval")
 
 TEMPLATE = {

@@ -26,10 +26,10 @@ from pathlib import Path
 import numpy as np
 
 from cogandcode.core.db import connect
-from cogandcode.core.episodes import episode_status
+from cogandcode.core.episodes import delivery_fps, episode_status
 from cogandcode.core.hyperframes import cli_cmd, find_cli
 from cogandcode.core.paths import repo_root
-from cogandcode.qa.check_spec import check as spec_check, probe
+from cogandcode.qa.check_spec import FPS as SPEC_FPS, check as spec_check, probe
 
 SYNC_TOL_S = 0.04
 BLACK = "blackdetect=d=0.2:pix_th=0.02:pic_th=0.98"
@@ -314,6 +314,7 @@ def run(
     skip_hf: bool = False,
     check_registry: bool = True,
     sfx_hits: list[tuple[float, str]] | None = None,
+    fps: int = SPEC_FPS,
 ) -> dict:
     checks: list[dict] = []
 
@@ -330,7 +331,7 @@ def run(
             }
         )
 
-    for r in spec_check(file, False, target_s, exempt_duration):
+    for r in spec_check(file, False, target_s, exempt_duration, fps):
         add(r["check"].replace(" ", "_"), CATEGORY.get(r["check"], "export_spec"), "blocker", r["ok"], r["value"], r["want"])
     dur = float(probe(file)["format"]["duration"])
 
@@ -596,6 +597,7 @@ def episode_args(eid: str) -> dict:
         "out": d / "08_qa" / "checks.json",
         "exempt": ep.get("kind") != "short",
         "sfx_hits": sfx_hit_times(cues, d / "04_script" / "storyboard.json", vt) if cues.exists() else None,
+        "fps": delivery_fps(ep.get("options")),
     }
 
 
@@ -612,6 +614,7 @@ def main() -> int:
     ap.add_argument("--out", type=Path)
     ap.add_argument("--skip-hf", action="store_true", help="skip hyperframes check (it is slow)")
     ap.add_argument("--no-registry", action="store_true", help="do not look media up in the database")
+    ap.add_argument("--fps", type=int, help="the delivery frame rate (default: the episode's; 30 without one)")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
     if args.episode:
@@ -626,7 +629,7 @@ def main() -> int:
         )
         if words is not None and not words.exists():
             words = None
-        hits = e["sfx_hits"]
+        hits, fps = e["sfx_hits"], args.fps or e["fps"]
     elif args.file:
         file, scenes, words, target, out, exempt = (
             args.file,
@@ -636,7 +639,7 @@ def main() -> int:
             args.out,
             args.exempt_duration,
         )
-        hits = None
+        hits, fps = None, args.fps or SPEC_FPS
         if args.cues:
             sb = args.storyboard or args.cues.parent.parent / "04_script" / "storyboard.json"
             hits = sfx_hit_times(args.cues, sb, args.words_ref)
@@ -645,7 +648,8 @@ def main() -> int:
     if not Path(file).exists():
         print(f"run_qa: {file} not found (run cog-finalize first)", file=sys.stderr)
         return 2
-    res = run(Path(file), scenes, words, target, exempt or args.exempt_duration, args.skip_hf, not args.no_registry, hits)
+    res = run(Path(file), scenes, words, target, exempt or args.exempt_duration, args.skip_hf, not args.no_registry, hits,
+              fps)
     if args.episode:
         merge_thumbnail(res, args.episode)
         merge_masking(res, Path(file).parent.parent)

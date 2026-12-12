@@ -8,7 +8,7 @@ Stage 8 makes the delivery file, runs the automated suite, takes one brief look,
 ## 1. Delivery file
 
 ```powershell
-node $env:USERPROFILE\.claude\skills\hyperframes\scripts\plugin-cli.mjs render episodes\<id>\06_animation\scenes --quality delivery --fps 60 --output episodes\<id>\render\picture.mp4
+node $env:USERPROFILE\.claude\skills\hyperframes\scripts\plugin-cli.mjs render episodes\<id>\06_animation\scenes --quality delivery --fps 30 --output episodes\<id>\render\picture.mp4
 .venv\Scripts\cog-finalize.exe --episode <id>
 ```
 
@@ -24,7 +24,7 @@ It writes `08_qa/checks.json` (every check with its value) and `08_qa/auto_findi
 
 | Category | Check | Fails as |
 | --- | --- | --- |
-| `export_spec` | Every row of the [export spec](export-spec.md): 1080×1920, H.264 High yuv420p, BT.709 TV range, constant 60 fps, GOP ≤ 30, B-frames, faststart, no edit list, AAC-LC stereo 48 kHz 384k, bitrate ≤ 16 Mbps | blocker |
+| `export_spec` | Every row of the [export spec](export-spec.md): 1080×1920, H.264 High yuv420p, BT.709 TV range, constant 30 fps (60 before v5), a keyframe at least every 0.5 s, B-frames, faststart, no edit list, AAC-LC stereo 48 kHz 384k, bitrate ≤ 16 Mbps | blocker |
 | `loudness` | −14 LUFS ±1 integrated; true peak ≤ −1 dBTP | blocker |
 | `duration` | 40–180 s and within 10% of `duration_target_s` (trials and dry runs are exempt) | blocker |
 | `dead_frames` | No pure-black stretch of 0.2 s or more | blocker |

@@ -23,7 +23,7 @@ from pathlib import Path
 
 from cogandcode.core.db import CogError, backup_dir, connect, pg_container
 from cogandcode.core.env import load_env
-from cogandcode.core.episodes import (AGY_STAGES, EARLY_START, GATES, PUBLISH_STAGE, STAGE_NAMES, STAGES,
+from cogandcode.core.episodes import (ANIMATIC_DIR, is_v5, AGY_STAGES, EARLY_START, GATES, PUBLISH_STAGE, STAGE_NAMES, STAGES,
                                       episode_readme)
 from cogandcode.core.paths import build_dir, episodes_dir, migrations_dir, repo_root
 
@@ -651,6 +651,8 @@ def validate(cur, ep: dict, stage: int) -> dict:
                             break
         if not ep["duration_target_s"]:
             e.append("duration_target_s is not set (cog episode set <id> --duration N)")
+        if is_v5(opts):
+            e.extend(v5_picture_problems(d))
         # The script_lock gate sits between stages 4 and 5 (enforced by `stage start 5`). Here we only
         # check that a lock, if one exists, still matches the file.
         g = _gate(cur, eid, "script_lock")
@@ -739,8 +741,43 @@ def cmd_validate(args):
 
 # ============================================================================ gates
 # The script lock needs the fresh viewer's cold read of the script (from plan_version 3; the `viewer` agent writes
-# it). Pictures come after the voice, so nothing visual is required here.
+# it). From v5 (plan_version 5) it also needs stages 4b and 4c: a scene plan that passes plan_check and an animatic
+# that passes the motion gate and has a frame review, because the owner's lock is given on the animatic.
 SCRIPT_REVIEW = "04_script/viewer_read.json"
+SCENE_PLAN = "04_script/scene_plan.json"
+ANIMATIC = f"{ANIMATIC_DIR}/animatic.mp4"
+ANIMATIC_MOTION = f"{ANIMATIC_DIR}/motion.json"
+ANIMATIC_REVIEW = f"{ANIMATIC_DIR}/frame_review.json"
+
+
+def v5_picture_problems(d: Path, owner: bool = False) -> list[str]:
+    """What stages 4b and 4c must hold before stage 4 finishes and before script_lock (v5 only).
+    A 'revise' frame review blocks an auto lock; the owner may lock over it after watching the animatic."""
+    from cogandcode.qa.plan_check import check as plan_check
+
+    errs: list[str] = []
+    sp = _need_file(d, SCENE_PLAN, errs)
+    if sp is not None:
+        try:
+            fails, _warns = plan_check(sp)
+        except Exception as ex:  # a malformed plan is a failed plan
+            fails = [f"plan_check could not read it: {ex}"]
+        if fails:
+            errs.append(f"{SCENE_PLAN} fails plan_check ({len(fails)}): {fails[0]}"
+                        + (" …" if len(fails) > 1 else "") + " (python -m cogandcode.qa.plan_check)")
+    _need_file(d, ANIMATIC, errs)
+    m = _need_json(d, ANIMATIC_MOTION, errs)
+    if m is not None and (not isinstance(m, dict) or m.get("verdict") != "PASS"):
+        errs.append(f"{ANIMATIC_MOTION}: the motion gate did not PASS (cog-motion {ANIMATIC} --out {ANIMATIC_MOTION})")
+    rev = _need_json(d, ANIMATIC_REVIEW, errs)
+    if rev is not None:
+        verdict = str(rev.get("verdict", "")).lower() if isinstance(rev, dict) else ""
+        if verdict not in ("pass", "revise"):
+            errs.append(f"{ANIMATIC_REVIEW}: verdict must be 'pass' or 'revise' (the frame-reviewer agent writes it)")
+        elif verdict == "revise" and not owner:
+            errs.append(f"{ANIMATIC_REVIEW}: blockers or majors are open; fix them and get the re-check "
+                        "(or the owner may pass the gate with --by user after watching the animatic)")
+    return errs
 
 
 def lock_problems(d: Path, opts: dict, owner: bool = False) -> list[str]:
@@ -757,6 +794,8 @@ def lock_problems(d: Path, opts: dict, owner: bool = False) -> list[str]:
         elif verdict == "revise" and not owner:
             errs.append(f"{SCRIPT_REVIEW}: the viewer got lost or found jargon; fix the script and get a fresh read "
                         "(or the owner may pass the gate with --by user after reading it)")
+    if is_v5(opts):
+        errs.extend(v5_picture_problems(d, owner=owner))
     return errs
 
 
@@ -778,7 +817,7 @@ def cmd_gate(args):
         if args.gate == "script_lock" and args.action == "pass":
             problems = lock_problems(episode_dir(ep), ep["options"] or {}, owner=args.by == "user")
             if problems:
-                raise CogError("script_lock needs the viewer's cold read first:\n  "
+                raise CogError("script_lock is not ready (the viewer's cold read; from v5 also the scene plan and the animatic):\n  "
                                + "\n  ".join(problems))
             sp = episode_dir(ep) / "04_script" / "script.md"
             if not sp.exists():

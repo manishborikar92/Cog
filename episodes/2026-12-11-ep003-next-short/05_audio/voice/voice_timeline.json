@@ -1,0 +1,920 @@
+{
+ "segments": [
+  {
+   "id": "S001",
+   "beat": "B01",
+   "speaker": "NARRATOR",
+   "text": "This road takes zero minutes.",
+   "pause_after": 0.0,
+   "start": 0.15,
+   "end": 2.47,
+   "words": [
+    {
+     "word": "This",
+     "start": 0.15,
+     "end": 0.39
+    },
+    {
+     "word": "road",
+     "start": 0.47,
+     "end": 0.79
+    },
+    {
+     "word": "takes",
+     "start": 0.87,
+     "end": 1.19
+    },
+    {
+     "word": "zero",
+     "start": 1.35,
+     "end": 1.67
+    },
+    {
+     "word": "minutes.",
+     "start": 1.75,
+     "end": 2.47
+    }
+   ]
+  },
+  {
+   "id": "S002",
+   "beat": "B02",
+   "speaker": "NARRATOR",
+   "text": "And it made every driver fifteen minutes late.",
+   "pause_after": 0.4,
+   "start": 2.82,
+   "end": 6.34,
+   "words": [
+    {
+     "word": "And",
+     "start": 2.82,
+     "end": 2.98
+    },
+    {
+     "word": "it",
+     "start": 3.06,
+     "end": 3.14
+    },
+    {
+     "word": "made",
+     "start": 3.3,
+     "end": 3.46
+    },
+    {
+     "word": "every",
+     "start": 3.54,
+     "end": 3.86
+    },
+    {
+     "word": "driver",
+     "start": 4.14,
+     "end": 4.42
+    },
+    {
+     "word": "fifteen",
+     "start": 4.5,
+     "end": 4.98
+    },
+    {
+     "word": "minutes",
+     "start": 5.18,
+     "end": 5.38
+    },
+    {
+     "word": "late.",
+     "start": 5.46,
+     "end": 6.42
+    }
+   ]
+  },
+  {
+   "id": "S003",
+   "beat": "B03",
+   "speaker": "NARRATOR",
+   "text": "Two routes home.",
+   "pause_after": 0.3,
+   "start": 6.74,
+   "end": 8.34,
+   "words": [
+    {
+     "word": "Two",
+     "start": 6.74,
+     "end": 6.9
+    },
+    {
+     "word": "routes",
+     "start": 7.06,
+     "end": 7.38
+    },
+    {
+     "word": "home.",
+     "start": 7.46,
+     "end": 8.34
+    }
+   ]
+  },
+  {
+   "id": "S004",
+   "beat": "B03",
+   "speaker": "NARRATOR",
+   "text": "Each has a narrow street,",
+   "pause_after": 0.2,
+   "start": 8.64,
+   "end": 10.64,
+   "words": [
+    {
+     "word": "Each",
+     "start": 8.64,
+     "end": 8.96
+    },
+    {
+     "word": "has",
+     "start": 9.04,
+     "end": 9.12
+    },
+    {
+     "word": "a",
+     "start": 9.2,
+     "end": 9.28
+    },
+    {
+     "word": "narrow",
+     "start": 9.36,
+     "end": 9.68
+    },
+    {
+     "word": "street,",
+     "start": 9.84,
+     "end": 10.64
+    }
+   ]
+  },
+  {
+   "id": "S005",
+   "beat": "B03",
+   "speaker": "NARRATOR",
+   "text": "slower the fuller it gets.",
+   "pause_after": 0.3,
+   "start": 10.84,
+   "end": 13.4,
+   "words": [
+    {
+     "word": "slower",
+     "start": 10.84,
+     "end": 11.4
+    },
+    {
+     "word": "the",
+     "start": 11.64,
+     "end": 11.8
+    },
+    {
+     "word": "fuller",
+     "start": 11.88,
+     "end": 12.2
+    },
+    {
+     "word": "it",
+     "start": 12.28,
+     "end": 12.36
+    },
+    {
+     "word": "gets.",
+     "start": 12.44,
+     "end": 13.4
+    }
+   ]
+  },
+  {
+   "id": "S006",
+   "beat": "B03",
+   "speaker": "NARRATOR",
+   "text": "And a highway:",
+   "pause_after": 0.2,
+   "start": 13.7,
+   "end": 15.14,
+   "words": [
+    {
+     "word": "And",
+     "start": 13.7,
+     "end": 13.94
+    },
+    {
+     "word": "a",
+     "start": 13.98,
+     "end": 14.02
+    },
+    {
+     "word": "highway:",
+     "start": 14.1,
+     "end": 15.14
+    }
+   ]
+  },
+  {
+   "id": "S007",
+   "beat": "B03",
+   "speaker": "NARRATOR",
+   "text": "forty-five minutes, always.",
+   "pause_after": 0.0,
+   "start": 15.34,
+   "end": 17.98,
+   "words": [
+    {
+     "word": "forty-five",
+     "start": 15.34,
+     "end": 15.98
+    },
+    {
+     "word": "minutes,",
+     "start": 16.06,
+     "end": 16.94
+    },
+    {
+     "word": "always.",
+     "start": 17.26,
+     "end": 17.98
+    }
+   ]
+  },
+  {
+   "id": "S008",
+   "beat": "B04",
+   "speaker": "NARRATOR",
+   "text": "Cars split evenly.",
+   "pause_after": 0.2,
+   "start": 18.33,
+   "end": 20.49,
+   "words": [
+    {
+     "word": "Cars",
+     "start": 18.33,
+     "end": 18.81
+    },
+    {
+     "word": "split",
+     "start": 19.01,
+     "end": 19.21
+    },
+    {
+     "word": "evenly.",
+     "start": 19.37,
+     "end": 20.49
+    }
+   ]
+  },
+  {
+   "id": "S009",
+   "beat": "B04",
+   "speaker": "NARRATOR",
+   "text": "Home in sixty-five.",
+   "pause_after": 0.3,
+   "start": 20.69,
+   "end": 22.61,
+   "words": [
+    {
+     "word": "Home",
+     "start": 20.69,
+     "end": 21.01
+    },
+    {
+     "word": "in",
+     "start": 21.13,
+     "end": 21.25
+    },
+    {
+     "word": "sixty-five.",
+     "start": 21.37,
+     "end": 22.69
+    }
+   ]
+  },
+  {
+   "id": "S010",
+   "beat": "B05",
+   "speaker": "NARRATOR",
+   "text": "Then the city adds a free shortcut",
+   "pause_after": 0.2,
+   "start": 22.91,
+   "end": 25.15,
+   "words": [
+    {
+     "word": "Then",
+     "start": 22.91,
+     "end": 23.15
+    },
+    {
+     "word": "the",
+     "start": 23.23,
+     "end": 23.31
+    },
+    {
+     "word": "city",
+     "start": 23.51,
+     "end": 23.71
+    },
+    {
+     "word": "adds",
+     "start": 23.79,
+     "end": 23.95
+    },
+    {
+     "word": "a",
+     "start": 24.03,
+     "end": 24.19
+    },
+    {
+     "word": "free",
+     "start": 24.35,
+     "end": 24.51
+    },
+    {
+     "word": "shortcut",
+     "start": 24.59,
+     "end": 25.15
+    }
+   ]
+  },
+  {
+   "id": "S011",
+   "beat": "B05",
+   "speaker": "NARRATOR",
+   "text": "between the narrow streets.",
+   "pause_after": 0.3,
+   "start": 25.35,
+   "end": 27.43,
+   "words": [
+    {
+     "word": "between",
+     "start": 25.35,
+     "end": 25.67
+    },
+    {
+     "word": "the",
+     "start": 25.75,
+     "end": 25.83
+    },
+    {
+     "word": "narrow",
+     "start": 25.99,
+     "end": 26.31
+    },
+    {
+     "word": "streets.",
+     "start": 26.39,
+     "end": 27.43
+    }
+   ]
+  },
+  {
+   "id": "S012",
+   "beat": "B05",
+   "speaker": "NARRATOR",
+   "text": "Faster, right?",
+   "pause_after": 0.6,
+   "start": 27.73,
+   "end": 29.33,
+   "words": [
+    {
+     "word": "Faster,",
+     "start": 27.73,
+     "end": 28.45
+    },
+    {
+     "word": "right?",
+     "start": 28.53,
+     "end": 29.33
+    }
+   ]
+  },
+  {
+   "id": "S013",
+   "beat": "B06",
+   "speaker": "NARRATOR",
+   "text": "One driver takes it, and gets home early.",
+   "pause_after": 0.2,
+   "start": 29.93,
+   "end": 32.89,
+   "words": [
+    {
+     "word": "One",
+     "start": 29.93,
+     "end": 30.17
+    },
+    {
+     "word": "driver",
+     "start": 30.25,
+     "end": 30.57
+    },
+    {
+     "word": "takes",
+     "start": 30.65,
+     "end": 30.89
+    },
+    {
+     "word": "it,",
+     "start": 30.97,
+     "end": 31.37
+    },
+    {
+     "word": "and",
+     "start": 31.45,
+     "end": 31.53
+    },
+    {
+     "word": "gets",
+     "start": 31.61,
+     "end": 31.85
+    },
+    {
+     "word": "home",
+     "start": 31.97,
+     "end": 32.09
+    },
+    {
+     "word": "early.",
+     "start": 32.17,
+     "end": 32.97
+    }
+   ]
+  },
+  {
+   "id": "S014",
+   "beat": "B06",
+   "speaker": "NARRATOR",
+   "text": "Then everyone does,",
+   "pause_after": 0.2,
+   "start": 33.09,
+   "end": 34.61,
+   "words": [
+    {
+     "word": "Then",
+     "start": 33.09,
+     "end": 33.33
+    },
+    {
+     "word": "everyone",
+     "start": 33.49,
+     "end": 33.97
+    },
+    {
+     "word": "does,",
+     "start": 34.05,
+     "end": 34.61
+    }
+   ]
+  },
+  {
+   "id": "S015",
+   "beat": "B06",
+   "speaker": "NARRATOR",
+   "text": "because even jammed solid,",
+   "pause_after": 0.2,
+   "start": 34.81,
+   "end": 36.89,
+   "words": [
+    {
+     "word": "because",
+     "start": 34.81,
+     "end": 35.13
+    },
+    {
+     "word": "even",
+     "start": 35.29,
+     "end": 35.53
+    },
+    {
+     "word": "jammed",
+     "start": 35.69,
+     "end": 36.09
+    },
+    {
+     "word": "solid,",
+     "start": 36.17,
+     "end": 36.89
+    }
+   ]
+  },
+  {
+   "id": "S016",
+   "beat": "B06",
+   "speaker": "NARRATOR",
+   "text": "a narrow street still beats that highway.",
+   "pause_after": 0.6,
+   "start": 37.09,
+   "end": 40.45,
+   "words": [
+    {
+     "word": "a",
+     "start": 37.09,
+     "end": 37.25
+    },
+    {
+     "word": "narrow",
+     "start": 37.29,
+     "end": 37.57
+    },
+    {
+     "word": "street",
+     "start": 37.73,
+     "end": 38.13
+    },
+    {
+     "word": "still",
+     "start": 38.29,
+     "end": 38.61
+    },
+    {
+     "word": "beats",
+     "start": 38.69,
+     "end": 39.01
+    },
+    {
+     "word": "that",
+     "start": 39.09,
+     "end": 39.25
+    },
+    {
+     "word": "highway.",
+     "start": 39.33,
+     "end": 40.45
+    }
+   ]
+  },
+  {
+   "id": "S017",
+   "beat": "B07",
+   "speaker": "NARRATOR",
+   "text": "Now every car crawls through both narrow streets.",
+   "pause_after": 0.3,
+   "start": 41.05,
+   "end": 45.21,
+   "words": [
+    {
+     "word": "Now",
+     "start": 41.05,
+     "end": 41.29
+    },
+    {
+     "word": "every",
+     "start": 41.53,
+     "end": 41.85
+    },
+    {
+     "word": "car",
+     "start": 41.93,
+     "end": 42.25
+    },
+    {
+     "word": "crawls",
+     "start": 42.41,
+     "end": 42.97
+    },
+    {
+     "word": "through",
+     "start": 43.13,
+     "end": 43.29
+    },
+    {
+     "word": "both",
+     "start": 43.37,
+     "end": 43.69
+    },
+    {
+     "word": "narrow",
+     "start": 43.73,
+     "end": 44.01
+    },
+    {
+     "word": "streets.",
+     "start": 44.09,
+     "end": 45.21
+    }
+   ]
+  },
+  {
+   "id": "S018",
+   "beat": "B07",
+   "speaker": "NARRATOR",
+   "text": "Eighty minutes.",
+   "pause_after": 0.4,
+   "start": 45.51,
+   "end": 46.95,
+   "words": [
+    {
+     "word": "Eighty",
+     "start": 45.51,
+     "end": 45.91
+    },
+    {
+     "word": "minutes.",
+     "start": 45.99,
+     "end": 46.95
+    }
+   ]
+  },
+  {
+   "id": "S019",
+   "beat": "B07",
+   "speaker": "NARRATOR",
+   "text": "Nobody made a mistake.",
+   "pause_after": 0.2,
+   "start": 47.35,
+   "end": 49.35,
+   "words": [
+    {
+     "word": "Nobody",
+     "start": 47.35,
+     "end": 47.75
+    },
+    {
+     "word": "made",
+     "start": 47.91,
+     "end": 48.07
+    },
+    {
+     "word": "a",
+     "start": 48.11,
+     "end": 48.15
+    },
+    {
+     "word": "mistake.",
+     "start": 48.31,
+     "end": 49.35
+    }
+   ]
+  },
+  {
+   "id": "S020",
+   "beat": "B07",
+   "speaker": "NARRATOR",
+   "text": "And switching back to the highway?",
+   "pause_after": 0.2,
+   "start": 49.55,
+   "end": 51.71,
+   "words": [
+    {
+     "word": "And",
+     "start": 49.55,
+     "end": 49.79
+    },
+    {
+     "word": "switching",
+     "start": 49.95,
+     "end": 50.35
+    },
+    {
+     "word": "back",
+     "start": 50.43,
+     "end": 50.51
+    },
+    {
+     "word": "to",
+     "start": 50.59,
+     "end": 50.67
+    },
+    {
+     "word": "the",
+     "start": 50.71,
+     "end": 50.75
+    },
+    {
+     "word": "highway?",
+     "start": 50.87,
+     "end": 51.71
+    }
+   ]
+  },
+  {
+   "id": "S021",
+   "beat": "B07",
+   "speaker": "NARRATOR",
+   "text": "Even slower.",
+   "pause_after": 0.4,
+   "start": 51.91,
+   "end": 53.75,
+   "words": [
+    {
+     "word": "Even",
+     "start": 51.91,
+     "end": 52.31
+    },
+    {
+     "word": "slower.",
+     "start": 52.55,
+     "end": 53.75
+    }
+   ]
+  },
+  {
+   "id": "S022",
+   "beat": "B08",
+   "speaker": "NARRATOR",
+   "text": "When New York closed Forty-second Street in nineteen-ninety,",
+   "pause_after": 0.2,
+   "start": 54.15,
+   "end": 58.23,
+   "words": [
+    {
+     "word": "When",
+     "start": 54.15,
+     "end": 54.39
+    },
+    {
+     "word": "New",
+     "start": 54.51,
+     "end": 54.63
+    },
+    {
+     "word": "York",
+     "start": 54.83,
+     "end": 55.03
+    },
+    {
+     "word": "closed",
+     "start": 55.11,
+     "end": 55.51
+    },
+    {
+     "word": "Forty-second",
+     "start": 55.59,
+     "end": 56.23
+    },
+    {
+     "word": "Street",
+     "start": 56.39,
+     "end": 56.71
+    },
+    {
+     "word": "in",
+     "start": 56.79,
+     "end": 56.87
+    },
+    {
+     "word": "nineteen-ninety,",
+     "start": 56.95,
+     "end": 58.31
+    }
+   ]
+  },
+  {
+   "id": "S023",
+   "beat": "B08",
+   "speaker": "NARRATOR",
+   "text": "traffic around it flowed better.",
+   "pause_after": 0.3,
+   "start": 58.43,
+   "end": 60.99,
+   "words": [
+    {
+     "word": "traffic",
+     "start": 58.43,
+     "end": 58.83
+    },
+    {
+     "word": "around",
+     "start": 58.91,
+     "end": 59.31
+    },
+    {
+     "word": "it",
+     "start": 59.43,
+     "end": 59.55
+    },
+    {
+     "word": "flowed",
+     "start": 59.67,
+     "end": 59.95
+    },
+    {
+     "word": "better.",
+     "start": 60.47,
+     "end": 61.07
+    }
+   ]
+  },
+  {
+   "id": "S024",
+   "beat": "B08",
+   "speaker": "NARRATOR",
+   "text": "Sometimes the fastest way home",
+   "pause_after": 0.2,
+   "start": 61.29,
+   "end": 63.61,
+   "words": [
+    {
+     "word": "Sometimes",
+     "start": 61.29,
+     "end": 61.93
+    },
+    {
+     "word": "the",
+     "start": 62.09,
+     "end": 62.25
+    },
+    {
+     "word": "fastest",
+     "start": 62.33,
+     "end": 62.81
+    },
+    {
+     "word": "way",
+     "start": 62.93,
+     "end": 63.05
+    },
+    {
+     "word": "home",
+     "start": 63.13,
+     "end": 63.61
+    }
+   ]
+  },
+  {
+   "id": "S025",
+   "beat": "B08",
+   "speaker": "NARRATOR",
+   "text": "is one less road.",
+   "pause_after": 0.0,
+   "start": 63.81,
+   "end": 65.33,
+   "words": [
+    {
+     "word": "is",
+     "start": 63.81,
+     "end": 64.05
+    },
+    {
+     "word": "one",
+     "start": 64.13,
+     "end": 64.29
+    },
+    {
+     "word": "less",
+     "start": 64.37,
+     "end": 64.61
+    },
+    {
+     "word": "road.",
+     "start": 64.69,
+     "end": 65.41
+    }
+   ]
+  }
+ ],
+ "beat_starts": {
+  "B01": 0.0,
+  "B02": 2.82,
+  "B03": 6.74,
+  "B04": 18.33,
+  "B05": 22.91,
+  "B06": 29.93,
+  "B07": 41.05,
+  "B08": 54.15
+ },
+ "duration_s": 65.63,
+ "beats": {
+  "B01": {
+   "start": 0.0,
+   "end": 2.82,
+   "duration_s": 2.82
+  },
+  "B02": {
+   "start": 2.82,
+   "end": 6.74,
+   "duration_s": 3.92
+  },
+  "B03": {
+   "start": 6.74,
+   "end": 18.33,
+   "duration_s": 11.59
+  },
+  "B04": {
+   "start": 18.33,
+   "end": 22.91,
+   "duration_s": 4.58
+  },
+  "B05": {
+   "start": 22.91,
+   "end": 29.93,
+   "duration_s": 7.02
+  },
+  "B06": {
+   "start": 29.93,
+   "end": 41.05,
+   "duration_s": 11.12
+  },
+  "B07": {
+   "start": 41.05,
+   "end": 54.15,
+   "duration_s": 13.1
+  },
+  "B08": {
+   "start": 54.15,
+   "end": 65.63,
+   "duration_s": 11.48
+  }
+ },
+ "speakers": {
+  "NARRATOR": "iLODXmmvhNvcXUUOnMgO"
+ }
+}

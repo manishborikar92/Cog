@@ -1,9 +1,9 @@
 {
  "episode": "2026-12-10-ep002-next-short",
- "slot_ist": "2026-12-12 18:00",
- "publish_at_utc": "2026-12-12T12:30:00Z",
+ "slot_ist": "2026-12-11 21:30",
+ "publish_at_utc": "2026-12-11T16:00:00Z",
  "privacy": "private",
- "goes_public_at_utc": "2026-12-12T12:30:00Z",
+ "goes_public_at_utc": "2026-12-11T16:00:00Z",
  "errors": [],
  "cog_yt": [
   "videos",
@@ -21,7 +21,7 @@
   "--privacy",
   "private",
   "--publish-at",
-  "2026-12-12T12:30:00Z",
+  "2026-12-11T16:00:00Z",
   "--no-made-for-kids",
   "--no-synthetic-media",
   "--notify-subscribers",

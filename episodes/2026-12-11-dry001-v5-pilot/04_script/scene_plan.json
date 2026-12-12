@@ -1,0 +1,1503 @@
+{
+ "_doc": "Stage 4b scene and camera plan (docs/proposals/2026-12-11-continuity-and-camera.md section 5.3). The animatic reads this file; positions and camera keys are never typed in scene code. Metres; +x east; the planned road is z = 0; the house centre is x = -14. Camera keys: t = landing time, hold = seconds held (with a slow creep), pass = a waypoint the camera moves through without landing, word = the word the landing serves (beat:word), lapse = a time change happens during this hold.",
+ "episode": "2026-12-11-dry001-v5-pilot",
+ "duration_s": 52.8,
+ "words": "04b_animatic/standin/words_aligned.json",
+ "set": {
+  "id": "freeport-corner",
+  "house": {
+   "x": -14,
+   "z": 0,
+   "footprint": [
+    [
+     -19.5,
+     -5.2
+    ],
+    [
+     -4.7,
+     5.2
+    ]
+   ]
+  },
+  "planned_road": "z = 0, the full length of the set",
+  "lot": [
+   [
+    9.5,
+    -13
+   ],
+   [
+    9.5,
+    13
+   ],
+   [
+    -44,
+    0
+   ]
+  ],
+  "neighbours": "Kenney suburban houses at fixed seeds (scene.js buildNeighbours)"
+ },
+ "scenes": [
+  {
+   "id": "S1",
+   "name": "the corner, in one continuous take: the finished house, the rewind, Randall's land, the plan, the night, the overnight house",
+   "t0": 0,
+   "t1": 32.85,
+   "beats": [
+    "B01",
+    "B02",
+    "B03",
+    "B04",
+    "B05",
+    "B06",
+    "B07"
+   ],
+   "line_of_action": {
+    "axis": "x",
+    "camera_side": "south",
+    "rule": "camera z < 0"
+   },
+   "transition_in": {
+    "type": "start"
+   },
+   "time_changes": [
+    {
+     "type": "rewind",
+     "t0": 5.05,
+     "t1": 6.1,
+     "from": "dawn",
+     "to": "day",
+     "note": "the camera pulls back along the stake line to frame the whole house, then holds while it un-builds (review F01)"
+    },
+    {
+     "type": "relight",
+     "t0": 19.0,
+     "t1": 21.0,
+     "from": "day",
+     "to": "night",
+     "note": "held medium on Randall; shadows swing, the sky goes gold then dark"
+    },
+    {
+     "type": "lapse",
+     "t0": 27.3,
+     "t1": 29.6,
+     "from": "night",
+     "to": "golden",
+     "note": "locked wide; the house builds while night turns to the next evening"
+    }
+   ],
+   "camera": [
+    {
+     "t": 0.0,
+     "pass": true,
+     "pos": [
+      12.5,
+      1.35,
+      -0.45
+     ],
+     "look": [
+      -5.5,
+      1.5,
+      0
+     ],
+     "fov": 46,
+     "size": "WS",
+     "subject": "the finished house at dawn (matches the last frame: the loop seam)"
+    },
+    {
+     "t": 0.72,
+     "hold": 1.05,
+     "pos": [
+      10.4,
+      1.4,
+      -0.5
+     ],
+     "look": [
+      -5.5,
+      1.5,
+      0
+     ],
+     "fov": 46,
+     "size": "WS",
+     "subject": "the house",
+     "word": "B01:day"
+    },
+    {
+     "t": 2.95,
+     "hold": 0.6,
+     "pos": [
+      5.6,
+      1.3,
+      -1.7
+     ],
+     "look": [
+      -6,
+      0.6,
+      0
+     ],
+     "fov": 40,
+     "size": "MS",
+     "subject": "the stakes leading into the porch step",
+     "word": "B02:accident"
+    },
+    {
+     "t": 5.0,
+     "hold": 1.2,
+     "pos": [
+      14.5,
+      2.9,
+      -2.2
+     ],
+     "look": [
+      -7,
+      2.0,
+      -0.3
+     ],
+     "look_end": [
+      -7,
+      1.9,
+      -0.9
+     ],
+     "drift": [
+      1.2,
+      0.4,
+      -0.3
+     ],
+     "fov": 54,
+     "size": "WS",
+     "subject": "the whole house, pulled back along the stake line; it rewinds to an empty lot",
+     "lapse": true
+    },
+    {
+     "t": 7.2,
+     "hold": 2.4,
+     "pos": [
+      16.5,
+      3.0,
+      -3.35
+     ],
+     "look": [
+      -11.8,
+      0.3,
+      -4.75
+     ],
+     "look_end": [
+      -9.5,
+      0.5,
+      -4.3
+     ],
+     "drift": [
+      0.4,
+      1.0,
+      -0.3
+     ],
+     "fov": 37,
+     "size": "MWS",
+     "subject": "the camera pans to find Randall walking his land and rises with him",
+     "word": "B03:Randall"
+    },
+    {
+     "t": 10.4,
+     "hold": 0.5,
+     "pos": [
+      17.5,
+      3.4,
+      -2.4
+     ],
+     "look": [
+      -6,
+      0.9,
+      -0.3
+     ],
+     "fov": 34,
+     "size": "MS",
+     "subject": "the camera booms down behind the rival as he strides in along the planned line (review F02: one take, no cut)"
+    },
+    {
+     "t": 12.3,
+     "hold": 2.1,
+     "pos": [
+      21.3,
+      8.6,
+      -3.2
+     ],
+     "look": [
+      -0.8,
+      -0.4,
+      0.7
+     ],
+     "fov": 49,
+     "size": "WS",
+     "subject": "the planned line slicing the lot; figures above the caption band (F03)",
+     "word": "B04:straight"
+    },
+    {
+     "t": 16.8,
+     "hold": 1.2,
+     "pos": [
+      1.3,
+      1.8,
+      -4.1
+     ],
+     "look": [
+      -3.8,
+      1.0,
+      -3.1
+     ],
+     "fov": 27,
+     "size": "MCU",
+     "subject": "Randall: worthless (face at 39% height, F12)",
+     "word": "B05:worthless"
+    },
+    {
+     "t": 19.0,
+     "hold": 4.4,
+     "pos": [
+      3.0,
+      1.85,
+      -4.8
+     ],
+     "look": [
+      -4,
+      1.05,
+      -3
+     ],
+     "drift": [
+      0.6,
+      0.05,
+      -0.5
+     ],
+     "fov": 34,
+     "size": "MS",
+     "subject": "night falls on a beaten Randall; he picks up the lantern; the idea (F04)",
+     "lapse": true
+    },
+    {
+     "t": 26.0,
+     "hold": 4.4,
+     "pos": [
+      17.2,
+      11,
+      -4.1
+     ],
+     "look": [
+      -6,
+      0,
+      0
+     ],
+     "look_end": [
+      -6,
+      0.4,
+      1.1
+     ],
+     "fov": 52,
+     "size": "WS",
+     "subject": "high three-quarter: the night crew builds; the stake line runs from the bottom corner into the porch step on 'line' (F05)",
+     "word": "B07:work",
+     "lapse": true
+    },
+    {
+     "t": 31.4,
+     "hold": 1.45,
+     "pos": [
+      9,
+      6,
+      -6
+     ],
+     "look": [
+      -7,
+      2.4,
+      0.6
+     ],
+     "fov": 48,
+     "size": "WS",
+     "subject": "push in: the house standing on the line, Randall arriving on his porch"
+    }
+   ]
+  },
+  {
+   "id": "S2",
+   "name": "the next evening: the rival, the bend, today",
+   "t0": 32.85,
+   "t1": 52.8,
+   "beats": [
+    "B08",
+    "B09",
+    "B10"
+   ],
+   "line_of_action": {
+    "axis": "x",
+    "camera_side": "south",
+    "rule": "camera z < 0"
+   },
+   "transition_in": {
+    "type": "cut_on_action",
+    "action": "the rival strides toward the house",
+    "sound_bridge": "his footsteps start 0.3 s before the cut"
+   },
+   "time_changes": [
+    {
+     "type": "relight",
+     "t0": 43.6,
+     "t1": 45.6,
+     "from": "golden",
+     "to": "dawn",
+     "note": "during the aerial hold: then becomes today"
+    }
+   ],
+   "camera": [
+    {
+     "t": 32.85,
+     "pass": true,
+     "pos": [
+      11.5,
+      1.55,
+      -2.9
+     ],
+     "look": [
+      -8,
+      0.8,
+      0.6
+     ],
+     "fov": 52,
+     "size": "MS",
+     "subject": "behind the rival, striding at the house already in frame (F06)"
+    },
+    {
+     "t": 34.6,
+     "hold": 1.8,
+     "pos": [
+      6.8,
+      1.3,
+      -2.0
+     ],
+     "look": [
+      -7.6,
+      0.5,
+      0.4
+     ],
+     "look_end": [
+      -7.6,
+      0.6,
+      0.0
+     ],
+     "fov": 55,
+     "size": "WS",
+     "subject": "two-shot: the rival in the right third, Randall on his porch, the stake line into the step; the double take (F06)",
+     "word": "B08:through"
+    },
+    {
+     "t": 38.3,
+     "hold": 2.4,
+     "pos": [
+      38.7,
+      39.75,
+      -7.2
+     ],
+     "look": [
+      3.55,
+      -1.9,
+      -1.1
+     ],
+     "look_end": [
+      2.5,
+      -1.9,
+      -0.2
+     ],
+     "drift": [
+      -1.2,
+      -1.0,
+      0.4
+     ],
+     "fov": 51,
+     "size": "EWS",
+     "subject": "aerial down the road: the straight road arrives and bends around the house on 'bend' (F07)",
+     "word": "B09:bend"
+    },
+    {
+     "t": 41.6,
+     "hold": 4.0,
+     "pos": [
+      36,
+      37,
+      -5.5
+     ],
+     "look": [
+      1.5,
+      -1.8,
+      0.2
+     ],
+     "look_end": [
+      -1.5,
+      -1.5,
+      0.4
+     ],
+     "drift": [
+      -2.5,
+      -1.5,
+      0.6
+     ],
+     "fov": 50,
+     "size": "EWS",
+     "subject": "the new street curving north; house centred into the descent (F08)",
+     "word": "B09:brand-new",
+     "lapse": true
+    },
+    {
+     "t": 48.25,
+     "hold": 4.55,
+     "pos": [
+      15.5,
+      1.5,
+      -0.4
+     ],
+     "look": [
+      -5.5,
+      1.5,
+      -2.4
+     ],
+     "look_end": [
+      -5.5,
+      1.5,
+      0
+     ],
+     "drift": [
+      -3.0,
+      -0.15,
+      -0.05
+     ],
+     "fov": 46,
+     "size": "WS",
+     "subject": "the house today; ends exactly on frame 0 (F09)",
+     "word": "B10:house",
+     "exact": true
+    }
+   ]
+  }
+ ],
+ "blocking": {
+  "randall": [
+   {
+    "t0": 6.2,
+    "t1": 10.0,
+    "from": [
+     -11,
+     -8.5
+    ],
+    "to": [
+     -4,
+     -3
+    ],
+    "clip": "walk",
+    "speed": 1.2,
+    "face": "path",
+    "enter": "walks in from off frame after the rewind"
+   },
+   {
+    "t0": 10.0,
+    "t1": 15.5,
+    "at": [
+     -4,
+     -3
+    ],
+    "clip": "idle",
+    "face": [
+     4.5,
+     -1.0
+    ]
+   },
+   {
+    "t0": 15.5,
+    "t1": 16.8,
+    "at": [
+     -4,
+     -3
+    ],
+    "clip": "idle",
+    "face": [
+     1.5,
+     -2.9
+    ]
+   },
+   {
+    "t0": 16.8,
+    "t1": 18.8,
+    "at": [
+     -4,
+     -3
+    ],
+    "clip": "emote-no",
+    "face": [
+     1.5,
+     -2.9
+    ],
+    "note": "eye line just off-lens, camera left (F11)"
+   },
+   {
+    "t0": 18.8,
+    "t1": 20.5,
+    "at": [
+     -4,
+     -3
+    ],
+    "clip": "idle",
+    "face": [
+     3,
+     -2
+    ],
+    "act": "slump",
+    "note": "turns three-quarter to the stakes, head down: beaten (F04)"
+   },
+   {
+    "t0": 20.5,
+    "t1": 21.2,
+    "at": [
+     -4,
+     -3
+    ],
+    "clip": "pick-up",
+    "once": true,
+    "act": "slump",
+    "face": "camera"
+   },
+   {
+    "t0": 21.2,
+    "t1": 21.75,
+    "at": [
+     -4,
+     -3
+    ],
+    "clip": "idle",
+    "face": "camera",
+    "act": "lift",
+    "note": "head comes up on 'knew' (21.64)"
+   },
+   {
+    "t0": 21.75,
+    "t1": 22.4,
+    "at": [
+     -4,
+     -3
+    ],
+    "clip": "jump",
+    "once": true,
+    "face": "camera"
+   },
+   {
+    "t0": 22.4,
+    "t1": 23.3,
+    "at": [
+     -4,
+     -3
+    ],
+    "clip": "emote-yes",
+    "face": "camera"
+   },
+   {
+    "t0": 23.3,
+    "t1": 28.2,
+    "at": [
+     -4,
+     -3
+    ],
+    "clip": "idle",
+    "face": [
+     -14,
+     0
+    ]
+   },
+   {
+    "t0": 28.2,
+    "t1": 29.7,
+    "from": [
+     -4,
+     -3
+    ],
+    "to": [
+     -4.6,
+     0
+    ],
+    "clip": "walk",
+    "face": "path"
+   },
+   {
+    "t0": 29.7,
+    "t1": 30.4,
+    "from": [
+     -4.6,
+     0
+    ],
+    "to": [
+     -6.0,
+     0
+    ],
+    "y": [
+     0,
+     0.6
+    ],
+    "clip": "walk",
+    "face": "path"
+   },
+   {
+    "t0": 30.4,
+    "t1": 31.7,
+    "from": [
+     -6.0,
+     0
+    ],
+    "to": [
+     -6.8,
+     2.5
+    ],
+    "y": [
+     0.6,
+     0.6
+    ],
+    "clip": "walk",
+    "face": "path"
+   },
+   {
+    "t0": 31.7,
+    "t1": 36.2,
+    "at": [
+     -6.8,
+     2.5
+    ],
+    "y": 0.6,
+    "clip": "idle",
+    "face": [
+     10,
+     2.5
+    ]
+   },
+   {
+    "t0": 36.2,
+    "t1": 37.4,
+    "at": [
+     -6.8,
+     2.5
+    ],
+    "y": 0.6,
+    "clip": "emote-yes",
+    "face": [
+     10,
+     2.5
+    ]
+   },
+   {
+    "t0": 37.4,
+    "t1": 45.6,
+    "at": [
+     -6.8,
+     2.5
+    ],
+    "y": 0.6,
+    "clip": "idle",
+    "face": [
+     10,
+     2.5
+    ],
+    "exit": "hidden while the aerial makes him a few pixels tall"
+   }
+  ],
+  "rival": [
+   {
+    "t0": 9.6,
+    "t1": 13.0,
+    "from": [
+     13,
+     -1.2
+    ],
+    "to": [
+     4.5,
+     -1.0
+    ],
+    "clip": "walk",
+    "speed": 1.5,
+    "face": "path",
+    "enter": "strides in past the camera along the planned line (cut on action)"
+   },
+   {
+    "t0": 13.0,
+    "t1": 15.2,
+    "at": [
+     4.5,
+     -1.0
+    ],
+    "clip": "interact-right",
+    "face": [
+     -14,
+     0
+    ]
+   },
+   {
+    "t0": 15.2,
+    "t1": 18.8,
+    "at": [
+     4.5,
+     -1.0
+    ],
+    "clip": "idle",
+    "face": [
+     -4,
+     -3
+    ]
+   },
+   {
+    "t0": 18.8,
+    "t1": 21.5,
+    "from": [
+     4.5,
+     -1.0
+    ],
+    "to": [
+     10,
+     3
+    ],
+    "clip": "walk",
+    "face": "path",
+    "exit": "walks off as night falls"
+   },
+   {
+    "t0": 32.85,
+    "t1": 35.0,
+    "from": [
+     3.5,
+     -1.3
+    ],
+    "to": [
+     -1.4,
+     -1.3
+    ],
+    "clip": "walk",
+    "speed": 1.6,
+    "face": "path",
+    "enter": "cut on action"
+   },
+   {
+    "t0": 35.0,
+    "t1": 35.6,
+    "at": [
+     -1.4,
+     -1.3
+    ],
+    "clip": "idle",
+    "face": [
+     -14,
+     -1.3
+    ],
+    "act": "double_take"
+   },
+   {
+    "t0": 35.6,
+    "t1": 36.2,
+    "at": [
+     -1.4,
+     -1.3
+    ],
+    "clip": "jump",
+    "once": true,
+    "face": [
+     -14,
+     -1.3
+    ],
+    "act": "double_take"
+   },
+   {
+    "t0": 36.2,
+    "t1": 37.6,
+    "at": [
+     -1.4,
+     -1.3
+    ],
+    "clip": "idle",
+    "face": [
+     -14,
+     -1.3
+    ],
+    "act": "double_take"
+   },
+   {
+    "t0": 37.6,
+    "t1": 45.6,
+    "from": [
+     -1.4,
+     -1.3
+    ],
+    "to": [
+     14,
+     -14
+    ],
+    "clip": "walk",
+    "face": "path",
+    "exit": "storms off down the cross street (F15)",
+    "act": "double_take"
+   }
+  ],
+  "w0": [
+   {
+    "t0": 10.6,
+    "t1": 14.6,
+    "from": [
+     4,
+     0.7
+    ],
+    "to": [
+     -5,
+     0.7
+    ],
+    "clip": "walk",
+    "speed": 1.8,
+    "face": "path",
+    "enter": "the surveyor walks in, dropping stakes"
+   },
+   {
+    "t0": 14.6,
+    "t1": 18.6,
+    "from": [
+     -5,
+     0.7
+    ],
+    "to": [
+     -5,
+     9.5
+    ],
+    "clip": "walk",
+    "face": "path",
+    "exit": "walks off north"
+   },
+   {
+    "t0": 23.9,
+    "t1": 26.3,
+    "from": [
+     -8.5,
+     -12
+    ],
+    "to": [
+     -7,
+     -6.4
+    ],
+    "clip": "walk",
+    "speed": 1.4,
+    "face": "path",
+    "enter": "walks in from off frame as the camera pulls out"
+   },
+   {
+    "t0": 26.3,
+    "t1": 29.6,
+    "at": [
+     -7,
+     -6.4
+    ],
+    "clip": "interact-right",
+    "speed": 3,
+    "face": [
+     -14,
+     0
+    ]
+   },
+   {
+    "t0": 29.6,
+    "t1": 32.85,
+    "from": [
+     -7,
+     -6.4
+    ],
+    "to": [
+     -5,
+     -14
+    ],
+    "clip": "walk",
+    "face": "path",
+    "exit": "out of frame or behind the house by the cut"
+   },
+   {
+    "t0": 32.85,
+    "t1": 35.0,
+    "from": [
+     3.9,
+     -2.6
+    ],
+    "to": [
+     -1.0,
+     -2.6
+    ],
+    "clip": "walk",
+    "speed": 1.6,
+    "face": "path",
+    "enter": "with the rival"
+   },
+   {
+    "t0": 35.0,
+    "t1": 36.4,
+    "at": [
+     -1.0,
+     -2.6
+    ],
+    "clip": "idle",
+    "face": [
+     -14,
+     0
+    ]
+   },
+   {
+    "t0": 36.4,
+    "t1": 45.6,
+    "from": [
+     -1.0,
+     -2.6
+    ],
+    "to": [
+     14,
+     -16
+    ],
+    "clip": "walk",
+    "face": "path",
+    "exit": "walks off down the cross street (F15)"
+   }
+  ],
+  "w1": [
+   {
+    "t0": 23.9,
+    "t1": 26.3,
+    "from": [
+     -8.5,
+     12
+    ],
+    "to": [
+     -7,
+     6.4
+    ],
+    "clip": "walk",
+    "speed": 1.4,
+    "face": "path",
+    "enter": "walks in from off frame as the camera pulls out"
+   },
+   {
+    "t0": 26.3,
+    "t1": 29.6,
+    "at": [
+     -7,
+     6.4
+    ],
+    "clip": "interact-right",
+    "speed": 3,
+    "offset": 0.4,
+    "face": [
+     -14,
+     0
+    ]
+   },
+   {
+    "t0": 29.6,
+    "t1": 32.85,
+    "from": [
+     -7,
+     6.4
+    ],
+    "to": [
+     -6,
+     13.5
+    ],
+    "clip": "walk",
+    "face": "path",
+    "exit": "out of frame or behind the house by the cut"
+   },
+   {
+    "t0": 32.85,
+    "t1": 35.0,
+    "from": [
+     4.6,
+     -3.6
+    ],
+    "to": [
+     -0.3,
+     -3.6
+    ],
+    "clip": "walk",
+    "speed": 1.6,
+    "offset": 0.2,
+    "face": "path",
+    "enter": "with the rival"
+   },
+   {
+    "t0": 35.0,
+    "t1": 36.4,
+    "at": [
+     -0.3,
+     -3.6
+    ],
+    "clip": "idle",
+    "face": [
+     -14,
+     0
+    ]
+   },
+   {
+    "t0": 36.4,
+    "t1": 45.6,
+    "from": [
+     -0.3,
+     -3.6
+    ],
+    "to": [
+     12.5,
+     -17.5
+    ],
+    "clip": "walk",
+    "face": "path",
+    "exit": "walks off down the cross street (F15)"
+   }
+  ],
+  "w2": [
+   {
+    "t0": 23.9,
+    "t1": 26.3,
+    "from": [
+     -23,
+     -12
+    ],
+    "to": [
+     -21,
+     -6.4
+    ],
+    "clip": "walk",
+    "speed": 1.4,
+    "face": "path",
+    "enter": "walks in from off frame as the camera pulls out"
+   },
+   {
+    "t0": 26.3,
+    "t1": 29.6,
+    "at": [
+     -21,
+     -6.4
+    ],
+    "clip": "interact-right",
+    "speed": 3,
+    "offset": 0.2,
+    "face": [
+     -14,
+     0
+    ]
+   },
+   {
+    "t0": 29.6,
+    "t1": 32.85,
+    "from": [
+     -21,
+     -6.4
+    ],
+    "to": [
+     -23,
+     -13
+    ],
+    "clip": "walk",
+    "face": "path",
+    "exit": "out of frame or behind the house by the cut"
+   }
+  ],
+  "w3": [
+   {
+    "t0": 23.9,
+    "t1": 26.3,
+    "from": [
+     -23,
+     12
+    ],
+    "to": [
+     -21,
+     6.4
+    ],
+    "clip": "walk",
+    "speed": 1.4,
+    "face": "path",
+    "enter": "walks in from off frame as the camera pulls out"
+   },
+   {
+    "t0": 26.3,
+    "t1": 29.6,
+    "at": [
+     -21,
+     6.4
+    ],
+    "clip": "interact-right",
+    "speed": 3,
+    "offset": 0.6,
+    "face": [
+     -14,
+     0
+    ]
+   },
+   {
+    "t0": 29.6,
+    "t1": 32.85,
+    "from": [
+     -21,
+     6.4
+    ],
+    "to": [
+     -23,
+     13
+    ],
+    "clip": "walk",
+    "face": "path",
+    "exit": "out of frame or behind the house by the cut"
+   }
+  ]
+ },
+ "world": {
+  "tod": [
+   {
+    "t": 0,
+    "state": "dawn"
+   },
+   {
+    "t": 5.05,
+    "state": "dawn"
+   },
+   {
+    "t": 6.1,
+    "state": "day"
+   },
+   {
+    "t": 19.0,
+    "state": "day"
+   },
+   {
+    "t": 20.0,
+    "state": "golden"
+   },
+   {
+    "t": 21.0,
+    "state": "night"
+   },
+   {
+    "t": 27.3,
+    "state": "night"
+   },
+   {
+    "t": 28.4,
+    "state": "day"
+   },
+   {
+    "t": 29.6,
+    "state": "golden"
+   },
+   {
+    "t": 43.6,
+    "state": "golden"
+   },
+   {
+    "t": 45.6,
+    "state": "dawn"
+   },
+   {
+    "t": 52.8,
+    "state": "dawn"
+   }
+  ],
+  "house": [
+   {
+    "t0": 0,
+    "t1": 5.1,
+    "build": 1
+   },
+   {
+    "t0": 5.1,
+    "t1": 6.1,
+    "build": [
+     1,
+     0
+    ],
+    "mode": "rewind"
+   },
+   {
+    "t0": 26.4,
+    "t1": 29.6,
+    "build": [
+     0,
+     1
+    ],
+    "mode": "lapse"
+   },
+   {
+    "t0": 29.6,
+    "t1": 52.8,
+    "build": 1
+   }
+  ],
+  "stakes": {
+   "hook": [
+    0,
+    5.1
+   ],
+   "retract": [
+    5.1,
+    5.8
+   ],
+   "drop_start": 10.6,
+   "walk_speed": 2.25,
+   "far_drop": 13.0,
+   "sink": [
+    38.0,
+    38.8
+   ],
+   "return": [
+    50.9,
+    51.9
+   ],
+   "mode": "drop with a bounce; sink into the ground; never pop",
+   "start_x": 4
+  },
+  "dashes": {
+   "hook": [
+    0,
+    5.1
+   ],
+   "retract": [
+    5.1,
+    6.0
+   ],
+   "grow": [
+    10.6,
+    15.0
+   ],
+   "fade": [
+    38.0,
+    38.8
+   ],
+   "return": [
+    50.9,
+    51.9
+   ]
+  },
+  "band": {
+   "grow": [
+    10.6,
+    15.0
+   ],
+   "pulse": 13.9,
+   "fade": [
+    18.4,
+    19.4
+   ],
+   "ghost": [
+    37.6,
+    38.3,
+    45.6,
+    46.3
+   ]
+  },
+  "lot_fence": {
+   "shown": [
+    0,
+    38.0
+   ],
+   "sink": [
+    38.0,
+    39.0
+   ],
+   "rise": [
+    50.9,
+    51.9
+   ]
+  },
+  "hand_lantern": {
+   "ground": [
+    -4.05,
+    -3.7
+   ],
+   "ground_from": 10.2,
+   "pick": 20.95,
+   "lit": [
+    21.15,
+    21.6
+   ],
+   "scale_out": 28.4,
+   "note": "stands on the lot from the cut; Randall picks it up (F04)"
+  },
+  "post_lanterns": {
+   "scale_in": 26.0,
+   "scale_out": 28.6
+  },
+  "roads": [
+   {
+    "id": "lena-east",
+    "grow": [
+     35.4,
+     38.4
+    ]
+   },
+   {
+    "id": "cross",
+    "grow": [
+     35.4,
+     38.4
+    ]
+   },
+   {
+    "id": "lena-south",
+    "grow": [
+     38.3,
+     40.1
+    ]
+   },
+   {
+    "id": "wilson-north",
+    "grow": [
+     41.7,
+     43.0
+    ]
+   },
+   {
+    "fade": [
+     50.9,
+     52.0
+    ]
+   }
+  ],
+  "tags": [
+   {
+    "id": "tag-lena",
+    "text": "LENA AVENUE",
+    "at": [
+     -12,
+     0,
+     -17
+    ],
+    "t0": 39.75,
+    "t1": 45.6
+   },
+   {
+    "id": "tag-wilson",
+    "text": "WILSON PLACE",
+    "at": [
+     -12,
+     0,
+     18
+    ],
+    "t0": 42.0,
+    "t1": 45.6
+   }
+  ],
+  "ost": [
+   {
+    "beat": "B01",
+    "t0": 0.35,
+    "t1": 1.9,
+    "text": "1 DAY"
+   },
+   {
+    "beat": "B02",
+    "t0": 2.6,
+    "t1": 4.3,
+    "text": "NO ACCIDENT"
+   },
+   {
+    "beat": "B03",
+    "t0": 6.3,
+    "t1": 9.7,
+    "text": "FREEPORT, NEW YORK · EARLY 1900s"
+   },
+   {
+    "beat": "B04",
+    "t0": 12.35,
+    "t1": 15.6,
+    "text": "LENA AVENUE (PLANNED)"
+   },
+   {
+    "beat": "B05",
+    "t0": 17.1,
+    "t1": 18.8,
+    "text": "WORTHLESS"
+   },
+   {
+    "beat": "B10",
+    "t0": 48.3,
+    "t1": 52.3,
+    "text": "STILL STANDING"
+   }
+  ]
+ },
+ "sound": {
+  "bed": "one calm music bed under the whole film, ducked under the voice",
+  "ambience": [
+   {
+    "t0": 0,
+    "t1": 5.1,
+    "kind": "dawn birds"
+   },
+   {
+    "t0": 5.1,
+    "t1": 19.5,
+    "kind": "day breeze"
+   },
+   {
+    "t0": 19.5,
+    "t1": 29.0,
+    "kind": "night crickets"
+   },
+   {
+    "t0": 29.0,
+    "t1": 45.6,
+    "kind": "evening breeze"
+   },
+   {
+    "t0": 45.6,
+    "t1": 52.8,
+    "kind": "dawn birds"
+   }
+  ],
+  "events": [
+   {
+    "t": 9.7,
+    "what": "the rival's footsteps as he strides in",
+    "kind": "steps",
+    "until": 11.6
+   },
+   {
+    "t": 10.72,
+    "what": "first stake drops",
+    "kind": "thud"
+   },
+   {
+    "t": 17.14,
+    "what": "worthless",
+    "kind": "hit"
+   },
+   {
+    "t": 20.85,
+    "what": "lantern picked up",
+    "kind": "pop"
+   },
+   {
+    "t": 21.75,
+    "what": "the idea: the hop",
+    "kind": "pop"
+   },
+   {
+    "t": 26.4,
+    "what": "hammering starts",
+    "kind": "hammer",
+    "until": 29.6
+   },
+   {
+    "t": 32.55,
+    "what": "the rival's footsteps, bridging the cut",
+    "kind": "steps",
+    "until": 35.0
+   },
+   {
+    "t": 35.6,
+    "what": "the double take",
+    "kind": "hit"
+   },
+   {
+    "t": 38.56,
+    "what": "bend",
+    "kind": "swell"
+   }
+  ]
+ },
+ "loop": true
+}

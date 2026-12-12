@@ -1,43 +1,50 @@
 ---
 name: audio-producer
-description: "Stage 5 of a Cog & Code Short, done by the producer: voice through cog-voice cast after the script lock, procedural SFX and BGM from cogandcode.audio, and the master mix. Use when an episode is at stage 5."
+description: "Stage 5 of a Cog & Code Short (pipeline v5), done by the producer: 5a the voice through cog-voice cast once after script_lock, with the fixed cast voices; 5b word and phoneme alignment with whisperx and the plan retimed to the real voice; 5c SFX from the plan's events, one music bed, ambience with J-cuts, and the master mix with its report. Use when an episode is at stage 5."
 ---
 
 # Audio producer (stage 5)
 
-**Runner:** the producer (Claude only; never Antigravity). **Reads:** the [creative bible](../../../docs/creative/creative-bible.md#6-sound) (sound), `04_script/script.md`, `storyboard.json` and `direction.md` (the creative direction the score is designed from), `03_research/` for pronunciations, the active narrator (`cog voice list`), [asset policy](../../../docs/standards/asset-policy.md), the [elevenlabs reference](../../../docs/reference/elevenlabs-cli.md) and the [audio reference](../../../docs/reference/audio-kit.md). **Writes:** `05_audio/` only, and the database only through `cog`.
+**Runner:** the producer (Claude only; never Antigravity). **Reads:** the [creative bible](../../../docs/creative/creative-bible.md#6-sound) (sound), `04_script/script.md`, `story.md`, `direction.md` and `scene_plan.json` (its `sound` section: the bed, ambience per scene, events), `03_research/` for pronunciations, the active narrator and cast (`cog voice list`), the [asset policy](../../../docs/standards/asset-policy.md), the [elevenlabs reference](../../../docs/reference/elevenlabs-cli.md) and the [audio reference](../../../docs/reference/audio-kit.md). **Writes:** `05_audio/` (and the plan's retimed word landings), and the database only through `cog`.
 
 `cog` means `.venv\Scripts\cog.exe`. `el` means `.venv\Scripts\cog-voice.exe`.
 
-**Zero-AI media:** ElevenLabs is for spoken voice only. Every SFX, music bed, riser and sting comes from `cogandcode.audio` (or a registered CC0 stem in `assets/audio/cc0/`). Never invoke the `media-use` or `style-sampling` skills.
+**Zero AI-generated media:** ElevenLabs is for spoken voice only. Music and SFX come from the curated **human-made** libraries (each file's licence recorded) or from `cogandcode.audio` (procedural). Never invoke the `media-use` or `style-sampling` skills, nor the ElevenLabs SFX, music or TTS skills.
 
-## Steps
+> **Until phase 1c lands** (plan of record §5 step 5: the curated libraries, automatic SFX placement, music cut on bar lines) the procedural kit (`cogandcode.audio`) is the only source, and cues are placed by hand from the plan's `sound.events`. Phase 1c replaces step 7's cue placement with the automatic one and updates this skill.
 
-1. `cog stage start <id> 5 --runner claude`. This refuses to start unless `script_lock` has passed; `stage finish` re-checks that `script.md` still matches the locked hash.
-2. **Model check.** Run `el models list` and read the current ElevenLabs model docs. Confirm the model id, tags and pause syntax still match the script. If they don't, the script needs an edit and a re-lock with the owner, never a silent change here.
-3. **Cast.** Write `05_audio/cast.json`:
-   - `NARRATOR` → the active narrator's voice id from `cog voice list`;
-   - each `CHARACTER:<Name>` in the script → a library voice (`el voices list`), never a clone or imitation of a real person.
-4. **Dry run (0 credits).** `el cast --script episodes\<id>\04_script\script.md --cast episodes\<id>\05_audio\cast.json --out-dir episodes\<id>\05_audio\voice --dry-run`. Fix every missing voice. Check that the segment texts are what should be spoken, and note the credit estimate.
-5. **Paid gate.** Voice generation spends credits:
-   - In **pause** mode, show the owner the segment count, characters and credit estimate, and wait for a clear yes in chat.
-   - In **no-review** mode the locked script is the approval; go ahead.
-   - Then run the same command without `--dry-run` (add `--yes`). **One run per episode.** Never loop retries.
-6. **Five checks** on `voice.wav` and `voice_timeline.json`: quality (no clipping, artefacts or truncation), pronunciation, pacing (the hook lands in 0–2 s; the pauses sit on the reveals), consistency with the narrator's voice, and the drift warning. Never regenerate it yourself: fix what you can in the mix, and take anything unusable to the owner. Then record the run: `cog voice record-generation --episode <id> --voice-db-id <n> --characters <c> --credits <c> --lock-hash <script_lock hash> --reason initial` and `cog asset add 05_audio/voice/voice.wav --episode <id> --kind voice --origin elevenlabs --licence "ElevenLabs paid plan, commercial use"`.
-7. **Cue sheet and build.**
-   - `.venv\Scripts\python.exe -m cogandcode.audio.build scaffold <id>`, then replace every `TODO` with a registry name (`.venv\Scripts\python.exe -m cogandcode.audio.listening list`). Place cues on the visual actions the storyboard describes. The picture is built after you, to this mix: the animator lands a visual impact on every hit. Vary seeds for repeated sounds.
-   - **Design the episode's score.** Fill every `TODO` in `cues.json` → `"bgm"` (key, mode, tempo, progression, instruments, colour) from `04_script/direction.md` and the story's emotional arc. Write in `brief` what the music should feel like and why each choice serves it. `.venv\Scripts\python.exe -m cogandcode.audio.bgm options` lists what each field accepts. The worked examples (`... bgm examples`, the [audio reference](../../../docs/reference/audio-kit.md#the-bgm-score)) show the levers. Never copy one as the score: each Short gets its own music. Keep `"sections": "auto"` unless the story needs a custom energy curve, and point `motif_at` at the loop beat if it is not the last 0.9 s.
-   - `.venv\Scripts\python.exe -m cogandcode.audio.bgm check episodes\<folder>\05_audio\cues.json` validates the score and prints the chords it resolved. Check that they are the chords you meant.
-   - `.venv\Scripts\python.exe -m cogandcode.audio.build render <id>`. It refuses a cue sheet with any `TODO` or an invalid score, and it exits non-zero if the master misses −14 ±0.5 LUFS or −1 dBTP, if the AAC probe of the master is under 340 kbps (`stereo` in the report; the mixer widens the music and SFX beds itself, never the voice), or if an SFX masks a spoken word (`masking`; it prints each `MASKED` word with its beat and time). Fix a masked word here, before animation: move the cue off the word, trim its `gain_db`, or pan it away from the centre, then render again.
-8. **Listen and check the report** (`05_audio/mix/mix_report.json`): the music matches the score's `brief` and the direction, `stand_in_voice` is false, ducking under the voice is ≥ 8 dB, `stereo.pass` and `masking.pass` are true, the reveal hit lands on the gear-iris, and the motif is on the last beat. Listen to every word `masking.crowded` lists; trim the SFX if the word is hard to catch.
-9. `cog stage finish <id> 5`. It validates the lock hash, `mix.wav`, `voice_timeline.json`, `captions.srt`, the `voice_generations` row and the audio asset rows.
+## 5a: the voice
+
+1. `cog stage start <id> 5 --runner claude`. It refuses to start unless `script_lock` has passed; `stage finish` re-checks that `script.md` still matches the locked hash.
+2. **Model check.** Run `el models list` and read the current ElevenLabs model docs. Confirm the model id, tags and pause syntax still match the script. If they don't, the script needs an edit, a new animatic and a re-lock with the owner, never a silent change here.
+3. **Cast.** Write `05_audio/cast.json`: `NARRATOR` → the active narrator; each `CHARACTER:<Name>` → that character's fixed cast voice (designed once with Voice Design for the channel; never a clone or imitation of a real person). A character with no cast voice yet: a library voice (`el voices list`), noted in `notes.md` for the cast.
+4. **Dry run (0 credits).** `el cast --script episodes\<id>\04_script\script.md --cast episodes\<id>\05_audio\cast.json --out-dir episodes\<id>\05_audio\voice --dry-run`. Fix every missing voice. Check the segment texts are what should be spoken, and note the credit estimate (about 700–900 for 60 s).
+5. **Paid step.** The owner's `script_lock` on the animatic is the go-ahead. Run the same command without `--dry-run` (add `--yes`). **One run per episode.** Never loop retries.
+6. **Five checks** on `voice.wav` and `voice_timeline.json`: quality (no clipping, artefacts or truncation), pronunciation, pacing (the hook lands in 0–2 s; the pauses sit on the reveals), consistency with the cast, and the drift warning. **Transcript check:** transcribe `voice.wav` locally with faster-whisper and compare it word for word with the script. Never regenerate it yourself: fix what you can in the mix, and take anything unusable to the owner. Then record the run: `cog voice record-generation --episode <id> --voice-db-id <n> --characters <c> --credits <c> --lock-hash <script_lock hash> --reason initial` and `cog asset add 05_audio/voice/voice.wav --episode <id> --kind voice --origin elevenlabs --licence "ElevenLabs paid plan, commercial use"`.
+
+## 5b: alignment and retime
+
+7. **Align** the real voice with whisperx (word and phoneme times, offline; the alignment model is approved) into `05_audio/voice/alignment.json`. Mouth tracks come from the phonemes: lips closed for at least 2 frames on m, b and p. Lip sync is scored against this alignment (lead ≤ 45 ms, lag ≤ 125 ms).
+8. **Retime the plan:** every camera key with a `word` lands 0.2–1.5 s before that word's real time; the blocking and world events keep their beat-relative timing. Re-run `plan_check` on the retimed plan.
+
+## 5c: sound and the mix
+
+9. **Cue sheet.** `.venv\Scripts\python.exe -m cogandcode.audio.build scaffold <id>`, then fill it from the plan's `sound` section:
+   - **one SFX per visible action**, on the plan's event times (footsteps per surface, doors, tools, impacts); vary seeds for repeats; never over a key word;
+   - **ambience per scene**, starting 0.3–0.5 s before its picture at each transition (a J-cut); a cut on an action carries the action's sound across;
+   - **one music bed for the whole Short**: fill the score in `cues.json` → `"bgm"` (key, mode, tempo, progression, instruments, colour) from `direction.md`, with a `brief` saying what it should feel like and why; the swell only at the turn or the reveal; the motif on the loop beat. `.venv\Scripts\python.exe -m cogandcode.audio.bgm options` lists the fields; `… bgm check episodes\<folder>\05_audio\cues.json` validates the score and prints its chords. Each Short gets its own music; never copy an example.
+10. **Render the mix:** `.venv\Scripts\python.exe -m cogandcode.audio.build render <id>`. It refuses a cue sheet with any `TODO` or an invalid score, and exits non-zero if the master misses −14 ±0.5 LUFS or −1 dBTP, if the AAC probe is under 340 kbps, or if an SFX masks a spoken word (it prints each `MASKED` word with its beat and time). Fix a masked word here: move the cue, trim its `gain_db` or pan it off centre, then render again.
+11. **Listen and check the report** (`05_audio/mix/mix_report.json`): the music matches the `brief` and the direction, `stand_in_voice` is false, ducking ≥ 8 dB, `stereo.pass` and `masking.pass` are true, every ambience change is a J-cut, and the swell sits on the turn or reveal. Listen to every word `masking.crowded` lists.
+12. Register every library file used: `cog asset add <path> --episode <id> --kind <sfx|bgm> --origin <origin> --licence "<licence and source>"`.
+13. `cog stage finish <id> 5`. It validates the lock hash, `mix.wav`, `voice_timeline.json`, `captions.srt`, the `voice_generations` row and the audio asset rows.
 
 ## Wordless pieces
 
-If the episode option `wordless` is set, skip steps 3–6. Build with no voice (the mixer switches to the wordless balance). Validation then needs only the mix and its asset rows.
+If the episode option `wordless` is set, skip 5a and 5b. Build with no voice (the mixer switches to the wordless balance). Validation then needs only the mix and its asset rows.
 
 ## Done when
 
 - `cog validate <id> 5` passes;
 - the mix report shows `"pass": true` for the master, `stereo` and `masking`, and `"stand_in_voice": false`;
-- the voice was generated once (plus at most a documented corrective pass).
+- the voice was generated once (plus at most a documented corrective pass the owner asked for);
+- the alignment exists and the retimed plan passes `plan_check`.

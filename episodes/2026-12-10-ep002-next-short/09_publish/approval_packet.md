@@ -5,7 +5,7 @@
 | Topic | The 8-bit bug that broke Pac-Man's pink ghost (pillar B) |
 | Delivery file | `episodes\2026-12-10-ep002-next-short\render\final.mp4` |
 | Title | Why Pac-Man's pink ghost misses when you turn up (48/55) |
-| Schedule | **Goes public automatically at 2026-12-12 18:00 IST** = `2026-12-12T12:30:00Z` UTC (YouTube scheduled publishing: private until then) |
+| Schedule | **Goes public automatically at 2026-12-11 21:30 IST** = `2026-12-11T16:00:00Z` UTC (YouTube scheduled publishing: private until then; moved from 2026-12-12 18:00 IST by the owner on 2026-12-11) |
 | Thumbnail | `07_thumbnail/thumbnail.jpg` (custom, applied after upload) |
 | Made for kids | no |
 | Altered or synthetic content | no |

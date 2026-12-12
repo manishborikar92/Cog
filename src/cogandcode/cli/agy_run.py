@@ -6,6 +6,7 @@ Audio (5), animation/VFX (6) and QA (8) are refused: Claude Code does them.
 
     cog-agy run <episode> <stage> [--model SLUG] [--direction "..."] [--no-finish] [--dry-run]
     cog-agy turn --skill <skill> --message "..." [--episode ID] [--conversation ID] [--model SLUG]
+    cog-agy watch <video.mp4> [--out watch.json] [--model SLUG]   # v5: the advisory cold watch
     cog-agy smoke [--model SLUG]
     cog-agy install-permissions        # project allow-list into ~/.gemini
 
@@ -234,6 +235,37 @@ def cmd_turn(a) -> int:
     return 0 if ok else 2
 
 
+WATCH_PROMPT = """Watch the video file {video} once, cold. You have never seen this channel and you know nothing about
+the story beyond what the video shows. You see pictures only (about one frame a second, no sound), so judge what the
+pictures carry. Do not read any other file in the repository.
+Write {out} as JSON and nothing else:
+{{"retelling": "the story in one sentence, as you would tell a friend",
+  "followed": true or false (could you follow what happens and why?),
+  "confusions": [{{"t": seconds, "what": "where you got lost, could not tell what you were looking at, or saw something odd"}}],
+  "moments": [{{"t": seconds, "what": "the moment you would remember"}}]}}
+Then reply in 5 lines or fewer: the retelling and the worst confusion."""
+
+
+def cmd_watch(a) -> int:
+    """v5 (plan of record D1): Antigravity watches the animatic or the draft cold and says what it understood and
+    where it got confused. Advisory only: it has no vote at any gate. A fresh conversation every time."""
+    video = Path(a.video)
+    if not video.exists():
+        print(f"agy_run: {video} not found", file=sys.stderr)
+        return 3
+    out_path = Path(a.out) if a.out else video.with_name(f"watch_{video.stem}.json")
+    rel = lambda q: q.resolve().relative_to(ROOT).as_posix() if q.resolve().is_relative_to(ROOT) else str(q)
+    model = resolve_model(a.model)
+    prompt = WATCH_PROMPT.format(video=rel(video), out=rel(out_path))
+    p = subprocess.run(agy_cmd(prompt, model, a.timeout, None), capture_output=True, text=True, cwd=ROOT)
+    env = parse_envelope(p.stdout)
+    ok = envelope_ok(p.returncode, env) and out_path.exists()
+    print(json.dumps({"ok": ok, "exit": p.returncode, "status": env.get("status"), "video": rel(video),
+                      "out": rel(out_path) if out_path.exists() else None, "advisory": True,
+                      "report": envelope_report(env)[-1000:], "usage": env.get("usage") or {}}, indent=1))
+    return 0 if ok else 2
+
+
 def cmd_smoke(a) -> int:
     model = resolve_model(a.model)
     p = subprocess.run(agy_cmd("Reply with AGY_OK", model, "5m", None), capture_output=True, text=True, cwd=ROOT)
@@ -302,6 +334,9 @@ def main() -> int:
     p.add_argument("--skill", required=True); p.add_argument("--message", required=True)
     p.add_argument("--episode"); p.add_argument("--conversation"); p.add_argument("--model")
     p.add_argument("--timeout", default="30m"); p.set_defaults(fn=cmd_turn)
+    p = sub.add_parser("watch", help="v5: an advisory cold watch of the animatic or the draft (no vote)")
+    p.add_argument("video"); p.add_argument("--out"); p.add_argument("--model")
+    p.add_argument("--timeout", default="20m"); p.set_defaults(fn=cmd_watch)
     p = sub.add_parser("smoke")
     p.add_argument("--model")
     p.set_defaults(fn=cmd_smoke)

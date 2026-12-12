@@ -23,7 +23,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from cogandcode.core.episodes import run_cog_json
+from cogandcode.core.episodes import delivery_fps, run_cog_json
 from cogandcode.core.hyperframes import hyperframes_version
 from cogandcode.core.paths import render_dir, repo_root
 
@@ -31,7 +31,7 @@ ROOT = repo_root()
 RENDER = render_dir(ROOT)
 HF_VERSION = hyperframes_version(ROOT)
 LIB_ORDER = ["rand", "geom", "springs", "camera", "paper", "particles", "counter", "diagrams", "gear-iris", "rig", "light", "fracture", "atmosphere", "generators", "house"]
-W, H, FPS = 1080, 1920, 60
+W, H, FPS = 1080, 1920, 60   # pre-v5 default; an episode's own rate comes from episode_fps() (30 from v5)
 
 
 def _write(p: Path, text: str) -> None:
@@ -93,7 +93,11 @@ def episode_dir(eid: str) -> Path:
     return ROOT / _cog_json("episode", "status", eid)["episode"]["folder_path"]
 
 
-def timeline_data(d: Path, eid: str) -> dict:
+def episode_fps(eid: str) -> int:
+    return delivery_fps(_cog_json("episode", "status", eid)["episode"].get("options"))
+
+
+def timeline_data(d: Path, eid: str, fps: int = FPS) -> dict:
     sb = json.loads((d / "04_script" / "storyboard.json").read_text(encoding="utf-8"))
     beats, t = [], 0.0
     for b in sb["beats"]:
@@ -123,7 +127,7 @@ def timeline_data(d: Path, eid: str) -> dict:
                        "end": round(b["start"] + 0.1 + (i + 0.85) * per, 3)} for i, w in enumerate(ws)]
     duration = round(max(beats[-1]["end"], words[-1]["end"] + 0.3 if words else 0), 3)
     twist = next((b["start"] for b in beats if b["arc"] == "twist"), None)
-    return {"episode": eid, "duration": duration, "fps": FPS, "source": source, "beats": beats, "words": words,
+    return {"episode": eid, "duration": duration, "fps": fps, "source": source, "beats": beats, "words": words,
             "twist_at": twist}
 
 
@@ -165,7 +169,8 @@ def init_episode(eid: str, plate: str, three: bool, guides: bool, force: bool) -
     if (proj / "index.html").exists() and not force:
         raise SystemExit(f"scenes: {proj.relative_to(ROOT)} already has index.html (use --force to rewrite index.html "
                          "and the captions layer; your compositions and ep/ are kept)")
-    data = timeline_data(d, eid)
+    fps = episode_fps(eid)
+    data = timeline_data(d, eid, fps)
     kit = copy_kit(proj, three=three)
     write_data(proj, data)
     project_files(proj, f"{eid}-scenes")
@@ -205,7 +210,7 @@ def init_episode(eid: str, plate: str, three: bool, guides: bool, force: bool) -
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{dur}" data-width="{W}"
-      data-height="{H}" data-fps="{FPS}">
+      data-height="{H}" data-fps="{fps}">
 {chr(10).join(hosts)}
     </div>
     <script>
@@ -238,7 +243,7 @@ def main() -> int:
         init_episode(a.episode, a.plate, a.three, a.guides, a.force)
     elif a.cmd == "data":
         d = episode_dir(a.episode)
-        data = timeline_data(d, a.episode)
+        data = timeline_data(d, a.episode, episode_fps(a.episode))
         write_data(d / "06_animation" / "scenes", data)
         print(f"scenes: data/timeline.js refreshed ({data['source']}, {data['duration']} s)")
     elif a.cmd == "sync":

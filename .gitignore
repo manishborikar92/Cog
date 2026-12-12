@@ -54,3 +54,12 @@ db/exports/
 # and preflight recreate it), and per-user local settings
 .claude/skills/
 .claude/settings.local.json
+
+# v5 spikes: renders, snapshots, stand-in audio and contact sheets are rebuildable
+render/spike/**/out/
+render/spike/**/snap*/
+render/spike/**/*.wav
+render/spike/v5-bakeoff/*.png
+# Stage 4b animatics: keep only the accepted animatic (the regression reference)
+episodes/**/04b_animatic/*.mp4
+!episodes/**/04b_animatic/animatic_v2c.mp4

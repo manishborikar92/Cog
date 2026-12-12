@@ -1,0 +1,242 @@
+{
+ "bgm": {
+  "brief": "A clockwork model town at night: escapement ticks and plucked D minor keep the traffic orderly through the setup, a lift of hope as the bridge lowers, then the floor drops out after 'right?'. Driving eighths build the cascade, cut to silence, and land the hit on 'Eighty'; a heavy stuck stillness follows, and the loop opens up as traffic flows again, closing on the motif. Ticks because the town runs like a clock until the shortcut breaks it; eighths because the cascade is a crowd moving as one.",
+  "key": "D",
+  "mode": "minor",
+  "tempo": 108,
+  "progression": [
+   "i",
+   "VI",
+   "III",
+   "VII"
+  ],
+  "instruments": {
+   "pad": "saw",
+   "bass": "eighths",
+   "pulse": "ticks",
+   "drums": "soft"
+  },
+  "colour": {
+   "brightness": 0.4,
+   "reverb": 2.2
+  },
+  "sections": [
+   {
+    "start": 0.0,
+    "energy": 0.6
+   },
+   {
+    "start": 2.82,
+    "energy": 0.45
+   },
+   {
+    "start": 6.74,
+    "energy": 0.3
+   },
+   {
+    "start": 18.33,
+    "energy": 0.35
+   },
+   {
+    "start": 22.91,
+    "energy": 0.5
+   },
+   {
+    "start": 28.9,
+    "energy": 0.0
+   },
+   {
+    "start": 29.93,
+    "energy": 0.55
+   },
+   {
+    "start": 33.0,
+    "energy": 0.7
+   },
+   {
+    "start": 36.5,
+    "energy": 0.82
+   },
+   {
+    "start": 40.45,
+    "energy": 0.0
+   },
+   {
+    "start": 41.05,
+    "energy": 0.75
+   },
+   {
+    "start": 45.4,
+    "energy": 1.0
+   },
+   {
+    "start": 47.0,
+    "energy": 0.55
+   },
+   {
+    "start": 54.15,
+    "energy": 0.4
+   },
+   {
+    "start": 58.4,
+    "energy": 0.55
+   }
+  ],
+  "motif_at": null,
+  "seed": 3
+ },
+ "sfx": [
+  {
+   "name": "piston_thunk",
+   "t": 0.02,
+   "gain_db": -4,
+   "note": "B01 the gold bridge slams down"
+  },
+  {
+   "name": "boom_soft",
+   "t": 0.02,
+   "gain_db": -11,
+   "note": "B01 weight under the slam"
+  },
+  {
+   "name": "data_blip",
+   "t": 2.55,
+   "gain_db": -8,
+   "note": "B01/B02 readout snaps 65 -> 80 red"
+  },
+  {
+   "name": "downer",
+   "t": 6.4,
+   "gain_db": -15,
+   "note": "B02 +15 MIN lands, the amber car sinks into the jam",
+   "params": {
+    "dur": 0.3
+   }
+  },
+  {
+   "name": "scan_sweep",
+   "t": 8.36,
+   "gain_db": -18,
+   "pan": -0.5,
+   "note": "B03 route one draws"
+  },
+  {
+   "name": "scan_sweep",
+   "t": 10.66,
+   "gain_db": -13,
+   "pan": 0.35,
+   "seed": 9,
+   "note": "B03 route two draws"
+  },
+  {
+   "name": "data_stream",
+   "t": 13.42,
+   "gain_db": -15,
+   "params": {
+    "dur": 0.3
+   },
+   "note": "B03 cars pour into the narrow street"
+  },
+  {
+   "name": "ui_pop",
+   "t": 15.17,
+   "gain_db": -9,
+   "note": "B03 45 MIN tag lands on the highway"
+  },
+  {
+   "name": "ui_swipe",
+   "t": 18.02,
+   "gain_db": -11,
+   "note": "B04 traffic splits evenly"
+  },
+  {
+   "name": "notify_chime",
+   "t": 22.7,
+   "gain_db": -10,
+   "note": "B04 readout settles on 65"
+  },
+  {
+   "name": "motor_whir",
+   "t": 25.15,
+   "gain_db": -15,
+   "pan": 0.25,
+   "params": {
+    "dur": 1.6
+   },
+   "note": "B05 bridge lowers on cables"
+  },
+  {
+   "name": "metal_click",
+   "t": 27.47,
+   "gain_db": -4,
+   "note": "B05 bridge locks onto the narrow streets"
+  },
+  {
+   "name": "whoosh",
+   "t": 32.98,
+   "gain_db": -9,
+   "pan": -0.3,
+   "params": {
+    "dur": 0.5
+   },
+   "note": "B06 amber car arrives home first"
+  },
+  {
+   "name": "gear_ratchet",
+   "t": 34.62,
+   "gain_db": -11,
+   "note": "B06 cars peel off the highways"
+  },
+  {
+   "name": "riser",
+   "t": 41.1,
+   "gain_db": -21,
+   "params": {
+    "dur": 3.4
+   },
+   "note": "B07 the jam fills both narrow streets"
+  },
+  {
+   "name": "reveal_hit",
+   "t": 45.4,
+   "gain_db": -2,
+   "note": "B07 'Eighty' readout slams red (signature shot)"
+  },
+  {
+   "name": "downer",
+   "t": 46.98,
+   "gain_db": -11,
+   "seed": 21,
+   "note": "B07 jam groan, the town freezes"
+  },
+  {
+   "name": "error_buzz",
+   "t": 51.76,
+   "gain_db": -11,
+   "note": "B07 85 tag flashes, the car slides back"
+  },
+  {
+   "name": "latch_click",
+   "t": 58.32,
+   "gain_db": -8,
+   "note": "B08 the avenues around 42nd Street flip from jammed to flowing"
+  },
+  {
+   "name": "whoosh_fall",
+   "t": 61.09,
+   "gain_db": -11,
+   "note": "B08 traffic eases, avenues cool"
+  },
+  {
+   "name": "motor_whir",
+   "t": 63.62,
+   "gain_db": -15,
+   "pan": 0.25,
+   "seed": 30,
+   "params": {
+    "dur": 0.8
+   },
+   "note": "B08 the bridge lifts away"
+  }
+ ]
+}

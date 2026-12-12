@@ -8,15 +8,15 @@
 | Container | **MP4**, `-movflags +faststart`, no edit lists |
 | Video codec | **H.264 High profile**, progressive, `yuv420p` (4:2:0) |
 | Colour | **BT.709**: primaries, transfer and matrix all tagged `bt709`, TV range |
-| Frame rate | **60 fps** constant |
+| Frame rate | **30 fps** constant (pipeline v5, plan of record D13; episodes before v5 were made at 60 fps, and `cog-finalize`, `cog-spec` and `cog-qa` take the rate from the episode) |
 | Bitrate | VBR, target **~12 Mbps** (maxrate 16M, bufsize 24M). Flat animation often comes in lower, which is fine; QA fails a file only above the maxrate or below 2 Mbps (a broken encode). |
-| GOP | Closed GOP, **`-g 30`**, keyint_min 30, scene-cut off |
+| GOP | Closed GOP, a keyframe every 0.5 s: **`-g 15`**, keyint_min 15 at 30 fps (30 at 60 fps), scene-cut off |
 | B-frames | **2** (`-bf 2`) |
 | Audio codec | **AAC-LC**, stereo, **48 kHz**, **384 kbps** |
 | Loudness | Integrated **-14 LUFS** (the mixer aims for ±0.5; QA accepts ±1), true peak **≤ -1.0 dBTP** |
 | Duration | Matches `duration_target_s` within ±10%, and stays inside 40–180 s (trials and dry runs are exempt) |
 | Captions | A clean English `captions.srt` is uploaded with every Short, alongside the burned-in kinetic captions |
-| Safe zones | Top 200, bottom 420, right 140, left 60 px; captions centred in y 1100–1400 (see the [creative bible](../creative/creative-bible.md#captions-and-safe-zones)) |
+| Safe zones | Top 200, bottom 420, right 140, left 60 px; captions in the band y 0.64–0.78 (about 1230–1500 px) (see the [creative bible](../creative/creative-bible.md#captions-and-safe-zones)) |
 
 ## Reference encode
 
@@ -25,8 +25,8 @@ HyperFrames renders the picture. FFmpeg then makes the delivery file from it and
 ```powershell
 ffmpeg -y -i render\picture.mp4 -i 05_audio\mix\mix.wav `
   -map 0:v:0 -map 1:a:0 `
-  -c:v libx264 -profile:v high -pix_fmt yuv420p -r 60 `
-  -b:v 12M -maxrate 16M -bufsize 24M -g 30 -keyint_min 30 -sc_threshold 0 -bf 2 `
+  -c:v libx264 -profile:v high -pix_fmt yuv420p -r 30 `
+  -b:v 12M -maxrate 16M -bufsize 24M -g 15 -keyint_min 15 -sc_threshold 0 -bf 2 `
   -x264-params "open-gop=0" `
   -color_primaries bt709 -color_trc bt709 -colorspace bt709 -color_range tv `
   -c:a aac -profile:a aac_low -b:a 384k -ar 48000 -ac 2 `
