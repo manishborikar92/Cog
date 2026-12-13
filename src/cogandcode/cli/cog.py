@@ -1406,7 +1406,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = sub.add_parser("asset", help="register a non-code file").add_subparsers(dest="cmd", required=True).add_parser("add")
     p.add_argument("path"); p.add_argument("--episode"); p.add_argument("--kind", required=True)
-    p.add_argument("--origin", required=True, choices=["code", "cc0_stem", "elevenlabs", "font_ofl"])
+    p.add_argument("--origin", required=True, choices=["code", "cc0_stem", "elevenlabs", "font_ofl", "cc0_library", "royalty_free_library"])
     p.add_argument("--licence", required=True); p.set_defaults(fn=cmd_asset_add)
 
     p = sub.add_parser("voice", help="voice cast and paid generations")

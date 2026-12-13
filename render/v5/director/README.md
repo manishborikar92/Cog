@@ -28,6 +28,7 @@ node render\v5\director\direct.mjs log    episodes\<id> [--name animatic_r3]
 | `sets/pieces.js` | browser | Set pieces by type, fixed coordinates from the plan, practical lights that glow themselves |
 | `vfx.js` | browser | The cloud band (races in lapses, runs back in rewinds), `dust_motes`, `dust_burst`, `rain` |
 | `main.js` | browser | The page: `renderAt(t)` on every `hf-seek`, the cast as lit cards through `render/v5/cast/character.js`, prop lights, temp captions, on-screen text, projected labels, the slate |
+| `tools/full_sound.py` | Python | Full sound for a render (phase 1c): `cogandcode.audio.library` places one SFX per plan event, ambience with J-cuts and one music track cut on bar lines (reveal on a downbeat) from `assets/audio/index.json`, falling back to the procedural kit where the library has no match. Writes `04b_animatic/sound_<name>/` (`mix.wav`, `cues.json`, `mix_report.json`). Flags: `--library DIR`, `--reveal T`, `--project DIR`. |
 | `tools/temp_sound.py` | Python | Temp mix: the stand-in voice (joined from the beat WAVs when `standin.wav` is missing), a music bed ducked 8 dB, ambience with J-cuts, stake knocks and the plan's SFX |
 | `tools/standin_voice.ps1` | PowerShell | One beat of the free local stand-in voice (SAPI), with its word timings |
 | `kits/kenney/city-kit-suburban/` | asset | Kenney City Kit (Suburban), CC0 (see its `License.txt`) |

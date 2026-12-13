@@ -20,7 +20,7 @@ from pathlib import Path
 import numpy as np
 import soundfile as sf
 
-from cogandcode.audio import bgm, masking, sfx
+from cogandcode.audio import bgm, library, masking, sfx
 from cogandcode.audio.dsp import SR
 from cogandcode.audio.mixer import mix
 
@@ -28,6 +28,9 @@ ap = argparse.ArgumentParser()
 ap.add_argument("episode")
 ap.add_argument("--name", required=True)
 ap.add_argument("--project")
+ap.add_argument("--library", default="assets/audio", help="licensed library root (its index.json); procedural fallback where it has no match")
+ap.add_argument("--track", help="library path of the music track (default: the nearest tempo to the plan's temp_score)")
+ap.add_argument("--reveal", type=float, help="film time of the reveal (a downbeat); default: the plan's swell event")
 a = ap.parse_args()
 ep = Path(a.episode)
 plan = json.loads((ep / "04_script/scene_plan.json").read_text(encoding="utf-8"))
@@ -39,6 +42,16 @@ out = ep / "04b_animatic" / f"sound_{a.name}"
 db = lambda g: 10 ** (g / 20)
 R = np.random.default_rng(11)
 cues = []
+INDEX = library.load_index(Path(a.library))
+LIB = Path(a.library)
+
+
+def load_clip(rel):
+    x, sr_ = sf.read(LIB / rel, always_2d=True)
+    x = x.mean(1) if x.shape[1] > 1 else x[:, 0]
+    if sr_ != SR:
+        x = np.interp(np.linspace(0, len(x) - 1, int(len(x) * SR / sr_)), np.arange(len(x)), x)
+    return x / max(1e-6, np.abs(x).max())
 
 
 def place(bus, x, t, gain_db=0.0, pan=0.0, what=""):
@@ -94,14 +107,18 @@ AMB = {  # kind -> list of (generator, gain dB)
     "evening breeze": [(lambda d, s: sfx.render("wind_bed", seed=s, pitch=0.9, intensity=0.3, dur=d), -23), (birds, -36)],
 }
 bed = np.zeros((N, 2))
-for i, am in enumerate(SND.get("ambience", [])):
-    t0 = max(0.0, am["t0"] - 0.5) if am["t0"] > 0 else 0.0
-    d = am["t1"] - t0 + 0.8
-    for j, (gen, g) in enumerate(AMB.get(am["kind"], AMB["day breeze"])):
-        x = gen(d, 40 + 7 * i + j)
-        x = x / max(1e-6, np.abs(x).max())
-        x = x * env(len(x), 0.8 if am["t0"] > 0 else 0.0, 0.8 if am["t1"] < DUR else 0.0)
-        place(bed, x, t0, g, pan=(-0.25 if j else 0.0), what=f"ambience {am['kind']}" if j == 0 else "")
+for i, am in enumerate(library.ambience_cues(SND.get("ambience", []), DUR, INDEX, lead=0.5)):   # every change is a J-cut
+    t0, d = am["t_start"], am["t_end"] - am["t_start"] + (0.0 if am["t_end"] >= DUR else 0.0)
+    if am["file"]:                                           # a licensed bed, looped to length, one layer
+        x = load_clip(am["file"]); x = np.tile(x, int(d * SR / max(1, len(x))) + 1)[:int(d * SR)]
+        layers = [(x, -24, 0.0)]
+    else:                                                    # the procedural beds
+        layers = []
+        for j, (gen, g) in enumerate(AMB.get(am["kind"], AMB["day breeze"])):
+            x = gen(d, 40 + 7 * i + j); layers.append((x / max(1e-6, np.abs(x).max()), g, -0.25 if j else 0.0))
+    for j, (x, g, pan) in enumerate(layers):
+        x = x * env(len(x), am["fade_in"], am["fade_out"])
+        place(bed, x, t0, g, pan=pan, what=f"ambience {am['kind']}" + (f" [{am['file']}]" if am["file"] else "") if j == 0 else "")
 
 # ---------------------------------------------------------------- footfalls and acting accents, from the acting log
 log = ep / "04b_animatic" / f"acting_log_{a.name}.jsonl"
@@ -141,23 +158,16 @@ for p in plan.get("set", {}).get("pieces", []):
                 place(bed, sfx.render("latch_click", seed=90 + k, pitch=0.9, intensity=0.5), e["t0"] + 0.07 * k, -24, -0.5 + k / 3, "lanterns lit" if k == 0 else "")
         if p["type"] == "road" and e["how"] == "grow":
             place(bed, sfx.render("rustle", seed=31, pitch=0.6, intensity=0.5, dur=e["t1"] - e["t0"]), e["t0"], -26, 0, f"road {p['id']} paves")
-for k, e in enumerate(SND.get("events", [])):
-    t, kind = e["t"], e["kind"]
-    if kind == "hit":
-        place(bed, sfx.render("thud", seed=71 + k, pitch=0.7, intensity=0.9), t, -10, 0, e["what"])
-    elif kind == "thud":
-        place(bed, sfx.render("thud", seed=73 + k, pitch=0.85, intensity=0.7), t, -12, 0, e["what"])
-    elif kind == "pop":
-        place(bed, sfx.render("rustle", seed=72 + k, pitch=1.1, intensity=0.6, dur=0.4), t, -18, 0, e["what"])
-    elif kind == "hammer":                                   # a time-lapse of work: fast, scattered knocks across the stereo field
-        tt = t
-        while tt < e["until"]:
-            place(bed, sfx.render("wood_knock", seed=int(R.integers(9999)), pitch=float(R.uniform(0.9, 1.4)), intensity=0.7), tt, -17, float(R.uniform(-0.6, 0.6)))
-            tt += float(R.uniform(0.09, 0.2))
-        cues.append({"t": t, "what": e["what"]})
-    elif kind == "rewind":                                   # a rewind in the picture: the same falling whoosh as the house's
-        place(bed, sfx.render("whoosh_fall", seed=6 + k, pitch=0.7, intensity=0.6, dur=e.get("until", t + 1.2) - t), t, -17, 0, e["what"])
-    # "steps" come from the acting log; "swell" is the bed's own energy (sections), never a riser
+PROC = {"hit": ("thud", dict(pitch=0.7, intensity=0.9)), "thud": ("thud", dict(pitch=0.85, intensity=0.7)),
+        "pop": ("rustle", dict(pitch=1.1, intensity=0.6, dur=0.4)), "hammer": ("wood_knock", dict(pitch=1.1, intensity=0.7)),
+        "rewind": ("whoosh_fall", dict(pitch=0.7, intensity=0.6, dur=1.2))}
+events = [e for e in SND.get("events", []) if e["kind"] != "steps"]   # footfalls come from the acting log; "swell" is the bed's energy
+for k, c in enumerate(library.place_events(events, INDEX)):          # one cue per plan event, library file first, procedural fallback
+    if c["file"]:
+        place(bed, load_clip(c["file"]), c["t"], c["gain_db"], c["pan"], f"{c['what']} [{c['file']}]")
+    else:
+        name, kw = PROC[c["kind"]]
+        place(bed, sfx.render(name, seed=71 + k, **kw), c["t"], c["gain_db"], c["pan"], c["what"] if c["kind"] != "hammer" else "")
 
 sf.write(out / "sfx.wav", bed.astype(np.float32), SR, subtype="FLOAT")
 
@@ -168,6 +178,23 @@ score = {"key": "D", "mode": "major", "tempo": 92, "progression": ["D", "G", "Bm
 sections = SND.get("sections") or [{"start": s["t0"], "energy": 0.5} for s in plan["scenes"]]
 stems = bgm.render(score, DUR, sections, motif=False)
 music = stems["mix"]
+tracks = library.find(INDEX, [["music"]], music=True)
+if tracks:                                                   # a licensed human-made track, cut on bar lines, the reveal on a downbeat
+    reveal = a.reveal or next((e["t"] for e in SND.get("events", []) if e["kind"] == "swell"), DUR * 0.7)
+    want = float(score["tempo"])
+    tr = next((t for t in tracks if t["path"] == a.track), None) or min(tracks, key=lambda t: min(abs(t.get("bpm", 0) - want * m) for m in (0.5, 1, 2)))
+    x, tsr = sf.read(LIB / tr["path"], always_2d=True)
+    x = x if x.shape[1] == 2 else np.repeat(x[:, :1], 2, 1)
+    bpm = tr.get("bpm") or library.estimate_bpm(x, tsr)
+    plan_m = library.bar_cut_plan(bpm, DUR, reveal, len(x) / tsr, first_downbeat=tr.get("first_downbeat", 0.0))
+    bar_n = int(round(4 * 60 / bpm * tsr)); x = x[int(plan_m["track_in_s"] * tsr):]
+    x = np.concatenate([x[:max(1, (len(x) // bar_n)) * bar_n]] * plan_m["loops"])         # loop by whole bars
+    idx_ = np.linspace(0, len(x) - 1, int(len(x) / plan_m["stretch"] * SR / tsr))          # speed change within +-4 %
+    x = np.stack([np.interp(idx_, np.arange(len(x)), x[:, c]) for c in range(2)], 1)
+    music = np.zeros((N, 2)); seg = x[:int((plan_m["t_out"] - plan_m["t_in"]) * SR)]
+    seg = seg * env(len(seg), 0.0 if plan_m["t_in"] == 0 else 0.05, 0.4)[:, None]
+    i0 = int(plan_m["t_in"] * SR); music[i0:i0 + len(seg)] = seg[:N - i0]
+    stems["meta"] = {"track": tr["path"], "licence": tr["licence"], "bar_cut": plan_m}
 sf.write(out / "bgm.wav", music.astype(np.float32), SR, subtype="FLOAT")
 
 # ---------------------------------------------------------------- the stand-in voice, padded to the film, then the master

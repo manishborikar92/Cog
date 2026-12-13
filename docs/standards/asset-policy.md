@@ -25,7 +25,7 @@ Every non-code file that reaches a render is registered:
 .venv\Scripts\cog.exe asset add <path> --episode <id> --kind <sfx|bgm|stem|font|voice> --origin <code|cc0_stem|elevenlabs|font_ofl> --licence "<licence and source URL>"
 ```
 
-- `origin` must be one of `code`, `cc0_stem`, `elevenlabs` or `font_ofl` today. Phase 1c (plan of record §5 step 5) adds the origins for human-made library files (CC0 and royalty-free kits, SFX and music) through a database migration, before the first one reaches a render.
+- `origin` must be one of `code`, `cc0_stem`, `elevenlabs`, `font_ofl`, `cc0_library` (CC0 packs such as Kenney) or `royalty_free_library` (royalty-free packs that allow monetised YouTube use: Sonniss, the YouTube Audio Library). The last two came with migration 008 (2026-12-13).
 - The SHA-256 of each file is stored. QA's provenance check fails a render that uses an unregistered or remote file.
 - CC0 stems live only in `assets/audio/cc0/`. Each one has a sidecar `.json` with its source URL, licence and download date. The studio libraries keep the same sidecar for every file.
 
