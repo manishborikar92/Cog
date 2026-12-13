@@ -130,6 +130,82 @@ def building_overlaps(plan: dict, step: float = 0.1) -> list[str]:
     return found
 
 
+# ---------------------------------------------------------------- line of action, prop jumps, pops
+def _on_side(side: str, p) -> bool:
+    """The camera is on its scene's side: south z < 0, north z > 0, west x < 0, east x > 0."""
+    return {"south": p[2] < 0, "north": p[2] > 0, "west": p[0] < 0, "east": p[0] > 0}.get(side, True)
+
+
+def line_crossings(plan: dict) -> list[str]:
+    """The camera stays on its scene's side of the line of action, on every key, drift and move between keys, and a
+    cut between scenes does not flip the side (unless the transition hides it)."""
+    out = []
+    scenes = plan["scenes"]
+    for s in scenes:
+        side = s.get("line_of_action", {}).get("camera_side")
+        if not side:
+            continue
+        keys = s["camera"]
+        pts = []
+        for i, k in enumerate(keys):
+            pts.append((k["t"], k["pos"]))
+            if "drift" in k:
+                end = [a + d for a, d in zip(k["pos"], k["drift"])]
+                pts.append((k["t"] + k.get("hold", 0), end))
+        for i in range(len(pts) - 1):                         # a straight run between points, sampled
+            for u in (0.25, 0.5, 0.75):
+                pts.append((pts[i][0], [a + u * (b - a) for a, b in zip(pts[i][1], pts[i + 1][1])]))
+        for t, p in pts:
+            if not _on_side(side, p):
+                out.append(f'{s["id"]} @{t:.2f}: the camera crosses the line of action ({side} side only) at {[round(v, 2) for v in p]}')
+                break
+    hidden = {"dissolve", "wipe", "push_through", "relight", "lapse", "rewind", "start"}
+    for a, b in zip(scenes, scenes[1:]):
+        sa, sb = (x.get("line_of_action", {}).get("camera_side") for x in (a, b))
+        if sa and sb and sa != sb and b["transition_in"]["type"] not in hidden:
+            out.append(f'{a["id"]} -> {b["id"]}: the cut jumps the line of action ({sa} to {sb}); use a dissolve, a wipe or a push-through')
+    return out
+
+
+def prop_jumps(plan: dict) -> list[str]:
+    """A prop placed at a point moves to the next point at no more than walking pace."""
+    out = []
+    for who, a in plan.get("acting", {}).items():
+        for pr in a.get("props", []):
+            pts = [(e["t"], e["at"]) for e in pr.get("events", []) if isinstance(e.get("at"), list)]
+            for (t0, p0), (t1, p1) in zip(pts, pts[1:]):
+                v = math.dist(p0, p1) / max(1e-6, t1 - t0)
+                if v > MAX_WALK:
+                    out.append(f'{who} prop {pr["id"]} jumps {math.dist(p0, p1):.1f} m in {t1 - t0:.2f} s ({v:.1f} m/s, max {MAX_WALK}) at {t1}')
+    return out
+
+
+def _visible(plan: dict, role: str, t: float) -> bool:
+    return any(sg["t0"] - 1e-6 <= t <= sg["t1"] + 1e-6 for sg in plan.get("blocking", {}).get(role, []))
+
+
+def pops(plan: dict) -> list[str]:
+    """Nothing pops: a set piece enters or exits with a `how`; a carried prop appears while its holder is on screen;
+    a resting prop that shows up mid-film says why (`cause` or `note`)."""
+    out = []
+    for p in plan.get("set", {}).get("pieces", []):
+        for e in p.get("events", []):
+            if not e.get("how"):
+                out.append(f'set piece {p["id"]}: {e["do"]} at {e["t0"]} has no "how" (a pop; say how it comes or goes)')
+    cuts = [s["t0"] for s in plan["scenes"]]
+    for who, a in plan.get("acting", {}).items():
+        for pr in a.get("props", []):
+            show = pr.get("show")
+            if not show or show[0] <= 1e-6:
+                continue
+            if "hand" in pr:
+                if not _visible(plan, who, show[0] + 0.15):
+                    out.append(f'{who} prop {pr["id"]} appears at {show[0]} while {who} is not on screen')
+            elif not (pr.get("cause") or pr.get("note")) and not any(abs(show[0] - c) < 0.05 for c in cuts):
+                out.append(f'{who} prop {pr["id"]} pops in at {show[0]} with no cause (add "cause" or show it at a cut)')
+    return out
+
+
 def check(plan_path: Path) -> tuple[list[str], list[str]]:
     plan = json.loads(plan_path.read_text(encoding="utf-8"))
     fails: list[str] = []
@@ -198,10 +274,6 @@ def check(plan_path: Path) -> tuple[list[str], list[str]]:
                         fails.append(f'{tag}: lands {lead:+.2f} s before "{k["word"]}" (want {LAND_MIN}-{LAND_MAX})')
                     if end < ws:
                         fails.append(f'{tag}: leaves before "{k["word"]}" is said')
-            if side == "south":
-                pts = [k["pos"]] + ([[a + d for a, d in zip(k["pos"], k["drift"])]] if "drift" in k else [])
-                if any(p[2] >= 0 for p in pts):
-                    fails.append(f"{tag}: camera crosses the line of action (z >= 0)")
         # time changes that need a held camera
         holds = [(k["t"], k["t"] + k.get("hold", 0)) for k in keys if not k.get("pass")]
         for tc in s.get("time_changes", []):
@@ -245,6 +317,11 @@ def check(plan_path: Path) -> tuple[list[str], list[str]]:
                 fails.append(f'{who} disappears at {sg["t1"]} without an "exit"')
 
     fails.extend(building_overlaps(plan))
+    fails.extend(line_crossings(plan))
+    fails.extend(prop_jumps(plan))
+    fails.extend(pops(plan))
+    from cogandcode.qa.framing import size_problems
+    fails.extend(size_problems(plan))
 
     rate = (landings + cuts) / dur * 60
     if rate < 18:

@@ -46,6 +46,8 @@ cog-spec = "cogandcode.qa.check_spec:main"
 cog-finalize = "cogandcode.qa.finalize:main"
 cog-thumb = "cogandcode.cli.thumb:main"
 cog-motion = "cogandcode.qa.motion_gate:main"
+cog-acting = "cogandcode.qa.acting_check:main"
+cog-framing = "cogandcode.qa.framing:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

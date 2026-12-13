@@ -1,7 +1,7 @@
 r"""cogandcode.qa.run_qa: the automated QA suite for stage 8 (Claude Code only). Writes 08_qa/checks.json.
 
     cog-qa --episode <id> [--skip-hf]
-    cog-qa --file final.mp4 [--scenes DIR] [--words-ref voice_timeline.json]
+    cog-qa --file final.mp4 [--scenes DIR] [--words-ref voice_timeline.json] [--motion-gate]
            [--cues 05_audio/cues.json [--storyboard storyboard.json]]
            [--target S | --exempt-duration] [--out checks.json] [--skip-hf]
 
@@ -26,7 +26,7 @@ from pathlib import Path
 import numpy as np
 
 from cogandcode.core.db import connect
-from cogandcode.core.episodes import delivery_fps, episode_status
+from cogandcode.core.episodes import delivery_fps, episode_status, is_v5
 from cogandcode.core.hyperframes import cli_cmd, find_cli
 from cogandcode.core.paths import repo_root
 from cogandcode.qa.check_spec import FPS as SPEC_FPS, check as spec_check, probe
@@ -305,6 +305,20 @@ def hf_report(scenes: Path) -> dict | None:
     return json.loads(Path(files[-1]).read_text(encoding="utf-8")) if files else None
 
 
+def motion_gate_result(file: Path, measure=None) -> tuple[bool, str, str, str]:
+    """The v5 motion gate (cog-motion) as one QA check: (ok, value, want, detail). A video it cannot measure fails."""
+    from cogandcode.qa import motion_gate
+
+    try:
+        m = (measure or motion_gate.measure)(file)
+    except Exception as ex:  # ffmpeg missing, unreadable video: the gate did not pass
+        return False, "could not measure", "the motion gate PASSes", str(ex)[:160]
+    verdict, fails, warns = motion_gate.judge(m)
+    value = (f"{verdict}: {m['framing_changes_per_min']} framing changes/min, median {m['speed_median_fws']} fw/s, "
+             f"{m['hard_cuts']} hard cuts, still {m['still_share']:.0%}")
+    return verdict == "PASS", value, "motion gate PASS (cog-motion)", "; ".join(fails + [f"warn: {w}" for w in warns])[:300]
+
+
 def run(
     file: Path,
     scenes: Path | None = None,
@@ -315,6 +329,7 @@ def run(
     check_registry: bool = True,
     sfx_hits: list[tuple[float, str]] | None = None,
     fps: int = SPEC_FPS,
+    motion_gate: bool = False,
 ) -> dict:
     checks: list[dict] = []
 
@@ -472,6 +487,10 @@ def run(
         seam = float(np.abs(a - b).mean() / 255)
         add("loop_seam", "loop_seam", "minor", seam <= 0.12, round(seam, 3), "<= 0.12 mean difference, last frame vs frame 0")
 
+    if motion_gate:                                           # v5: camera speed, framing rate, hard cuts, dead-still holds
+        ok, value, want, detail = motion_gate_result(file)
+        add("motion_gate", "motion_gate", "blocker", ok, value, want, detail)
+
     # engagement: motion and shot metrics against the quality bar (BAR_* above; docs/creative/creative-bible.md section 7)
     mm = motion_metrics(file, sfx_hits)
     if mm.get("frames", 0) >= 2:
@@ -598,6 +617,7 @@ def episode_args(eid: str) -> dict:
         "exempt": ep.get("kind") != "short",
         "sfx_hits": sfx_hit_times(cues, d / "04_script" / "storyboard.json", vt) if cues.exists() else None,
         "fps": delivery_fps(ep.get("options")),
+        "motion_gate": is_v5(ep.get("options")),
     }
 
 
@@ -615,8 +635,10 @@ def main() -> int:
     ap.add_argument("--skip-hf", action="store_true", help="skip hyperframes check (it is slow)")
     ap.add_argument("--no-registry", action="store_true", help="do not look media up in the database")
     ap.add_argument("--fps", type=int, help="the delivery frame rate (default: the episode's; 30 without one)")
+    ap.add_argument("--motion-gate", action="store_true", help="add the motion gate (cog-motion) as a blocker; on by default for v5 episodes")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
+    gate = args.motion_gate
     if args.episode:
         e = episode_args(args.episode)
         file, scenes, words, target, out, exempt = (
@@ -630,6 +652,7 @@ def main() -> int:
         if words is not None and not words.exists():
             words = None
         hits, fps = e["sfx_hits"], args.fps or e["fps"]
+        gate = gate or e["motion_gate"]
     elif args.file:
         file, scenes, words, target, out, exempt = (
             args.file,
@@ -649,7 +672,7 @@ def main() -> int:
         print(f"run_qa: {file} not found (run cog-finalize first)", file=sys.stderr)
         return 2
     res = run(Path(file), scenes, words, target, exempt or args.exempt_duration, args.skip_hf, not args.no_registry, hits,
-              fps)
+              fps, gate)
     if args.episode:
         merge_thumbnail(res, args.episode)
         merge_masking(res, Path(file).parent.parent)

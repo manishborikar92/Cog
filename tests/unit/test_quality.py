@@ -117,7 +117,7 @@ def test_colour_half_of_the_visual_check(tmp_path):
     assert not any("palette" in p for p in visual_check(_Cur(legacy), "ep002", same_palette)["problems"])
 
 
-def _v5_picture(d, plan=True, motion="PASS", review="pass"):
+def _v5_picture(d, plan=True, motion="PASS", review="pass", log=True):
     """Stages 4b and 4c of a v5 episode, from the pilot's real scene plan (it passes plan_check)."""
     from pathlib import Path
     pilot = Path(__file__).resolve().parents[2] / "episodes" / "2026-12-11-dry001-v5-pilot"
@@ -125,6 +125,9 @@ def _v5_picture(d, plan=True, motion="PASS", review="pass"):
     if plan:   # the plan reads its word clock from 04b_animatic/standin/words_aligned.json
         for rel in ("04_script/scene_plan.json", "04b_animatic/standin/words_aligned.json"):
             (d / rel).write_text((pilot / rel).read_text(encoding="utf-8"), encoding="utf-8")
+    if log:    # the acting log of the animatic render (direct.mjs log): the acting check and lip-sync score read it
+        (d / "04b_animatic" / "acting_log_animatic.jsonl").write_text(
+            (pilot / "04b_animatic" / "acting_log_pilot_v5_r3.jsonl").read_text(encoding="utf-8"), encoding="utf-8")
     (d / "04b_animatic" / "animatic.mp4").write_bytes(b"\0")
     if motion:
         (d / "04b_animatic" / "motion.json").write_text(json.dumps({"verdict": motion}), encoding="utf-8")
@@ -138,6 +141,7 @@ def test_v5_script_lock_needs_the_plan_and_the_animatic(tmp_path):
     assert lock_problems(_v5_picture(_scripted(tmp_path / "a")), v5) == []
     assert any("scene_plan" in p for p in lock_problems(_v5_picture(_scripted(tmp_path / "b"), plan=False), v5))
     assert any("motion gate" in p for p in lock_problems(_v5_picture(_scripted(tmp_path / "c"), motion="FAIL"), v5))
+    assert any("acting_log_animatic" in p for p in lock_problems(_v5_picture(_scripted(tmp_path / "f"), log=False), v5))
     revise = _v5_picture(_scripted(tmp_path / "d"), review="revise")
     assert any("blockers or majors" in p for p in lock_problems(revise, v5))
     assert lock_problems(revise, v5, owner=True) == []                    # the owner locks on the animatic

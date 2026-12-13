@@ -679,6 +679,8 @@ def validate(cur, ep: dict, stage: int) -> dict:
         _need_any(d, ("06_animation/shot_plan.md", "06_animation/style_brief.md"), e)
         _need_file(d, "06_animation/scenes/index.html", e)
         _need_file(d, "render/draft.mp4", e)
+        if is_v5(opts):
+            e.extend(v5_machine_checks(d, "draft"))
         cur.execute("SELECT count(*) AS n FROM episode_visuals WHERE episode_id=%s", (eid,))
         if cur.fetchone()["n"] == 0:
             e.append("no episode_visuals row (cog visual set …)")
@@ -750,6 +752,39 @@ ANIMATIC_MOTION = f"{ANIMATIC_DIR}/motion.json"
 ANIMATIC_REVIEW = f"{ANIMATIC_DIR}/frame_review.json"
 
 
+def v5_machine_checks(d: Path, render: str) -> list[str]:
+    """The phase 1d machine checks (plan of record step 6) for the render named `render` (animatic, draft): the framing
+    check on the scene plan, then the acting check and the lip-sync score on `04b_animatic/acting_log_<render>.jsonl`
+    (written by `direct.mjs render|log`). Each failure names the command that shows all of them."""
+    from cogandcode.qa import acting_check, framing
+
+    errs: list[str] = []
+    sp = d / SCENE_PLAN
+    if not sp.exists():
+        return errs                                      # the missing plan is reported by the caller
+    try:
+        fails, _ = framing.check(sp)
+    except Exception as ex:
+        fails = [f"framing could not read the plan: {ex}"]
+    if fails:
+        errs.append(f"{SCENE_PLAN} fails the framing check ({len(fails)}): {fails[0]}" + (" …" if len(fails) > 1 else "")
+                    + " (python -m cogandcode.qa.framing)")
+    log = d / ANIMATIC_DIR / f"acting_log_{render}.jsonl"
+    if not log.exists():
+        errs.append(f"{ANIMATIC_DIR}/acting_log_{render}.jsonl is missing (node render/v5/director/direct.mjs log episodes/{d.name} --name {render})")
+        return errs
+    try:
+        plan = json.loads(sp.read_text(encoding="utf-8"))
+        words = d / plan["words"] if plan.get("words") else None
+        rep = acting_check.check(log, words if words and words.exists() else None, sp)
+    except Exception as ex:
+        rep = {"fails": [f"acting check could not read the log: {ex}"]}
+    if rep["fails"]:
+        errs.append(f"{log.name} fails the acting check ({len(rep['fails'])}): {rep['fails'][0]}"
+                    + (" …" if len(rep["fails"]) > 1 else "") + f" (cog-acting {log.name} --words … --plan …)")
+    return errs
+
+
 def v5_picture_problems(d: Path, owner: bool = False) -> list[str]:
     """What stages 4b and 4c must hold before stage 4 finishes and before script_lock (v5 only).
     A 'revise' frame review blocks an auto lock; the owner may lock over it after watching the animatic."""
@@ -765,6 +800,7 @@ def v5_picture_problems(d: Path, owner: bool = False) -> list[str]:
         if fails:
             errs.append(f"{SCENE_PLAN} fails plan_check ({len(fails)}): {fails[0]}"
                         + (" …" if len(fails) > 1 else "") + " (python -m cogandcode.qa.plan_check)")
+    errs.extend(v5_machine_checks(d, "animatic"))
     _need_file(d, ANIMATIC, errs)
     m = _need_json(d, ANIMATIC_MOTION, errs)
     if m is not None and (not isinstance(m, dict) or m.get("verdict") != "PASS"):
