@@ -1,0 +1,11 @@
+{
+ "id": "elder", "name": "Elderly neighbour", "role": "an old man of the town",
+ "body": { "height": 1.7, "heads": 4.6, "build": 0.2, "sex": "m", "stoop": 0.6 },
+ "skin": "#e3a77c",
+ "face": { "nose": "long", "brows": "#e6e2da", "lines": 1 },
+ "hair": { "style": "balding", "color": "#e6e2da" },
+ "beard": { "style": "mutton", "color": "#e6e2da", "dark": "#c9c4ba" },
+ "hat": { "style": "none" },
+ "clothes": { "shirt": "#f4efe6", "vest": "#6b4a32", "buttons": "#c9a646", "coat": "jacket", "coatColor": "#3f6650", "trousers": "#6b6a3a", "shoes": "#3b2a20", "tie": "#7a2a2a" },
+ "voice_id": null
+}

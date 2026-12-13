@@ -1,0 +1,11 @@
+{
+ "id": "child", "name": "Newsboy (child)", "role": "a boy of about nine",
+ "body": { "height": 1.28, "heads": 3.8, "build": 0.0, "sex": "m", "legs": 0.44 },
+ "skin": "#f0c19a",
+ "face": { "nose": "button", "brows": "#c4602b", "rosy": 1 },
+ "hair": { "style": "curly", "color": "#c4602b" },
+ "beard": { "style": "none" },
+ "hat": { "style": "flatcap", "color": "#55555e" },
+ "clothes": { "shirt": "#e8dcc4", "shorts": true, "trousers": "#6b4a32", "suspenders": "#7a2a2a", "stockings": "#4a4440", "shoes": "#2a201c", "rolled": true },
+ "voice_id": null
+}

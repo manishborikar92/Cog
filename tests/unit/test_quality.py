@@ -148,3 +148,21 @@ def test_delivery_fps_moves_to_30_in_v5():
     from cogandcode.core.episodes import delivery_fps
     assert delivery_fps({"plan_version": 5}) == 30
     assert delivery_fps({"plan_version": 3}) == 60 and delivery_fps(None) == 60
+
+
+def test_plan_check_catches_a_walk_through_a_building():
+    """A walk across the house footprint fails; the same walk round it, or up the steps onto the porch, passes."""
+    from cogandcode.qa.plan_check import building_overlaps
+
+    house = {"id": "house", "type": "house_victorian", "at": [-14, 0]}
+    plan = {"set": {"pieces": [house]}, "blocking": {"a": [{"t0": 0, "t1": 4, "from": [-3.2, -2.6], "to": [-9.0, -6.2]}]}}
+    assert building_overlaps(plan)                                  # cuts the porch corner (the step 7 fault)
+    plan["blocking"]["a"][0]["to"] = [-7.5, -10.0]
+    assert building_overlaps(plan) == []                            # routed wide of the corner
+    plan["blocking"]["a"] = [{"t0": 0, "t1": 1, "from": [-4.6, 0], "to": [-6.0, 0], "y": [0, 0.6]},
+                             {"t0": 1, "t1": 2, "from": [-6.0, 0], "to": [-6.8, 2.5], "y": [0.6, 0.6]}]
+    assert building_overlaps(plan) == []                            # up the steps and along the porch floor
+    plan["blocking"]["a"][1]["y"] = [0, 0]
+    assert building_overlaps(plan)                                  # along the porch at ground height: inside it
+    house["events"] = [{"t0": -1, "t1": -0.5, "do": "exit", "how": "unbuild"}]
+    assert building_overlaps(plan) == []                            # no house, nothing to walk into

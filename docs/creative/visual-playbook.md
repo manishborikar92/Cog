@@ -93,4 +93,4 @@ The targets moved to the [creative bible](creative-bible.md#7-what-the-checks-me
 
 | Short | Viewed vs swiped | APV | Drops (time → beat → likely cause) | Bar change |
 | --- | --- | --- | --- | --- |
-| ep001 | pending | pending | pending (retro due 48 h after 2026-12-09 16:00 UTC) | none yet |
+| ep001 | not entered (Studio only) | 80.2% (44 s / 55.12 s; 645 engaged, 43.27% Tier-1) | 0.55–1.65 s → B01 hook press (−9.8 pp/step: feed swipe/replay + claim before warship stake); 4.96–7.17 s → B02 6.45 s single-shot carrier hold after 2.9 s settle (−6.4 / −4.0 pp, relative min 0.548); 43.54–44.10 s → B08 8.57 s microscope zoom (−1.7 pp) | none yet (n = 1 < 3; checks.json pre-avg_shot_len/max_hold; added learnings #1–#2 as hypotheses) |

@@ -49,6 +49,87 @@ def _words(plan_path: Path, plan: dict) -> dict[str, float]:
     return out
 
 
+# ---------------------------------------------------------------- characters against buildings (set footprints)
+BODY_R = 0.25          # a character's half-width on the ground, metres
+# house_victorian in its own frame (porch toward +x): the solid body; the porch floor (0.6 m up, walkable only at
+# height >= 0.5); the front steps, walkable at any height. Kept in step with render/v5/director/sets/pieces.js.
+HOUSE_BODY = (-5.6, 5.6, -5.1, 5.1)
+HOUSE_PORCH = (5.5, 8.35, -5.4, 5.4)
+HOUSE_STEPS = (7.6, 9.4, -1.0, 1.0)
+
+
+def _present(piece: dict, t: float) -> bool:
+    """A piece is in the world unless its events (or "present": false) say it is gone; transitions count as there."""
+    on = piece.get("present", True) is not False
+    for e in sorted(piece.get("events", []), key=lambda e: e["t0"]):
+        if t < e["t0"]:
+            break
+        if t < e.get("t1", e["t0"] + 0.3):
+            return True
+        on = e["do"] == "enter"
+    return on
+
+
+def _local(pt, at, ry_deg):
+    x, z = pt[0] - at[0], pt[1] - at[1]
+    c, s = math.cos(math.radians(ry_deg)), math.sin(math.radians(ry_deg))
+    return x * c - z * s, x * s + z * c
+
+
+def _inside(r, x, z, pad=BODY_R):
+    return r[0] - pad <= x <= r[1] + pad and r[2] - pad <= z <= r[3] + pad
+
+
+def solids(plan: dict) -> list[tuple[str, dict, callable]]:
+    """Every building-like piece as (name, piece, hit(x, z, y) -> bool)."""
+    out = []
+    for p in plan.get("set", {}).get("pieces", []):
+        if p["type"] == "house_victorian":
+            at, ry = p["at"], p.get("ry", 0)
+            def hit(x, z, y, at=at, ry=ry):
+                lx, lz = _local((x, z), at, ry)
+                if _inside(HOUSE_BODY, lx, lz):
+                    return True
+                return _inside(HOUSE_PORCH, lx, lz) and y < 0.5 and not _inside(HOUSE_STEPS, lx, lz, 0)
+            out.append((p["id"], p, hit))
+        elif p["type"] == "kenney":
+            for k, it in enumerate(p.get("items", [])):
+                tree = "tree" in it["model"]
+                half = it.get("footprint_r", p.get("footprint_r", 0.5 if tree else 0.45 * (it.get("height") or p.get("height") or 8)))
+                def hit(x, z, y, c=it["at"], h=half):
+                    return abs(x - c[0]) <= h + BODY_R and abs(z - c[1]) <= h + BODY_R
+                out.append((f'{p["id"]}:{it["model"]}#{k}', p, hit))
+    return out
+
+
+def building_overlaps(plan: dict, step: float = 0.1) -> list[str]:
+    """Where a character's blocking puts it inside a building that is there at that moment."""
+    found = []
+    sol = solids(plan)
+    for who, segs in plan.get("blocking", {}).items():
+        for sg in segs:
+            n = max(1, int(math.ceil((sg["t1"] - sg["t0"]) / step)))
+            a = sg.get("at") or sg["from"]
+            b = sg.get("at") or sg["to"]
+            y = sg.get("y", 0)
+            y0, y1 = (y if isinstance(y, list) else (y, y))
+            hit_at = None
+            for i in range(n + 1):
+                u = i / n
+                t = sg["t0"] + u * (sg["t1"] - sg["t0"])
+                x, z, yy = a[0] + u * (b[0] - a[0]), a[1] + u * (b[1] - a[1]), y0 + u * (y1 - y0)
+                for name, piece, hit in sol:
+                    if _present(piece, t) and hit(x, z, yy):
+                        hit_at = (t, name, x, z)
+                        break
+                if hit_at:
+                    break
+            if hit_at:
+                t, name, x, z = hit_at
+                found.append(f"{who} {sg['t0']}-{sg['t1']}: inside {name} at {t:.2f} s ({x:.1f}, {z:.1f}); route the walk round it or move the mark")
+    return found
+
+
 def check(plan_path: Path) -> tuple[list[str], list[str]]:
     plan = json.loads(plan_path.read_text(encoding="utf-8"))
     fails: list[str] = []
@@ -162,6 +243,8 @@ def check(plan_path: Path) -> tuple[list[str], list[str]]:
             leaves = nxt is None or nxt["t0"] - sg["t1"] > 1e-6
             if leaves and sg["t1"] < dur - 1e-6 and "exit" not in sg:
                 fails.append(f'{who} disappears at {sg["t1"]} without an "exit"')
+
+    fails.extend(building_overlaps(plan))
 
     rate = (landings + cuts) / dur * 60
     if rate < 18:

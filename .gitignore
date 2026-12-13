@@ -63,3 +63,5 @@ render/spike/v5-bakeoff/*.png
 # Stage 4b animatics: keep only the accepted animatic (the regression reference)
 episodes/**/04b_animatic/*.mp4
 !episodes/**/04b_animatic/animatic_v2c.mp4
+# The director engine's compiled project is rebuildable with one command (node render/v5/director/direct.mjs build <episode>)
+episodes/**/04b_animatic/project/

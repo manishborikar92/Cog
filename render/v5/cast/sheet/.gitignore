@@ -1,0 +1,5 @@
+# rebuilt by sync.mjs, or render outputs
+kit/
+assets/
+out/
+snap*/
