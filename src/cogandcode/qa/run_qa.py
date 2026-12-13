@@ -396,7 +396,7 @@ def run(
                 False,
                 f"{len(got)} words in timeline.js, {len(ref)} in the voice",
                 "the same words",
-                "run cog-scenes data <id> after the voice changes",
+                "rewrite data/timeline.js after the voice changes",
             )
         else:
             drift = max((abs(float(a["start"]) - float(b["start"])) for a, b in zip(got, ref)), default=0.0)

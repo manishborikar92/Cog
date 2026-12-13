@@ -16,10 +16,12 @@ import pytest
 from cogandcode.audio import bgm
 from cogandcode.audio.dsp import write_wav
 from cogandcode.audio.mixer import mix
-from cogandcode.cli import scenes
 from cogandcode.core.hyperframes import cli_cmd
+from cogandcode.core.paths import repo_root
 from cogandcode.qa.finalize import duration, encode_cmd
 from cogandcode.qa.run_qa import BAR_MAX_HOLD_S, run
+
+ROOT = repo_root()
 
 CUTS_S = (1.5, 3.0)  # hard cuts in the clean fixture (shots of 1.5 s, inside the 2.0 s bar)
 RENDER_TIMEOUT_S = 900  # per attempt: a warm render takes 20-90 s, but it may queue behind another render's lock
@@ -101,12 +103,14 @@ def _build_qa_fixture(proj: Path, dur: float = 4.5) -> dict:
     }
     proj.mkdir(parents=True, exist_ok=True)
     (proj / "compositions").mkdir(parents=True, exist_ok=True)
-    scenes.copy_kit(proj, three=False)
-    scenes.write_data(proj, data)
-    scenes.project_files(proj, "qa-fixture")
-    (proj / "compositions" / "captions.html").write_text(
-        scenes.captions_layer("none"), encoding="utf-8", newline="\n"
-    )
+    (proj / "kit" / "vendor").mkdir(parents=True, exist_ok=True)
+    shutil.copy2(ROOT / "render" / "vendor" / "gsap.min.js", proj / "kit" / "vendor" / "gsap.min.js")
+    (proj / "data").mkdir(parents=True, exist_ok=True)
+    (proj / "data" / "timeline.js").write_text("window.CC_DATA = " + json.dumps(data) + ";\n", encoding="utf-8")
+    (proj / "hyperframes.json").write_text(json.dumps({
+        "$schema": "https://hyperframes.heygen.com/schema/hyperframes.json",
+        "paths": {"blocks": "compositions", "components": "compositions/components", "assets": "assets"},
+        "media": {"autoProxy": True}, "authoringSkill": "hyperframes"}, indent=2) + "\n", encoding="utf-8")
     (proj / "compositions" / "scene.html").write_text(
         f"""<!-- Ephemeral QA suite fixture -->
 <template>
@@ -142,11 +146,15 @@ def _build_qa_fixture(proj: Path, dur: float = 4.5) -> dict:
         f"""<!doctype html>
 <html lang="en">
   <head>
-{scenes.head_tags(three=False)}
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="kit/vendor/gsap.min.js"></script>
+    <script>window.CC = {{ register(id, tl) {{ tl.progress(1, true).progress(0, true); window.__timelines = window.__timelines || {{}}; window.__timelines[id] = tl; return tl; }} }};</script>
+    <script src="data/timeline.js"></script>
     <style>
       * {{ margin: 0; padding: 0; box-sizing: border-box; }}
-      html, body {{ width: 1080px; height: 1920px; overflow: hidden; background: var(--navy); }}
-      #root {{ position: relative; width: 100%; height: 100%; font-family: var(--font-text); }}
+      html, body {{ width: 1080px; height: 1920px; overflow: hidden; background: #0d1527; }}
+      #root {{ position: relative; width: 100%; height: 100%; font-family: sans-serif; }}
     </style>
   </head>
   <body>
@@ -154,9 +162,6 @@ def _build_qa_fixture(proj: Path, dur: float = 4.5) -> dict:
       data-height="1920" data-fps="60">
       <div id="scene" data-composition-id="scene" data-composition-src="compositions/scene.html"
         data-start="0" data-duration="{dur}" data-track-index="0" data-track-kind="graphics"
-        data-width="1080" data-height="1920"></div>
-      <div id="captions" data-composition-id="captions" data-composition-src="compositions/captions.html"
-        data-start="0" data-duration="{dur}" data-track-index="1" data-track-kind="captions"
         data-width="1080" data-height="1920"></div>
     </div>
     <script>

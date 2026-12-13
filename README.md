@@ -43,7 +43,7 @@ Each stage follows the same three steps: `cog stage start`, then the work, then 
 | Script format | `src/cogandcode/cli/cogscript.py` (`cog-script`) | One parser for timed-beat scripts, shared by the writer, the voice caster and the checks |
 | Voice | `src/cogandcode/cli/elevenlabs.py` (`cog-voice`) | Preflight, lockfile-guarded casting, a word-level voice timeline |
 | Sound | [`src/cogandcode/audio/`](src/cogandcode/audio/) | 38 seeded procedural SFX, a score engine driven by a per-episode spec, the sonic motif, a ducking mixer |
-| Picture | [`render/`](render/), `src/cogandcode/cli/scenes.py` (`cog-scenes`) | Pinned HyperFrames, GSAP and Three.js, the caption engine and safe zones, default tokens, and a technique library (camera, parallax, rigs, particles, diagrams); each episode draws its own objects in `ep/*.js` |
+| Picture | [`render/`](render/) (`render/v5/cast`, `render/v5/director`, `render/vendor`, `render/brand`) | Pinned HyperFrames, GSAP and Three.js, the 2D cast and the director engine (`direct.mjs`), the caption engine and safe zones |
 | QA | [`src/cogandcode/qa/`](src/cogandcode/qa/) (`cog-qa`, `cog-spec`, `cog-finalize`) | Export-spec check, automated QA suite, delivery encode |
 | Publishing | `src/cogandcode/cli/publish.py` (`cog-publish`), `src/cogandcode/cli/yt.py` (`cog-yt`) | Approval packet, IST→UTC scheduling, private upload, verification |
 | Antigravity bridge | `src/cogandcode/cli/agy_run.py` (`cog-agy`), `.agents/antigravity/` | A generic runner: one stage, or a follow-up turn in the same conversation, in Antigravity under an allow-list |
@@ -155,7 +155,6 @@ Scripts, timelines, scene code and reports are tracked in git. Renders, `.wav` s
 | Audition the sound library | `.venv\Scripts\python.exe -m cogandcode.audio.listening render`, then open `.build/audio/listening/index.html` |
 | Refresh the visual playbook (every 10 Shorts or monthly) | "Refresh the visual playbook": the visual-researcher skill studies top niche Shorts (`cog-yt videos search`) and updates `docs/creative/visual-playbook.md` |
 | Design or replace the narrator voice (paid) | "Design a new narrator voice": `cog-voice voices design`, then `save-design` and `cog voice add`, after your yes |
-| Update the render kit in an episode | `.venv\Scripts\cog-scenes.exe sync <id>` (never touches `ep/`) |
 | Update GSAP, Three.js or the fonts | Change the versions in root `package.json`, then `npm install; npm run vendor`, then run the tests |
 | Re-apply Antigravity's permissions | `.venv\Scripts\cog-agy.exe install-permissions` |
 

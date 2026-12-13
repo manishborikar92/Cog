@@ -28,9 +28,6 @@ dev = [
 lint = [
     "ruff>=0.8",
 ]
-math = [
-    "manim>=0.19,<0.20",
-]
 
 [project.scripts]
 cog = "cogandcode.cli.cog:main"
@@ -40,7 +37,6 @@ cog-script = "cogandcode.cli.cogscript:main"
 cog-voice = "cogandcode.cli.elevenlabs:main"
 cog-yt = "cogandcode.cli.yt:main"
 cog-publish = "cogandcode.cli.publish:main"
-cog-scenes = "cogandcode.cli.scenes:main"
 cog-qa = "cogandcode.qa.run_qa:main"
 cog-spec = "cogandcode.qa.check_spec:main"
 cog-finalize = "cogandcode.qa.finalize:main"

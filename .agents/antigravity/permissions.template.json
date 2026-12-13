@@ -43,10 +43,6 @@
     "command(.venv/Scripts/cog-finalize.exe)",
     "command(.venv\\Scripts\\python.exe -m cogandcode.qa)",
     "command(.venv/Scripts/python.exe -m cogandcode.qa)",
-    "command(.venv\\Scripts\\cog-scenes.exe)",
-    "command(.venv/Scripts/cog-scenes.exe)",
-    "command(.venv\\Scripts\\python.exe -m cogandcode.cli.scenes)",
-    "command(.venv/Scripts/python.exe -m cogandcode.cli.scenes)",
     "command(git add)",
     "command(git commit)",
     "command(git push)"

@@ -98,7 +98,7 @@ The measured bars every Short must meet (cuts, camera speed, landings, continuit
 | CLI references | [cog](docs/reference/cog-cli.md) · [cog-yt](docs/reference/yt-cli.md) · [cog-voice](docs/reference/elevenlabs-cli.md) · [HyperFrames](docs/reference/hyperframes.md) · [Antigravity](docs/reference/antigravity.md) · [audio kit](docs/reference/audio-kit.md) |
 | Prompts, recovery, maintenance | [README](README.md) · [setup](docs/SETUP.md) |
 
-The plan of record is binding. The other files in `docs/proposals/` hold the reasoning behind it, and `docs/archive/` is history: read them for detail, not as instructions.
+The plan of record is binding. The other files in `docs/proposals/` are the reasoning behind it: read them for detail, not as instructions.
 
 ## Repository layout
 
@@ -107,8 +107,8 @@ AGENTS.md  CLAUDE.md  GEMINI.md     entry points (CLAUDE and GEMINI forward here
 .agents/skills/<name>/SKILL.md      the producer skill and the stage how-tos (.claude/skills is a junction)
 .claude/agents/                     the viewer and frame-reviewer agent definitions
 .agents/antigravity/                agy config and permission template
-src/cogandcode/                     core/, cli/ (cog, conductor, scenes, cogscript, elevenlabs, yt, publish, agy_run), audio/, qa/ (incl. plan_check, motion_gate)
-render/                             brand/ and lib/ (the v4 house style and kit); spike/ (the v5 spikes, untracked, becoming the library)
+src/cogandcode/                     core/, cli/ (cog, conductor, cogscript, elevenlabs, yt, publish, agy_run), audio/, qa/ (incl. plan_check, motion_gate)
+render/                             v5/cast (the 2D cast), v5/director (direct.mjs), vendor/ (GSAP, Three.js), brand/ (house captions, tokens, fonts), tools/
 episodes/<YYYY-MM-DD-epNNN-slug>/   one folder per Short; 04b_animatic/ holds the stage 4c animatic and its reports
 db/migrations/  tests/  assets/  docs/  .build/ (gitignored)
 ```

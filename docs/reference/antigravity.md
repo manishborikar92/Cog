@@ -40,7 +40,7 @@ The template is `.agents/antigravity/permissions.template.json`. `install-permis
 
 | Allowed | Denied |
 | --- | --- |
-| `cog`, `cog-yt`, `cog-publish`, `cog-script`, `git status`, `git diff`, reading the project folder | `ffmpeg`, `npx hyperframes`, `npm run render`, `cogandcode.audio`, `cog-voice`, `cog-qa`/`cog-spec`/`cog-finalize`, `cog-scenes`, `git add`, `git commit`, `git push` |
+| `cog`, `cog-yt`, `cog-publish`, `cog-script`, `git status`, `git diff`, reading the project folder | `ffmpeg`, `npx hyperframes`, `npm run render`, `cogandcode.audio`, `cog-voice`, `cog-qa`/`cog-spec`/`cog-finalize`, `git add`, `git commit`, `git push` |
 
 The skills are in `.agents/skills/`, which Antigravity reads natively. Project rules (`GEMINI.md` → `AGENTS.md`) block the global `media-use` and `style-sampling` skills.
 

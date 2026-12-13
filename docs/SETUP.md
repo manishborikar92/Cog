@@ -39,7 +39,7 @@ cmd /c mklink /J .claude\skills .agents\skills
 ```
 
 - **Render kit:** GSAP, Three.js and the OFL fonts are vendored and tracked in `render/vendor/` and `render/brand/fonts/`, so a clone renders without `npm`. Run `npm install; npm run vendor` at the repo root only to change their versions (pinned in `package.json`).
-- **Kit copies:** every HyperFrames project gets its own copy of the kit in `kit/`. Episode scene projects are initialized with `cog-scenes init <episode>` and re-synced with `cog-scenes sync <episode>`.
+- **Kit copies:** every HyperFrames project gets its own copy of the vendored runtime in `kit/`; `node render/v5/director/direct.mjs build <episode>` writes it for v5 episodes.
 
 - **Skills junction:** `.claude\skills` must be a junction to `.agents\skills`, so Claude Code and Antigravity share one copy. Check it with `Get-Item .claude\skills | Select-Object LinkType,Target`. Recreate it if needed: `cmd /c mklink /J .claude\skills .agents\skills`.
 - **HyperFrames CLI:** `node $env:USERPROFILE\.claude\skills\hyperframes\scripts\plugin-cli.mjs --version`
@@ -197,6 +197,6 @@ For a full dry run, give Claude the prompt: *"Make a Short about <topic>. Stop b
 | `cog-yt`: `invalid_grant` | The token expired. Run `auth login --force`. |
 | Render fails `check` | Fix every error that `hyperframes check --json` lists. Each one has a `Fix:` line. |
 | QA loudness miss | Re-run `.venv\Scripts\python.exe -m cogandcode.audio.build render <id>` (it re-masters to −14 LUFS), then `.venv\Scripts\cog-finalize.exe --episode <id>`. Never normalise in the encode. |
-| A frame differs between renders | Something isn't seeded or was tweened from an unknown value. End every composition with `CC.register(id, tl)`, use `CC.rand`, and run `.venv\Scripts\pytest.exe tests\integration\test_seek_determinism.py`. |
-| Text in a scene loads the wrong font | Fonts resolve only through `kit/brand/tokens.css`. Re-copy the kit with `cog-scenes sync <id>`. |
+| A frame differs between renders | Something isn't seeded or was tweened from an unknown value. Register every composition's timeline paused, use a seeded generator, and re-run the render. |
+| Text in a scene loads the wrong font | Fonts resolve only through `render/brand/tokens.css` and `render/brand/fonts/`. |
 | Quota error | Uploads are 100/day; the general pool is 10k units and resets at midnight Pacific. |

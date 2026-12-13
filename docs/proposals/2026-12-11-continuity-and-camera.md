@@ -2,7 +2,7 @@
 
 **Status:** proposal, for the owner's decision. Nothing has been implemented, and the pilot script is not locked.
 **Date:** 2026-12-11.
-**Amends:** [animation architecture](2026-12-11-animation-architecture.md) (approved) and [production workflow](2026-12-11-production-workflow.md) (approved). Where this doc and those two disagree, this doc is the proposal.
+**Amends:** the animation architecture and production workflow proposals (approved; folded into the plan of record and removed in the WP4 cleanup). Where they disagreed, this doc is the proposal.
 **Evidence:**
 - the pilot animatic (`episodes/2026-12-11-dry001-v5-pilot/04b_animatic/animatic.mp4`), measured with the kit's own checkers;
 - the Cartoon Shorts Kit references (`camera.md` with 813 logged framings, `animation.md`, `research.md`, `SKILL.md` rules 14-18 and its list of failures already paid for);

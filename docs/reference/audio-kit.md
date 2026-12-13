@@ -4,7 +4,7 @@
 
 ```powershell
 .venv\Scripts\python.exe -m cogandcode.audio.build scaffold <episode_id> [--force]        # draft 05_audio\cues.json
-.venv\Scripts\python.exe -m cogandcode.audio.build render <episode_id> [--stand-in-voice] [--no-register]
+.venv\Scripts\python.exe -m cogandcode.audio.build render <episode_id> [--no-register]
 .venv\Scripts\python.exe -m cogandcode.audio.bgm options                                  # what a score spec accepts
 .venv\Scripts\python.exe -m cogandcode.audio.bgm examples                                 # the worked example scores
 .venv\Scripts\python.exe -m cogandcode.audio.bgm example <name>                           # print one as JSON
@@ -132,9 +132,8 @@ They show the levers: tempo and the pulse layer set the motion, the mode and pro
 | `05_audio/mix/mix.wav` | The master: 48 kHz stereo, −14 LUFS, ≤ −1 dBTP |
 | `05_audio/mix/stems/voice.wav`, `sfx.wav` | The voice and SFX at mix level (after their chains, before the master), for the masking check |
 | `05_audio/mix/mix_report.json` | Levels, measured loudness and true peak, ducking depth, `stereo` (width and the AAC probe), `masking` (per-word check), the resolved BGM score (key, tempo, chords, instruments, colour) with its sections, and `stand_in_voice` |
-| `05_audio/voice/standin.wav` | Only with `--stand-in-voice` |
 
-Unless `--stand-in-voice` or `--no-register` is given, `render` registers `sfx.wav`, `bgm.wav` and `mix.wav` with `cog asset add --origin code`.
+Unless `--no-register` is given, `render` registers `sfx.wav`, `bgm.wav` and `mix.wav` with `cog asset add --origin code`.
 
 `render` exits non-zero when any of the three checks fails: the master targets, the stereo AAC probe (`stereo.pass`) or the masking check (`masking.pass`). It prints each masked word (`MASKED B03 13.24-13.90 s 'shatters.' …`) and each crowded one.
 

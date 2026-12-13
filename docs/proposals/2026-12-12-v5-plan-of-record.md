@@ -6,12 +6,10 @@ Date: 2026-12-12. Status: **APPROVED. The architecture and the pilot script were
 
 ## 1. Source documents (read in this order)
 
+The earlier proposals (why-the-videos-fail, pipeline-v5-studio, animation-architecture, production-workflow) were folded into this plan and removed in the WP4 cleanup (2026-12-13); git history keeps them.
+
 | # | Document | Holds |
 |---|---|---|
-| 1 | [why-the-videos-fail](2026-12-11-why-the-videos-fail.md) | The 5 root causes every decision answers |
-| 2 | [pipeline-v5-studio](2026-12-11-pipeline-v5-studio.md) | The studio idea: a library built once; each Short is data |
-| 3 | [animation-architecture](2026-12-11-animation-architecture.md) | Approved 2026-12-11: the method table, the kit analysis, the decisions list |
-| 4 | [production-workflow](2026-12-11-production-workflow.md) | Approved: roles, the studio libraries, stages 1–10, budgets, the build order |
 | 5 | [continuity-and-camera](2026-12-11-continuity-and-camera.md) | Approved 2026-12-11: stage 4b, camera grammar, transitions, continuity checks, the updated stage table (§7), what prevents each failure (§8) |
 | 6 | [characters-3d-vs-2d](2026-12-11-characters-3d-vs-2d.md) | The bake-off, the 2D recommendation, the redesign spec (§10) |
 | 7 | `AGENTS.md`, [creative bible](../creative/creative-bible.md) | The current (v4) rules; rewritten in phase 1 (§5, step 2) |

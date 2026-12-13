@@ -85,7 +85,7 @@
   color: var(--paper);
   text-shadow: var(--text-shadow);
 }
-/* caption backing plates (cog-scenes init --plate) */
+/* caption backing plates  */
 .cc-plate-paper > div,
 .cc-plate-glass > div {
   display: table;

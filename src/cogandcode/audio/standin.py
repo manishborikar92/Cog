@@ -1,4 +1,4 @@
-"""cogandcode.audio.standin: a procedural stand-in "voice" for mixer tests and animatics.
+"""cogandcode.audio.standin: a procedural stand-in "voice", now only a test signal for the audio and cast unit tests.
 
 Formant-filtered glottal pulses with syllable envelopes: it has a voice's spectrum and rhythm but no
 words, and it is generated in code (no TTS, no AI, 0 credits). It is never used in a delivered Short.

@@ -1,11 +1,10 @@
-"""Plan revision 3, section I: measured anti-repetition, one stage table, a frame-only scene scaffold, a generic
+"""Plan revision 3, section I: measured anti-repetition, one stage table, a a generic
 Antigravity runner and the thumbnail's early start."""
 from __future__ import annotations
 
 import subprocess
 import sys
 
-from cogandcode.cli import scenes
 from cogandcode.cli.cog import VISUAL_REPEAT_MIN_BITS, visual_check
 from cogandcode.core import episodes
 
@@ -39,13 +38,6 @@ def test_episode_readme_comes_from_the_stage_table() -> None:
     assert episodes.AUTO_STAGES == {1, 2} and not episodes.AUTO_STAGES & episodes.AGY_STAGES
     assert not set(episodes.CLAUDE_ONLY) & episodes.AGY_STAGES
     assert episodes.EARLY_START == {7: 5}
-
-
-def test_scene_scaffold_has_captions_and_no_look() -> None:
-    layer = scenes.captions_layer("glass")
-    assert 'data-composition-id="captions"' in layer and 'plate: "glass"' in layer
-    assert "{{" not in layer and "gearIris" not in layer and "cc-finish" not in layer
-    assert not hasattr(scenes, "beat_stub") and not hasattr(scenes, "OVERLAY")
 
 
 def test_generic_agy_runner_refusals(root_dir) -> None:

@@ -52,7 +52,7 @@ Credits are finite, and a regeneration wastes budget. Every episode follows thes
 
 **Corrective regeneration** happens only when the owner asks for it. Write down the exact defect and its root cause (`--reason`), and regenerate only the faulty segments (`--only-lines S003,S007`). Never loop automated retries.
 
-**Stand-in voice.** The stage 4c animatic is voiced by the free local Windows speech voice (`render/spike/v5-pilot/tools/standin_voice.ps1`), so the owner judges the timing before the paid run; `cogandcode.audio.build render --stand-in-voice` (procedural babble) is the fallback. A stand-in is never delivered: the mix report marks it, and stage 5 validation needs the real `voice_timeline.json` and a `voice_generations` row.
+**Stand-in voice.** The stage 4c animatic is voiced by the free local Windows speech voice (`render/v5/director/tools/standin_voice.ps1`), so the owner judges the timing before the paid run. A stand-in is never delivered: the mix report marks it, and stage 5 validation needs the real `voice_timeline.json` and a `voice_generations` row.
 
 ### Voice cast
 

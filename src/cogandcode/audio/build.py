@@ -1,7 +1,7 @@
 r"""cogandcode.audio.build: render an episode's SFX track, BGM and master mix (stage 5, Claude Code only).
 
     .venv\Scripts\python.exe -m cogandcode.audio.build scaffold <episode_id> [--force]
-    .venv\Scripts\python.exe -m cogandcode.audio.build render <episode_id> [--stand-in-voice] [--no-register]
+    .venv\Scripts\python.exe -m cogandcode.audio.build render <episode_id> [--no-register]
 
 Inputs (episode folder):
   04_script/storyboard.json      beats (start_s from the voice timeline, else cumulative duration_s)
@@ -18,8 +18,6 @@ Outputs:
 Checks (in mix_report.json; render exits non-zero if any fails): the master (-14 LUFS, <= -1 dBTP), the stereo
 width / AAC probe (>= 340 kbps at 384k), and per-word masking (no SFX masks a spoken word; cogandcode.audio.masking,
 the same check QA runs at stage 8).
-  --stand-in-voice writes 05_audio/voice/standin.wav (procedural babble on the beat timings) and mixes it
-  as the voice: for animatics and tests only, never for delivery (the report marks it).
 """
 from __future__ import annotations
 
@@ -30,7 +28,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from cogandcode.audio import bgm, masking, sfx, standin
+from cogandcode.audio import bgm, masking, sfx
 from cogandcode.audio.dsp import Bus, SR, read_wav, write_wav
 from cogandcode.audio.mixer import mix
 from cogandcode.core.episodes import cog_cmd, episode_dir
@@ -136,13 +134,13 @@ def check_cues(cues: dict) -> dict:
     return bc
 
 
-def render(eid: str, stand_in: bool = False, register: bool = True) -> dict:
+def render(eid: str, register: bool = True) -> dict:
     root = repo_root()
     d = episode_dir(eid, root=root)
     sb = json.loads((d / "04_script" / "storyboard.json").read_text(encoding="utf-8"))
     beats = beat_times(sb)
     vt = d / "05_audio" / "voice" / "voice_timeline.json"
-    if vt.exists() and not stand_in:
+    if vt.exists():
         win = json.loads(vt.read_text(encoding="utf-8"))["beats"]
         beats = [{**b, "start": win[b["id"]]["start"], "end": win[b["id"]]["end"]} if b["id"] in win else b for b in beats]
     by_id = {b["id"]: b for b in beats}
@@ -150,7 +148,7 @@ def render(eid: str, stand_in: bool = False, register: bool = True) -> dict:
     bc = check_cues(cues)
     voice = d / "05_audio" / "voice" / "voice.wav"
     duration = beats[-1]["end"]
-    if voice.exists() and not stand_in:
+    if voice.exists():
         duration = max(duration, len(read_wav(voice)) / SR)
 
     bus = Bus(duration)
@@ -171,15 +169,7 @@ def render(eid: str, stand_in: bool = False, register: bool = True) -> dict:
         write_wav(d / "05_audio" / "bgm" / "stems" / f"{name}.wav", stems[name])
 
     vpath = None
-    if stand_in:
-        lines = [
-            (b["start"] + 0.05, b["end"] - 0.15)
-            for b in beats
-            if b.get("speaker") not in (None, "NONE") and b.get("text")
-        ]
-        vpath = d / "05_audio" / "voice" / "standin.wav"
-        write_wav(vpath, standin.babble(lines, seed=1, total=duration))
-    elif voice.exists():
+    if voice.exists():
         vpath = voice
 
     report = mix(
@@ -190,16 +180,16 @@ def render(eid: str, stand_in: bool = False, register: bool = True) -> dict:
         report=d / "05_audio" / "mix" / "mix_report.json",
         stems_dir=d / "05_audio" / "mix" / "stems",
     )
-    report["stand_in_voice"] = stand_in
+    report["stand_in_voice"] = False
     report["bgm"] = stems["meta"] | {"sections": sections}
-    if stand_in or vpath is None or not vt.exists():
-        report["masking"] = {"skipped": "stand-in voice" if stand_in else "no voice timeline (wordless?)", "pass": True}
+    if vpath is None or not vt.exists():
+        report["masking"] = {"skipped": "no voice timeline (wordless?)", "pass": True}
     else:
         report["masking"] = masking.check_files(
             d / "05_audio" / "mix" / "stems" / "voice.wav", d / "05_audio" / "mix" / "stems" / "sfx.wav", vt
         )
     (d / "05_audio" / "mix" / "mix_report.json").write_text(json.dumps(report, indent=1), encoding="utf-8", newline="\n")
-    if register and not stand_in:
+    if register:
         cog = cog_cmd()
         for rel, kind in (("05_audio/sfx/sfx.wav", "sfx"), ("05_audio/bgm/bgm.wav", "bgm"), ("05_audio/mix/mix.wav", "mix")):
             subprocess.run(
@@ -231,13 +221,12 @@ def main() -> int:
     s.add_argument("--force", action="store_true", help="overwrite an existing cues.json")
     r = sub.add_parser("render")
     r.add_argument("episode")
-    r.add_argument("--stand-in-voice", action="store_true")
     r.add_argument("--no-register", action="store_true")
     a = ap.parse_args()
     if a.cmd == "scaffold":
         scaffold(a.episode, a.force)
         return 0
-    rep = render(a.episode, a.stand_in_voice, not a.no_register)
+    rep = render(a.episode, not a.no_register)
     m, st, mk = rep["master"]["final"], rep["stereo"], rep["masking"]
     ok = rep["master"]["pass"] and st["pass"] and mk["pass"]
     print(
