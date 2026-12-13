@@ -6,7 +6,7 @@ Audio (5), animation/VFX (6) and QA (8) are refused: Claude Code does them.
 
     cog-agy run <episode> <stage> [--model SLUG] [--direction "..."] [--no-finish] [--dry-run]
     cog-agy turn --skill <skill> --message "..." [--episode ID] [--conversation ID] [--model SLUG]
-    cog-agy watch <video.mp4> [--out watch.json] [--model SLUG]   # v5: the advisory cold watch
+    cog-agy watch <video.mp4> [--out watch.json] [--model SLUG]   # the advisory cold watch
     cog-agy smoke [--model SLUG]
     cog-agy install-permissions        # project allow-list into ~/.gemini
 
@@ -247,7 +247,7 @@ Then reply in 5 lines or fewer: the retelling and the worst confusion."""
 
 
 def cmd_watch(a) -> int:
-    """v5 (plan of record D1): Antigravity watches the animatic or the draft cold and says what it understood and
+    """Antigravity watches the animatic or the draft cold and says what it understood and
     where it got confused. Advisory only: it has no vote at any gate. A fresh conversation every time."""
     video = Path(a.video)
     if not video.exists():
@@ -334,7 +334,7 @@ def main() -> int:
     p.add_argument("--skill", required=True); p.add_argument("--message", required=True)
     p.add_argument("--episode"); p.add_argument("--conversation"); p.add_argument("--model")
     p.add_argument("--timeout", default="30m"); p.set_defaults(fn=cmd_turn)
-    p = sub.add_parser("watch", help="v5: an advisory cold watch of the animatic or the draft (no vote)")
+    p = sub.add_parser("watch", help="an advisory cold watch of the animatic or the draft (no vote)")
     p.add_argument("video"); p.add_argument("--out"); p.add_argument("--model")
     p.add_argument("--timeout", default="20m"); p.set_defaults(fn=cmd_watch)
     p = sub.add_parser("smoke")

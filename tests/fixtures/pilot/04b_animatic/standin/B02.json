@@ -1,0 +1,51 @@
+﻿{
+    "voice":  "Microsoft Zira Desktop",
+    "rate":  2,
+    "stand_in":  true,
+    "lines":  [
+                  "And the spot",
+                  "was no accident."
+              ],
+    "line_starts":  [
+                        {
+                            "line":  0,
+                            "t":  0
+                        },
+                        {
+                            "line":  1,
+                            "t":  0.344
+                        }
+                    ],
+    "words":  [
+                  {
+                      "w":  "And",
+                      "t":  0.119,
+                      "line":  0
+                  },
+                  {
+                      "w":  "the",
+                      "t":  0.262,
+                      "line":  0
+                  },
+                  {
+                      "w":  "spot",
+                      "t":  0.344,
+                      "line":  0
+                  },
+                  {
+                      "w":  "was",
+                      "t":  1.237,
+                      "line":  1
+                  },
+                  {
+                      "w":  "no",
+                      "t":  1.447,
+                      "line":  1
+                  },
+                  {
+                      "w":  "accident",
+                      "t":  1.702,
+                      "line":  1
+                  }
+              ]
+}

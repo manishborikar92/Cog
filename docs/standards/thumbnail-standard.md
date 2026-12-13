@@ -12,7 +12,7 @@ A professionally designed, story-specific, click-worthy 9:16 thumbnail that has 
 | | |
 | --- | --- |
 | Folder | `07_thumbnail/` |
-| Inputs | `04_script/direction.md` (the episode's look), `story.md`, `script.md`, `storyboard.json`, the research dossier's claims; when they exist, the scene kit and the episode's drawing code (`06_animation/scenes/kit`, `ep/`) and the rendered draft (to know what the video shows). The stage may start right after `script_lock`, beside audio and animation; `cog-thumb check` then defers `not_a_frame` until a render exists, and QA refuses a deferred check. |
+| Inputs | `04_script/direction.md` (the episode's look), `story.md`, `script.md`, `storyboard.json`, the research dossier's claims; the house kit (`render/brand/`) and, when it exists, the rendered draft (to know what the video shows). The stage may start right after `script_lock`, beside audio and animation; `cog-thumb check` then defers `not_a_frame` until a render exists, and QA refuses a deferred check. |
 | Outputs | `brief.md`, `concepts.md`, `designs/<a,b,c…>/index.html`, `thumbnail.json`, `thumbnail_<name>.jpg`, `thumbnail.jpg` (the pick), `thumbnail_report.json`, `preview.jpg`; the `thumbnail` asset in the database |
 | Runner | Antigravity by default (`cog-agy run <id> 7`), or Claude Code. |
 | Gate after it | none of its own. The owner judges the thumbnail in the `final_approval` packet. |

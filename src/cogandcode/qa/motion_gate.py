@@ -9,7 +9,7 @@ Measures what still-frame reviews cannot see, using the two vendored kit checker
   * motion_check   camera speed (frame widths per second), acceleration spikes,
                    hard stops and starts, and dead-still holds
 
-Gate (docs/proposals/2026-12-11-continuity-and-camera.md, sections 5.4 and 8):
+Gate (docs/creative/camera-and-continuity.md):
   FAIL  motion_check verdict FIX (jerks, hard stops, dead-still >= 0.2 s)
   FAIL  more than 6 hard cuts per minute (about 1 per 10 s)
   WARN  framing changes outside 18-28 per minute

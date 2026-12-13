@@ -49,7 +49,7 @@ def _render_fixture(hf_cli: Path, proj: Path, out_rel: str = "out/draft.mp4") ->
     outputs. A timeout is not retried. No QA check or assertion is ever retried.
     """
     out = proj / out_rel
-    cmd = cli_cmd(hf_cli, "render", ".", "--quality", "draft", "--fps", "60", "--output", out_rel)
+    cmd = cli_cmd(hf_cli, "render", ".", "--quality", "draft", "--fps", "30", "--output", out_rel)
     failures = []
     for attempt in (1, 2):
         out.unlink(missing_ok=True)
@@ -69,9 +69,9 @@ def _render_fixture(hf_cli: Path, proj: Path, out_rel: str = "out/draft.mp4") ->
     pytest.fail("HyperFrames render failed twice\n" + "\n".join(failures))
 
 
-def _encode(picture: Path, audio: Path, out: Path, vf: str | None = None, fps: int = 60) -> Path:
+def _encode(picture: Path, audio: Path, out: Path, vf: str | None = None, fps: int = 30) -> Path:
     cmd = encode_cmd(picture, audio, out, duration(picture))
-    if fps != 60:
+    if fps != 30:
         cmd[cmd.index("-r") + 1] = str(fps)
     if vf:
         cmd[cmd.index("-map") : cmd.index("-map")] = ["-vf", vf]
@@ -95,7 +95,7 @@ def _build_qa_fixture(proj: Path, dur: float = 4.5) -> dict:
     data = {
         "episode": "qa-fixture",
         "duration": dur,
-        "fps": 60,
+        "fps": 30,
         "source": "fixture",
         "beats": [{"id": "B01", "arc": "hook", "start": 0, "end": dur, "text": "How this system works."}],
         "words": words,
@@ -159,7 +159,7 @@ def _build_qa_fixture(proj: Path, dur: float = 4.5) -> dict:
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="{dur}" data-width="1080"
-      data-height="1920" data-fps="60">
+      data-height="1920" data-fps="30">
       <div id="scene" data-composition-id="scene" data-composition-src="compositions/scene.html"
         data-start="0" data-duration="{dur}" data-track-index="0" data-track-kind="graphics"
         data-width="1080" data-height="1920"></div>
@@ -205,7 +205,7 @@ def test_qa_suite_passes_clean_and_catches_planted_defects(hf_cli, tmp_path) -> 
     _sh(["ffmpeg", "-y", "-v", "error", "-i", str(tmp_path / "mix.wav"), "-af", "volume=enable='between(t,2.5,3.6)':volume=0", str(tmp_path / "gap.wav")])
     _sh(["ffmpeg", "-y", "-v", "error", "-i", str(tmp_path / "mix.wav"), "-af", "volume=-6dB", str(tmp_path / "quiet.wav")])
     planted = {
-        "wrong fps": (_encode(draft, tmp_path / "mix.wav", tmp_path / "fps30.mp4", fps=30), "frame_rate"),
+        "wrong fps": (_encode(draft, tmp_path / "mix.wav", tmp_path / "fps60.mp4", fps=60), "frame_rate"),
         "loudness miss": (_encode(draft, tmp_path / "quiet.wav", tmp_path / "quiet.mp4"), "loudness"),
         "black stretch": (
             _encode(draft, tmp_path / "mix.wav", tmp_path / "black.mp4", vf="drawbox=x=0:y=0:w=iw:h=ih:color=black:t=fill:enable='between(t,3,3.6)'"),
@@ -215,7 +215,7 @@ def test_qa_suite_passes_clean_and_catches_planted_defects(hf_cli, tmp_path) -> 
         # engagement: a 1.27 s freeze inside shot 2 (shorter than the 1.5 s frozen_picture check, longer than the
         # 1.0 s hold cap) and the same picture slowed 3.2x so no cut falls inside the 4.5 s (one 4.5 s shot)
         "long hold": (
-            _encode(draft, tmp_path / "mix.wav", tmp_path / "hold.mp4", vf="split[a][b];[a][b]freezeframes=first=100:last=175:replace=100"),
+            _encode(draft, tmp_path / "mix.wav", tmp_path / "hold.mp4", vf="split[a][b];[a][b]freezeframes=first=50:last=87:replace=50"),
             "max_hold",
         ),
         "too few cuts": (_encode(draft, tmp_path / "mix.wav", tmp_path / "slow.mp4", vf="setpts=3.2*PTS"), "avg_shot_len"),

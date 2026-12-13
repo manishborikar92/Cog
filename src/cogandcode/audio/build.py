@@ -110,7 +110,7 @@ def scaffold(eid: str, force: bool = False) -> Path:
 
 
 def check_cues(cues: dict) -> dict:
-    """Refuse an unfinished cue sheet: TODO SFX names, a TODO or invalid score, or a legacy preset name.
+    """Refuse an unfinished cue sheet: TODO SFX names, a TODO or invalid score, or an unknown preset name.
     Returns the BGM score."""
     problems = []
     todo = [c for c in cues.get("sfx", []) if c["name"] == "TODO"]

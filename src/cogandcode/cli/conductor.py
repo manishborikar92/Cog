@@ -32,9 +32,7 @@ from cogandcode.core.paths import repo_root, user_config_dir
 ROOT = repo_root()
 COG = cog_cmd()
 IST = ZoneInfo("Asia/Kolkata")
-RHYTHM_MIN = dt.timedelta(hours=24)  # plan step 17: no same-day research-to-publish
-PLAN_VERSION = 5  # 3: the viewer's cold read before script_lock; 5: pipeline v5 (scene plan 4b and animatic 4c before
-                 # script_lock, 30 fps delivery; docs/proposals/2026-12-12-v5-plan-of-record.md)
+RHYTHM_MIN = dt.timedelta(hours=24)  # no same-day research-to-publish
 GATE_NAMES = ("topic_pick", "script_lock", "final_approval")
 
 TEMPLATE = {
@@ -159,7 +157,7 @@ def normalise(raw: dict, now: dt.datetime | None = None) -> dict:
         paid_public.append("YouTube scheduled upload (stage 9, once, after final_approval)")
         if gates["final_approval"] == "auto":
             notes.append("final_approval is auto: the Short uploads after a clean QA round without asking you.")
-    plan = {"plan_version": PLAN_VERSION, "prompt": prompt, "kind": kind, "topic_hint": raw.get("topic_hint") or None,
+    plan = {"prompt": prompt, "kind": kind, "topic_hint": raw.get("topic_hint") or None,
             "pillar": pillar, "duration_s": duration, "stop_after": stop, "wordless": wordless,
             "gates": gates, "publish": {"mode": mode, "at_ist": at or None}, "stages": stages,
             "runners": {s: runners[s] for s in stages}, "paid_or_public": paid_public, "notes": notes}
@@ -169,7 +167,7 @@ def normalise(raw: dict, now: dt.datetime | None = None) -> dict:
 
 def episode_options(plan: dict) -> dict:
     """The options stored on the episode row (read by `cog` and the skills)."""
-    o = {"plan_version": PLAN_VERSION, "gates": plan["gates"], "publish": plan["publish"]["mode"]}
+    o = {"gates": plan["gates"], "publish": plan["publish"]["mode"]}
     if plan["publish"]["at_ist"]:
         o["publish_at"] = plan["publish"]["at_ist"]
     for k in ("stop_after", "wordless", "topic_hint"):

@@ -19,8 +19,8 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
 WPM = 155          # how fast the narrator actually speaks; used for the speech estimate
-BUDGET_WPM = 130   # word budget per planned minute (plan C-9): the gap to WPM is written-in silence
-# v5 pacing A/B (plan of record D13): the script header's `pace:` names the arm. `current` keeps the 130 budget;
+BUDGET_WPM = 130   # word budget per planned minute : the gap to WPM is written-in silence
+# Pacing A/B: the script header's `pace:` names the arm. `current` keeps the 130 budget;
 # `fast` allows 150-165 wpm (about 150 words for 60 s). The retros decide which arm becomes the rule.
 PACE_BUDGETS = {"current": BUDGET_WPM, "fast": 165}
 BEAT_RE = re.compile(r"^##\s+(B\d{2,3})\s*[·\-|]\s*([a-z ]+?)\s*[·\-|]\s*([\d.]+)\s*s\s*$", re.I)

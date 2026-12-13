@@ -39,7 +39,7 @@ cmd /c mklink /J .claude\skills .agents\skills
 ```
 
 - **Render kit:** GSAP, Three.js and the OFL fonts are vendored and tracked in `render/vendor/` and `render/brand/fonts/`, so a clone renders without `npm`. Run `npm install; npm run vendor` at the repo root only to change their versions (pinned in `package.json`).
-- **Kit copies:** every HyperFrames project gets its own copy of the vendored runtime in `kit/`; `node render/v5/director/direct.mjs build <episode>` writes it for v5 episodes.
+- **Kit copies:** every HyperFrames project gets its own copy of the vendored runtime in `kit/`; `node render/studio/director/direct.mjs build <episode>` writes it.
 
 - **Skills junction:** `.claude\skills` must be a junction to `.agents\skills`, so Claude Code and Antigravity share one copy. Check it with `Get-Item .claude\skills | Select-Object LinkType,Target`. Recreate it if needed: `cmd /c mklink /J .claude\skills .agents\skills`.
 - **HyperFrames CLI:** `node $env:USERPROFILE\.claude\skills\hyperframes\scripts\plugin-cli.mjs --version`

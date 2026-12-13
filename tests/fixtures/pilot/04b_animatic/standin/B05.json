@@ -1,0 +1,51 @@
+﻿{
+    "voice":  "Microsoft David Desktop",
+    "rate":  2,
+    "stand_in":  true,
+    "lines":  [
+                  "A straight road makes my land worthless!"
+              ],
+    "line_starts":  [
+                        {
+                            "line":  0,
+                            "t":  0
+                        }
+                    ],
+    "words":  [
+                  {
+                      "w":  "A",
+                      "t":  0.119,
+                      "line":  0
+                  },
+                  {
+                      "w":  "straight",
+                      "t":  0.224,
+                      "line":  0
+                  },
+                  {
+                      "w":  "road",
+                      "t":  0.652,
+                      "line":  0
+                  },
+                  {
+                      "w":  "makes",
+                      "t":  0.997,
+                      "line":  0
+                  },
+                  {
+                      "w":  "my",
+                      "t":  1.334,
+                      "line":  0
+                  },
+                  {
+                      "w":  "land",
+                      "t":  1.529,
+                      "line":  0
+                  },
+                  {
+                      "w":  "worthless",
+                      "t":  1.889,
+                      "line":  0
+                  }
+              ]
+}

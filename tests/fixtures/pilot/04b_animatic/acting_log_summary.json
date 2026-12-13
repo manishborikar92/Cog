@@ -1,0 +1,452 @@
+{
+ "name": "pilot_v5_r3",
+ "fps": 30,
+ "roles": {
+  "randall": {
+   "cast": "randall",
+   "frames": 1182,
+   "faults": 4,
+   "faultKinds": {
+    "foot_unreached": 4
+   },
+   "maxPlantedSlide_m": 0.001,
+   "steps": 43,
+   "blinks": 12,
+   "views": {
+    "tq": 308,
+    "front": 620,
+    "profile": 106,
+    "back": 148
+   },
+   "accents": [
+    {
+     "t": 12.367,
+     "preset": "gasp",
+     "expr": "worried",
+     "hands": {
+      "R": "relaxed",
+      "L": "relaxed"
+     }
+    },
+    {
+     "t": 16,
+     "preset": "point",
+     "expr": "frustrated",
+     "hands": {
+      "R": "relaxed",
+      "L": "relaxed"
+     }
+    },
+    {
+     "t": 17,
+     "preset": "fist_shake",
+     "expr": "angry",
+     "hands": {
+      "R": "fist",
+      "L": "relaxed"
+     }
+    },
+    {
+     "t": 19.067,
+     "preset": "slump",
+     "expr": "sad",
+     "hands": {
+      "R": "relaxed",
+      "L": "relaxed"
+     }
+    },
+    {
+     "t": 20.7,
+     "preset": "pick_up",
+     "expr": "sad",
+     "hands": {
+      "R": "relaxed",
+      "L": "relaxed"
+     }
+    },
+    {
+     "t": 21.533,
+     "preset": "idea",
+     "expr": "joy",
+     "hands": {
+      "R": "grip",
+      "L": "relaxed"
+     }
+    },
+    {
+     "t": 23.1,
+     "preset": "lantern_up",
+     "expr": "joy",
+     "hands": {
+      "R": "grip",
+      "L": "relaxed"
+     }
+    },
+    {
+     "t": 26.8,
+     "preset": "pick_up",
+     "expr": "determined",
+     "hands": {
+      "R": "grip",
+      "L": "relaxed"
+     }
+    },
+    {
+     "t": 34.733,
+     "preset": "hands_on_hips",
+     "expr": "sly",
+     "hands": {
+      "R": "relaxed",
+      "L": "relaxed"
+     }
+    },
+    {
+     "t": 36.4,
+     "preset": "nod_yes",
+     "expr": "sly",
+     "hands": {
+      "R": "fist",
+      "L": "fist"
+     }
+    }
+   ],
+   "presets": {
+    "gasp": {
+     "from": 12.3,
+     "to": 13.6
+    },
+    "point": {
+     "from": 15.867,
+     "to": 17.133
+    },
+    "fist_shake": {
+     "from": 16.867,
+     "to": 18.367
+    },
+    "slump": {
+     "from": 18.9,
+     "to": 20.833
+    },
+    "pick_up": {
+     "from": 20.5,
+     "to": 28.533
+    },
+    "idea": {
+     "from": 21.4,
+     "to": 23.033
+    },
+    "lantern_up": {
+     "from": 22.9,
+     "to": 26.933
+    },
+    "hands_on_hips": {
+     "from": 34.6,
+     "to": 45.567
+    },
+    "nod_yes": {
+     "from": 36.3,
+     "to": 37.533
+    }
+   },
+   "worstSlideAt": 31.833,
+   "lipSync": {
+    "visemeRuns": 20,
+    "mbpClosed": [
+     {
+      "at": 16.5,
+      "frames": 2,
+      "word": "makes"
+     },
+     {
+      "at": 16.733,
+      "frames": 2,
+      "word": "my"
+     }
+    ],
+    "shortest": 1
+   },
+   "lines": [
+    {
+     "beat": "B05",
+     "text": "A straight road makes my land worthless",
+     "keys": 27,
+     "landed": 17,
+     "leadFramesMin": -0.6,
+     "leadFramesMax": 1.9
+    }
+   ]
+  },
+  "rival": {
+   "cast": "rival",
+   "frames": 739,
+   "faults": 0,
+   "faultKinds": {},
+   "maxPlantedSlide_m": 0.001,
+   "steps": 56,
+   "blinks": 7,
+   "views": {
+    "back": 290,
+    "profile": 132,
+    "tq": 300,
+    "front": 17
+   },
+   "accents": [
+    {
+     "t": 12.933,
+     "preset": "point",
+     "expr": "sly",
+     "hands": {
+      "R": "relaxed",
+      "L": "relaxed"
+     }
+    },
+    {
+     "t": 15.467,
+     "preset": "cross_arms",
+     "expr": "sly",
+     "hands": {
+      "R": "relaxed",
+      "L": "relaxed"
+     }
+    },
+    {
+     "t": 35.6,
+     "preset": "double_take",
+     "expr": "shocked",
+     "hands": {
+      "R": "relaxed",
+      "L": "relaxed"
+     }
+    },
+    {
+     "t": 37.2,
+     "preset": "fist_shake",
+     "expr": "angry",
+     "hands": {
+      "R": "relaxed",
+      "L": "fist"
+     }
+    }
+   ],
+   "presets": {
+    "point": {
+     "from": 12.767,
+     "to": 14.967
+    },
+    "cross_arms": {
+     "from": 15.3,
+     "to": 34.333
+    },
+    "double_take": {
+     "from": 34,
+     "to": 37.233
+    },
+    "fist_shake": {
+     "from": 36.9,
+     "to": 38.567
+    }
+   },
+   "worstSlideAt": 37.433
+  },
+  "surveyor": {
+   "cast": "surveyor",
+   "frames": 622,
+   "faults": 0,
+   "faultKinds": {},
+   "maxPlantedSlide_m": 0,
+   "steps": 65,
+   "blinks": 5,
+   "views": {
+    "back": 180,
+    "profile": 207,
+    "tq": 232,
+    "front": 3
+   },
+   "accents": [
+    {
+     "t": 35.6,
+     "preset": "scratch_head",
+     "expr": "confused",
+     "hands": {
+      "R": "grip",
+      "L": "relaxed"
+     }
+    }
+   ],
+   "presets": {
+    "scratch_head": {
+     "from": 35.4,
+     "to": 37.333
+    }
+   }
+  },
+  "roadman": {
+   "cast": "carpenter~roadman",
+   "frames": 382,
+   "faults": 0,
+   "faultKinds": {},
+   "maxPlantedSlide_m": 0.001,
+   "steps": 43,
+   "blinks": 4,
+   "views": {
+    "profile": 199,
+    "tq": 179,
+    "front": 4
+   },
+   "accents": [
+    {
+     "t": 35.933,
+     "preset": "shrug",
+     "expr": "confused",
+     "hands": {
+      "R": "relaxed",
+      "L": "relaxed"
+     }
+    }
+   ],
+   "presets": {
+    "shrug": {
+     "from": 35.8,
+     "to": 37.533
+    }
+   },
+   "worstSlideAt": 36.3
+  },
+  "carp_a": {
+   "cast": "carpenter~carp_a",
+   "frames": 584,
+   "faults": 2,
+   "faultKinds": {
+    "foot_unreached": 2
+   },
+   "maxPlantedSlide_m": 0.001,
+   "steps": 58,
+   "blinks": 7,
+   "views": {
+    "tq": 241,
+    "profile": 261,
+    "back": 82
+   },
+   "accents": [
+    {
+     "t": 26.5,
+     "preset": "hammer",
+     "expr": "determined",
+     "hands": {
+      "R": "grip",
+      "L": "relaxed"
+     }
+    }
+   ],
+   "presets": {
+    "hammer": {
+     "from": 26.3,
+     "to": 29.767
+    }
+   },
+   "worstSlideAt": 0.233
+  },
+  "carp_b": {
+   "cast": "carpenter~carp_b",
+   "frames": 584,
+   "faults": 1,
+   "faultKinds": {
+    "foot_unreached": 1
+   },
+   "maxPlantedSlide_m": 0.001,
+   "steps": 57,
+   "blinks": 6,
+   "views": {
+    "tq": 252,
+    "front": 6,
+    "profile": 246,
+    "back": 80
+   },
+   "accents": [
+    {
+     "t": 26.9,
+     "preset": "hammer",
+     "expr": "determined",
+     "hands": {
+      "R": "grip",
+      "L": "relaxed"
+     }
+    }
+   ],
+   "presets": {
+    "hammer": {
+     "from": 26.7,
+     "to": 30.167
+    }
+   },
+   "worstSlideAt": 0.267
+  },
+  "carp_c": {
+   "cast": "carpenter~carp_c",
+   "frames": 269,
+   "faults": 0,
+   "faultKinds": {},
+   "maxPlantedSlide_m": 0,
+   "steps": 24,
+   "blinks": 2,
+   "views": {
+    "tq": 162,
+    "front": 4,
+    "profile": 103
+   },
+   "accents": [
+    {
+     "t": 26.7,
+     "preset": "hammer",
+     "expr": "determined",
+     "hands": {
+      "R": "grip",
+      "L": "relaxed"
+     }
+    }
+   ],
+   "presets": {
+    "hammer": {
+     "from": 26.5,
+     "to": 29.967
+    }
+   }
+  },
+  "carp_d": {
+   "cast": "carpenter~carp_d",
+   "frames": 269,
+   "faults": 0,
+   "faultKinds": {},
+   "maxPlantedSlide_m": 0,
+   "steps": 23,
+   "blinks": 3,
+   "views": {
+    "tq": 161,
+    "front": 4,
+    "profile": 104
+   },
+   "accents": [
+    {
+     "t": 27.1,
+     "preset": "hammer",
+     "expr": "determined",
+     "hands": {
+      "R": "grip",
+      "L": "relaxed"
+     }
+    }
+   ],
+   "presets": {
+    "hammer": {
+     "from": 26.9,
+     "to": 30.367
+    }
+   }
+  }
+ },
+ "totals": {
+  "maxPlantedSlide_m": 0.001,
+  "faultFrames": 7,
+  "lines": 4631
+ }
+}

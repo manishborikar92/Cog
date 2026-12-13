@@ -1,6 +1,6 @@
 ---
 name: audio-producer
-description: "Stage 5 of a Cog & Code Short (pipeline v5), done by the producer: 5a the voice through cog-voice cast once after script_lock, with the fixed cast voices; 5b word and phoneme alignment with whisperx and the plan retimed to the real voice; 5c SFX from the plan's events, one music bed, ambience with J-cuts, and the master mix with its report. Use when an episode is at stage 5."
+description: "Stage 5 of a Cog & Code Short done by the producer: 5a the voice through cog-voice cast once after script_lock, with the fixed cast voices; 5b word and phoneme alignment with whisperx and the plan retimed to the real voice; 5c SFX from the plan's events, one music bed, ambience with J-cuts, and the master mix with its report. Use when an episode is at stage 5."
 ---
 
 # Audio producer (stage 5)
@@ -11,7 +11,7 @@ description: "Stage 5 of a Cog & Code Short (pipeline v5), done by the producer:
 
 **Zero AI-generated media:** ElevenLabs is for spoken voice only. Music and SFX come from the curated **human-made** libraries (each file's licence recorded) or from `cogandcode.audio` (procedural). Never invoke the `media-use` or `style-sampling` skills, nor the ElevenLabs SFX, music or TTS skills.
 
-> **Phase 1c (landed 2026-12-13):** SFX, ambience and music are placed automatically by `cogandcode.audio.library` from the plan's `sound` section, from the licensed libraries in `assets/audio/<library>/` (each file with a `<file>.json` sidecar: source URL, licence, download date, tags, bpm), with the procedural kit as the fallback for any sound with no library match. Run `.venv\Scripts\python.exe -m cogandcode.audio.library index` after adding files (a file without a sidecar is listed as `unlicensed` and never placed). Tag a file by its folder and name words (`footstep`, `wood`, `impact`, `cloth`, `wind`, `birds`, `music`…) or with `library sidecar … --tags`. Every library is downloaded only after the owner approves it by name. The engine's runner is `render\v5\director\tools\full_sound.py` (see the director README).
+> SFX, ambience and music are placed automatically by `cogandcode.audio.library` from the plan's `sound` section, from the licensed libraries in `assets/audio/<library>/` (each file with a `<file>.json` sidecar: source URL, licence, download date, tags, bpm), with the procedural kit as the fallback for any sound with no library match. Run `.venv\Scripts\python.exe -m cogandcode.audio.library index` after adding files (a file without a sidecar is listed as `unlicensed` and never placed). Tag a file by its folder and name words (`footstep`, `wood`, `impact`, `cloth`, `wind`, `birds`, `music`…) or with `library sidecar … --tags`. Every library is downloaded only after the owner approves it by name. The engine's runner is `render\studio\director\tools\full_sound.py` (see the director README).
 
 ## 5a: the voice
 

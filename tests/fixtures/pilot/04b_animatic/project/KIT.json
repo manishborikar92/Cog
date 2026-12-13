@@ -1,0 +1,6 @@
+{
+ "engine": "director/1",
+ "source": "render/studio/director + render/studio/cast",
+ "digest": "29eecfe92d0b328d",
+ "built_from": "tests/fixtures/pilot/04_script/scene_plan.json"
+}

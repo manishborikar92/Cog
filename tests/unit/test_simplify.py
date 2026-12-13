@@ -1,5 +1,4 @@
-"""Plan revision 3, section I: measured anti-repetition, one stage table, a a generic
-Antigravity runner and the thumbnail's early start."""
+"""Measured anti-repetition, one stage table, a generic Antigravity runner and the thumbnail's early start."""
 from __future__ import annotations
 
 import subprocess

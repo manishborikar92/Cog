@@ -1,0 +1,111 @@
+﻿{
+    "voice":  "Microsoft Zira Desktop",
+    "rate":  2,
+    "stand_in":  true,
+    "lines":  [
+                  "So the road had to bend.",
+                  "Lena Avenue swerved south around it, and a brand-new street curved north."
+              ],
+    "line_starts":  [
+                        {
+                            "line":  0,
+                            "t":  0
+                        },
+                        {
+                            "line":  1,
+                            "t":  2.557
+                        }
+                    ],
+    "words":  [
+                  {
+                      "w":  "So",
+                      "t":  0.119,
+                      "line":  0
+                  },
+                  {
+                      "w":  "the",
+                      "t":  0.404,
+                      "line":  0
+                  },
+                  {
+                      "w":  "road",
+                      "t":  0.562,
+                      "line":  0
+                  },
+                  {
+                      "w":  "had",
+                      "t":  0.869,
+                      "line":  0
+                  },
+                  {
+                      "w":  "to",
+                      "t":  1.087,
+                      "line":  0
+                  },
+                  {
+                      "w":  "bend",
+                      "t":  1.214,
+                      "line":  0
+                  },
+                  {
+                      "w":  "Lena",
+                      "t":  3.037,
+                      "line":  1
+                  },
+                  {
+                      "w":  "Avenue",
+                      "t":  3.397,
+                      "line":  1
+                  },
+                  {
+                      "w":  "swerved",
+                      "t":  3.899,
+                      "line":  1
+                  },
+                  {
+                      "w":  "south",
+                      "t":  4.402,
+                      "line":  1
+                  },
+                  {
+                      "w":  "around",
+                      "t":  4.837,
+                      "line":  1
+                  },
+                  {
+                      "w":  "it",
+                      "t":  5.309,
+                      "line":  1
+                  },
+                  {
+                      "w":  "and",
+                      "t":  6.007,
+                      "line":  1
+                  },
+                  {
+                      "w":  "a",
+                      "t":  6.119,
+                      "line":  1
+                  },
+                  {
+                      "w":  "brand-new",
+                      "t":  6.202,
+                      "line":  1
+                  },
+                  {
+                      "w":  "street",
+                      "t":  6.832,
+                      "line":  1
+                  },
+                  {
+                      "w":  "curved",
+                      "t":  7.244,
+                      "line":  1
+                  },
+                  {
+                      "w":  "north",
+                      "t":  7.657,
+                      "line":  1
+                  }
+              ]
+}

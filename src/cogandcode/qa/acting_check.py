@@ -2,7 +2,7 @@
 
     cog-acting <acting_log.jsonl> [--words words_aligned.json] [--plan scene_plan.json] [--out report.json]
 
-Acting (plan of record §3, characters and lip sync):
+Acting (characters and lip sync):
   foot slide   a foot planted flat (the log's `flat` phase, not a heel or toe roll) moves at most 2 cm from where it landed
   rig faults   no fault frames; `foot_unreached` (a leg short of the ground by 1-3 cm for a few frames on a fast
                step up) is tolerated up to 10 frames a role and warned

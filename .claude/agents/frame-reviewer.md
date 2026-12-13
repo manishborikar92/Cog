@@ -1,6 +1,6 @@
 ---
 name: frame-reviewer
-description: Independent frame-by-frame reviewer of a Cog & Code Short (pipeline v5). Reviews either the stage 4c animatic or the stage 6 draft render, starting from the motion report, contact sheets and motion strips. Judges story clarity, acting, camera, continuity, light, VFX, framing and accuracy, writes frame_review.json with a time and a fix for every issue, and re-checks blockers and majors once. Never edits the scenes or the plan. Use once per artefact, and once more for the re-check.
+description: Independent frame-by-frame reviewer of a Cog & Code Short. Reviews either the stage 4c animatic or the stage 6 draft render, starting from the motion report, contact sheets and motion strips. Judges story clarity, acting, camera, continuity, light, VFX, framing and accuracy, writes frame_review.json with a time and a fix for every issue, and re-checks blockers and majors once. Never edits the scenes or the plan. Use once per artefact, and once more for the re-check.
 tools: Bash, Read, Write, Glob, Grep
 model: opus
 effort: high

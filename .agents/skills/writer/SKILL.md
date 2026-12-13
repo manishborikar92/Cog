@@ -1,12 +1,12 @@
 ---
 name: writer
-description: "Stage 4a and 4b of a Cog & Code Short (pipeline v5), done by the producer: angles and hooks, story.md with its scene list, script.md written in scenes, storyboard.json, direction.md, the script checks and the viewer's cold read, then the scene and camera plan (scene_plan.json) until plan_check passes. The animatic (4c) and script_lock follow in the animator skill. Use when an episode is at stage 4."
+description: "Stage 4a and 4b of a Cog & Code Short done by the producer: angles and hooks, story.md with its scene list, script.md written in scenes, storyboard.json, direction.md, the script checks and the viewer's cold read, then the scene and camera plan (scene_plan.json) until plan_check passes. The animatic (4c) and script_lock follow in the animator skill. Use when an episode is at stage 4."
 ---
 
 # Story, script and scene plan (stage 4a, 4b)
 
 **Runner:** the producer (the Claude main session). Antigravity never writes the script or the plan.
-**Reads:** the [creative bible](../../../docs/creative/creative-bible.md) (the storytelling bar, the camera grammar, the transitions, continuity), the [plan of record](../../../docs/proposals/2026-12-12-v5-plan-of-record.md) §3, `03_research/research_dossier.md` (its story assets and numbers table) and `cog claim list <id>`.
+**Reads:** the [creative bible](../../../docs/creative/creative-bible.md) (the storytelling bar), [camera and continuity](../../../docs/creative/camera-and-continuity.md) (the camera grammar, the transitions, continuity), the [architecture](../../../docs/architecture.md#3-quality-bars-each-one-is-measured) bars, `03_research/research_dossier.md` (its story assets and numbers table) and `cog claim list <id>`.
 **Writes:** `04_script/angles.md`, `story.md`, `script.md`, `storyboard.json`, `direction.md` and `scene_plan.json`, plus the duration (through `cog`).
 
 `cog` is `.venv\Scripts\cog.exe`; `cog-script` and `cog-voice` live beside it.
@@ -78,7 +78,7 @@ description: "Stage 4a and 4b of a Cog & Code Short (pipeline v5), done by the p
 
    Then the 0-credit preflight: `.venv\Scripts\cog-voice.exe preflight --script episodes\<id>\04_script\script.md --cog-script --model <id> --check-quota`.
 10. **The cold read.** Launch the `viewer` agent on the episode. On `revise`, fix what it lists (lost and jargon first), then one more fresh `viewer` read. At most 2 rounds; anything still open goes to the owner with the animatic.
-11. **Stage 4b: the scene and camera plan** (`04_script/scene_plan.json`). The pilot's plan (`episodes/2026-12-11-dry001-v5-pilot/04_script/scene_plan.json`) is the format reference; its `_doc` field explains the units. It holds:
+11. **Stage 4b: the scene and camera plan** (`04_script/scene_plan.json`). The reference plan (`tests/fixtures/pilot/04_script/scene_plan.json`) is the format reference; its `_doc` field explains the units. It holds:
     1. **`set`:** a set map per place with fixed coordinates (metres, +x east), the same in every scene that uses it;
     2. **`blocking`:** each character's marks as one timeline through the whole film, with `enter` and `exit` (walking ≤ 2.6 m/s);
     3. **`scenes`:** for each scene, its beats, its `line_of_action` (the camera's side), its `transition_in` (from the allowed list), its `time_changes` (relight, lapse, rewind) and **one camera path**: keys with `t`, `pos`, `look`, `fov`, `size`, `subject`, `hold`, the `word` it serves (`B05:worthless`), `pass` for a waypoint it moves through, `look_end` for a hold that drifts, `exact` to switch off the creep top-up;
@@ -88,7 +88,7 @@ description: "Stage 4a and 4b of a Cog & Code Short (pipeline v5), done by the p
 
     The word clock: until the voice exists, make the stand-in voice and its alignment first ([animator](../animator/SKILL.md) A2), so landings are planned on real word times.
 
-    **Compose the keys against the real character heights** with the frame probe (`python render\spike\v5-pilot\tools\frame_probe.py '<json shots>'`): faces and actions in y 0.22–0.60, nothing important in the caption band (y 0.64–0.78). Re-probe whenever the cast changes.
+    **Compose the keys against the real character heights** with the frame probe (`node render\studio\director\direct.mjs probe episodes\<id> --at t1,t2,...`): faces and actions in y 0.22–0.60, nothing important in the caption band (y 0.64–0.78). Re-probe whenever the cast changes.
 
     Then, until it passes:
 
@@ -97,7 +97,7 @@ description: "Stage 4a and 4b of a Cog & Code Short (pipeline v5), done by the p
     ```
 
     Fix every FAIL. Weigh every WARN (the framing rate below 18 a minute, a swoop, a short text hold): fix it, or note in `notes.md` why it stays.
-12. Continue with the animatic ([animator](../animator/SKILL.md), part A). `cog stage finish <id> 4` and the `script_lock` come at its end: for a v5 episode they need the passing plan, the passing motion gate and the frame review.
+12. Continue with the animatic ([animator](../animator/SKILL.md), part A). `cog stage finish <id> 4` and the `script_lock` come at its end: they need the passing plan, the passing motion gate and the frame review.
 
 ## Done when
 

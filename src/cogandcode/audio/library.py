@@ -1,4 +1,4 @@
-"""Licensed, human-made sound libraries (plan of record step 5, phase 1c).
+"""Licensed, human-made sound libraries.
 
 Files live in ``assets/audio/<library>/``; every file has a sidecar ``<file>.json`` (source URL, licence, download date,
 optional tags and bpm). ``build_index`` writes ``assets/audio/index.json``. The pure functions below place SFX from

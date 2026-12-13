@@ -1,0 +1,111 @@
+﻿{
+    "voice":  "Microsoft Zira Desktop",
+    "rate":  2,
+    "stand_in":  true,
+    "lines":  [
+                  "That night, his carpenters went to work.",
+                  "By the next evening, a house stood on the road\u0027s line."
+              ],
+    "line_starts":  [
+                        {
+                            "line":  0,
+                            "t":  0
+                        },
+                        {
+                            "line":  1,
+                            "t":  3.959
+                        }
+                    ],
+    "words":  [
+                  {
+                      "w":  "That",
+                      "t":  0.119,
+                      "line":  0
+                  },
+                  {
+                      "w":  "night",
+                      "t":  0.359,
+                      "line":  0
+                  },
+                  {
+                      "w":  "his",
+                      "t":  1.244,
+                      "line":  0
+                  },
+                  {
+                      "w":  "carpenters",
+                      "t":  1.447,
+                      "line":  0
+                  },
+                  {
+                      "w":  "went",
+                      "t":  2.167,
+                      "line":  0
+                  },
+                  {
+                      "w":  "to",
+                      "t":  2.437,
+                      "line":  0
+                  },
+                  {
+                      "w":  "work",
+                      "t":  2.594,
+                      "line":  0
+                  },
+                  {
+                      "w":  "By",
+                      "t":  4.439,
+                      "line":  1
+                  },
+                  {
+                      "w":  "the",
+                      "t":  4.612,
+                      "line":  1
+                  },
+                  {
+                      "w":  "next",
+                      "t":  4.709,
+                      "line":  1
+                  },
+                  {
+                      "w":  "evening",
+                      "t":  5.122,
+                      "line":  1
+                  },
+                  {
+                      "w":  "a",
+                      "t":  6.097,
+                      "line":  1
+                  },
+                  {
+                      "w":  "house",
+                      "t":  6.187,
+                      "line":  1
+                  },
+                  {
+                      "w":  "stood",
+                      "t":  6.524,
+                      "line":  1
+                  },
+                  {
+                      "w":  "on",
+                      "t":  6.794,
+                      "line":  1
+                  },
+                  {
+                      "w":  "the",
+                      "t":  6.944,
+                      "line":  1
+                  },
+                  {
+                      "w":  "road\u0027s",
+                      "t":  7.079,
+                      "line":  1
+                  },
+                  {
+                      "w":  "line",
+                      "t":  7.454,
+                      "line":  1
+                  }
+              ]
+}

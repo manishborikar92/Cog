@@ -8,7 +8,7 @@ Cog & Code (`@cogandcode`) explains the engineering, physics, algorithms and des
 
 | Principle | What it means in practice |
 | --- | --- |
-| **Zero-AI media** | Every visual, VFX, sound effect and music cue is generated in code: SVG, CSS, GSAP, Three.js and procedural audio. ElevenLabs is used for the narrator's voice only. No stock, no generated images or video, no remote media. |
+| **Zero-AI media** | No AI-generated image, video, music, sound effect or VFX. Visuals are built in code (Three.js, GSAP, SVG) from a studio library and licensed human-made CC0 or royalty-free kits; sound comes from licensed libraries and a procedural kit. ElevenLabs is used for the narrator's voice only. No remote media. |
 | **The narrator is heard, never seen** | The narrator is a voice only. No mascot, logo or brand mark appears in any frame. |
 | **Facts are sourced** | Every factual line in a script traces to a claim with sources in the database. Key mechanism claims need two independent sources. |
 | **Gates before money or publicity** | Paid steps (voice generation) and public steps (uploads) run only after an approval gate has passed in the database. |
@@ -30,7 +30,7 @@ The **producer** (the Claude main session, one fresh session per Short) writes t
 
 Each stage follows the same three steps: `cog stage start`, then the work, then `cog stage finish`, which validates the stage's contract (its files, hashes, gates and measured checks) before the episode moves on.
 
-**One house style.** Every Short is built from the channel's polished house style and component kit, so quality compounds from one Short to the next. Each episode varies the accent colour, the subjects, the set pieces and its signature shot. The storytelling bar, the style and the sound are in the [creative bible](docs/creative/creative-bible.md).
+**One house style.** Every Short is built from the channel's house style and studio library, so quality compounds from one Short to the next. Each episode varies the accent colour, the subjects, the set pieces and its signature shot. The storytelling bar, the style and the sound are in the [creative bible](docs/creative/creative-bible.md).
 
 ## Architecture
 
@@ -42,8 +42,8 @@ Each stage follows the same three steps: `cog stage start`, then the work, then 
 | State and contracts | `src/cogandcode/cli/cog.py` (`cog`), `db/migrations/` | PostgreSQL 18 (`pgvector/pgvector:0.8.6-pg18`): episodes, gates, stage runs, topics (`pg_trgm` similarity), claims, assets, visual fingerprints, voice ledger, QA, videos, metrics, learnings |
 | Script format | `src/cogandcode/cli/cogscript.py` (`cog-script`) | One parser for timed-beat scripts, shared by the writer, the voice caster and the checks |
 | Voice | `src/cogandcode/cli/elevenlabs.py` (`cog-voice`) | Preflight, lockfile-guarded casting, a word-level voice timeline |
-| Sound | [`src/cogandcode/audio/`](src/cogandcode/audio/) | 38 seeded procedural SFX, a score engine driven by a per-episode spec, the sonic motif, a ducking mixer |
-| Picture | [`render/`](render/) (`render/v5/cast`, `render/v5/director`, `render/vendor`, `render/brand`) | Pinned HyperFrames, GSAP and Three.js, the 2D cast and the director engine (`direct.mjs`), the caption engine and safe zones |
+| Sound | [`src/cogandcode/audio/`](src/cogandcode/audio/) | Licensed SFX and music libraries with a sidecar licence for every file, seeded procedural SFX and a score engine as the fallback, ambience with J-cuts, a ducking mixer |
+| Picture | [`render/`](render/) (`render/studio/cast`, `render/studio/director`, `render/vendor`, `render/brand`) | Pinned HyperFrames, GSAP and Three.js, the 2D cast and the director engine (`direct.mjs`), the caption engine and safe zones |
 | QA | [`src/cogandcode/qa/`](src/cogandcode/qa/) (`cog-qa`, `cog-spec`, `cog-finalize`) | Export-spec check, automated QA suite, delivery encode |
 | Publishing | `src/cogandcode/cli/publish.py` (`cog-publish`), `src/cogandcode/cli/yt.py` (`cog-yt`) | Approval packet, IST→UTC scheduling, private upload, verification |
 | Antigravity bridge | `src/cogandcode/cli/agy_run.py` (`cog-agy`), `.agents/antigravity/` | A generic runner: one stage, or a follow-up turn in the same conversation, in Antigravity under an allow-list |
@@ -135,7 +135,7 @@ run_plan.json  the validated run plan
 04_script/     angles.md, story.md, script.md, storyboard.json, direction.md, viewer_read.json (the viewer)
 05_audio/      cues.json, voice/ (lines, timeline, captions), sfx/, bgm/, mix/
 06_animation/  shot_plan.md, frame_review.json (the frame reviewer),
-               scenes/ (HyperFrames project, with ep/ for the episode's own drawing code)
+               scenes/ (the compiled HyperFrames project)
 07_thumbnail/  brief.md, concepts.md, designs/, thumbnail.jpg, thumbnail_report.json
 08_qa/         checks.json, findings.json, qa_report.md
 09_publish/    metadata.json, approval_packet.md, upload_plan.json, upload_receipt.json
@@ -143,7 +143,7 @@ render/        draft.mp4, picture.mp4, final.mp4   (gitignored)
 retro.md
 ```
 
-Scripts, timelines, scene code and reports are tracked in git. Renders, `.wav` stems and the copied scene kit (`scenes/kit/`) are gitignored because they can be rebuilt. Episode state (stages, gates, claims, assets, visual fingerprints, the voice ledger, QA, videos, metrics, learnings) lives in PostgreSQL; `cog episode status <id>` and `cog --json brief` show it. Keys and OAuth tokens live in `%USERPROFILE%\.config\cog-and-code\` and never go in git or chat.
+Scripts, timelines, scene plans and reports are tracked in git. Renders, `.wav` stems and compiled projects are gitignored because they can be rebuilt. Episode state (stages, gates, claims, assets, visual fingerprints, the voice ledger, QA, videos, metrics, learnings) lives in PostgreSQL; `cog episode status <id>` and `cog --json brief` show it. Keys and OAuth tokens live in `%USERPROFILE%\.config\cog-and-code\` and never go in git or chat.
 
 ### Keeping it healthy
 

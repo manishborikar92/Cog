@@ -57,13 +57,10 @@ def _scripted(tmp_path, read="pass"):
 
 
 def test_script_lock_needs_the_viewer_read(tmp_path):
-    v3 = {"plan_version": 3}
-    assert lock_problems(tmp_path, {"plan_version": 2}) == []             # older episodes are untouched
-    assert lock_problems(_scripted(tmp_path / "a"), v3) == []              # no pictures needed before the voice
-    assert any("viewer_read" in p for p in lock_problems(_scripted(tmp_path / "b", read=None), v3))
-    revise = _scripted(tmp_path / "c", read="revise")
-    assert any("fresh read" in p for p in lock_problems(revise, v3))      # blocks an auto pass
-    assert lock_problems(revise, v3, owner=True) == []                    # the owner may pass over it
+    assert any("viewer_read" in p for p in lock_problems(_picture(_scripted(tmp_path / "b", read=None))))
+    revise = _picture(_scripted(tmp_path / "c", read="revise"))
+    assert any("fresh read" in p for p in lock_problems(revise))          # blocks an auto pass
+    assert lock_problems(revise, owner=True) == []                         # the owner may pass over it
 
 
 def test_same_day_slot_gets_a_rhythm_note():
@@ -71,7 +68,6 @@ def test_same_day_slot_gets_a_rhythm_note():
     assert any("two days" in n for n in same_day["notes"])
     later = normalise({"prompt": "p", "publish": {"mode": "schedule", "at_ist": "2026-12-12 21:30"}}, now=NOW)
     assert not any("two days" in n for n in later["notes"])
-    assert same_day["plan_version"] == 5
 
 
 def test_retention_drops_finds_the_steepest_falls():
@@ -113,21 +109,21 @@ def test_colour_half_of_the_visual_check(tmp_path):
     rows = [{"episode_id": "ep001", "direction_summary": "arctic night", "keyframe_hashes": old}]
     assert any("palette" in p for p in visual_check(_Cur(rows), "ep002", same_palette)["problems"])
     assert not any("palette" in p for p in visual_check(_Cur(rows), "ep002", new_palette)["problems"])
-    legacy = [{"episode_id": "ep001", "direction_summary": "x", "keyframe_hashes": [h.split(":")[0] for h in old]}]
-    assert not any("palette" in p for p in visual_check(_Cur(legacy), "ep002", same_palette)["problems"])
+    shape_only = [{"episode_id": "ep001", "direction_summary": "x", "keyframe_hashes": [h.split(":")[0] for h in old]}]
+    assert not any("palette" in p for p in visual_check(_Cur(shape_only), "ep002", same_palette)["problems"])
 
 
-def _v5_picture(d, plan=True, motion="PASS", review="pass", log=True):
-    """Stages 4b and 4c of a v5 episode, from the pilot's real scene plan (it passes plan_check)."""
+def _picture(d, plan=True, motion="PASS", review="pass", log=True):
+    """Stages 4b and 4c of an episode, from the pilot fixture's real scene plan (it passes plan_check)."""
     from pathlib import Path
-    pilot = Path(__file__).resolve().parents[2] / "episodes" / "2026-12-11-dry001-v5-pilot"
+    pilot = Path(__file__).resolve().parents[2] / "tests" / "fixtures" / "pilot"
     (d / "04b_animatic" / "standin").mkdir(parents=True, exist_ok=True)
     if plan:   # the plan reads its word clock from 04b_animatic/standin/words_aligned.json
         for rel in ("04_script/scene_plan.json", "04b_animatic/standin/words_aligned.json"):
             (d / rel).write_text((pilot / rel).read_text(encoding="utf-8"), encoding="utf-8")
     if log:    # the acting log of the animatic render (direct.mjs log): the acting check and lip-sync score read it
         (d / "04b_animatic" / "acting_log_animatic.jsonl").write_text(
-            (pilot / "04b_animatic" / "acting_log_pilot_v5_r3.jsonl").read_text(encoding="utf-8"), encoding="utf-8")
+            (pilot / "04b_animatic" / "acting_log.jsonl").read_text(encoding="utf-8"), encoding="utf-8")
     (d / "04b_animatic" / "animatic.mp4").write_bytes(b"\0")
     if motion:
         (d / "04b_animatic" / "motion.json").write_text(json.dumps({"verdict": motion}), encoding="utf-8")
@@ -136,22 +132,14 @@ def _v5_picture(d, plan=True, motion="PASS", review="pass", log=True):
     return d
 
 
-def test_v5_script_lock_needs_the_plan_and_the_animatic(tmp_path):
-    v5 = {"plan_version": 5}
-    assert lock_problems(_v5_picture(_scripted(tmp_path / "a")), v5) == []
-    assert any("scene_plan" in p for p in lock_problems(_v5_picture(_scripted(tmp_path / "b"), plan=False), v5))
-    assert any("motion gate" in p for p in lock_problems(_v5_picture(_scripted(tmp_path / "c"), motion="FAIL"), v5))
-    assert any("acting_log_animatic" in p for p in lock_problems(_v5_picture(_scripted(tmp_path / "f"), log=False), v5))
-    revise = _v5_picture(_scripted(tmp_path / "d"), review="revise")
-    assert any("blockers or majors" in p for p in lock_problems(revise, v5))
-    assert lock_problems(revise, v5, owner=True) == []                    # the owner locks on the animatic
-    assert lock_problems(_scripted(tmp_path / "e"), {"plan_version": 3}) == []   # v3 episodes are untouched
-
-
-def test_delivery_fps_moves_to_30_in_v5():
-    from cogandcode.core.episodes import delivery_fps
-    assert delivery_fps({"plan_version": 5}) == 30
-    assert delivery_fps({"plan_version": 3}) == 60 and delivery_fps(None) == 60
+def test_script_lock_needs_the_plan_and_the_animatic(tmp_path):
+    assert lock_problems(_picture(_scripted(tmp_path / "a"))) == []
+    assert any("scene_plan" in p for p in lock_problems(_picture(_scripted(tmp_path / "b"), plan=False)))
+    assert any("motion gate" in p for p in lock_problems(_picture(_scripted(tmp_path / "c"), motion="FAIL")))
+    assert any("acting_log_animatic" in p for p in lock_problems(_picture(_scripted(tmp_path / "f"), log=False)))
+    revise = _picture(_scripted(tmp_path / "d"), review="revise")
+    assert any("blockers or majors" in p for p in lock_problems(revise))
+    assert lock_problems(revise, owner=True) == []                    # the owner locks on the animatic
 
 
 def test_plan_check_catches_a_walk_through_a_building():

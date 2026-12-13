@@ -4,7 +4,7 @@
   a metallic FM pluck (brass) doubled an octave up by a soft detuned sine shimmer (cyan). It lands on
   the loop beat. Only the key may change (it follows the episode's BGM key).
 * Reveal hit: a short swell, a low body, a brass ring and an airy tail. An option, not an obligation
-  (plan revision 3, I-3): use it where the episode's direction.md calls for it, often with the gear-iris.
+  use it where the episode's direction.md calls for it, often with the gear-iris.
 
 Both are deterministic: same arguments, same samples.
 """

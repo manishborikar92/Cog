@@ -14,7 +14,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-from cogandcode.core.episodes import delivery_fps, episode_status
+from cogandcode.core.episodes import episode_status
 from cogandcode.core.paths import repo_root
 from cogandcode.qa.check_spec import FPS, GOP_S, check
 
@@ -133,7 +133,7 @@ def episode_paths(eid: str) -> tuple[Path, Path, Path, float | None, int]:
         )
         pic = d / "render" / "draft.mp4"
     return (pic, d / "05_audio" / "mix" / "mix.wav", d / "render" / "final.mp4", ep.get("duration_target_s"),
-            delivery_fps(ep.get("options")))
+            FPS)
 
 
 def main() -> int:

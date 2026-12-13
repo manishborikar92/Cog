@@ -38,27 +38,16 @@ CLAUDE_ONLY = {4: "the script", 5: "audio", 6: "animation/VFX", 8: "QA"}
 EARLY_START = {7: 5}   # the thumbnail may start once the episode reaches stage 5 (script locked) and run beside 5-6
 GATES = ("topic_pick", "script_lock", "final_approval")
 
-# Pipeline v5 (plan_version 5, docs/proposals/2026-12-12-v5-plan-of-record.md): stage 4 grows two steps inside it,
-# 4b the scene and camera plan (04_script/scene_plan.json) and 4c the animatic (04b_animatic/), both before
-# script_lock; delivery moves to 30 fps (D13). Earlier plan versions keep their rules.
-V5 = 5
+# Stage 4 has three steps: 4a the story and script, 4b the scene and camera plan (04_script/scene_plan.json) and 4c
+# the animatic (04b_animatic/), all before script_lock. Every episode renders and delivers at 30 fps.
 ANIMATIC_DIR = "04b_animatic"
-
-
-def is_v5(options: dict | None) -> bool:
-    return (options or {}).get("plan_version", 1) >= V5
-
-
-def delivery_fps(options: dict | None) -> int:
-    """The frame rate an episode renders and delivers at: 30 from v5 (D13), 60 before."""
-    return 30 if is_v5(options) else 60
 
 # what each stage folder must hold (the code's copy of the AGENTS.md stage table; cog validate enforces it)
 STAGE_CONTRACTS = {
     1: "channel_brief.md (automatic: cog-conductor start)",
     2: "pillar_decision.md; pillar set in DB (automatic: cog-conductor start)",
     3: "topic_candidates.md, research_dossier.md; topic + claims with sources in DB; topic_pick gate",
-    4: "story.md, script.md, storyboard.json, direction.md; v5 adds 4b scene_plan.json (plan_check PASS) and 4c "
+    4: "story.md, script.md, storyboard.json, direction.md; plus 4b scene_plan.json (plan_check PASS) and 4c "
        "04b_animatic/animatic.mp4 + motion.json (motion gate PASS) + frame_review.json; script_lock gate (hash)",
     5: "mix/mix.wav, voice/voice_timeline.json + captions.srt (unless wordless); assets in DB (Claude only)",
     6: "shot_plan.md, scenes/index.html, render/draft.mp4; episode_visuals in DB (Claude only)",

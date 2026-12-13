@@ -32,17 +32,16 @@ Thumbs.db
 # Episodes: renders and heavy intermediates (stems, timelines, scripts and scene code stay tracked)
 episodes/**/render/
 episodes/**/06_animation/animatic/*.mp4
-episodes/**/07_qa/frames/
-# WAV masters and assembled stems are rebuildable; the MP3 voice lines stay tracked
-episodes/**/*.wav
 episodes/**/06_animation/scenes/kit/*
 !episodes/**/06_animation/scenes/kit/KIT.json
+# WAV masters and assembled stems are rebuildable; the MP3 voice lines stay tracked
+episodes/**/*.wav
 
 # Reference media clips (keep SHORTLIST.md tracked, ignore heavy binary clips)
 assets/reference/shortlist/**/*.mp4
 assets/reference/shortlist/**/*.jpg
 
-# Legacy/local safety ignores
+# Local database exports
 db/exports/
 
 # Claude Code: .claude/skills is a junction to .agents/skills (git cannot store junctions; docs/SETUP.md
@@ -50,8 +49,9 @@ db/exports/
 .claude/skills/
 .claude/settings.local.json
 
-# Stage 4b animatics: keep only the accepted animatic (the regression reference)
+# Animatics and the fixture's reference videos are rebuildable or too heavy for git
 episodes/**/04b_animatic/*.mp4
-!episodes/**/04b_animatic/animatic_v2c.mp4
-# The director engine's compiled project is rebuildable with one command (node render/v5/director/direct.mjs build <episode>)
+tests/fixtures/pilot/**/*.mp4
+tests/fixtures/pilot/**/*.wav
+# The director engine's compiled project is rebuildable with one command (node render/studio/director/direct.mjs build <episode>)
 episodes/**/04b_animatic/project/

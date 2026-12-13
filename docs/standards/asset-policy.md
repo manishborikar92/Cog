@@ -1,6 +1,6 @@
 # Asset policy: zero AI-generated media and paid voice
 
-**Status:** binding for every developer and agent (Claude Code and Antigravity). Updated for pipeline v5 (plan of record D3, 2026-12-12): **licensed, human-made CC0 and royalty-free assets are now allowed**, each with its licence recorded; AI-generated media stays banned.
+**Status:** binding for every developer and agent (Claude Code and Antigravity). **Licensed, human-made CC0 and royalty-free assets are now allowed**, each with its licence recorded; AI-generated media stays banned.
 
 ## 1. What may make what
 
@@ -9,7 +9,7 @@
 | **Voice** (the narrator, speaking characters) | **ElevenLabs only**, after the script lock, as one generation run per episode. Voices come from the ElevenLabs Voice Library (licensed by their owners for this use) or from Voice Design. | Draft or test calls on unlocked scripts; cloning a voice ourselves; any voice presented as, or imitating, a specific real person |
 | **Music and beds** | Human-composed tracks from a curated library under CC0 or a royalty-free licence that allows YouTube use (for example the YouTube Audio Library); procedural synthesis in `src/cogandcode/audio/` | Any AI music (ElevenLabs Music, Suno, Udio, …); tracks without a recorded licence |
 | **SFX** | Human-recorded CC0 or royalty-free library sounds, tagged in the studio library; procedural synthesis in `src/cogandcode/audio/` | ElevenLabs Sound Effects or any AI SFX generator |
-| **Visuals, 3D sets, characters, diagrams** | Code: HyperFrames (HTML/CSS/SVG/Canvas/GSAP/Three.js), Manim CE; human-made CC0 or royalty-free 3D kits and art parts (for example Kenney, Quaternius, Open Peeps), assembled and lit by us | Any AI image, video or 3D model; stock footage or photos |
+| **Visuals, 3D sets, characters, diagrams** | Code: HyperFrames (HTML/CSS/SVG/Canvas/GSAP/Three.js); human-made CC0 or royalty-free 3D kits and art parts (for example Kenney, Quaternius, Open Peeps), assembled and lit by us | Any AI image, video or 3D model; stock footage or photos |
 | **VFX, transitions, grading** | GSAP, SVG and CSS filters, Canvas, GLSL shaders, FFmpeg filtergraphs | AI VFX, AI upscalers or frame interpolators, external paid video APIs |
 | **Fonts** | Open-licence (OFL), self-hosted in `render/brand/fonts/` | Remote font CDNs at render time; unlicensed fonts |
 
@@ -52,14 +52,14 @@ Credits are finite, and a regeneration wastes budget. Every episode follows thes
 
 **Corrective regeneration** happens only when the owner asks for it. Write down the exact defect and its root cause (`--reason`), and regenerate only the faulty segments (`--only-lines S003,S007`). Never loop automated retries.
 
-**Stand-in voice.** The stage 4c animatic is voiced by the free local Windows speech voice (`render/v5/director/tools/standin_voice.ps1`), so the owner judges the timing before the paid run. A stand-in is never delivered: the mix report marks it, and stage 5 validation needs the real `voice_timeline.json` and a `voice_generations` row.
+**Stand-in voice.** The stage 4c animatic is voiced by the free local Windows speech voice (`render/studio/director/tools/standin_voice.ps1`), so the owner judges the timing before the paid run. A stand-in is never delivered: the mix report marks it, and stage 5 validation needs the real `voice_timeline.json` and a `voice_generations` row.
 
 ### Voice cast
 
 | Voice | Use | How it is chosen |
 | --- | --- | --- |
 | **Narrator** | Every Short; off-screen only | One voice chosen by the owner: a library voice or one from ElevenLabs Voice Design (paid, owner-approved from previews). It is stored with `cog voice add --role narrator`, and only one narrator can be active. Since 2026-12-10 it is the library voice "Archel – Calm, Clear Narrator" (`iLODXmmvhNvcXUUOnMgO`). |
-| **Characters** | Speaking story characters | The recurring cast's voices are made once with Voice Design (a paid step the owner approves, plan of record O6) and kept fixed; until then, library voices. Never presented as, or imitating, a specific real person. |
+| **Characters** | Speaking story characters | The recurring cast's voices are made once with Voice Design (a paid step the owner approves) and kept fixed; until then, library voices. Never presented as, or imitating, a specific real person. |
 
 ## 4. Checklist before any render is accepted
 

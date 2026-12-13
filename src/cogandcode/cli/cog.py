@@ -23,7 +23,7 @@ from pathlib import Path
 
 from cogandcode.core.db import CogError, backup_dir, connect, pg_container
 from cogandcode.core.env import load_env
-from cogandcode.core.episodes import (ANIMATIC_DIR, is_v5, AGY_STAGES, EARLY_START, GATES, PUBLISH_STAGE, STAGE_NAMES, STAGES,
+from cogandcode.core.episodes import (ANIMATIC_DIR, AGY_STAGES, EARLY_START, GATES, PUBLISH_STAGE, STAGE_NAMES, STAGES,
                                       episode_readme)
 from cogandcode.core.paths import build_dir, episodes_dir, migrations_dir, repo_root
 
@@ -527,7 +527,7 @@ def cmd_stage_finish(args):
 # ---------------------------------------------------------------------------- contracts
 def _need_file(d: Path, rel: str, errors: list):
     """A contract checks that the deliverable exists and is not empty. Quality is judged by checks and judges,
-    never by byte counts or keywords (plan revision 3, section I item 8)."""
+    never by byte counts or keywords."""
     p = d / rel
     if not p.exists():
         errors.append(f"missing {rel}")
@@ -535,15 +535,6 @@ def _need_file(d: Path, rel: str, errors: list):
     if p.stat().st_size == 0:
         errors.append(f"{rel} is empty")
     return p
-
-
-def _need_any(d: Path, rels: tuple, errors: list):
-    """The first of several accepted names (a renamed deliverable keeps its old name valid for old episodes)."""
-    for rel in rels:
-        if (d / rel).exists():
-            return _need_file(d, rel, errors)
-    errors.append(f"missing {rels[0]}")
-    return None
 
 
 def _need_thumbnail(d: Path, errors: list, final: bool = False):
@@ -635,9 +626,8 @@ def validate(cur, ep: dict, stage: int) -> dict:
     elif stage == 4:
         _need_file(d, "04_script/story.md", e)
         sp = _need_file(d, "04_script/script.md", e)
-        if opts.get("plan_version", 1) >= 2:
-            # the episode's north star (plan revision 3): every later stage and worker reads it first
-            _need_file(d, "04_script/direction.md", e)
+        # the episode's north star: every later stage and worker reads it first
+        _need_file(d, "04_script/direction.md", e)
         sb = _need_json(d, "04_script/storyboard.json", e)
         if sb is not None:
             beats = sb.get("beats") if isinstance(sb, dict) else None
@@ -651,8 +641,7 @@ def validate(cur, ep: dict, stage: int) -> dict:
                             break
         if not ep["duration_target_s"]:
             e.append("duration_target_s is not set (cog episode set <id> --duration N)")
-        if is_v5(opts):
-            e.extend(v5_picture_problems(d))
+        e.extend(picture_problems(d))
         # The script_lock gate sits between stages 4 and 5 (enforced by `stage start 5`). Here we only
         # check that a lock, if one exists, still matches the file.
         g = _gate(cur, eid, "script_lock")
@@ -676,11 +665,10 @@ def validate(cur, ep: dict, stage: int) -> dict:
         if cur.fetchone()["n"] == 0:
             e.append("no audio assets registered (cog asset add)")
     elif stage == 6:
-        _need_any(d, ("06_animation/shot_plan.md", "06_animation/style_brief.md"), e)
+        _need_file(d, "06_animation/shot_plan.md", e)
         _need_file(d, "06_animation/scenes/index.html", e)
         _need_file(d, "render/draft.mp4", e)
-        if is_v5(opts):
-            e.extend(v5_machine_checks(d, "draft"))
+        e.extend(machine_checks(d, "draft"))
         cur.execute("SELECT count(*) AS n FROM episode_visuals WHERE episode_id=%s", (eid,))
         if cur.fetchone()["n"] == 0:
             e.append("no episode_visuals row (cog visual set …)")
@@ -742,9 +730,9 @@ def cmd_validate(args):
 
 
 # ============================================================================ gates
-# The script lock needs the fresh viewer's cold read of the script (from plan_version 3; the `viewer` agent writes
-# it). From v5 (plan_version 5) it also needs stages 4b and 4c: a scene plan that passes plan_check and an animatic
-# that passes the motion gate and has a frame review, because the owner's lock is given on the animatic.
+# The script lock needs the fresh viewer's cold read of the script (the `viewer` agent writes it) and stages 4b and
+# 4c: a scene plan that passes plan_check and an animatic that passes the motion gate and has a frame review,
+# because the owner's lock is given on the animatic.
 SCRIPT_REVIEW = "04_script/viewer_read.json"
 SCENE_PLAN = "04_script/scene_plan.json"
 ANIMATIC = f"{ANIMATIC_DIR}/animatic.mp4"
@@ -752,8 +740,8 @@ ANIMATIC_MOTION = f"{ANIMATIC_DIR}/motion.json"
 ANIMATIC_REVIEW = f"{ANIMATIC_DIR}/frame_review.json"
 
 
-def v5_machine_checks(d: Path, render: str) -> list[str]:
-    """The phase 1d machine checks (plan of record step 6) for the render named `render` (animatic, draft): the framing
+def machine_checks(d: Path, render: str) -> list[str]:
+    """The machine checks for the render named `render` (animatic, draft): the framing
     check on the scene plan, then the acting check and the lip-sync score on `04b_animatic/acting_log_<render>.jsonl`
     (written by `direct.mjs render|log`). Each failure names the command that shows all of them."""
     from cogandcode.qa import acting_check, framing
@@ -771,7 +759,7 @@ def v5_machine_checks(d: Path, render: str) -> list[str]:
                     + " (python -m cogandcode.qa.framing)")
     log = d / ANIMATIC_DIR / f"acting_log_{render}.jsonl"
     if not log.exists():
-        errs.append(f"{ANIMATIC_DIR}/acting_log_{render}.jsonl is missing (node render/v5/director/direct.mjs log episodes/{d.name} --name {render})")
+        errs.append(f"{ANIMATIC_DIR}/acting_log_{render}.jsonl is missing (node render/studio/director/direct.mjs log episodes/{d.name} --name {render})")
         return errs
     try:
         plan = json.loads(sp.read_text(encoding="utf-8"))
@@ -785,8 +773,8 @@ def v5_machine_checks(d: Path, render: str) -> list[str]:
     return errs
 
 
-def v5_picture_problems(d: Path, owner: bool = False) -> list[str]:
-    """What stages 4b and 4c must hold before stage 4 finishes and before script_lock (v5 only).
+def picture_problems(d: Path, owner: bool = False) -> list[str]:
+    """What stages 4b and 4c must hold before stage 4 finishes and before script_lock.
     A 'revise' frame review blocks an auto lock; the owner may lock over it after watching the animatic."""
     from cogandcode.qa.plan_check import check as plan_check
 
@@ -800,7 +788,7 @@ def v5_picture_problems(d: Path, owner: bool = False) -> list[str]:
         if fails:
             errs.append(f"{SCENE_PLAN} fails plan_check ({len(fails)}): {fails[0]}"
                         + (" …" if len(fails) > 1 else "") + " (python -m cogandcode.qa.plan_check)")
-    errs.extend(v5_machine_checks(d, "animatic"))
+    errs.extend(machine_checks(d, "animatic"))
     _need_file(d, ANIMATIC, errs)
     m = _need_json(d, ANIMATIC_MOTION, errs)
     if m is not None and (not isinstance(m, dict) or m.get("verdict") != "PASS"):
@@ -816,11 +804,9 @@ def v5_picture_problems(d: Path, owner: bool = False) -> list[str]:
     return errs
 
 
-def lock_problems(d: Path, opts: dict, owner: bool = False) -> list[str]:
+def lock_problems(d: Path, owner: bool = False) -> list[str]:
     """What is missing before script_lock. A 'revise' verdict blocks an auto pass; the owner (--by user) may
     still pass over it after reading the review, but never over a missing review."""
-    if opts.get("plan_version", 1) < 3:
-        return []
     errs: list[str] = []
     rev = _need_json(d, SCRIPT_REVIEW, errs)
     if rev is not None:
@@ -830,8 +816,7 @@ def lock_problems(d: Path, opts: dict, owner: bool = False) -> list[str]:
         elif verdict == "revise" and not owner:
             errs.append(f"{SCRIPT_REVIEW}: the viewer got lost or found jargon; fix the script and get a fresh read "
                         "(or the owner may pass the gate with --by user after reading it)")
-    if is_v5(opts):
-        errs.extend(v5_picture_problems(d, owner=owner))
+    errs.extend(picture_problems(d, owner=owner))
     return errs
 
 
@@ -851,9 +836,9 @@ def cmd_gate(args):
             raise CogError(f"gate {args.gate} is set to pause for the user; only --by user can pass it")
         script_hash = None
         if args.gate == "script_lock" and args.action == "pass":
-            problems = lock_problems(episode_dir(ep), ep["options"] or {}, owner=args.by == "user")
+            problems = lock_problems(episode_dir(ep), owner=args.by == "user")
             if problems:
-                raise CogError("script_lock is not ready (the viewer's cold read; from v5 also the scene plan and the animatic):\n  "
+                raise CogError("script_lock is not ready (the viewer's cold read, the scene plan and the animatic):\n  "
                                + "\n  ".join(problems))
             sp = episode_dir(ep) / "04_script" / "script.md"
             if not sp.exists():
@@ -874,7 +859,7 @@ def cmd_gate(args):
 # ============================================================================ topics, claims
 def total_score(scores: dict) -> float:
     """Weighted total out of 100. Each criterion is {"score": 0-10, "evidence": "<url or concrete fact>"}:
-    a score without its evidence is refused (plan section B)."""
+    a score without its evidence is refused."""
     missing = [k for k in RUBRIC if k not in scores]
     if missing:
         raise CogError(f"scores need every rubric criterion: missing {', '.join(missing)}")
@@ -1152,7 +1137,7 @@ def visual_check(cur, eid: str, hashes: list[str]) -> dict:
                 if dist < VISUAL_REPEAT_MIN_BITS:
                     problems.append(f"key frame {k + 1} is {dist} bits from a key frame of {v['episode_id']} "
                                     f"(want >= {VISUAL_REPEAT_MIN_BITS})")
-                if col and ocol:   # older rows hold only the dHash
+                if col and ocol:   # a row without a palette is compared by shape only
                     best_overlap = max(best_overlap, colour_overlap(col, ocol))
             same_palette += best_overlap >= COLOUR_REPEAT_OVERLAP
         if hashes and same_palette * 2 > len(hashes):

@@ -1,6 +1,6 @@
-# Creative bible: how a Cog & Code Short tells its story, looks and sounds (v5)
+# Creative bible: how a Cog & Code Short tells its story, looks and sounds 
 
-**Status:** binding. This is the one creative document the producer reads before making a Short. It is written for pipeline v5, locked by the owner on 2026-12-12: a lit 3D world, 2D cut-out characters standing in it, one moving camera per scene. The measured bars come from the [plan of record](../proposals/2026-12-12-v5-plan-of-record.md) §3, which wins any disagreement. The reasoning lives in the [continuity and camera](../proposals/2026-12-11-continuity-and-camera.md) and [characters](../proposals/2026-12-11-characters-3d-vs-2d.md) documents. The [visual playbook](visual-playbook.md) keeps the research notes, and the [thumbnail playbook](thumbnail-playbook.md) covers stage 7.
+**Status:** binding. This is the one creative document the producer reads before making a Short. It describes a lit 3D world with 2D cut-out characters standing in it and one moving camera per scene. The measured bars are in [architecture](../architecture.md), which wins any disagreement; the camera, transition and continuity rules are in [camera and continuity](camera-and-continuity.md). The [visual playbook](visual-playbook.md) keeps the research notes, and the [thumbnail playbook](thumbnail-playbook.md) covers stage 7.
 
 ## 1. Who we make it for
 
@@ -59,7 +59,7 @@ A **scene** is one place and one time, filmed as one continuous camera unit. It 
 ### Length, pace and voice
 
 - **40–60 s** by default; longer only with two or more real reveals, a re-hook every 15–20 s and a written retention plan.
-- **Pacing is an A/B test** (D13). The script header's `pace:` names the arm: `current` keeps at most 130 words per planned minute; `fast` allows 150–165 (about 150 words for 60 s). Arms alternate Short by Short, starting with `fast`; `cog-script` enforces the arm's budget; the retros decide which becomes the rule.
+- **Pacing is an A/B test** The script header's `pace:` names the arm: `current` keeps at most 130 words per planned minute; `fast` allows 150–165 (about 150 words for 60 s). Arms alternate Short by Short, starting with `fast`; `cog-script` enforces the arm's budget; the retros decide which becomes the rule.
 - Silence is written in: `[pause 0.2–0.4]` before and after the big moments.
 - **Short spoken sentences.** Spell out what the voice must say ("nineteen-hundreds", "N-A-S-A"). Audio tags only where the current model's docs list them.
 - **The narrator is an off-screen guide**, heard and never seen. Characters may speak a line or two in their fixed cast voices (`CHARACTER:<Name>:`). Real people appear only as stylised archetypes, never a likeness.
@@ -111,14 +111,14 @@ Every scene is planned in `scene_plan.json` (stage 4b) as one camera path: waypo
 | --- | --- |
 | **World** | 3D in Three.js inside HyperFrames. Busy, specific sets: background people doing things, real props, a sky that is never flat, textured ground so camera motion reads. |
 | **Light** | One key (sun or moon), soft fill, and practical lights that really light their surroundings and glow themselves (lanterns, windows). Night is lit enough to read. **At least 2 light states per Short, and the light change carries the story turn.** |
-| **Characters** | 2D cut-outs, lit and shadow-casting, in the house character style (built in phase 1a): about 4.6 heads tall, a visible neck, a jaw, elbows and knees, arms layered in front of the head, hands with a thumb and drawn grips ([characters doc §10](../proposals/2026-12-11-characters-3d-vs-2d.md)). The drawn view (front, three-quarter, profile, back) follows the camera angle. |
+| **Characters** | 2D cut-outs, lit and shadow-casting, in the house character style: about 4.6 heads tall, a visible neck, a jaw, elbows and knees, arms layered in front of the head, hands with a thumb and drawn grips ([the cast library](../../render/studio/cast/README.md)). The drawn view (front, three-quarter, profile, back) follows the camera angle. |
 | **Faces and acting** | The face carries the acting: 12+ expressions, gaze, blinks, breathing, lip sync from the word alignment. **Every emotional beat has an expression and a gesture.** The expression changes just before its word. Actions have anticipation, accent and settle, and holds stay alive. Faces read at phone size. |
 | **Explanations** | 2D on surfaces in the world (a map on a table, a plan painted on the ground, a sign), reached by a camera move or a push-through, never a cut to a different film. |
 | **VFX** | In the world, with causes: dust in light, rain, smoke, lantern glow, time-lapse skies, debris. **One big VFX moment per Short**, on the signature shot or the payoff. Screen-space effects are only grain, vignette and depth of field. |
 | **Colour** | Natural, readable light. One accent colour per Short for labels and the caption highlight; red only for what goes wrong. |
 | **Text** | Captions in screen space at the house position. Labels projected onto the world beside what they name, never a floating chip naming two things. A chip only for a number or date the voice also says. Text 28 px or larger, held 1.0 s + 0.3 s a word. |
 
-The pilot's accepted animatic (`episodes/2026-12-11-dry001-v5-pilot/04b_animatic/animatic_v2c.mp4`) and bake-off variant C are the reference until the studio library replaces them. The owner approves any change to the house character style.
+The reference renders are in `tests/fixtures/pilot/04b_animatic/` (`pilot_reference.mp4`). The owner approves any change to the house character style.
 
 ## 5. Picture craft
 
@@ -156,7 +156,7 @@ Captions sit at the house position: the band from y = 0.64 to 0.78 of the frame 
 
 ## 7. What the checks measure
 
-These are feedback, not rules to memorise: the tools measure them and the producer fixes what they report. The full list is the plan of record's §3.
+These are feedback, not rules to memorise: the tools measure them and the producer fixes what they report. The full list is in [architecture](../architecture.md#3-quality-bars-each-one-is-measured).
 
 | Area | Target | Tool |
 | --- | --- | --- |
@@ -164,9 +164,9 @@ These are feedback, not rules to memorise: the tools measure them and the produc
 | Camera | 18–28 framing changes a minute; median 0.04–0.08 frame widths/s (FAIL outside 0.03–0.12); stillness ≤ 30%; creep ≥ 0.01 fw/s; no framing over 6 s; `motion_check` never FIX | `plan_check`, `cog-motion` |
 | Landings | each framing lands 0.2–1.5 s before its word; still during payoffs | `plan_check` |
 | Continuity | no jumps (≤ 2.6 m/s), no unexplained pops, the line of action held, no move during a time-lapse | `plan_check` |
-| Framing | the named subject in frame and big enough; nothing important in the caption band | frame probe, framing check (phase 1) |
-| Characters and acting | the proportion spec; an expression and a gesture per emotional beat; drawn grips; no rig breaks | acting check (phase 1), `frame-reviewer` |
-| Lip sync | lead ≤ 45 ms, lag ≤ 125 ms; lips closed ≥ 2 frames on m, b, p | lip-sync score against the whisperx alignment (phase 1) |
+| Framing | the named subject in frame and big enough; nothing important in the caption band | frame probe, framing check |
+| Characters and acting | the proportion spec; an expression and a gesture per emotional beat; drawn grips; no rig breaks | acting check , `frame-reviewer` |
+| Lip sync | lead ≤ 45 ms, lag ≤ 125 ms; lips closed ≥ 2 frames on m, b, p | lip-sync score against the whisperx alignment |
 | Pace | within the script's `pace` arm | `cog-script` |
 | Sound | −14 LUFS, −1 dBTP, ducking ≥ 8 dB, no masked word | the mix report |
 | Delivery | 1080×1920, 30 fps constant, the export spec, no black or frozen frames | `cog-spec`, `cog-qa`, `cog-motion` |

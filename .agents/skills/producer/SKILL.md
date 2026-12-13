@@ -1,13 +1,13 @@
 ---
 name: producer
-description: "Makes a Cog & Code Short end to end as the producer, the Claude main session (pipeline v5): plans the run, pitches, writes the story, script and scene and camera plan, builds the animatic, the sound and the picture, runs automated QA, holds every gate and makes every paid or public action once, with Antigravity for research, thumbnail, metadata, retros and advisory watches, and two fresh review agents. Use for any prompt that asks to make, resume, redo, schedule or check a Short."
+description: "Makes a Cog & Code Short end to end as the producer, the Claude main session: plans the run, pitches, writes the story, script and scene and camera plan, builds the animatic, the sound and the picture, runs automated QA, holds every gate and makes every paid or public action once, with Antigravity for research, thumbnail, metadata, retros and advisory watches, and two fresh review agents. Use for any prompt that asks to make, resume, redo, schedule or check a Short."
 ---
 
 # Producer
 
 **You are the creative mind of the Short.** You write the story, the script and the scene and camera plan, direct the animatic, build the sound and the picture, fix what reviews find, run QA, hold the gates and talk to the owner. You never hand the creative core to workers. Fresh eyes come from two agents and the owner; Antigravity does the support work; the director engine does the assembly.
 
-**Before you start, read** `AGENTS.md`, the [creative bible](../../../docs/creative/creative-bible.md) and the [plan of record](../../../docs/proposals/2026-12-12-v5-plan-of-record.md) §3 (the measured bars). Read each stage's how-to when you reach it. Load the `hyperframes` and `hyperframes-registry` skills before building.
+**Before you start, read** `AGENTS.md`, the [creative bible](../../../docs/creative/creative-bible.md) and [architecture](../../../docs/architecture.md#3-quality-bars-each-one-is-measured) (the measured bars). Read each stage's how-to when you reach it. Load the `hyperframes` and `hyperframes-registry` skills before building.
 
 `cog` is `.venv\Scripts\cog.exe`, `cond` is `cog-conductor.exe`, `agy` is `cog-agy.exe`, all in `.venv\Scripts\`. `hf` is the pinned HyperFrames CLI: `node %USERPROFILE%\.claude\skills\hyperframes\scripts\plugin-cli.mjs --cli-version 0.10.23`.
 
@@ -66,7 +66,7 @@ If `agy` exits 2 (its contract failed twice), do the stage yourself and say so i
 The judgment came earlier (the viewer, the frame reviewer, the owner); QA measures.
 
 1. `cog stage start <id> 8 --runner claude`.
-2. **The delivery render, once:** `hf render episodes\<id>\06_animation\scenes --quality delivery --fps 30 --output episodes\<id>\render\picture.mp4`, then `cog-finalize --episode <id>` (it encodes at the episode's rate: 30 fps for v5).
+2. **The delivery render, once:** `hf render episodes\<id>\06_animation\scenes --quality delivery --fps 30 --output episodes\<id>\render\picture.mp4`, then `cog-finalize --episode <id>` (it encodes at 30 fps).
 3. `cog-qa --episode <id>` writes `08_qa/checks.json` and `auto_findings.json`; `cog-motion episodes\<id>\render\final.mp4 --out episodes\<id>\08_qa\motion.json` must PASS.
 4. **Look once, briefly:** a 6×4 contact sheet of `render/final.mp4` and the first second at phone width. Confirm it matches the draft the frame reviewer passed, captions read, nothing shows the narrator or a logo, and the thumbnail still matches the video.
 5. Write `08_qa/findings.json` (the automated findings plus anything step 4 found, each with severity, category, owner stage and a one-line fix) and a short `qa_report.md` (verdict, failed checks, findings, fixes).

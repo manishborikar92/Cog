@@ -26,7 +26,7 @@ from pathlib import Path
 import numpy as np
 
 from cogandcode.core.db import connect
-from cogandcode.core.episodes import delivery_fps, episode_status, is_v5
+from cogandcode.core.episodes import episode_status
 from cogandcode.core.hyperframes import cli_cmd, find_cli
 from cogandcode.core.paths import repo_root
 from cogandcode.qa.check_spec import FPS as SPEC_FPS, check as spec_check, probe
@@ -54,7 +54,7 @@ CATEGORY = {
     "duration vs target": "duration",
 }
 
-# ---- Quality bar: motion and shot metrics (plan F-16 and the motion standard, E-15) ---------------------------
+# ---- Quality bar: motion and shot metrics (the motion standard) ---------------------------
 # These targets come from docs/creative/creative-bible.md (section 7, "What the checks measure": avg_shot_len,
 # max_hold, motion_density, sfx_visual_sync). They are starting points and are re-calibrated from our own
 # retention data at the 48 h retros: change the playbook first, then these numbers, never one without the other.
@@ -306,7 +306,7 @@ def hf_report(scenes: Path) -> dict | None:
 
 
 def motion_gate_result(file: Path, measure=None) -> tuple[bool, str, str, str]:
-    """The v5 motion gate (cog-motion) as one QA check: (ok, value, want, detail). A video it cannot measure fails."""
+    """The motion gate (cog-motion) as one QA check: (ok, value, want, detail). A video it cannot measure fails."""
     from cogandcode.qa import motion_gate
 
     try:
@@ -487,7 +487,7 @@ def run(
         seam = float(np.abs(a - b).mean() / 255)
         add("loop_seam", "loop_seam", "minor", seam <= 0.12, round(seam, 3), "<= 0.12 mean difference, last frame vs frame 0")
 
-    if motion_gate:                                           # v5: camera speed, framing rate, hard cuts, dead-still holds
+    if motion_gate:                                           # camera speed, framing rate, hard cuts, dead-still holds
         ok, value, want, detail = motion_gate_result(file)
         add("motion_gate", "motion_gate", "blocker", ok, value, want, detail)
 
@@ -616,8 +616,6 @@ def episode_args(eid: str) -> dict:
         "out": d / "08_qa" / "checks.json",
         "exempt": ep.get("kind") != "short",
         "sfx_hits": sfx_hit_times(cues, d / "04_script" / "storyboard.json", vt) if cues.exists() else None,
-        "fps": delivery_fps(ep.get("options")),
-        "motion_gate": is_v5(ep.get("options")),
     }
 
 
@@ -634,11 +632,8 @@ def main() -> int:
     ap.add_argument("--out", type=Path)
     ap.add_argument("--skip-hf", action="store_true", help="skip hyperframes check (it is slow)")
     ap.add_argument("--no-registry", action="store_true", help="do not look media up in the database")
-    ap.add_argument("--fps", type=int, help="the delivery frame rate (default: the episode's; 30 without one)")
-    ap.add_argument("--motion-gate", action="store_true", help="add the motion gate (cog-motion) as a blocker; on by default for v5 episodes")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
-    gate = args.motion_gate
     if args.episode:
         e = episode_args(args.episode)
         file, scenes, words, target, out, exempt = (
@@ -651,8 +646,7 @@ def main() -> int:
         )
         if words is not None and not words.exists():
             words = None
-        hits, fps = e["sfx_hits"], args.fps or e["fps"]
-        gate = gate or e["motion_gate"]
+        hits = e["sfx_hits"]
     elif args.file:
         file, scenes, words, target, out, exempt = (
             args.file,
@@ -662,7 +656,7 @@ def main() -> int:
             args.out,
             args.exempt_duration,
         )
-        hits, fps = None, args.fps or SPEC_FPS
+        hits = None
         if args.cues:
             sb = args.storyboard or args.cues.parent.parent / "04_script" / "storyboard.json"
             hits = sfx_hit_times(args.cues, sb, args.words_ref)
@@ -672,7 +666,7 @@ def main() -> int:
         print(f"run_qa: {file} not found (run cog-finalize first)", file=sys.stderr)
         return 2
     res = run(Path(file), scenes, words, target, exempt or args.exempt_duration, args.skip_hf, not args.no_registry, hits,
-              fps, gate)
+              SPEC_FPS, True)
     if args.episode:
         merge_thumbnail(res, args.episode)
         merge_masking(res, Path(file).parent.parent)

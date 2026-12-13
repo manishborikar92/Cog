@@ -1,0 +1,91 @@
+﻿{
+    "voice":  "Microsoft Zira Desktop",
+    "rate":  2,
+    "stand_in":  true,
+    "lines":  [
+                  "He couldn\u0027t stop the plan.",
+                  "But he knew one thing a road can\u0027t do."
+              ],
+    "line_starts":  [
+                        {
+                            "line":  0,
+                            "t":  0
+                        },
+                        {
+                            "line":  1,
+                            "t":  2.654
+                        }
+                    ],
+    "words":  [
+                  {
+                      "w":  "He",
+                      "t":  0.119,
+                      "line":  0
+                  },
+                  {
+                      "w":  "couldn\u0027t",
+                      "t":  0.292,
+                      "line":  0
+                  },
+                  {
+                      "w":  "stop",
+                      "t":  0.652,
+                      "line":  0
+                  },
+                  {
+                      "w":  "the",
+                      "t":  1.049,
+                      "line":  0
+                  },
+                  {
+                      "w":  "plan",
+                      "t":  1.162,
+                      "line":  0
+                  },
+                  {
+                      "w":  "But",
+                      "t":  3.134,
+                      "line":  1
+                  },
+                  {
+                      "w":  "he",
+                      "t":  3.292,
+                      "line":  1
+                  },
+                  {
+                      "w":  "knew",
+                      "t":  3.449,
+                      "line":  1
+                  },
+                  {
+                      "w":  "one",
+                      "t":  3.682,
+                      "line":  1
+                  },
+                  {
+                      "w":  "thing",
+                      "t":  3.944,
+                      "line":  1
+                  },
+                  {
+                      "w":  "a",
+                      "t":  4.192,
+                      "line":  1
+                  },
+                  {
+                      "w":  "road",
+                      "t":  4.304,
+                      "line":  1
+                  },
+                  {
+                      "w":  "can\u0027t",
+                      "t":  4.627,
+                      "line":  1
+                  },
+                  {
+                      "w":  "do",
+                      "t":  4.987,
+                      "line":  1
+                  }
+              ]
+}

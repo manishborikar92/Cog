@@ -1,0 +1,66 @@
+﻿{
+    "voice":  "Microsoft Zira Desktop",
+    "rate":  2,
+    "stand_in":  true,
+    "lines":  [
+                  "Because you can\u0027t pave a road",
+                  "through somebody\u0027s house."
+              ],
+    "line_starts":  [
+                        {
+                            "line":  0,
+                            "t":  0
+                        },
+                        {
+                            "line":  1,
+                            "t":  1.544
+                        }
+                    ],
+    "words":  [
+                  {
+                      "w":  "Because",
+                      "t":  0.119,
+                      "line":  0
+                  },
+                  {
+                      "w":  "you",
+                      "t":  0.637,
+                      "line":  0
+                  },
+                  {
+                      "w":  "can\u0027t",
+                      "t":  0.757,
+                      "line":  0
+                  },
+                  {
+                      "w":  "pave",
+                      "t":  1.124,
+                      "line":  0
+                  },
+                  {
+                      "w":  "a",
+                      "t":  1.432,
+                      "line":  0
+                  },
+                  {
+                      "w":  "road",
+                      "t":  1.544,
+                      "line":  0
+                  },
+                  {
+                      "w":  "through",
+                      "t":  2.317,
+                      "line":  1
+                  },
+                  {
+                      "w":  "somebody\u0027s",
+                      "t":  2.579,
+                      "line":  1
+                  },
+                  {
+                      "w":  "house",
+                      "t":  3.187,
+                      "line":  1
+                  }
+              ]
+}

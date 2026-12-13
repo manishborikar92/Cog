@@ -11,7 +11,7 @@ description: "Stage 7 of a Cog & Code Short (Antigravity by default, or Claude):
 - the [thumbnail standard](../../../docs/standards/thumbnail-standard.md) (binding) and the [thumbnail playbook](../../../docs/creative/thumbnail-playbook.md) (principles, concept patterns, our data);
 - `04_script/direction.md` first (the accent colour, set pieces and signature shot: the thumbnail belongs to the same piece, in the house style), then `story.md` (the dinner-table sentence, hook, stakes, payoff), `script.md`, `storyboard.json`;
 - `03_research/research_dossier.md` and `cog claim list <id>` (what is true);
-- when they exist, the scene kit (`06_animation/scenes/kit/`) and the episode's drawing code (`06_animation/scenes/ep/`). This stage usually starts right after `script_lock`, beside audio and animation, so they may not exist yet: share drawing code with the animator through `ep/` once it does.
+- the house kit (`render/brand/`). This stage usually starts right after `script_lock`, beside audio and animation, so they may not exist yet.
 - the draft render, once it exists: take a few snapshots to know what the video really shows (for honesty, never as the image). Before it exists, `cog-thumb check` defers `not_a_frame`; re-run the check when `render/draft.mp4` appears, because QA refuses a deferred check.
 
 **Writes:** `07_thumbnail/` only, and the database only through `cog`.
@@ -31,7 +31,7 @@ Read `AGENTS.md` first; its hard rules apply: zero-AI media (everything drawn in
    - a simple background (a gradient, one silhouette or texture) and one motivated key light;
    - the headline in the brand display face (Space Grotesk 700), with a dark stroke or plate and one accent word, inside y 6–80 %, where the subject is not; mark it `data-thumb="headline"`;
    - two or three colour masses; bright enough for a feed;
-   - reuse the brand tokens (`kit/brand/tokens.css`) and the episode's drawing functions (`ep/*.js`) when they help, but compose a new image: bigger, closer, more dramatic than any frame.
+   - reuse the brand tokens (`kit/brand/tokens.css`) when they help, but compose a new image: bigger, closer, more dramatic than any frame.
 
    Keep it static: no timeline, no animation.
 6. **Render and self-check.** `thumb build <id>` renders every design (with subject and headline masks), then `thumb check <id>`. Look at each render at full size, at 360 px and at 180 px wide (`preview.jpg` shows them). Improve weak concepts, not only failing ones. Set `pick` in `thumbnail.json` to the strongest and rebuild until `thumb check` prints **PASS**.

@@ -3,7 +3,7 @@
     cog-framing episodes/<id>/04_script/scene_plan.json
 
 Projects each visible character's head through the camera key (at the landing and at the end of the hold) with the
-director engine's pinhole math (render/v5/director/camera.js `projectPoint`) and checks, per the plan of record §3:
+director engine's pinhole math (render/studio/director/camera.js `projectPoint`) and checks:
   caption band  no figure's face is centred in y 0.64-0.78 (the captions live there)
   subject band  the named subject (key `focus`, or a role named in the key's `subject` text) and every big face
                 (>= 5 % of frame height) sit with the face centred in y 0.22-0.60
@@ -51,7 +51,7 @@ def project(pos, look, fov, p, aspect: float = ASPECT):
 
 def _cast_dir() -> Path:
     from cogandcode.core.paths import repo_root
-    return repo_root() / "render" / "v5" / "cast" / "cast"
+    return repo_root() / "render" / "studio" / "cast" / "cast"
 
 
 def body_of(plan: dict, role: str, cast_dir: Path | None = None) -> tuple[float, float]:

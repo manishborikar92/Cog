@@ -1,0 +1,11 @@
+{
+ "id": "randall", "name": "John Randall", "role": "a landowner (early 1900s, Freeport, Long Island)",
+ "body": { "height": 1.8, "heads": 4.6, "build": 0.1, "sex": "m" },
+ "skin": "#f0c19a",
+ "face": { "nose": "round", "brows": "#9a4518" },
+ "hair": { "style": "short", "color": "#c4602b" },
+ "beard": { "style": "full", "color": "#c4602b", "dark": "#9a4518" },
+ "hat": { "style": "bowler", "color": "#221c18", "band": "#4a3a30" },
+ "clothes": { "shirt": "#f4efe6", "vest": "#c7392b", "buttons": "#f2c64a", "chain": "#f2c64a", "trousers": "#3a4f7a", "shoes": "#3b2a20", "belt": "#3b2a20" },
+ "voice_id": null, "voice_note": "cast voice designed once at stage 5"
+}

@@ -9,7 +9,7 @@
 | Renderer | **HyperFrames** (Apache 2.0), pinned in root `package.json` | HTML/CSS/SVG/GSAP/Three.js become a deterministic MP4. It renders by seeking a paused timeline frame by frame. |
 | Motion | GSAP (the global `gsap-skills`) | One paused timeline per composition, registered in `window.__timelines` |
 | 3D | Three.js (the global `threejs-skills`) | Driven only by timeline time, never by the wall clock. See the determinism test below. |
-| Characters and direction | `render/v5/cast/` (2D cut-out rig) and `render/v5/director/` (`direct.mjs`) | The cast, acting, camera and sets, compiled from `scene_plan.json`. See `render/v5/cast/README.md` and `render/v5/director/README.md`. |
+| Characters and direction | `render/studio/cast/` (2D cut-out rig) and `render/studio/director/` (`direct.mjs`) | The cast, acting, camera and sets, compiled from `scene_plan.json`. See `render/studio/cast/README.md` and `render/studio/director/README.md`. |
 | QA frames | `npx hyperframes snapshot`, `check`, and playwright-cli | |
 | Encode | FFmpeg 7.1 (libx264) | `cog-finalize` (`src/cogandcode/qa/finalize.py`), following the [export spec](../standards/export-spec.md) |
 
@@ -36,14 +36,10 @@ render/
   vendor/                  gsap.min.js, three/ (module + core + LICENSE), MANIFEST.json (the director copies from here)
   brand/                   tokens.css (house tokens + fonts/), captions.js, safezone.html (the house captions, stage 6)
   tools/vendor.mjs         copies pinned runtime deps from root node_modules/ into render/vendor/ and brand/fonts/
-  v5/cast/                 the character library (parts, acting presets, cast files, the sheet and reel)
-  v5/director/             the engine: direct.mjs (build, probe, snap, render, log), sets, kits, tools
-episodes/<id>/04b_animatic/project/   the compiled animatic project (rebuildable: node render/v5/director/direct.mjs build <episode>)
+  studio/cast/                the character library (parts, acting presets, cast files, the sheet and reel)
+  studio/director/            the engine: direct.mjs (build, probe, snap, render, log), sets, kits, tools
+episodes/<id>/04b_animatic/project/   the compiled animatic project (rebuildable: node render/studio/director/direct.mjs build <episode>)
 ```
-
-Episodes before v5 keep their own self-contained HyperFrames project in `06_animation/scenes/` (the old kit was copied in
-and is not linked); `cog validate` still reads them. The v4 scaffold (`cog-scenes`) and technique library (`render/lib`) were
-removed in the WP4 cleanup (2026-12-13).
 
 ## Rules that matter here
 
@@ -51,7 +47,7 @@ removed in the WP4 cleanup (2026-12-13).
 - No `Date.now()`, no unseeded `Math.random()` (use a seeded generator), no network fetches, no timers, no `repeat: -1`.
 - Assets are referenced by relative path only. **No remote URLs:** QA's provenance check fails them.
 - Fonts come only from `render/brand/fonts/`, through `@font-face`.
-- 1080×1920 at 30 fps (pipeline v5; 60 before), and every composition declares it. Animatics are 540×960 at 30 fps.
+- 1080×1920 at 30 fps and every composition declares it. Animatics are 540×960 at 30 fps.
 
 ## Blocked skills
 

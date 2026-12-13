@@ -8,9 +8,9 @@
 | Container | **MP4**, `-movflags +faststart`, no edit lists |
 | Video codec | **H.264 High profile**, progressive, `yuv420p` (4:2:0) |
 | Colour | **BT.709**: primaries, transfer and matrix all tagged `bt709`, TV range |
-| Frame rate | **30 fps** constant (pipeline v5, plan of record D13; episodes before v5 were made at 60 fps, and `cog-finalize`, `cog-spec` and `cog-qa` take the rate from the episode) |
+| Frame rate | **30 fps** constant |
 | Bitrate | VBR, target **~12 Mbps** (maxrate 16M, bufsize 24M). Flat animation often comes in lower, which is fine; QA fails a file only above the maxrate or below 2 Mbps (a broken encode). |
-| GOP | Closed GOP, a keyframe every 0.5 s: **`-g 15`**, keyint_min 15 at 30 fps (30 at 60 fps), scene-cut off |
+| GOP | Closed GOP, a keyframe every 0.5 s: **`-g 15`**, keyint_min 15, scene-cut off |
 | B-frames | **2** (`-bf 2`) |
 | Audio codec | **AAC-LC**, stereo, **48 kHz**, **384 kbps** |
 | Loudness | Integrated **-14 LUFS** (the mixer aims for ±0.5; QA accepts ±1), true peak **≤ -1.0 dBTP** |

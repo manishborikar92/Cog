@@ -2,7 +2,7 @@
 
     python -m cogandcode.qa.plan_check episodes/<id>/04_script/scene_plan.json
 
-Checks (docs/proposals/2026-12-11-continuity-and-camera.md, sections 5.3-5.6):
+Checks (docs/creative/camera-and-continuity.md):
   scenes      contiguous, cover the film, transitions from the allowed list (at most 2 dissolves)
   camera      keys in order; moves >= 0.8 s (shorter moves brake too hard to land smoothly); holds 0.5-3.5 s (time-change holds up to 7 s);
               no cut inside a scene (one key list per scene)
@@ -52,7 +52,7 @@ def _words(plan_path: Path, plan: dict) -> dict[str, float]:
 # ---------------------------------------------------------------- characters against buildings (set footprints)
 BODY_R = 0.25          # a character's half-width on the ground, metres
 # house_victorian in its own frame (porch toward +x): the solid body; the porch floor (0.6 m up, walkable only at
-# height >= 0.5); the front steps, walkable at any height. Kept in step with render/v5/director/sets/pieces.js.
+# height >= 0.5); the front steps, walkable at any height. Kept in step with render/studio/director/sets/pieces.js.
 HOUSE_BODY = (-5.6, 5.6, -5.1, 5.1)
 HOUSE_PORCH = (5.5, 8.35, -5.4, 5.4)
 HOUSE_STEPS = (7.6, 9.4, -1.0, 1.0)

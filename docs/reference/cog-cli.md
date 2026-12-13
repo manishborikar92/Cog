@@ -47,15 +47,15 @@ Run it from the repo root (PowerShell):
 | 1 analysis (automatic) | `01_analysis/channel_brief.md` |
 | 2 pillar (automatic) | `02_pillar/pillar_decision.md`, and the episode's pillar is set |
 | 3 research | `topic_candidates.md`, `research_dossier.md`, a selected topic, ≥ 3 claims each with a source, ≥ 2 distinct sources |
-| 4 script | `story.md`, `script.md`, `direction.md` (episodes planned with run plan v2), `storyboard.json` (each beat has id, speaker, text, duration_s, visual), `duration_target_s`, and a script-lock hash that matches `script.md` once the lock passes. **From v5** also `04_script/scene_plan.json` (`plan_check` PASS, the framing check PASS), `04b_animatic/acting_log_animatic.jsonl` (the acting check and lip-sync score PASS), `animatic.mp4`, `motion.json` (the motion gate PASS) and `frame_review.json` |
+| 4 script | `story.md`, `script.md`, `direction.md`, `storyboard.json` (each beat has id, speaker, text, duration_s, visual), `duration_target_s`, and a script-lock hash that matches `script.md` once the lock passes. Also `04_script/scene_plan.json` (`plan_check` PASS, the framing check PASS), `04b_animatic/acting_log_animatic.jsonl` (the acting check and lip-sync score PASS), `animatic.mp4`, `motion.json` (the motion gate PASS) and `frame_review.json` |
 | 5 audio | `script_lock` passed and its hash still matches `script.md`; `05_audio/mix/mix.wav`; at least one audio asset registered. Unless the episode is wordless: `voice/voice_timeline.json`, `voice/captions.srt` and a `voice_generations` row |
-| 6 animation | `shot_plan.md` (or `style_brief.md` for older episodes), `scenes/index.html`, `render/draft.mp4`, and an `episode_visuals` row. **From v5** also `04b_animatic/acting_log_draft.jsonl` (`direct.mjs render --name draft`) passing the acting check and lip-sync score, and the plan passing the framing check |
+| 6 animation | `shot_plan.md`, `scenes/index.html`, `render/draft.mp4`, and an `episode_visuals` row. Also `04b_animatic/acting_log_draft.jsonl` (`direct.mjs render --name draft`) passing the acting check and lip-sync score, and the plan passing the framing check |
 | 7 thumbnail | `07_thumbnail/brief.md`, `concepts.md`, ≥ 3 designs each with `designs/<name>/index.html`, `thumbnail.jpg` with a passing `thumbnail_report.json`, and the thumbnail asset registered |
 | 8 QA | `qa_report.md`, `checks.json`, a passing latest `qa_runs` row with no open blocker or major finding in any round, `render/final.mp4`, and the passing thumbnail report with no deferred check |
 | 9 publish | `metadata.json` (title 1–55 characters with no `#` that doesn't repeat the thumbnail text, `made_for_kids: false`, `synthetic_media` set, `thumbnail`), the passing thumbnail report, `final_approval` passed, and a `videos` row unless publish is `none` |
 | 10 retro | `retro.md` |
 
-## v5 machine checks (phase 1d)
+## Machine checks
 
 Standalone commands; `cog validate` (stages 4 and 6) and the `script_lock` gate run the same code. Each exits 0 on PASS, 1 on FAIL.
 
@@ -65,7 +65,7 @@ Standalone commands; `cog validate` (stages 4 and 6) and the `script_lock` gate 
 | `cog-framing <scene_plan.json>` | The Python twin of `direct.mjs probe`: at every landing and at the end of every hold, no face centred in the caption band (y 0.64-0.78) and the named subject, or any face of 5 % of frame height or more, centred in y 0.22-0.60. Faces under 2 % of frame height are not judged. |
 | `cog-acting <acting_log.jsonl> [--words words_aligned.json] [--plan scene_plan.json] [--out report.json]` | The acting log: a planted foot slides at most 2 cm; no rig faults (`foot_unreached` tolerated up to 10 frames a role, as a warning); every gesture has a non-neutral expression and every strong expression change has a gesture within 0.5 s before to 2.0 s after; m, b and p keep the lips closed at least 2 frames. With `--words`, the **lip-sync score**: measured at the moment each mouth shape lands, a mouth leads its word by at most 45 ms and lags it by at most 125 ms; with `--plan`, every word of the spoken lines must have a mouth shape in the log. |
 | `cog-motion <video> [--out motion.json]` | The motion gate (camera speed, framing rate, hard cuts, dead-still holds). |
-| `cog-qa --episode <id> \| --file <video> [--motion-gate]` | The QA suite. For a v5 episode the motion gate is added as a **blocker**: a FAIL fails the QA verdict. |
+| `cog-qa --episode <id> \| --file <video> ` | The QA suite. The motion gate is a **blocker**: a FAIL fails the QA verdict. |
 
 ## Gates
 
@@ -88,7 +88,7 @@ Standalone commands; `cog validate` (stages 4 and 6) and the `script_lock` gate 
 | `claim add <episode> --text T --source URL [--source URL…] [--publisher] [--source-title] [--confidence high\|medium\|low] [--beat]` | A fact and its sources, which QA's fact check uses. |
 | `claim list <episode>` | The claims table. |
 | `claim drop <episode> <claim_id> --reason R` | Removes a wrongly recorded claim, logging the reason in the episode history. Re-add it correctly with `claim add`. |
-| `visual check <episode> --frames <png…>` | Optional since v4 (the house style is shared on purpose). The measured anti-repetition check: no key frame within 10 bits (dHash) of a key frame of the last 5 Shorts, and no reuse of one Short's palette in most key frames (64-bin colour histogram, overlap ≥ 85 %). It also prints their direction summaries. |
+| `visual check <episode> --frames <png…>` | Optional (the house style is shared on purpose). The measured anti-repetition check: no key frame within 10 bits (dHash) of a key frame of the last 5 Shorts, and no reuse of one Short's palette in most key frames (64-bin colour histogram, overlap ≥ 85 %). It also prints their direction summaries. |
 | `visual set <episode> --summary "…" [--frames <png…>] [--characters …]` | Stores the visual fingerprint: a one-paragraph direction summary and the key frames' hashes. |
 | `learning list\|add\|update` | Playbook heuristics. Status `rule` needs n ≥ 5. |
 

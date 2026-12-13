@@ -5,8 +5,7 @@ r"""cogandcode.qa.check_spec: verify a video file against the export spec (docs/
     cog-spec <file.mp4> --target 55 [--exempt-duration] [--json]
 
 A delivery file must meet every row of the spec. A draft (an animatic, a review render) only
-has to have the right picture: 1080x1920, H.264 4:2:0, a constant frame rate (30 fps from pipeline v5, 60 before;
-`--fps`), and audio if it has any.
+has to have the right picture: 1080x1920, H.264 4:2:0, a constant frame rate (30 fps), and audio if it has any.
 Exit code 0 when every check passes, 1 otherwise. `check()` is imported by cogandcode.qa.run_qa.
 """
 from __future__ import annotations
@@ -20,12 +19,12 @@ import sys
 from fractions import Fraction
 from pathlib import Path
 
-W, H, FPS = 1080, 1920, 30         # v5 delivers at 30 fps (D13); v3 episodes pass fps=60
+W, H, FPS = 1080, 1920, 30         # every Short renders and delivers at 30 fps
 LUFS, LUFS_TOL, TP_MAX = -14.0, 1.0, -1.0
 VBR_MBPS = (2.0, 16.5)            # target ~12 Mbps, maxrate 16M; flat animation comes in lower (VBR), so only
                                   # a broken encode (< 2) or one over the maxrate fails
 AUDIO_KBPS = (340, 400)           # 384k AAC-LC
-GOP_S = 0.5                       # a keyframe at least every half second (30 frames at 60 fps, 15 at 30)
+GOP_S = 0.5                       # a keyframe at least every half second (15 frames at 30 fps)
 DUR_MIN, DUR_MAX, DUR_TOL = 40.0, 180.0, 0.10
 
 
@@ -156,13 +155,12 @@ def main() -> int:
     ap.add_argument("--draft", action="store_true", help="only the picture checks (draft renders)")
     ap.add_argument("--target", type=float, help="the episode's duration_target_s")
     ap.add_argument("--exempt-duration", action="store_true", help="non-short trials and dry runs")
-    ap.add_argument("--fps", type=int, default=FPS, help=f"the delivery frame rate (default {FPS}; 60 for pre-v5 episodes)")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
     if not args.file.exists():
         print(f"check_spec: {args.file} not found", file=sys.stderr)
         return 2
-    res = check(args.file, args.draft, args.target, args.exempt_duration, args.fps)
+    res = check(args.file, args.draft, args.target, args.exempt_duration)
     ok = all(r["ok"] for r in res)
     if args.json:
         print(json.dumps({"file": str(args.file), "mode": "draft" if args.draft else "delivery", "pass": ok, "checks": res}, indent=1))
