@@ -23,6 +23,8 @@ While the channel has no data, decisions run on strategy and research alone. Per
 
 ## Stage 2: pillar selection (`cog pillar suggest --episode <id>`)
 
+The current scheduler uses the four pillar codes below. The selected editorial pillars are in the [content strategy](content-strategy.md).
+
 1. **History:** every committed Short (published, scheduled, or in production with a pillar set), newest first. The episode being planned is excluded. Counting in-production Shorts keeps the 1–2 Short buffer from repeating a pillar.
 2. **Deficit:** a pillar's target share (A 0.40, B 0.25, C 0.20, D 0.15) minus its share of the last 20 Shorts.
 3. **Performance multiplier:** used only when the pillar has 5 or more Shorts with metrics. It is the pillar's median engaged views divided by the channel median, clamped to **0.7–1.3**.
@@ -41,7 +43,7 @@ Antigravity's researcher gathers **6–8 candidates**, looking for stories rathe
 | Criterion | Weight | Test | Evidence it cites |
 | --- | ---: | --- | --- |
 | `story` | 20 | A protagonist (a person, a team, an object with a goal), a conflict and stakes | the one-line story |
-| `clarity` | 20 | **The dinner-table test:** a smart adult with no background in the subject can retell it in one sentence, and a friend would lean in. **A score under 7 drops the candidate**, whatever its total | the one-sentence pitch, with no jargon |
+| `clarity` | 20 | **The dinner-table test:** a viewer in the target audience can retell it in one sentence, and a friend would lean in. **A score under 7 drops the candidate**, whatever its total | the one-sentence pitch, with no jargon |
 | `curiosity` | 15 | Passes the "Wait, what? How?" test in one sentence | the sentence |
 | `spectacle` | 10 | One iconic image we can animate that would stop a scroll | the image, described |
 | `demand` | 10 | Evidence people want it: competitor Shorts on the subject and their views, search interest, comment requests, a timely hook | URLs and numbers |

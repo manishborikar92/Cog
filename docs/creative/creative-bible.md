@@ -4,7 +4,7 @@
 
 ## 1. Who we make it for
 
-**Smart, curious adults with no background in the subject.** They enjoy a clever reveal and a good story, they scroll fast, and they leave the moment they feel lost or lectured.
+See the [content strategy](../strategy/content-strategy.md) for the target audience.
 
 - **Respect their intelligence, not their vocabulary.** Keep the depth; drop the jargon. One technical term at most, and only when it earns its place with a vivid everyday picture.
 - **Mature, never childish.** Confident, witty, cinematic. Never cute, never talking down, never a lecture.

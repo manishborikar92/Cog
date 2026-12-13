@@ -1,6 +1,6 @@
 # Channel strategy: Cog & Code (`@cogandcode`)
 
-**Status:** current. Updated 2026-12-08 from the approved system plan (rev 44), which wins over any older document.
+**Status:** Channel operations from the approved system plan (rev 44).
 **Related:** [decision rules](decision-rules.md) · [creative bible](../creative/creative-bible.md) · [export spec](../standards/export-spec.md) · [asset policy](../standards/asset-policy.md)
 
 ## Identity
@@ -10,7 +10,6 @@
 | Channel | **Cog & Code**, handle **`@cogandcode`**, on its own Google Brand Account with 2-Step Verification. |
 | Separate channel | `Sutradhar Chronicles` (`@sutradharchronicles`) stays separate. No merging, rebranding or cross-promotion. |
 | Domain and contact | `cogandcode.com` and a dedicated business address for the public contact field. |
-| Positioning | **Hidden Mechanics & Clever Systems.** Story-driven visual explanations of the hidden engineering, physics, algorithms and design tricks inside everyday objects, buildings, apps, games and historical systems. |
 | Format | YouTube Shorts only: 9:16, 1080×1920, 60 fps. No long-form, no other platforms, no dubs (for now). |
 | Narrator | One narrator voice, heard and never seen. |
 | Mascot | The frog mascot is channel branding only (profile picture, banner). It never appears in a video, and neither does any brand mark. See the [creative bible](../creative/creative-bible.md). |
@@ -19,20 +18,12 @@
 
 > How everyday machines, algorithms, apps, and physics actually work, told as fast, original code-rendered visual stories. From hidden mechanical tricks to clever software systems, every Short unpacks the logic hiding in plain sight.
 
-## Content pillars
+## Content direction
 
-| Pillar | Target share | Focus | Example ideas |
-| --- | :---: | --- | --- |
-| **A**: Hidden everyday engineering and failures | 40% | Cutaway mechanics, everyday devices, real engineering stories | Why gas pumps shut off without a sensor; how a mechanical watch ticks without batteries; why bridges fail from resonance |
-| **B**: Secret tricks in the apps and games you use | 25% | Reconstructed UIs, game moments, the hidden trick behind something everyone has used | Why progress bars lie; how map routing answers in 200 ms; how noise-cancelling headphones erase sound |
-| **C**: "What if" and counterintuitive physics or maths | 20% | Thought experiments, probability paradoxes, geometric proofs | The probability paradox that breaks casinos; what happens if a submarine hull cracks at 4,000 m |
-| **D**: Clever loopholes and historical system hacks | 15% | Narrative micro-stories of workarounds and design flaws | The tiny design flaw that cost millions; the junk mail that legally outsmarted a bank |
-
-How the next pillar is chosen (deficit score, performance multiplier, run limits) is in [decision rules](decision-rules.md).
+See the [content strategy](content-strategy.md) for the niche, audience, pillars, and sub-niches.
 
 ## Audience and language
 
-- **Smart, curious adults with no background in the subject**, anywhere English is spoken. Every Short must work for a viewer who has never studied the topic, and still reward one who has.
 - **Mature, never childish.** Respect the viewer's intelligence, not their vocabulary: keep the depth, drop the jargon (one technical term at most, and only with a vivid everyday picture). Lead with a human story: someone who wanted something, a surprising failure or trick, real stakes. The tone is confident, witty and cinematic; never cute, never talking down, never a lecture.
 - **The dinner-table test:** a viewer can retell the Short to a friend in one sentence, and the friend leans in.
 - Aim for **40% or more Tier-1 viewers** (US, UK, Canada, Australia, EU).

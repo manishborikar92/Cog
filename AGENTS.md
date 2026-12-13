@@ -1,6 +1,6 @@
 # AGENTS.md: Cog & Code Shorts system
 
-Start here, whichever agent you are. **Cog & Code (`@cogandcode`)** makes original, story-driven YouTube Shorts about the hidden tricks inside everyday things, for smart, curious adults with no background in the subject. All visuals, VFX, SFX and music are made in code; ElevenLabs is the narrator's voice only.
+Start here, whichever agent you are. **Cog & Code (`@cogandcode`)** makes original YouTube Shorts. See the [content strategy](docs/strategy/content-strategy.md) for the niche, audience, and pillars. All visuals, VFX, SFX and music are made in code. ElevenLabs is used for the narrator's voice only.
 
 ## Hard rules
 
@@ -59,7 +59,7 @@ Every stage: `cog stage start <id> <n>`, the work, then `cog stage finish <id> <
 | Need | Read |
 | --- | --- |
 | Storytelling, house style, sound (required) | [creative bible](docs/creative/creative-bible.md) |
-| Channel, pillars, KPIs | [channel](docs/strategy/channel.md) |
+| Channel operations and KPIs | [channel](docs/strategy/channel.md) |
 | Topic rubric, anti-repetition | [decision rules](docs/strategy/decision-rules.md) |
 | Research notes behind the craft rules | [visual playbook](docs/creative/visual-playbook.md) · [thumbnail playbook](docs/creative/thumbnail-playbook.md) |
 | Standards | [QA](docs/standards/qa-standard.md) · [export](docs/standards/export-spec.md) · [assets](docs/standards/asset-policy.md) · [metadata](docs/standards/metadata.md) · [thumbnail](docs/standards/thumbnail-standard.md) |
