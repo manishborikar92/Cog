@@ -1,0 +1,878 @@
+[
+ {
+  "word": "No",
+  "start": 0.322,
+  "end": 0.523,
+  "score": 0.792
+ },
+ {
+  "word": "motor.",
+  "start": 0.624,
+  "end": 1.006,
+  "score": 0.899
+ },
+ {
+  "word": "Outrunning",
+  "start": 1.75,
+  "end": 2.354,
+  "score": 0.853
+ },
+ {
+  "word": "the",
+  "start": 2.414,
+  "end": 2.495,
+  "score": 0.834
+ },
+ {
+  "word": "wind.",
+  "start": 2.555,
+  "end": 2.877,
+  "score": 0.909
+ },
+ {
+  "word": "A",
+  "start": 3.463,
+  "end": 3.503,
+  "score": 0.999
+ },
+ {
+  "word": "physics",
+  "start": 3.603,
+  "end": 3.964,
+  "score": 0.805
+ },
+ {
+  "word": "professor",
+  "start": 4.024,
+  "end": 4.526,
+  "score": 0.802
+ },
+ {
+  "word": "bet",
+  "start": 4.606,
+  "end": 4.786,
+  "score": 0.922
+ },
+ {
+  "word": "a",
+  "start": 4.826,
+  "end": 4.867,
+  "score": 0.738
+ },
+ {
+  "word": "science",
+  "start": 4.967,
+  "end": 5.368,
+  "score": 0.896
+ },
+ {
+  "word": "YouTuber",
+  "start": 5.408,
+  "end": 5.99,
+  "score": 0.768
+ },
+ {
+  "word": "ten",
+  "start": 6.13,
+  "end": 6.391,
+  "score": 0.757
+ },
+ {
+  "word": "thousand",
+  "start": 6.471,
+  "end": 6.892,
+  "score": 0.689
+ },
+ {
+  "word": "dollars",
+  "start": 6.952,
+  "end": 7.373,
+  "score": 0.784
+ },
+ {
+  "word": "it",
+  "start": 7.494,
+  "end": 7.554,
+  "score": 0.752
+ },
+ {
+  "word": "was",
+  "start": 7.614,
+  "end": 7.734,
+  "score": 0.667
+ },
+ {
+  "word": "a",
+  "start": 7.795,
+  "end": 7.815,
+  "score": 0.999
+ },
+ {
+  "word": "fluke",
+  "start": 7.995,
+  "end": 8.376,
+  "score": 0.869
+ },
+ {
+  "word": "of",
+  "start": 8.416,
+  "end": 8.476,
+  "score": 0.755
+ },
+ {
+  "word": "gusty",
+  "start": 8.637,
+  "end": 9.038,
+  "score": 0.889
+ },
+ {
+  "word": "wind.",
+  "start": 9.098,
+  "end": 9.419,
+  "score": 0.867
+ },
+ {
+  "word": "Common",
+  "start": 9.945,
+  "end": 10.246,
+  "score": 0.895
+ },
+ {
+  "word": "sense",
+  "start": 10.306,
+  "end": 10.587,
+  "score": 0.89
+ },
+ {
+  "word": "agrees:",
+  "start": 10.667,
+  "end": 11.169,
+  "score": 0.863
+ },
+ {
+  "word": "wind",
+  "start": 11.711,
+  "end": 11.972,
+  "score": 0.864
+ },
+ {
+  "word": "can",
+  "start": 12.012,
+  "end": 12.193,
+  "score": 0.892
+ },
+ {
+  "word": "only",
+  "start": 12.353,
+  "end": 12.574,
+  "score": 0.643
+ },
+ {
+  "word": "push",
+  "start": 12.674,
+  "end": 12.935,
+  "score": 0.852
+ },
+ {
+  "word": "you",
+  "start": 12.976,
+  "end": 13.116,
+  "score": 0.871
+ },
+ {
+  "word": "until",
+  "start": 13.216,
+  "end": 13.457,
+  "score": 0.873
+ },
+ {
+  "word": "you",
+  "start": 13.497,
+  "end": 13.638,
+  "score": 0.848
+ },
+ {
+  "word": "match",
+  "start": 13.718,
+  "end": 13.979,
+  "score": 0.878
+ },
+ {
+  "word": "its",
+  "start": 14.019,
+  "end": 14.16,
+  "score": 0.763
+ },
+ {
+  "word": "speed.",
+  "start": 14.22,
+  "end": 14.601,
+  "score": 0.933
+ },
+ {
+  "word": "Then",
+  "start": 15.058,
+  "end": 15.24,
+  "score": 0.75
+ },
+ {
+  "word": "there's",
+  "start": 15.28,
+  "end": 15.502,
+  "score": 0.831
+ },
+ {
+  "word": "nothing",
+  "start": 15.663,
+  "end": 16.005,
+  "score": 0.931
+ },
+ {
+  "word": "left",
+  "start": 16.066,
+  "end": 16.247,
+  "score": 0.807
+ },
+ {
+  "word": "to",
+  "start": 16.288,
+  "end": 16.368,
+  "score": 0.72
+ },
+ {
+  "word": "push.",
+  "start": 16.429,
+  "end": 16.731,
+  "score": 0.946
+ },
+ {
+  "word": "So",
+  "start": 17.377,
+  "end": 17.538,
+  "score": 0.878
+ },
+ {
+  "word": "watch",
+  "start": 17.619,
+  "end": 17.881,
+  "score": 0.853
+ },
+ {
+  "word": "the",
+  "start": 17.942,
+  "end": 18.043,
+  "score": 0.908
+ },
+ {
+  "word": "record",
+  "start": 18.144,
+  "end": 18.507,
+  "score": 0.815
+ },
+ {
+  "word": "run,",
+  "start": 18.628,
+  "end": 18.809,
+  "score": 0.953
+ },
+ {
+  "word": "back",
+  "start": 19.374,
+  "end": 19.616,
+  "score": 0.999
+ },
+ {
+  "word": "in",
+  "start": 19.677,
+  "end": 19.778,
+  "score": 0.875
+ },
+ {
+  "word": "twenty-ten.",
+  "start": 19.858,
+  "end": 20.524,
+  "score": 0.908
+ },
+ {
+  "word": "At",
+  "start": 21.214,
+  "end": 21.295,
+  "score": 0.8
+ },
+ {
+  "word": "first,",
+  "start": 21.396,
+  "end": 21.818,
+  "score": 0.861
+ },
+ {
+  "word": "the",
+  "start": 22.1,
+  "end": 22.201,
+  "score": 0.841
+ },
+ {
+  "word": "wind",
+  "start": 22.281,
+  "end": 22.543,
+  "score": 0.869
+ },
+ {
+  "word": "pushes",
+  "start": 22.644,
+  "end": 22.97,
+  "score": 0.825
+ },
+ {
+  "word": "it.",
+  "start": 22.99,
+  "end": 23.1,
+  "score": 0.927
+ },
+ {
+  "word": "The",
+  "start": 23.647,
+  "end": 23.748,
+  "score": 0.912
+ },
+ {
+  "word": "ribbon",
+  "start": 23.828,
+  "end": 24.129,
+  "score": 0.886
+ },
+ {
+  "word": "on",
+  "start": 24.23,
+  "end": 24.31,
+  "score": 0.834
+ },
+ {
+  "word": "its",
+  "start": 24.35,
+  "end": 24.511,
+  "score": 0.638
+ },
+ {
+  "word": "nose",
+  "start": 24.632,
+  "end": 25.014,
+  "score": 0.788
+ },
+ {
+  "word": "shows",
+  "start": 25.255,
+  "end": 25.556,
+  "score": 0.834
+ },
+ {
+  "word": "the",
+  "start": 25.637,
+  "end": 25.737,
+  "score": 0.847
+ },
+ {
+  "word": "wind",
+  "start": 25.817,
+  "end": 26.119,
+  "score": 0.874
+ },
+ {
+  "word": "it",
+  "start": 26.179,
+  "end": 26.26,
+  "score": 0.808
+ },
+ {
+  "word": "feels.",
+  "start": 26.34,
+  "end": 26.742,
+  "score": 0.816
+ },
+ {
+  "word": "It",
+  "start": 27.194,
+  "end": 27.275,
+  "score": 0.832
+ },
+ {
+  "word": "reaches",
+  "start": 27.376,
+  "end": 27.779,
+  "score": 0.78
+ },
+ {
+  "word": "wind",
+  "start": 27.9,
+  "end": 28.163,
+  "score": 0.8
+ },
+ {
+  "word": "speed,",
+  "start": 28.223,
+  "end": 28.546,
+  "score": 0.937
+ },
+ {
+  "word": "the",
+  "start": 29.003,
+  "end": 29.104,
+  "score": 0.816
+ },
+ {
+  "word": "ribbon",
+  "start": 29.164,
+  "end": 29.467,
+  "score": 0.82
+ },
+ {
+  "word": "goes",
+  "start": 29.528,
+  "end": 29.811,
+  "score": 0.619
+ },
+ {
+  "word": "limp,",
+  "start": 29.973,
+  "end": 30.276,
+  "score": 0.964
+ },
+ {
+  "word": "and",
+  "start": 30.822,
+  "end": 30.923,
+  "score": 0.748
+ },
+ {
+  "word": "a",
+  "start": 30.983,
+  "end": 31.023,
+  "score": 0.257
+ },
+ {
+  "word": "sailboat",
+  "start": 31.144,
+  "end": 31.727,
+  "score": 0.813
+ },
+ {
+  "word": "would",
+  "start": 31.768,
+  "end": 31.949,
+  "score": 0.973
+ },
+ {
+  "word": "stall",
+  "start": 32.07,
+  "end": 32.452,
+  "score": 0.888
+ },
+ {
+  "word": "right",
+  "start": 32.633,
+  "end": 32.874,
+  "score": 0.803
+ },
+ {
+  "word": "here.",
+  "start": 32.935,
+  "end": 33.176,
+  "score": 0.83
+ },
+ {
+  "word": "But",
+  "start": 33.699,
+  "end": 33.82,
+  "score": 0.839
+ },
+ {
+  "word": "the",
+  "start": 33.88,
+  "end": 33.981,
+  "score": 0.887
+ },
+ {
+  "word": "ground",
+  "start": 34.041,
+  "end": 34.443,
+  "score": 0.897
+ },
+ {
+  "word": "is",
+  "start": 34.524,
+  "end": 34.584,
+  "score": 0.984
+ },
+ {
+  "word": "still",
+  "start": 34.725,
+  "end": 35.067,
+  "score": 0.841
+ },
+ {
+  "word": "racing",
+  "start": 35.188,
+  "end": 35.55,
+  "score": 0.856
+ },
+ {
+  "word": "past.",
+  "start": 35.63,
+  "end": 36.053,
+  "score": 0.788
+ },
+ {
+  "word": "The",
+  "start": 36.503,
+  "end": 36.584,
+  "score": 0.986
+ },
+ {
+  "word": "wheels",
+  "start": 36.644,
+  "end": 37.028,
+  "score": 0.756
+ },
+ {
+  "word": "turn",
+  "start": 37.128,
+  "end": 37.411,
+  "score": 0.8
+ },
+ {
+  "word": "the",
+  "start": 37.431,
+  "end": 37.512,
+  "score": 0.835
+ },
+ {
+  "word": "propeller,",
+  "start": 37.552,
+  "end": 38.097,
+  "score": 0.954
+ },
+ {
+  "word": "and",
+  "start": 38.502,
+  "end": 38.623,
+  "score": 0.773
+ },
+ {
+  "word": "it",
+  "start": 38.663,
+  "end": 38.724,
+  "score": 0.998
+ },
+ {
+  "word": "shoves",
+  "start": 38.864,
+  "end": 39.166,
+  "score": 0.856
+ },
+ {
+  "word": "that",
+  "start": 39.227,
+  "end": 39.428,
+  "score": 0.876
+ },
+ {
+  "word": "still",
+  "start": 39.548,
+  "end": 39.89,
+  "score": 0.943
+ },
+ {
+  "word": "air",
+  "start": 39.951,
+  "end": 40.112,
+  "score": 0.805
+ },
+ {
+  "word": "backwards.",
+  "start": 40.232,
+  "end": 40.735,
+  "score": 0.972
+ },
+ {
+  "word": "It's",
+  "start": 41.349,
+  "end": 41.49,
+  "score": 0.495
+ },
+ {
+  "word": "low",
+  "start": 41.631,
+  "end": 41.852,
+  "score": 0.933
+ },
+ {
+  "word": "gear",
+  "start": 41.913,
+  "end": 42.256,
+  "score": 0.877
+ },
+ {
+  "word": "on",
+  "start": 42.316,
+  "end": 42.397,
+  "score": 0.845
+ },
+ {
+  "word": "a",
+  "start": 42.437,
+  "end": 42.457,
+  "score": 0.994
+ },
+ {
+  "word": "bike.",
+  "start": 42.518,
+  "end": 42.84,
+  "score": 0.933
+ },
+ {
+  "word": "The",
+  "start": 43.244,
+  "end": 43.344,
+  "score": 0.849
+ },
+ {
+  "word": "ground",
+  "start": 43.384,
+  "end": 43.786,
+  "score": 0.801
+ },
+ {
+  "word": "rushes",
+  "start": 43.947,
+  "end": 44.289,
+  "score": 0.91
+ },
+ {
+  "word": "past",
+  "start": 44.389,
+  "end": 44.69,
+  "score": 0.879
+ },
+ {
+  "word": "fast,",
+  "start": 44.871,
+  "end": 45.293,
+  "score": 0.873
+ },
+ {
+  "word": "so",
+  "start": 45.615,
+  "end": 45.775,
+  "score": 0.95
+ },
+ {
+  "word": "a",
+  "start": 45.836,
+  "end": 45.856,
+  "score": 0.999
+ },
+ {
+  "word": "light",
+  "start": 45.956,
+  "end": 46.197,
+  "score": 0.864
+ },
+ {
+  "word": "drag",
+  "start": 46.278,
+  "end": 46.519,
+  "score": 0.913
+ },
+ {
+  "word": "on",
+  "start": 46.559,
+  "end": 46.639,
+  "score": 0.832
+ },
+ {
+  "word": "the",
+  "start": 46.659,
+  "end": 46.74,
+  "score": 0.831
+ },
+ {
+  "word": "wheels",
+  "start": 46.82,
+  "end": 47.162,
+  "score": 0.831
+ },
+ {
+  "word": "becomes",
+  "start": 47.476,
+  "end": 47.838,
+  "score": 0.944
+ },
+ {
+  "word": "a",
+  "start": 47.898,
+  "end": 47.938,
+  "score": 0.5
+ },
+ {
+  "word": "strong",
+  "start": 48.059,
+  "end": 48.501,
+  "score": 0.785
+ },
+ {
+  "word": "shove",
+  "start": 48.662,
+  "end": 49.044,
+  "score": 0.856
+ },
+ {
+  "word": "on",
+  "start": 49.165,
+  "end": 49.245,
+  "score": 0.833
+ },
+ {
+  "word": "the",
+  "start": 49.285,
+  "end": 49.366,
+  "score": 0.856
+ },
+ {
+  "word": "slow",
+  "start": 49.466,
+  "end": 49.828,
+  "score": 0.9
+ },
+ {
+  "word": "air.",
+  "start": 50.029,
+  "end": 50.13,
+  "score": 0.998
+ },
+ {
+  "word": "So",
+  "start": 50.668,
+  "end": 50.789,
+  "score": 0.931
+ },
+ {
+  "word": "it",
+  "start": 50.849,
+  "end": 50.93,
+  "score": 0.828
+ },
+ {
+  "word": "keeps",
+  "start": 51.011,
+  "end": 51.333,
+  "score": 0.787
+ },
+ {
+  "word": "speeding",
+  "start": 51.434,
+  "end": 51.858,
+  "score": 0.896
+ },
+ {
+  "word": "up:",
+  "start": 51.999,
+  "end": 52.1,
+  "score": 0.998
+ },
+ {
+  "word": "two",
+  "start": 52.549,
+  "end": 52.71,
+  "score": 0.87
+ },
+ {
+  "word": "point",
+  "start": 52.79,
+  "end": 53.032,
+  "score": 0.809
+ },
+ {
+  "word": "eight",
+  "start": 53.173,
+  "end": 53.354,
+  "score": 0.689
+ },
+ {
+  "word": "times",
+  "start": 53.414,
+  "end": 53.796,
+  "score": 0.785
+ },
+ {
+  "word": "the",
+  "start": 53.877,
+  "end": 53.957,
+  "score": 0.998
+ },
+ {
+  "word": "speed",
+  "start": 54.038,
+  "end": 54.36,
+  "score": 0.795
+ },
+ {
+  "word": "of",
+  "start": 54.38,
+  "end": 54.46,
+  "score": 0.832
+ },
+ {
+  "word": "the",
+  "start": 54.5,
+  "end": 54.581,
+  "score": 0.832
+ },
+ {
+  "word": "wind.",
+  "start": 54.641,
+  "end": 54.943,
+  "score": 0.947
+ },
+ {
+  "word": "The",
+  "start": 55.49,
+  "end": 55.57,
+  "score": 0.954
+ },
+ {
+  "word": "professor",
+  "start": 55.611,
+  "end": 56.196,
+  "score": 0.807
+ },
+ {
+  "word": "paid",
+  "start": 56.317,
+  "end": 56.599,
+  "score": 0.87
+ },
+ {
+  "word": "up.",
+  "start": 56.72,
+  "end": 56.781,
+  "score": 0.994
+ },
+ {
+  "word": "Ten",
+  "start": 57.261,
+  "end": 57.517,
+  "score": 0.651
+ },
+ {
+  "word": "thousand",
+  "start": 57.645,
+  "end": 58.136,
+  "score": 0.738
+ },
+ {
+  "word": "dollars.",
+  "start": 58.242,
+  "end": 58.733,
+  "score": 0.899
+ }
+]

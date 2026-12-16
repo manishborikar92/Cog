@@ -34,25 +34,20 @@ Every non-code file that reaches a render is registered:
 Credits are finite, and a regeneration wastes budget. Every episode follows these steps:
 
 1. **Research the model first.** Before you format the script for TTS, check the current official ElevenLabs docs for the latest suitable speech model. Confirm the model ID, the supported tags and pause syntax, the pronunciation controls and the character limits. Never assume an older model's conventions still apply.
-2. **Lock the script.** `04_script/script.md` passes the script checks in the [writer skill](../../.agents/skills/writer/SKILL.md). Then `cog-voice preflight` passes (length, syntax, quota). Then `cog gate pass <id> script_lock` stores the script's hash.
-3. **Gate.** Generation spends credits, so it is a paid gate. It runs only after the script lock passes. It also needs your approval, unless the prompt said "no review needed" for this episode.
-4. **One run per episode.** `cog-voice cast` generates every line with its assigned voice in one run (always try `--dry-run` first: it costs 0 credits). It writes:
-   - `05_audio/voice/segments/` and the assembled `voice.wav`;
-   - `voice_timeline.json`, with word times on the global timeline;
-   - `captions.srt`;
-   - the lockfile `metadata.json`.
+2. **Lock the script.** `02_script/script.md` passes the script checks in the [writer skill](../../.agents/skills/writer/SKILL.md), `cog-voice preflight` passes, and `viewer` completes its single cold read. Then `cog gate pass <id> script_lock` stores the script's hash.
+3. **Gate.** Generation spends credits, so it is a paid gate. It runs **once** only after `script_lock` passes.
+4. **One run per episode + local alignment.** `cog-voice cast` generates every line in one run, writing to `03_audio/voice/`. Then `cog-align <id>` verifies transcript fidelity locally via `faster-whisper` and writes canonical `03_audio/voice/words.json` and `captions.srt`:
+   - `03_audio/voice/segments/` and the assembled `voice.wav`;
+   - `voice_timeline.json`, `words.json` (`cog-align`), `captions.srt`, and lockfile `metadata.json`.
 
    The run is recorded with `cog voice record-generation`.
-5. **Five checks before use:**
-   - audio quality (no clipping, artefacts or truncation);
-   - pronunciation;
-   - pacing (the hook lands in 0–2 s, and the pauses line up with the reveals);
+5. **Checks before use:**
+   - local Whisper transcript fidelity (`cog-align`, no clipping/truncation/missing words);
+   - pacing cleanly matching beats without rushing;
    - consistency with the narrator's voice;
-   - technical: the mixer masters the result to 48 kHz, -14 LUFS, ≤ -1 dBTP.
+   - technical: `-14 LUFS`, `<= -1 dBTP`, zero word masking in `03_audio/mix/mix_report.json`.
 
-**Corrective regeneration** happens only when the owner asks for it. Write down the exact defect and its root cause (`--reason`), and regenerate only the faulty segments (`--only-lines S003,S007`). Never loop automated retries.
-
-**Stand-in voice.** The stage 4c animatic is voiced by the free local Windows speech voice (`render/studio/director/tools/standin_voice.ps1`), so the owner judges the timing before the paid run. A stand-in is never delivered: the mix report marks it, and stage 5 validation needs the real `voice_timeline.json` and a `voice_generations` row.
+**Corrective regeneration** happens only after explicit owner approval if a critical flaw requires it—never loop automated retries. There is no stand-in TTS animatic voice step.
 
 ### Voice cast
 

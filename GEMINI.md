@@ -4,10 +4,9 @@ Read and follow **[AGENTS.md](AGENTS.md)**. It is the single entry point for thi
 
 What applies to Antigravity in particular:
 
-- You may run only stages 3 (research), 7 (thumbnail), 9 (metadata and the approval packet; never the upload) and 10 (retro). Never the script (4). Stages 1–2 are automatic.
-- Read the episode's `04_script/direction.md` first when it exists, and report back in 10 lines or fewer.
-- Follow the `task.md` in the stage folder and the skill it names, in `.agents/skills/<skill>/SKILL.md`.
-- Write to the database only through `.venv\Scripts\cog.exe` (or `.venv\Scripts\python.exe -m cogandcode.cli.cog`). You are done when the `task.md` definition of done is met (usually `cog validate <episode> <stage>` passes).
-- Never do audio, animation, VFX or QA. Never call ElevenLabs, FFmpeg, HyperFrames or `cogandcode.audio`.
-- Never invoke the `media-use` or `style-sampling` skills.
-- Never run `git add`, `git commit` or `git push`.
+- You may run **only** Stage 1 (`researcher`), parallel `04_thumbnail/` (`thumbnail-designer`), Stage 5 metadata prep (`publisher`, never the YouTube upload), Stage 7 post-publish retro (`retro-analyst`), and `visual-researcher`. Never touch stages 2–6 animation/audio/script/QA/upload.
+- Run every assigned step in **one clean pass**—never loop retries automatically. Read `02_script/direction.md` first when it exists, and report back in 10 lines or fewer.
+- Follow `task.md` in the stage folder and `.agents/skills/<skill>/SKILL.md`.
+- Write to PostgreSQL only through `.venv\Scripts\cog.exe` (or `.venv\Scripts\python.exe -m cogandcode.cli.cog`). You are done when `task.md` criteria are met (`cog validate <episode> <stage>` when finishing full Stage 1 or 7).
+- Never invoke audio, animation, VFX, QA, FFmpeg, ElevenLabs, HyperFrames, `media-use`, or `style-sampling`.
+- Never run `git add`, `git commit`, or `git push`.

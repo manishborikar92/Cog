@@ -1,0 +1,51 @@
+{
+  "video": "C:\\Users\\manis\\Projects\\Cog&Code\\episodes\\2026-12-13-ep003-next-short\\04b_animatic\\animatic_r5.mp4",
+  "duration_s": 56.42,
+  "estimator": "opencv",
+  "hard_cuts": 2,
+  "hard_cut_times_s": [
+    2.7,
+    15.67
+  ],
+  "hard_cuts_per_min": 2.1,
+  "framing_changes": 17,
+  "framing_change_times_s": [
+    2.6,
+    4.2,
+    8.0,
+    11.1,
+    13.5,
+    15.7,
+    21.2,
+    24.0,
+    30.7,
+    32.7,
+    34.9,
+    37.7,
+    40.6,
+    42.8,
+    44.0,
+    46.6,
+    53.5
+  ],
+  "framing_changes_per_min": 18.1,
+  "speed_median_fws": 0.0449,
+  "speed_p90_fws": 0.3523,
+  "still_share": 0.036,
+  "longest_still_s": 0.42,
+  "motion_check_verdict": "PASS",
+  "motion_check_flags": [
+    "check f0715-f0716  JERK  (peak accel 9)",
+    "check f0722-f0723  JERK  (peak accel 9)",
+    "check f0740-f0743  JERK  (peak accel 10)",
+    "check f1022-f1023  JERK  (peak accel 9)",
+    "check f1036-f1036  JERK  (peak accel 9)",
+    "check f1054-f1054  JERK  (peak accel 9)",
+    "check f1061-f1062  JERK  (peak accel 11)",
+    "check f1068-f1068  JERK  (peak accel 9)"
+  ],
+  "motion_check_flags_at_cuts_ignored": [],
+  "verdict": "PASS",
+  "fails": [],
+  "warns": []
+}

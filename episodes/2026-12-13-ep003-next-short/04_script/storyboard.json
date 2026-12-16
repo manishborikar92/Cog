@@ -1,0 +1,189 @@
+{
+ "episode": "2026-12-13-ep003-next-short",
+ "duration_target_s": 60,
+ "fps": 30,
+ "beats": [
+  {
+   "id": "B01",
+   "arc": "hook",
+   "speaker": "NARRATOR",
+   "text": "No motor. Outrunning the wind.",
+   "duration_s": 2.0,
+   "visual": "S1, El Mirage dry lake, golden afternoon. A long, needle-thin three-wheeled cart with a huge two-blade propeller over its rear wheels rolls straight downwind across cracked pale clay, dust pouring off the blades, its nose ribbon blown straight back. A blue balloon drifting with the wind falls behind it.",
+   "on_screen_text": null,
+   "characters": [],
+   "sfx": [
+    "wind",
+    "tyres on clay",
+    "the propeller's whir"
+   ],
+   "claims": [
+    72,
+    69
+   ],
+   "start_s": null
+  },
+  {
+   "id": "B02",
+   "arc": "stakes",
+   "speaker": "NARRATOR",
+   "text": "A physics professor bet a science YouTuber ten thousand dollars it was a fluke of gusty wind.",
+   "duration_s": 6.7,
+   "visual": "S2, a quiet street at night (match cut: the blue balloon becomes a garden lamp's glow in the same place). The professor, jacket and tie, reads the bet terms at chest height beside the lamp, sure of himself.",
+   "on_screen_text": "$10,000",
+   "characters": [
+    "Professor"
+   ],
+   "sfx": [
+    "night crickets",
+    "paper rustle"
+   ],
+   "claims": [
+    70
+   ],
+   "start_s": null
+  },
+  {
+   "id": "B03",
+   "arc": "obstacle",
+   "speaker": "NARRATOR",
+   "text": "Common sense agrees: wind can only push you until you match its speed. Then there's nothing left to push.",
+   "duration_s": 7.7,
+   "visual": "S2. The professor nods and pockets the terms, explains with both hands, then gives a smug two-handed shrug; the lamp glows perfectly still behind him.",
+   "on_screen_text": null,
+   "characters": [
+    "Professor"
+   ],
+   "sfx": [
+    "crickets"
+   ],
+   "claims": [
+    72
+   ],
+   "start_s": null
+  },
+  {
+   "id": "B04",
+   "arc": "obstacle",
+   "speaker": "NARRATOR",
+   "text": "So watch the record run, back in twenty-ten.",
+   "duration_s": 3.5,
+   "visual": "S3, El Mirage dry lake, golden afternoon, the 2010 record run (cut on the professor's shrug; wind ambience J-cuts in). On a steady wind, the cart waits at the start line, the blue balloon bobbing beside it.",
+   "on_screen_text": "2010",
+   "characters": [],
+   "sfx": [
+    "desert wind rises"
+   ],
+   "claims": [
+    69
+   ],
+   "start_s": null
+  },
+  {
+   "id": "B05",
+   "arc": "obstacle",
+   "speaker": "NARRATOR",
+   "text": "At first, the wind pushes it. The ribbon on its nose shows the wind it feels.",
+   "duration_s": 6.5,
+   "visual": "S3. The cart rolls off; the balloon drifts ahead of it. The camera moves in on the nose: the ribbon streams forward, ahead of the cart, blown by the wind behind it.",
+   "on_screen_text": null,
+   "characters": [],
+   "sfx": [
+    "wheels crunch",
+    "ribbon flutter"
+   ],
+   "claims": [
+    73
+   ],
+   "start_s": null
+  },
+  {
+   "id": "B06",
+   "arc": "obstacle",
+   "speaker": "NARRATOR",
+   "text": "It reaches wind speed, the ribbon goes limp, and a sailboat would stall right here.",
+   "duration_s": 6.4,
+   "visual": "S3. The cart holds pace a few lengths behind the balloon, matching it; the ribbon sags and hangs limp. The camera rides beside the nose.",
+   "on_screen_text": null,
+   "characters": [],
+   "sfx": [
+    "the flutter stops; near silence"
+   ],
+   "claims": [
+    73,
+    72
+   ],
+   "start_s": null
+  },
+  {
+   "id": "B07",
+   "arc": "twist",
+   "speaker": "NARRATOR",
+   "text": "But the ground is still racing past. The wheels turn the propeller, and it shoves that still air backwards.",
+   "duration_s": 7.9,
+   "visual": "S3. Signature move: the camera drops low beside a rear wheel, the clay streaming past, then cranes up the chain to the propeller as it bites; air and dust are flung backwards off the blades.",
+   "on_screen_text": null,
+   "characters": [],
+   "sfx": [
+    "chain rattle rising into the propeller's roar"
+   ],
+   "claims": [
+    72,
+    73
+   ],
+   "start_s": null
+  },
+  {
+   "id": "B08",
+   "arc": "twist",
+   "speaker": "NARRATOR",
+   "text": "It's low gear on a bike. The ground rushes past fast, so a light drag on the wheels becomes a strong shove on the slow air.",
+   "duration_s": 10.5,
+   "visual": "S3. A three-quarter front wide: the ribbon lifts and blows back as the cart beats the wind. Low and wide over the rushing ground; down at the rear wheel a little drag (a scuff on the clay), then the camera cranes up to the blades: a long blast of air and dust thrown backwards.",
+   "on_screen_text": null,
+   "characters": [],
+   "sfx": [
+    "a swell; the ribbon cracks taut"
+   ],
+   "claims": [
+    72
+   ],
+   "start_s": null
+  },
+  {
+   "id": "B09",
+   "arc": "payoff",
+   "speaker": "NARRATOR",
+   "text": "So it keeps speeding up: two point eight times the speed of the wind.",
+   "duration_s": 5.8,
+   "visual": "S3. Riding with the cart as it passes the balloon: the balloon (the wind) slides back across the frame behind it.",
+   "on_screen_text": "2.8× WIND SPEED",
+   "characters": [],
+   "sfx": [
+    "music lands on a downbeat"
+   ],
+   "claims": [
+    69,
+    72
+   ],
+   "start_s": null
+  },
+  {
+   "id": "B10",
+   "arc": "loop",
+   "speaker": "NARRATOR",
+   "text": "The professor paid up. Ten thousand dollars.",
+   "duration_s": 3.1,
+   "visual": "S3. The camera rides alongside, then settles ahead of the cart looking back, the balloon small and falling behind at the left edge: frame 1's composition.",
+   "on_screen_text": "$10,000 · PAID",
+   "characters": [],
+   "sfx": [
+    "channel motif on the loop beat"
+   ],
+   "claims": [
+    71
+   ],
+   "start_s": null
+  }
+ ]
+}

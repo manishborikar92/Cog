@@ -1,0 +1,56 @@
+﻿{
+    "voice":  "Microsoft Zira Desktop",
+    "rate":  0,
+    "stand_in":  true,
+    "lines":  [
+                  "The professor paid up.",
+                  "Ten thousand dollars."
+              ],
+    "line_starts":  [
+                        {
+                            "line":  0,
+                            "t":  0
+                        },
+                        {
+                            "line":  1,
+                            "t":  3.127
+                        }
+                    ],
+    "words":  [
+                  {
+                      "w":  "The",
+                      "t":  0.149,
+                      "line":  0
+                  },
+                  {
+                      "w":  "professor",
+                      "t":  0.277,
+                      "line":  0
+                  },
+                  {
+                      "w":  "paid",
+                      "t":  1.154,
+                      "line":  0
+                  },
+                  {
+                      "w":  "up",
+                      "t":  1.574,
+                      "line":  0
+                  },
+                  {
+                      "w":  "Ten",
+                      "t":  3.652,
+                      "line":  1
+                  },
+                  {
+                      "w":  "thousand",
+                      "t":  3.989,
+                      "line":  1
+                  },
+                  {
+                      "w":  "dollars",
+                      "t":  4.687,
+                      "line":  1
+                  }
+              ]
+}

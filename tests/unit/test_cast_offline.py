@@ -7,7 +7,7 @@ import subprocess
 import sys
 import wave
 
-from cogandcode.audio import standin
+from tests.unit import _audio_helpers as standin
 from cogandcode.audio.dsp import write_wav
 from cogandcode.cli import elevenlabs as el
 

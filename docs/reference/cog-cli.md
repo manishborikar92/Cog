@@ -36,36 +36,33 @@ Run it from the repo root (PowerShell):
 | `episode resume <id>` | Everything an agent needs to continue: folder, current stage, last runs, gates, options. |
 | `episode set <id> [--pillar] [--duration] [--options JSON] [--status]` | Updates fields. Options are merged, not replaced. |
 | `episode delete <id> [--yes]` | Removes an obsolete episode's rows: only a dry run, trial or abandoned episode, never one with a registered upload. Gates, runs, claims, assets, QA and the visual fingerprint cascade, and its topics and any sources no other claim cites go too; the voice ledger is kept. Without `--yes` it only says what would go. The folder is left for you to remove. Take `db backup` first. |
-| `stage start <id> <1-10> [--runner claude\|antigravity] [--conversation C] [--notes] [--force]` | Opens a stage run. It refuses Antigravity for stages 5, 6 and 8, refuses to skip ahead, and refuses if the gate before the stage has not passed. `--force` redoes an earlier stage. |
-| `stage finish <id> <1-10> [--failed] [--notes] [--tokens JSON] [--cost N] [--conversation C]` | Runs the stage contract. If it is valid, the episode moves to the next stage, and becomes `awaiting_gate` when the next gate pauses. If it is invalid, it exits 2 with the errors. |
-| `validate <id> <1-10>` | Checks the stage contract without changing anything. |
+| `stage start <id> <1-7> [--runner claude\|antigravity] [--conversation C] [--notes] [--force]` | Opens a stage run. Refuses Antigravity on Claude-only stages (2–6) and enforces sequential gate checks. |
+| `stage finish <id> <1-7> [--failed] [--notes] [--tokens JSON] [--cost N] [--conversation C]` | Validates the stage contract (`cog validate`). On pass, advances `current_stage` / `awaiting_gate` cleanly in one pass; on fail, exits 2 with errors. |
+| `validate <id> <1-7>` | Checks the stage contract without changing DB state. |
 
-**Stage contracts** (the same table is written into each episode README):
+**Stage contracts** (canonical copy lives in `src/cogandcode/core/episodes.py` and each episode `README.md`):
 
 | Stage | Must exist |
 | --- | --- |
-| 1 analysis (automatic) | `01_analysis/channel_brief.md` |
-| 2 pillar (automatic) | `02_pillar/pillar_decision.md`, and the episode's pillar is set |
-| 3 research | `topic_candidates.md`, `research_dossier.md`, a selected topic, ≥ 3 claims each with a source, ≥ 2 distinct sources |
-| 4 script | `story.md`, `script.md`, `direction.md`, `storyboard.json` (each beat has id, speaker, text, duration_s, visual), `duration_target_s`, and a script-lock hash that matches `script.md` once the lock passes. Also `04_script/scene_plan.json` (`plan_check` PASS, the framing check PASS), `04b_animatic/acting_log_animatic.jsonl` (the acting check and lip-sync score PASS), `animatic.mp4`, `motion.json` (the motion gate PASS) and `frame_review.json` |
-| 5 audio | `script_lock` passed and its hash still matches `script.md`; `05_audio/mix/mix.wav`; at least one audio asset registered. Unless the episode is wordless: `voice/voice_timeline.json`, `voice/captions.srt` and a `voice_generations` row |
-| 6 animation | `shot_plan.md`, `scenes/index.html`, `render/draft.mp4`, and an `episode_visuals` row. Also `04b_animatic/acting_log_draft.jsonl` (`direct.mjs render --name draft`) passing the acting check and lip-sync score, and the plan passing the framing check |
-| 7 thumbnail | `07_thumbnail/brief.md`, `concepts.md`, ≥ 3 designs each with `designs/<name>/index.html`, `thumbnail.jpg` with a passing `thumbnail_report.json`, and the thumbnail asset registered |
-| 8 QA | `qa_report.md`, `checks.json`, a passing latest `qa_runs` row with no open blocker or major finding in any round, `render/final.mp4`, and the passing thumbnail report with no deferred check |
-| 9 publish | `metadata.json` (title 1–55 characters with no `#` that doesn't repeat the thumbnail text, `made_for_kids: false`, `synthetic_media` set, `thumbnail`), the passing thumbnail report, `final_approval` passed, and a `videos` row unless publish is `none` |
-| 10 retro | `retro.md` |
+| 1 research | `01_research/`: `channel_brief.md`, `pillar_decision.md`, `topic_candidates.md`, `research_dossier.md`; pillar set; topic selected; >= 3 sourced claims (>= 2 sources each); `topic_pick` passed |
+| 2 script | `02_script/`: `story.md`, `script.md`, `direction.md`, `storyboard.json`, `viewer_read.json` (1 cold read); `script_lock` passed with matching SHA-256 hash |
+| 3 audio | `script_lock` hash still matches `script.md`; `03_audio/mix/mix.wav`, passing `mix_report.json`; >= 1 audio asset in DB; plus `voice/words.json`, `voice/voice_timeline.json`, `voice/captions.srt`, `voice_generations` row unless wordless |
+| 4 animation & thumbnail | `04_animation/shot_plan.md`, `04_animation/scenes/index.html`, `scenes/data/timeline.js`, `render/final.mp4`, `episode_visuals` row; plus parallel `04_thumbnail/brief.md`, `designs/main/index.html`, `thumbnail.jpg`, passing non-deferred `thumbnail_report.json` & thumbnail asset |
+| 5 QA & packet | `05_qa/qa_report.md`, `checks.json`, `findings.json`, `frame_review.json` (1 cold review), passing `qa_runs` row; plus `06_publish/metadata.json`, `upload_plan.json`, `approval_packet.md` ready for `final_approval` |
+| 6 publish | `final_approval` gate passed; verified `videos` row (unless `publish=none`) and scheduled private upload |
+| 7 retro (+7 d) | `retro.md` at episode root |
 
-## Machine checks
+## Machine checks & audio/scene helpers
 
-Standalone commands; `cog validate` (stages 4 and 6) and the `script_lock` gate run the same code. Each exits 0 on PASS, 1 on FAIL.
+Each tool runs cleanly in one pass (exit 0 on pass, 1 on fail):
 
-| Command | What it checks |
+| Command | What it checks / creates |
 | --- | --- |
-| `python -m cogandcode.qa.plan_check <scene_plan.json>` | Scenes, camera keys, landings, time changes, walking speed and **character jumps**; **prop jumps** (> 2.6 m/s between placed points); **pops** (a set piece enter or exit without a `how`, a carried prop shown while its holder is off screen, a resting prop that shows up mid-film without a `cause` or `note`); the **line of action** (every key, drift and move between keys on the scene's side, no cut that flips it without a dissolve, wipe or push-through); the named subject's **size at its landing** (face height against the key's `size`: CU, MCU, MS, MWS, WS, EWS). |
-| `cog-framing <scene_plan.json>` | The Python twin of `direct.mjs probe`: at every landing and at the end of every hold, no face centred in the caption band (y 0.64-0.78) and the named subject, or any face of 5 % of frame height or more, centred in y 0.22-0.60. Faces under 2 % of frame height are not judged. |
-| `cog-acting <acting_log.jsonl> [--words words_aligned.json] [--plan scene_plan.json] [--out report.json]` | The acting log: a planted foot slides at most 2 cm; no rig faults (`foot_unreached` tolerated up to 10 frames a role, as a warning); every gesture has a non-neutral expression and every strong expression change has a gesture within 0.5 s before to 2.0 s after; m, b and p keep the lips closed at least 2 frames. With `--words`, the **lip-sync score**: measured at the moment each mouth shape lands, a mouth leads its word by at most 45 ms and lags it by at most 125 ms; with `--plan`, every word of the spoken lines must have a mouth shape in the log. |
-| `cog-motion <video> [--out motion.json]` | The motion gate (camera speed, framing rate, hard cuts, dead-still holds). |
-| `cog-qa --episode <id> \| --file <video> ` | The QA suite. The motion gate is a **blocker**: a FAIL fails the QA verdict. |
+| `cog-script <script.md> [--write-storyboard storyboard.json]` | Validates beat timings (`<= 180 s`, hook `<= 2.0 s`), VISUAL lines, SSML bans, and auto-generates `storyboard.json` |
+| `cog-align <id>` | Runs local `faster-whisper` against `voice.wav` + `script.md`, verifies transcript fidelity, writes canonical `03_audio/voice/words.json` + `captions.srt` |
+| `cog-audio scaffold\|render <id>` | Scaffolds/renders SFX, J-cut ambience, custom BGM score or licensed library tracks, masters `-14 LUFS`, checks word masking (`mix_report.json`) |
+| `cog-scene scaffold\|timeline <id> [--three]` | Creates `04_animation/scenes/` synced to `words.json` + `mix.wav` with `render/brand/` & `render/vendor/`, plus starter `shot_plan.md` |
+| `cog-qa --episode <id> \| --file <video>` | Full QA suite: export spec, dead frames, silence gaps, caption sync, `hf check`, provenance, `max_hold`, `motion_density`, `sfx_visual_sync`, `thumbnail_spec`, `word_masking` |
 
 ## Gates
 
@@ -100,8 +97,8 @@ Standalone commands; `cog validate` (stages 4 and 6) and the `script_lock` gate 
 | `voice list` / `voice add --role narrator\|character --name N --voice-id V [--model] [--settings JSON] [--dictionary]` | The voice cast. Only one narrator can be active. |
 | `voice record-generation --episode E --voice-db-id N --characters C --credits C --lock-hash H [--reason]` | Records a paid generation. |
 | `qa record <episode> --verdict pass\|fail\|escalated [--checks checks.json] [--findings findings.json]` | Stores a QA run and its findings. |
-| `qa resolve <episode> --round N --status fixed\|wontfix [--severity S]` | Closes an earlier round's open findings once a later round re-checked them. Only rounds before the latest can be closed, so a round never clears its own findings. Stage 8 counts open blocker/major findings across every round. |
-| `video add <episode> --youtube-id ID --title T [--publish-at UTC] [--privacy] [--receipt JSON]` | Registers an upload, sets the retro dates for 48 h and 7 d, and moves the episode to stage 10. |
+| `qa resolve <episode> --round N --status fixed\|wontfix [--severity S]` | Administrative resolver when an owner explicitly authorizes fixing an earlier finding. |
+| `video add <episode> --youtube-id ID --title T [--publish-at UTC] [--privacy] [--receipt JSON]` | Registers an upload, schedules the `+7 d` Stage 7 retro due date, and advances the episode to stage 7. |
 | `metrics pull [--video ID] [--window 48h\|7d\|28d] [--force]` | Pulls YouTube Analytics through `cog-yt` for every due window. |
 | `metrics manual <video> --stayed PCT [--note]` | Stores the Studio-only "stayed to watch" figure. |
 

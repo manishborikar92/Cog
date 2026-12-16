@@ -89,7 +89,7 @@ The targets moved to the [creative bible](creative-bible.md#7-what-the-checks-me
 
 ## 7. What our own data says
 
-*(Written by the retro-analyst at every 48 h and 7 d retro: the retention curve's drops mapped to beats, the "viewed vs swiped away" rate, and any change to section 4 with its reason.)*
+*(Written by `retro-analyst` at Stage 7 (`+7 d`): retention drops mapped cleanly to beats and shots, viewed-vs-swiped-away %, and updates to section 4 with evidence.)*
 
 | Short | Viewed vs swiped | APV | Drops (time → beat → likely cause) | Bar change |
 | --- | --- | --- | --- | --- |

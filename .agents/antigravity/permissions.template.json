@@ -1,5 +1,5 @@
 {
-  "_doc": "Project permission template for Antigravity, expanded and installed with `cog-agy install-permissions`. Text stages, the thumbnail stage (7) and publishing: the database write path (cog), the thumbnail tool (cog-thumb, which renders through the pinned HyperFrames CLI itself), YouTube publishing (cog-yt, cog-publish), and reading this repo. Audio, animation, VFX, QA tools and git writes are denied. Never --dangerously-skip-permissions.",
+  "_doc": "Project permission template for Antigravity, expanded and installed with `cog-agy install-permissions`. Covers research (stage 1), 1-design thumbnail, metadata draft, and consolidated retro (stage 7). Audio, animation, QA, upload, and git writes are denied.",
   "allow": [
     "command(.venv\\Scripts\\cog.exe)",
     "command(.venv/Scripts/cog.exe)",
@@ -31,6 +31,12 @@
     "command(ffmpeg)",
     "command(.venv\\Scripts\\python.exe -m cogandcode.audio)",
     "command(.venv/Scripts/python.exe -m cogandcode.audio)",
+    "command(.venv\\Scripts\\cog-audio.exe)",
+    "command(.venv/Scripts/cog-audio.exe)",
+    "command(.venv\\Scripts\\cog-align.exe)",
+    "command(.venv/Scripts/cog-align.exe)",
+    "command(.venv\\Scripts\\cog-scene.exe)",
+    "command(.venv/Scripts/cog-scene.exe)",
     "command(.venv\\Scripts\\cog-voice.exe)",
     "command(.venv/Scripts/cog-voice.exe)",
     "command(.venv\\Scripts\\python.exe -m cogandcode.cli.elevenlabs)",

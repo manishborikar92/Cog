@@ -3,9 +3,10 @@ from __future__ import annotations
 
 import numpy as np
 
-from cogandcode.audio import bgm, sfx, standin
+from cogandcode.audio import bgm, sfx
 from cogandcode.audio.dsp import Bus, write_wav
 from cogandcode.audio.mixer import mix
+from tests.unit import _audio_helpers as standin
 
 
 def test_sfx_determinism_and_registry() -> None:

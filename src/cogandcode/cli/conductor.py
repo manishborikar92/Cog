@@ -1,17 +1,7 @@
-"""conductor.py: the producer's deterministic half: run plan, preflight, start.
+"""conductor.py: deterministic run-plan validator, machine preflight, and episode bootstrap.
 
-The producer reads the owner's prompt and writes a run plan as JSON. This module validates that plan,
-fills the defaults and enforces the rules the agent may not bend (routing, gates, paid and public steps). It
-also checks the machine before a run, creates the episode and writes stages 1-2 itself (they are a
-transcription of `cog brief` and `cog pillar suggest`, so no agent runs them).
-
-    cog-conductor template                         # a blank plan with every field explained
-    cog-conductor plan --plan plan.json [--json]   # validate + normalise; prints the one-line summary
-    cog-conductor preflight [--stages 1-9] [--antigravity] [--json]
-    cog-conductor start --plan plan.json --slug <slug> [--json]   # episode + run_plan.json + stages 1-2
-
-A regex parser used to read the prompt; it misread "don't publish yet ... schedule it for 9:30 pm" and cost
-Short #1 its slot. Reading intent is the model's job; this file only checks what the model wrote.
+Stages 1-6 (1: research + auto brief/pillar, 2: script, 3: audio, 4: animation + thumbnail,
+5: QA + metadata packet, 6: publish; 7: post-publish retro).
 """
 from __future__ import annotations
 
@@ -25,33 +15,38 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from cogandcode.core.env import load_env
-from cogandcode.core.episodes import AGY_STAGES, CLAUDE_ONLY, PUBLISH_STAGE, STAGE_NAMES, cog_cmd
+from cogandcode.core.episodes import AGY_RUN_STAGES, CLAUDE_ONLY, PUBLISH_STAGE, STAGE_NAMES, STAGES, cog_cmd
 from cogandcode.core.hyperframes import find_cli
 from cogandcode.core.paths import repo_root, user_config_dir
 
 ROOT = repo_root()
 COG = cog_cmd()
 IST = ZoneInfo("Asia/Kolkata")
-RHYTHM_MIN = dt.timedelta(hours=24)  # no same-day research-to-publish
+RHYTHM_MIN = dt.timedelta(hours=24)
 GATE_NAMES = ("topic_pick", "script_lock", "final_approval")
+MAX_SHORT_DURATION_S = 180.0
 
 TEMPLATE = {
-    "_doc": "Fill this from the owner's prompt (quote it verbatim in 'prompt'). Leave a field null/absent for its "
-            "default. Validate with `cog-conductor plan --plan <file>`.",
+    "_doc": "Fill from the owner's prompt (quote verbatim in 'prompt'). Leave fields null/absent for defaults. "
+            "Validate with `cog-conductor plan --plan <file>`.",
     "prompt": "<the owner's prompt, verbatim>",
     "kind": "short | dry_run (a dry run never uploads)",
     "topic_hint": "<what the Short is about, or null to let research choose>",
-    "pillar": "A | B | C | D | null (null: the pillar rules choose)",
-    "duration_s": "40-180 or null (null: the story chooses, 40-60 s by default)",
-    "stop_after": "1-9 or null (the last stage to run, e.g. 4 for 'script only')",
+    "pillar": "A | B | C | D | null (null: pillar rules suggest automatically)",
+    "duration_s": "optional number (<= 180) or null (default null: organic story-driven length)",
+    "stop_after": "1-6 or null (last stage to run, e.g. 2 for 'stop before audio')",
     "wordless": "true | false (no narration: music, SFX and captions only)",
-    "gates": {"topic_pick": "auto | pause (default auto)",
-              "script_lock": "auto | pause (default pause; auto only when the owner says no review is needed)",
-              "final_approval": "auto | pause (default pause; pause whenever the owner wants to approve the upload)"},
-    "publish": {"mode": "schedule | none (none: metadata and packet only, no upload)",
-                "at_ist": "YYYY-MM-DD HH:MM in IST, or null (null: the publisher proposes the next free day 18:00)"},
-    "runners": {"<stage number>": "antigravity (allowed for 3, 7, 9, 10)"},
-    "notes": ["<anything the owner asked for that has no field, in one line each>"],
+    "gates": {
+        "topic_pick": "auto | pause (default auto)",
+        "script_lock": "auto | pause (default pause; auto only if owner says no review needed)",
+        "final_approval": "auto | pause (default pause; upload gate)",
+    },
+    "publish": {
+        "mode": "schedule | none (none: metadata and approval packet only, no upload)",
+        "at_ist": "YYYY-MM-DD HH:MM in IST, or null (null: next free day 18:00 IST)",
+    },
+    "runners": {"1": "antigravity (allowed for full stage 1 & 7 retro; thumbnail/metadata use cog-agy turn)"},
+    "notes": ["<one-line note for anything special the owner asked>"],
 }
 
 
@@ -60,8 +55,7 @@ class PlanError(ValueError):
 
 
 def normalise(raw: dict, now: dt.datetime | None = None) -> dict:
-    """Check the agent's plan against the hard rules and fill the defaults. Raises PlanError with every problem
-    at once; returns the plan the episode will run, including one-line notes for anything that was declined."""
+    """Validate and normalise the producer's run plan in a single pass."""
     now = now or dt.datetime.now(IST)
     errs: list[str] = []
     notes: list[str] = [str(n) for n in raw.get("notes") or [] if str(n).strip()]
@@ -78,6 +72,7 @@ def normalise(raw: dict, now: dt.datetime | None = None) -> dict:
         pillar = str(pillar).upper()
         if pillar not in ("A", "B", "C", "D"):
             errs.append(f"pillar: '{raw.get('pillar')}' is not A-D or null")
+
     duration = raw.get("duration_s")
     if duration is not None:
         try:
@@ -85,8 +80,8 @@ def normalise(raw: dict, now: dt.datetime | None = None) -> dict:
         except (TypeError, ValueError):
             errs.append(f"duration_s: '{raw.get('duration_s')}' is not a number")
             duration = None
-        if duration is not None and not 40 <= duration <= 180:
-            notes.append(f"{duration:.0f} s is outside 40-180 s; the story will choose a length inside it.")
+        if duration is not None and not (0 < duration <= MAX_SHORT_DURATION_S):
+            notes.append(f"{duration:.0f} s exceeds YouTube Shorts 180 s limit; story pacing will keep <= 180 s.")
             duration = None
 
     wordless = bool(raw.get("wordless"))
@@ -122,9 +117,10 @@ def normalise(raw: dict, now: dt.datetime | None = None) -> dict:
             if slot <= now:
                 errs.append(f"publish.at_ist: {at} IST is in the past; YouTube would publish at once")
             elif slot - now < RHYTHM_MIN and mode == "schedule" and kind != "dry_run":
-                notes.append(f"The slot is {(slot - now).total_seconds() / 3600:.0f} h away. The production rhythm is two days "
-                             "(day 1: research to the locked script; day 2: voice, build, QA and packet); a same-day slot "
-                             "squeezes the build. Use a buffered Short if one is ready, or a later slot.")
+                notes.append(
+                    f"The slot is {(slot - now).total_seconds() / 3600:.0f} h away. Same-day slots leave tight "
+                    "lead time; consider a later slot if review needs discussion."
+                )
         if mode == "none":
             errs.append("publish.at_ist is set but publish.mode is none")
 
@@ -136,37 +132,45 @@ def normalise(raw: dict, now: dt.datetime | None = None) -> dict:
             errs.append(f"runners: '{s_}' is not a stage number")
             continue
         if r not in ("claude", "antigravity") or s_ not in STAGE_NAMES:
-            errs.append(f"runners.{s_}: '{r}' is not claude or antigravity for a stage 1-10")
+            errs.append(f"runners.{s_}: '{r}' is not claude or antigravity for a stage 1-7")
         elif r == "antigravity" and s_ in CLAUDE_ONLY:
-            notes.append(f"Antigravity can't run {CLAUDE_ONLY[s_]} (stage {s_}); the producer does it (AGENTS.md).")
-        elif r == "antigravity" and s_ not in AGY_STAGES:
-            notes.append(f"Stage {s_} ({STAGE_NAMES[s_]}) is automatic; no runner is needed.")
+            notes.append(f"Antigravity can't run {CLAUDE_ONLY[s_]} (stage {s_}); the producer does it.")
+        elif r == "antigravity" and s_ not in AGY_RUN_STAGES:
+            notes.append(f"Stage {s_} ({STAGE_NAMES[s_]}) runs in Claude Code.")
         else:
             runners[s_] = r
-    for s_ in (1, 2):
-        runners[s_] = "auto"
 
     if errs:
         raise PlanError("; ".join(errs))
 
     stages = [s for s in range(1, PUBLISH_STAGE + 1) if not stop or s <= stop]
     paid_public = []
-    if 5 in stages and not wordless:
-        paid_public.append("ElevenLabs voice generation (stage 5, once, after script_lock)")
+    if 3 in stages and not wordless:
+        paid_public.append("ElevenLabs voice generation (stage 3, once, after script_lock)")
     if PUBLISH_STAGE in stages and mode != "none":
-        paid_public.append("YouTube scheduled upload (stage 9, once, after final_approval)")
+        paid_public.append("YouTube scheduled upload (stage 6, once, after final_approval)")
         if gates["final_approval"] == "auto":
-            notes.append("final_approval is auto: the Short uploads after a clean QA round without asking you.")
-    plan = {"prompt": prompt, "kind": kind, "topic_hint": raw.get("topic_hint") or None,
-            "pillar": pillar, "duration_s": duration, "stop_after": stop, "wordless": wordless,
-            "gates": gates, "publish": {"mode": mode, "at_ist": at or None}, "stages": stages,
-            "runners": {s: runners[s] for s in stages}, "paid_or_public": paid_public, "notes": notes}
+            notes.append("final_approval is auto: the Short uploads after a clean QA round without pausing.")
+    plan = {
+        "prompt": prompt,
+        "kind": kind,
+        "topic_hint": raw.get("topic_hint") or None,
+        "pillar": pillar,
+        "duration_s": duration,
+        "stop_after": stop,
+        "wordless": wordless,
+        "gates": gates,
+        "publish": {"mode": mode, "at_ist": at or None},
+        "stages": stages,
+        "runners": {s: runners[s] for s in stages},
+        "paid_or_public": paid_public,
+        "notes": notes,
+    }
     plan["summary"] = summary_line(plan)
     return plan
 
 
 def episode_options(plan: dict) -> dict:
-    """The options stored on the episode row (read by `cog` and the skills)."""
     o = {"gates": plan["gates"], "publish": plan["publish"]["mode"]}
     if plan["publish"]["at_ist"]:
         o["publish_at"] = plan["publish"]["at_ist"]
@@ -182,9 +186,11 @@ def episode_options(plan: dict) -> dict:
 def summary_line(plan: dict) -> str:
     stages, runners, gates = plan["stages"], plan["runners"], plan["gates"]
     agy = [str(s) for s in stages if runners[s] == "antigravity"]
-    parts = [f"stages {stages[0]}-{stages[-1]} (1-2 automatic)",
-             "Claude runs " + ("every other stage" if not agy else f"all but {', '.join(agy)} (Antigravity)"),
-             "gates: " + ", ".join(f"{g} {m}" for g, m in gates.items())]
+    parts = [
+        f"stages {stages[0]}-{stages[-1]} (1 research auto-prep)",
+        "Claude runs " + ("all production stages" if not agy else f"all but stage(s) {', '.join(agy)} (Antigravity)"),
+        "gates: " + ", ".join(f"{g} {m}" for g, m in gates.items()),
+    ]
     if plan["stop_after"]:
         parts.append(f"stops after stage {plan['stop_after']} ({STAGE_NAMES[plan['stop_after']]})")
     if plan["publish"]["mode"] == "none":
@@ -203,17 +209,17 @@ def _ok(cmd: list[str], timeout=60) -> tuple[bool, str]:
 
 
 def narrator_problems(voices: list[dict], get_json) -> list[str]:
-    """What stops the active narrator from working on the account the current key belongs to (voices and
-    pronunciation dictionaries are per account). `get_json(path)` is a GET against the ElevenLabs API."""
     active = [v for v in voices if v.get("role") == "narrator" and v.get("active")]
     if not active:
         return ["no active narrator: register one with `cog voice add --role narrator`"]
     v, out = active[0], []
     try:
         get_json(f"/v1/voices/{v['elevenlabs_voice_id']}")
-    except Exception as exc:  # noqa: BLE001 - any API refusal means the voice is unusable with this key
-        out.append(f"narrator '{v.get('name')}' ({v['elevenlabs_voice_id']}) is not on this ElevenLabs account: "
-                   f"{str(exc).splitlines()[0][:120]}. Add it in ElevenLabs or register another narrator.")
+    except Exception as exc:  # noqa: BLE001
+        out.append(
+            f"narrator '{v.get('name')}' ({v['elevenlabs_voice_id']}) is not on this ElevenLabs account: "
+            f"{str(exc).splitlines()[0][:120]}. Add it in ElevenLabs or register another narrator."
+        )
     dict_id = (v.get("dictionary_id") or "").split(":")[0]
     if dict_id:
         try:
@@ -225,8 +231,8 @@ def narrator_problems(voices: list[dict], get_json) -> list[str]:
 
 def _narrator_check() -> tuple[bool, str]:
     from cogandcode.cli import elevenlabs as el
-    p = subprocess.run([*COG, "--json", "voice", "list"], capture_output=True, text=True, cwd=ROOT,
-                       encoding="utf-8", errors="replace")
+
+    p = subprocess.run([*COG, "--json", "voice", "list"], capture_output=True, text=True, cwd=ROOT, encoding="utf-8", errors="replace")
     try:
         voices = json.loads(p.stdout)
         key = el.load_api_key(argparse.Namespace(key_file=None))
@@ -244,27 +250,40 @@ def preflight(stages: set[int], antigravity: bool = False) -> list[dict]:
     def add(name, ok, detail, needed=True):
         res.append({"check": name, "ok": bool(ok), "detail": detail, "required": needed})
 
-    # the machine checks from `cog preflight`; which ones are required depends on the stages in the run
     p = subprocess.run([*COG, "--json", "preflight"], capture_output=True, text=True, cwd=ROOT, encoding="utf-8")
     try:
         machine = json.loads(p.stdout)["checks"]
     except (ValueError, KeyError):
         machine = {"postgres": {"ok": False, "detail": (p.stderr or p.stdout).strip()[:120]}}
-    need = {"docker": True, "postgres": True, "schema": True, "ffmpeg": bool(stages & {5, 6, 7, 8}),
-            "node": bool(stages & {6, 7, 8}), "agy": antigravity, "agy_models": antigravity,
-            "youtube_token": PUBLISH_STAGE in stages, "skills_junction": False}
+    need = {
+        "docker": True,
+        "postgres": True,
+        "schema": True,
+        "ffmpeg": bool(stages & {3, 4, 5}),
+        "node": bool(stages & {4, 5}),
+        "agy": antigravity,
+        "agy_models": antigravity,
+        "youtube_token": PUBLISH_STAGE in stages,
+        "skills_junction": False,
+    }
     for name, c in machine.items():
         add(name, c.get("ok"), c.get("detail", ""), need.get(name, False))
     ok, d = _ok([*COG, "--json", "episode", "list"])
     add("database (cog)", ok, "reachable" if ok else d)
-    add("blocked skills absent", not any((ROOT / base / "media-use").exists() for base in (".claude/skills", ".agents/skills")),
-        "no media-use folder in the project skills")
-    if stages & {6, 7, 8}:
+    add(
+        "blocked skills absent",
+        not any((ROOT / base / "media-use").exists() for base in (".claude/skills", ".agents/skills")),
+        "no media-use folder in the project skills",
+    )
+    if stages & {4, 5}:
         hf = find_cli(ROOT)
-        add("HyperFrames CLI (pinned)", hf is not None and hf.exists(),
-            str(hf) if hf else "missing: set HYPERFRAMES_CLI or install the hyperframes skill")
+        add(
+            "HyperFrames CLI (pinned)",
+            hf is not None and hf.exists(),
+            str(hf) if hf else "missing: set HYPERFRAMES_CLI or install the hyperframes skill",
+        )
         add("render kit vendored", (ROOT / "render" / "vendor" / "gsap.min.js").exists(), "render/vendor/gsap.min.js")
-    if 5 in stages:
+    if 3 in stages:
         cfg = user_config_dir()
         key_file = Path(os.environ.get("ELEVENLABS_KEY_PATH") or cfg / "elevenlabs_api_key")
         has_key = bool(os.environ.get("ELEVENLABS_API_KEY", "").strip()) or key_file.is_file()
@@ -283,7 +302,7 @@ def parse_stages(spec: str) -> set[int]:
     return out
 
 
-# ------------------------------------------------------------------ stages 1-2, written by code
+# ------------------------------------------------------------------ Stage 1 auto-prep
 def _cog(*args: str) -> dict | str:
     p = subprocess.run([*COG, "--json", *args], capture_output=True, text=True, encoding="utf-8", cwd=ROOT)
     if p.returncode:
@@ -298,45 +317,49 @@ def channel_brief_md(eid: str, brief: dict, plan: dict) -> str:
     mix = brief.get("pillar_mix_last20") or {}
     n = brief.get("shorts_total") or 0
     pct = lambda p: f"{100 * mix.get(p, 0) / n:.0f}%" if n else "0%"
-    rows = "\n".join(f"| {(s.get('publish_at') or '')[:10]} | {s.get('pillar')} | {s.get('topic')} | "
-                     f"{s.get('engaged_views') if s.get('engaged_views') is not None else '-'} | "
-                     f"{s.get('avg_view_pct') if s.get('avg_view_pct') is not None else '-'} |"
-                     for s in (brief.get("last_shorts") or [])[:10]) or "| - | - | none yet | - | - |"
-    learn = "\n".join(f"- [{x.get('status')}, n={x.get('n')}] {x.get('statement')}" for x in brief.get("learnings") or []) \
-        or "- none yet"
+    rows = "\n".join(
+        f"| {(s.get('publish_at') or '')[:10]} | {s.get('pillar')} | {s.get('topic')} | "
+        f"{s.get('engaged_views') if s.get('engaged_views') is not None else '-'} | "
+        f"{s.get('avg_view_pct') if s.get('avg_view_pct') is not None else '-'} |"
+        for s in (brief.get("last_shorts") or [])[:10]
+    ) or "| - | - | none yet | - | - |"
+    learn = "\n".join(f"- [{x.get('status')}, n={x.get('n')}] {x.get('statement')}" for x in brief.get("learnings") or []) or "- none yet"
     recent = "\n".join(f"- {t.get('title')} ({t.get('pillar')})" for t in brief.get("recent_topics") or []) or "- none yet"
-    looks = "\n".join(f"- {v.get('episode_id')}: {v.get('direction_summary')}" for v in brief.get("recent_visuals") or []) \
-        or "- none yet"
-    return (f"# Channel brief: {eid} ({dt.datetime.now(IST):%Y-%m-%d %H:%M} IST)\n\n"
-            "Written by `cog-conductor start` from `cog brief` (stage 1 is automatic).\n\n"
-            f"## Pillar mix (last 20 vs target 40/25/20/15)\nA {pct('A')} · B {pct('B')} · C {pct('C')} · D {pct('D')}"
-            f"  (n = {n})\n\n## Last Shorts\n| date | pillar | topic | engaged views | APV |\n| --- | --- | --- | --- | --- |\n"
-            f"{rows}\n\n## Learnings that apply\n{learn}\n\n## Recent topics (avoid repeating)\n{recent}\n\n"
-            f"## Recent Shorts' set pieces (the house style is shared; vary the subject, set pieces and signature shot)\n{looks}\n\n## Prompt direction\n> {plan['prompt']}\n")
+    looks = "\n".join(f"- {v.get('episode_id')}: {v.get('direction_summary')}" for v in brief.get("recent_visuals") or []) or "- none yet"
+    return (
+        f"# Channel brief: {eid} ({dt.datetime.now(IST):%Y-%m-%d %H:%M} IST)\n\n"
+        "Written automatically by `cog-conductor start` from `cog brief`.\n\n"
+        f"## Pillar mix (last 20 vs target 40/25/20/15)\nA {pct('A')} · B {pct('B')} · C {pct('C')} · D {pct('D')}  (n = {n})\n\n"
+        "## Last Shorts\n| date | pillar | topic | engaged views | APV |\n| --- | --- | --- | --- | --- |\n"
+        f"{rows}\n\n## Learnings that apply\n{learn}\n\n## Recent topics (avoid repeating)\n{recent}\n\n"
+        f"## Recent visual directions (differentiate subject, palette, and signature shot)\n{looks}\n\n"
+        f"## Prompt direction\n> {plan['prompt']}\n"
+    )
 
 
 def pillar_md(eid: str, sug: dict, chosen: str, override: bool) -> str:
-    rows = "\n".join(f"| {r['pillar']} | {r['target']:.2f} | {r['share_last20']:.2f} | {r['deficit']:+.3f} | "
-                     f"x{r['multiplier']} | {r['blocked'] or ''} | {'yes' if r['forced'] else ''} |" for r in sug["table"])
+    rows = "\n".join(
+        f"| {r['pillar']} | {r['target']:.2f} | {r['share_last20']:.2f} | {r['deficit']:+.3f} | "
+        f"x{r['multiplier']} | {r['blocked'] or ''} | {'yes' if r['forced'] else ''} |"
+        for r in sug["table"]
+    )
     why = "the owner's prompt names it (override)" if override else f"the pillar rules suggest it (history n={sug['history_n']})"
-    return (f"# Pillar decision: {eid}\n\nWritten by `cog-conductor start` from `cog pillar suggest` (stage 2 is automatic).\n\n"
-            "| pillar | target | last 20 | deficit | multiplier | blocked | forced |\n| --- | --- | --- | --- | --- | --- | --- |\n"
-            f"{rows}\n\n**Chosen: {chosen}**, because {why}.\n")
+    return (
+        f"# Pillar decision: {eid}\n\nWritten automatically by `cog-conductor start` from `cog pillar suggest`.\n\n"
+        "| pillar | target | last 20 | deficit | multiplier | blocked | forced |\n| --- | --- | --- | --- | --- | --- | --- |\n"
+        f"{rows}\n\n**Chosen: {chosen}**, because {why}.\n"
+    )
 
 
-def run_auto_stages(eid: str, folder: Path, plan: dict) -> str:
-    """Stages 1-2: start, write, finish. Returns the pillar."""
-    _cog("stage", "start", eid, "1", "--runner", "auto", "--notes", "written by cog-conductor start")
-    (folder / "01_analysis" / "channel_brief.md").write_text(channel_brief_md(eid, _cog("brief"), plan),
-                                                              encoding="utf-8", newline="\n")
-    _cog("stage", "finish", eid, "1")
-    _cog("stage", "start", eid, "2", "--runner", "auto", "--notes", "written by cog-conductor start")
+def prepare_research_context(eid: str, folder: Path, plan: dict) -> str:
+    """Populate 01_research/channel_brief.md, pillar_decision.md, and DB pillar automatically at startup."""
+    res_dir = folder / STAGES[1]
+    res_dir.mkdir(parents=True, exist_ok=True)
+    (res_dir / "channel_brief.md").write_text(channel_brief_md(eid, _cog("brief"), plan), encoding="utf-8", newline="\n")
     sug = _cog("pillar", "suggest", "--episode", eid)
     chosen = plan["pillar"] or sug["suggested"]
     _cog("episode", "set", eid, "--pillar", chosen)
-    (folder / "02_pillar" / "pillar_decision.md").write_text(pillar_md(eid, sug, chosen, bool(plan["pillar"])),
-                                                             encoding="utf-8", newline="\n")
-    _cog("stage", "finish", eid, "2")
+    (res_dir / "pillar_decision.md").write_text(pillar_md(eid, sug, chosen, bool(plan["pillar"])), encoding="utf-8", newline="\n")
     return chosen
 
 
@@ -355,9 +378,9 @@ def main() -> int:
     sub.add_parser("template", help="print a blank run plan with every field explained")
     p = sub.add_parser("plan", help="validate and normalise a run plan"); p.add_argument("--plan", required=True)
     p.add_argument("--json", action="store_true")
-    p = sub.add_parser("preflight"); p.add_argument("--stages", default="1-9"); p.add_argument("--antigravity", action="store_true")
+    p = sub.add_parser("preflight"); p.add_argument("--stages", default="1-6"); p.add_argument("--antigravity", action="store_true")
     p.add_argument("--json", action="store_true")
-    p = sub.add_parser("start", help="create the episode from a valid plan and run stages 1-2")
+    p = sub.add_parser("start", help="create the episode from a valid plan and populate 01_research context")
     p.add_argument("--plan", required=True); p.add_argument("--slug", required=True); p.add_argument("--json", action="store_true")
     args = ap.parse_args()
 
@@ -383,8 +406,20 @@ def main() -> int:
         print(json.dumps(plan, indent=1) if args.json else plan["summary"])
         return 0
 
-    cmd = [*COG, "--json", "episode", "new", "--slug", args.slug, "--kind", plan["kind"], "--prompt", plan["prompt"],
-           "--options", json.dumps(episode_options(plan))]
+    cmd = [
+        *COG,
+        "--json",
+        "episode",
+        "new",
+        "--slug",
+        args.slug,
+        "--kind",
+        plan["kind"],
+        "--prompt",
+        plan["prompt"],
+        "--options",
+        json.dumps(episode_options(plan)),
+    ]
     if plan["duration_s"]:
         cmd += ["--duration", str(plan["duration_s"])]
     if plan["pillar"]:
@@ -398,13 +433,16 @@ def main() -> int:
     plan["episode"] = ep
     (folder / "run_plan.json").write_text(json.dumps(plan, indent=1), encoding="utf-8", newline="\n")
     try:
-        plan["pillar_chosen"] = run_auto_stages(ep["id"], folder, plan)
+        plan["pillar_chosen"] = prepare_research_context(ep["id"], folder, plan)
     except RuntimeError as exc:
-        print(f"conductor: episode {ep['id']} created, but stages 1-2 failed: {exc}", file=sys.stderr)
+        print(f"conductor: episode {ep['id']} created, but research context prep failed: {exc}", file=sys.stderr)
         return 2
     (folder / "run_plan.json").write_text(json.dumps(plan, indent=1), encoding="utf-8", newline="\n")
-    print(json.dumps(plan, indent=1) if args.json else
-          f"{ep['id']}\n{plan['summary']}\nstages 1-2 done (pillar {plan['pillar_chosen']}); next: stage 3 research")
+    print(
+        json.dumps(plan, indent=1)
+        if args.json
+        else f"{ep['id']}\n{plan['summary']}\n01_research context ready (pillar {plan['pillar_chosen']}); next: stage 1 research"
+    )
     return 0
 
 

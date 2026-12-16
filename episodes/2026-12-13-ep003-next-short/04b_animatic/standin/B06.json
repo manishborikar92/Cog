@@ -1,0 +1,101 @@
+﻿{
+    "voice":  "Microsoft Zira Desktop",
+    "rate":  0,
+    "stand_in":  true,
+    "lines":  [
+                  "It reaches wind speed,",
+                  "the ribbon goes limp,",
+                  "and a sailboat would stall right here."
+              ],
+    "line_starts":  [
+                        {
+                            "line":  0,
+                            "t":  0
+                        },
+                        {
+                            "line":  1,
+                            "t":  1.244
+                        },
+                        {
+                            "line":  2,
+                            "t":  3.974
+                        }
+                    ],
+    "words":  [
+                  {
+                      "w":  "It",
+                      "t":  0.149,
+                      "line":  0
+                  },
+                  {
+                      "w":  "reaches",
+                      "t":  0.352,
+                      "line":  0
+                  },
+                  {
+                      "w":  "wind",
+                      "t":  0.892,
+                      "line":  0
+                  },
+                  {
+                      "w":  "speed",
+                      "t":  1.244,
+                      "line":  0
+                  },
+                  {
+                      "w":  "the",
+                      "t":  2.902,
+                      "line":  1
+                  },
+                  {
+                      "w":  "ribbon",
+                      "t":  3.089,
+                      "line":  1
+                  },
+                  {
+                      "w":  "goes",
+                      "t":  3.539,
+                      "line":  1
+                  },
+                  {
+                      "w":  "limp",
+                      "t":  3.974,
+                      "line":  1
+                  },
+                  {
+                      "w":  "and",
+                      "t":  5.452,
+                      "line":  2
+                  },
+                  {
+                      "w":  "a",
+                      "t":  5.617,
+                      "line":  2
+                  },
+                  {
+                      "w":  "sailboat",
+                      "t":  5.699,
+                      "line":  2
+                  },
+                  {
+                      "w":  "would",
+                      "t":  6.524,
+                      "line":  2
+                  },
+                  {
+                      "w":  "stall",
+                      "t":  6.757,
+                      "line":  2
+                  },
+                  {
+                      "w":  "right",
+                      "t":  7.312,
+                      "line":  2
+                  },
+                  {
+                      "w":  "here",
+                      "t":  7.672,
+                      "line":  2
+                  }
+              ]
+}

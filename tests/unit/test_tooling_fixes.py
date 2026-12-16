@@ -51,3 +51,33 @@ def test_typing_sfx_any_duration(dur):
     for seed in range(6):
         x = sfx.render("typing", seed=seed, dur=dur)
         assert len(x) > 0
+
+
+def test_agy_run_stops_cleanly_after_one_pass(tmp_path, monkeypatch):
+    monkeypatch.setattr(agy_run, "ROOT", tmp_path)
+    (tmp_path / "ep" / "01_research").mkdir(parents=True)
+    agy_calls = 0
+
+    def fake_cog(*a):
+        if "status" in a:
+            return subprocess.CompletedProcess(a, 0, stdout=json.dumps({"episode": {"folder_path": "ep"}}), stderr="")
+        if "start" in a:
+            return subprocess.CompletedProcess(a, 0, stdout="{}", stderr="")
+        return subprocess.CompletedProcess(a, 2, stdout=json.dumps({"ok": False, "errors": ["missing claim"]}), stderr="")
+
+    def fake_sub(argv, **_kw):
+        nonlocal agy_calls
+        agy_calls += 1
+        return subprocess.CompletedProcess(
+            argv, 0, stdout=json.dumps({"conversation_id": "conv-1", "status": "SUCCESS", "response": "done"}), stderr=""
+        )
+
+    monkeypatch.setattr(agy_run, "cog", fake_cog)
+    monkeypatch.setattr(agy_run.subprocess, "run", fake_sub)
+    monkeypatch.setattr(agy_run, "agy_supports", lambda _f: True)
+    import argparse
+
+    ns = argparse.Namespace(episode="ep001", stage=1, model="gemini-4-hydrogen-high", direction="",
+                            timeout="10m", no_finish=False, dry_run=False, json=False)
+    assert agy_run.cmd_run(ns) == 2
+    assert agy_calls == 1, "one-pass rule forbids auto-retrying Antigravity on stage failure"

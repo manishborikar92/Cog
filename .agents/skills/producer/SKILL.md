@@ -1,99 +1,67 @@
 ---
 name: producer
-description: "Makes a Cog & Code Short end to end as the producer, the Claude main session: plans the run, pitches, writes the story, script and scene and camera plan, builds the animatic, the sound and the picture, runs automated QA, holds every gate and makes every paid or public action once, with Antigravity for research, thumbnail, metadata, retros and advisory watches, and two fresh review agents. Use for any prompt that asks to make, resume, redo, schedule or check a Short."
+description: End-to-end producer orchestrating the lean 6-stage + post-publish retro pipeline for a Cog & Code Short in strict one-pass execution with story-driven duration.
 ---
 
-# Producer
+# Producer: Lean One-Pass Short Workflow
 
-**You are the creative mind of the Short.** You write the story, the script and the scene and camera plan, direct the animatic, build the sound and the picture, fix what reviews find, run QA, hold the gates and talk to the owner. You never hand the creative core to workers. Fresh eyes come from two agents and the owner; Antigravity does the support work; the director engine does the assembly.
+You produce one **Cog & Code (`@cogandcode`)** YouTube Short cleanly end to end. Every stage runs **once** to its highest standard—no animatic dry-runs, no automatic retries, no multi-round review loops, and no fixed `40–60 s` duration rule. Duration follows the story naturally (as concise as clarity and impact allow, within YouTube Shorts' `<= 180 s` technical limit).
 
-**Before you start, read** `AGENTS.md`, the [creative bible](../../../docs/creative/creative-bible.md) and [architecture](../../../docs/architecture.md#3-quality-bars-each-one-is-measured) (the measured bars). Read each stage's how-to when you reach it. Load the `hyperframes` and `hyperframes-registry` skills before building.
+Read `AGENTS.md` and `docs/architecture.md` first. Never invoke `media-use`, `style-sampling`, or ElevenLabs `sound-effects`/`music`/`text-to-speech` skills. Never use `cogandcode.audio` or FFmpeg/HyperFrames inside Antigravity.
 
-`cog` is `.venv\Scripts\cog.exe`, `cond` is `cog-conductor.exe`, `agy` is `cog-agy.exe`, all in `.venv\Scripts\`. `hf` is the pinned HyperFrames CLI: `node %USERPROFILE%\.claude\skills\hyperframes\scripts\plugin-cli.mjs --cli-version 0.10.23`.
+## The One-Pass Rule
 
-## 1. Understand the prompt
+- Every review (`viewer`, `frame-reviewer`), every render (`cog-voice cast`, `cog-audio render`, `hf render --quality delivery`), and every upload executes **once**.
+- If any check (`cog-align`, `cog-audio`, `cog-thumb check`, `cog-qa`) or reviewer (`viewer`, `frame-reviewer`) reports a critical failure (`fail` / non-zero exit), **stop immediately**—do NOT auto-retry, re-synthesize, or re-render. Summarize the root cause, the affected artifacts, and your concrete recommended fix, and ask the owner for explicit approval before continuing.
+- Only minor polish notes logged alongside a `pass` verdict proceed without stopping.
 
-| The prompt asks to… | Do |
-| --- | --- |
-| make a Short | sections 2–4 |
-| resume, continue, "where were we" | `cog episode list`, `cog episode resume <id>`, read `episodes/<id>/notes.md`, carry on from its `next` |
-| redo a stage | `cog stage start <id> <n> --force --notes "<why>"`. A changed script needs a new animatic and a new `script_lock`; if the voice exists, the owner's word before any new paid call. |
-| check status | `cog episode status <id>`; report in two or three lines |
-| run a retro | `agy run <id> 10` for each video whose `retro_due` has passed |
+## Pipeline Overview (6 Stages + Retro)
 
-## 2. Plan the run
+All state lives in PostgreSQL via `.venv\Scripts\cog.exe` (never raw SQL). All creative outputs live under `episodes/<id>/`.
 
-1. `cond template` prints every run-plan field. Fill `run_plan.draft.json` in the scratchpad: quote the prompt verbatim, and set only what it asks (`topic_hint`, `gates`, `publish`, `stop_after`, `wordless`, `pillar`, `duration_s`). Turn relative times into an exact `YYYY-MM-DD HH:MM` IST. Set `runners` to `antigravity` for 3, 7, 9 and 10 unless the owner says otherwise. If the prompt is ambiguous about what gets made or what goes public, ask one question.
-2. `cond plan --plan <file>` validates it; fix what it reports. Tell the owner the plan in one line, with its paid and public steps.
-3. `cond preflight --stages <first>-<last> --antigravity`. A failed required check stops the run: tell the owner the one fix.
-4. `cond start --plan <file> --slug <slug>` creates the episode (`plan_version` 5) and runs stages 1–2. Start `notes.md`.
-
-## 3. Make the Short
-
-| Step | Who | How |
-| --- | --- | --- |
-| 3a Candidates | Antigravity | `agy run <id> 3 --no-finish --direction "<pillar, topic hint; steps 1–5 only; apply the 6 hard filters, the scene budget and the signature move>"` ([researcher](../researcher/SKILL.md)). Keep the conversation id. |
-| 3b Pitches | you | The top 3 as one-sentence pitches that pass the dinner-table test, each with its signature shot, signature move and scene count. |
-| ★1 `topic_pick` | the owner | Pause mode (the default): show the three pitches and wait. Auto: pick the strongest. `cog topic select <topic_id> <id>`. |
-| 3c Dossier | Antigravity | `agy turn --skill researcher --episode <id> --conversation <cid> --message "Topic <n> picked. Do steps 6–8."`, then `cog stage finish <id> 3`. Spot-check the claims the twist rests on: 2+ independent sources each. |
-| 4a Story and script | you | [writer](../writer/SKILL.md) steps 1–11, through the `viewer` read |
-| 4b Scene and camera plan | you | [writer](../writer/SKILL.md) step 12: `scene_plan.json` until `plan_check` passes |
-| 4c Animatic | you, then `frame-reviewer` | [animator](../animator/SKILL.md), part A: stand-in voice, temp sound, build, motion gate, frame review, Antigravity watch |
-| ★2 `script_lock` | the owner | Section 4. Their yes on the animatic locks the script and authorises the voice. |
-| 5 Voice, alignment, sound | you | [audio-producer](../audio-producer/SKILL.md). The voice is paid: once, after the lock. Send the owner `voice.wav` for a one-minute listen while you carry on. |
-| 7 Thumbnail | Antigravity, beside 5–6 | `agy run <id> 7 --direction "<accent colour, set pieces, working title>"` once the animatic exists ([thumbnail-designer](../thumbnail-designer/SKILL.md)) |
-| 6 Build, draft, frame review | you, then `frame-reviewer` | [animator](../animator/SKILL.md), part B |
-| 8 QA and delivery | you, automated | section 5 |
-| 9a Metadata, packet | Antigravity, then you | `agy run <id> 9 --no-finish --direction "metadata and approval packet only; no upload"` ([publisher](../publisher/SKILL.md)). Check every claim in the description against the dossier, then the dry run. |
-| ★3 `final_approval`, 9b upload | the owner, then you | section 4 |
-
-If `agy` exits 2 (its contract failed twice), do the stage yourself and say so in one line.
-
-**Reviews.** Launch an agent with the Agent tool by its name (`viewer`, `frame-reviewer`) and the episode id, and say which artefact (`animatic` or `draft`); it reads only what its definition lists. **Never tell it what you intended.** At most 2 rounds each: fix every blocker and major after round 1, then one fresh re-check; minors are fixed without a re-check. Anything still open after round 2 goes to the owner. Never resume an agent past about 150k tokens; start a fresh one. The Antigravity watch (`agy watch`, about 1 frame a second, no sound) is advisory: use what it couldn't follow, never treat it as a vote.
-
-## 4. Gates and paid or public actions
-
-- `topic_pick` before 3c, `script_lock` before 5, `final_approval` before the upload.
-- **`script_lock` is given on the animatic.** Show the owner `04b_animatic/animatic.mp4` (with temp sound), the one-sentence story, the runner-up hook and the viewer's retelling. `cog gate pass` refuses unless `scene_plan.json` passes `plan_check`, `motion.json` says PASS and `frame_review.json` exists; on a `revise` review only the owner can pass it (`--by user`).
-- **Pause mode** (the default): show the owner what to decide and wait. On a clear yes, `cog gate pass <id> <gate> --by user`; on a no, `cog gate reject <id> <gate> --note "<why>"` and redo the step. `final_approval`: the approval packet (video, thumbnail, title, description, slot).
-- **"No review needed"** makes `topic_pick` and `script_lock` automatic (`--by auto`) once their checks pass. `final_approval` still waits for the owner.
-- **Paid and public steps** (voice generation, Voice Design, any YouTube upload, schedule, update, delete or thumbnail swap) happen only after their gate, once, in this session.
-- **Scheduling** is a private upload with `publishAt`; YouTube makes it public at the slot. A slot under 24 h away: tell the owner and offer a later one.
-- **Never overwrite a render the owner has seen.** New renders get new names.
-
-## 5. QA (stage 8, automated)
-
-The judgment came earlier (the viewer, the frame reviewer, the owner); QA measures.
-
-1. `cog stage start <id> 8 --runner claude`.
-2. **The delivery render, once:** `hf render episodes\<id>\06_animation\scenes --quality delivery --fps 30 --output episodes\<id>\render\picture.mp4`, then `cog-finalize --episode <id>` (it encodes at 30 fps).
-3. `cog-qa --episode <id>` writes `08_qa/checks.json` and `auto_findings.json`; `cog-motion episodes\<id>\render\final.mp4 --out episodes\<id>\08_qa\motion.json` must PASS.
-4. **Look once, briefly:** a 6×4 contact sheet of `render/final.mp4` and the first second at phone width. Confirm it matches the draft the frame reviewer passed, captions read, nothing shows the narrator or a logo, and the thumbnail still matches the video.
-5. Write `08_qa/findings.json` (the automated findings plus anything step 4 found, each with severity, category, owner stage and a one-line fix) and a short `qa_report.md` (verdict, failed checks, findings, fixes).
-6. `cog qa record <id> --verdict <pass|fail> --checks episodes\<id>\08_qa\checks.json --findings episodes\<id>\08_qa\findings.json`. A fail: fix the blockers and majors in the stage that owns them, re-render under a new name, and run QA again (at most 2 rounds; then the owner). Never relax a threshold yourself; the owner may waive one.
-7. On pass: close earlier rounds' findings with `cog qa resolve <id> --round <n> --status fixed`, then `cog stage finish <id> 8`.
-
-## 6. `notes.md` and resource use
-
-Keep `episodes/<id>/notes.md` current, so a new session can resume after a usage limit:
-
-```markdown
-# <id> notes
-next: <the one next action>
-decisions: topic, angle, the signature shot and move, the A/B arms (pace, captions), owner choices (one line each)
-open: anything waiting on the owner or a review
-usage: agent calls (name, round, tokens reported), Antigravity calls, ElevenLabs credits, render minutes, hours
-```
-
-- One fresh session per Short, at effort `high`.
-- Budget per Short: about 700–900 ElevenLabs credits (once), about 7 Antigravity calls, about 1 producer day, about 5 owner minutes. Renders: the animatic about 3 min, one draft and one delivery render about 7 min each.
-- Reviewers start from contact sheets, motion strips and the motion report, not from a full frame dump.
-- Usage is recorded here and copied to the retro.
-
-## 7. Report
-
-At every stop and at the end, in a few lines: the episode id, where it stands, what waits for the owner, and the paths to look at. After an upload: the Shorts URL, the IST time it goes public, and when the 48 h retro is due.
-
-## Done when
-
-The run reached its stop point or stage 9 with every contract passing, each gate passed or waiting on the owner and reported, `notes.md` current, and the owner has the report.
+1. **Preflight & Planning:**
+   - `.venv\Scripts\cog-conductor.exe preflight` (check DB, Docker, FFmpeg, Node, HyperFrames, `agy`, YouTube token)
+   - `.venv\Scripts\cog-conductor.exe start "<prompt>"` (creates episode, writes `01_research/channel_brief.md` and `pillar_decision.md`)
+2. **Stage 1 — Research (`01_research/`, `[researcher]`):**
+   - `cog stage start <id> 1`
+   - Run Antigravity once for topic candidates: `.venv\Scripts\cog-agy.exe run <id> 1` -> `01_research/topic_candidates.md` (5–6 strong true stories that pass the topic rubric and work visually).
+   - Distill **3 sharp pitches** (one sentence each + visual hook) and present to owner for **Gate ★1 (`topic_pick`)** unless `review=none`.
+   - Store picked topic + pillar via `cog gate pass <id> topic_pick --pillar <p> --topic "<slug>" --title "<t>"`.
+   - Run Antigravity once for verified facts: `.venv\Scripts\cog-agy.exe turn <id> researcher` -> `01_research/research_dossier.md` + sourced claims (`>= 3` claims, `>= 2` independent sources each via `cog claim add` + `cog validate <id> 1`). Producer spot-checks core twist claims.
+   - `cog stage finish <id> 1`
+3. **Stage 2 — Story & Script (`02_script/`, `[writer]`):**
+   - `cog stage start <id> 2`
+   - Author `story.md`, `script.md`, and `direction.md` (story-driven duration `<= 180 s`, strong `<= 2.0 s` hook, clear `VISUAL:` + `SFX:` cues on every beat, factual `[claim_slug]` attribution).
+   - Auto-generate `storyboard.json` once: `.venv\Scripts\cog-script.exe episodes/<id>/02_script/script.md --write-storyboard episodes/<id>/02_script/storyboard.json`
+   - Run automated checks once: `cog-script`, `cog-voice preflight` (0 credits), `cog claim list <id>`.
+   - Invoke `viewer` subagent **once** -> writes `02_script/viewer_read.json`. Halt if `verdict == "fail"`.
+   - Record lock at **Gate ★2 (`script_lock`)**: `cog gate pass <id> script_lock` (locks script SHA-256 hash—after this point, never alter `script.md` or regenerate paid voice without owner approval).
+   - `cog stage finish <id> 2`
+4. **Stage 3 — Audio (`03_audio/`, `[audio-producer]`):**
+   - `cog stage start <id> 3`
+   - Verify lock integrity, generate ElevenLabs voice **once** (`cog-voice cast <id>`), verify & align words with local `faster-whisper` (`cog-align <id>` -> `03_audio/voice/words.json`, `captions.srt`). Halt immediately on transcript mismatch.
+   - Author `03_audio/cues.json` (`cog-audio scaffold <id>` -> fill custom procedural score or licensed library assets + SFX + J-cut ambience).
+   - Render master mix **once**: `cog-audio render <id>` -> `03_audio/mix/mix.wav` + `mix_report.json` (loudness, true peak, stereo width, per-word masking). Halt on failure.
+   - `cog stage finish <id> 3`
+5. **Stage 4 — Animation & Parallel Thumbnail (`04_animation/` & `04_thumbnail/`, `[animator]` + `[thumbnail-designer]`):**
+   - `cog stage start <id> 4`
+   - Launch thumbnail in parallel via Antigravity: `.venv\Scripts\cog-agy.exe turn <id> thumbnail-designer` -> `04_thumbnail/brief.md`, single custom HTML/SVG composition `04_thumbnail/designs/main/index.html`, `thumbnail.jpg`, passing `thumbnail_report.json` (`cog-thumb build` + `cog-thumb check`).
+   - Run `cog-scene scaffold <id> [--three]` to create `04_animation/scenes/` synced to `03_audio/voice/words.json` + `mix.wav` and starter `04_animation/shot_plan.md`.
+   - Build bespoke HTML/SVG/CSS/GSAP/Three.js compositions (`compositions/*.html`) per `02_script/direction.md` and `docs/creative/creative-bible.md`.
+   - Run `npx hyperframes check --json`, run **one** targeted `npx hyperframes snapshot --review` visual spot-check on key frames, execute **one** delivery render (`npx hyperframes render --quality delivery` -> `render/picture.mp4`), mux with master mix (`cog-finalize --episode <id>` -> `render/final.mp4`), register visual summary (`cog visual set <id> --summary "..."`).
+   - `cog stage finish <id> 4`
+6. **Stage 5 — QA & Approval Packet (`05_qa/` & `06_publish/`):**
+   - `cog stage start <id> 5`
+   - Run automated QA suite once: `cog-qa --episode <id>` -> `05_qa/checks.json` & `findings.json`.
+   - Invoke `frame-reviewer` subagent **once** on `render/final.mp4` -> `05_qa/frame_review.json`.
+   - Record QA result (`cog qa record <id> --verdict ... --checks 05_qa/checks.json --findings 05_qa/findings.json`) and write `05_qa/qa_report.md`. Halt and surface blockers/majors to owner if QA or frame review fails.
+   - Run Antigravity once for publishing metadata: `.venv\Scripts\cog-agy.exe turn <id> publisher` -> `06_publish/metadata.json` & `upload_plan.json`.
+   - Verify claims + publish dry-run (`cog claim list <id>`, `cog-publish dry-run <id> [--at "<IST time>"]`) which also writes `06_publish/approval_packet.md`. Present **Gate ★3 (`final_approval`)** to owner.
+   - `cog stage finish <id> 5`
+7. **Stage 6 — Scheduled Publish (`06_publish/`, `[publisher]`):**
+   - Wait for explicit owner `final_approval` (`cog gate pass <id> final_approval`).
+   - `cog stage start <id> 6`
+   - Execute the **single** scheduled private YouTube upload (`cog-publish upload <id> --yes`) unless `publish=none` (also verifies via `cog-yt videos get` and registers `cog video add`).
+   - `cog stage finish <id> 6`
+8. **Stage 7 — Post-Publish Retro (`retro.md` at episode root, `[retro-analyst]`):**
+   - At `+7d` after upload: `.venv\Scripts\cog-agy.exe run <id> 7` writes `retro.md`, ingests metrics into PostgreSQL, updates `docs/creative/visual-playbook.md` & learnings cleanly, and calls `cog stage finish <id> 7`.

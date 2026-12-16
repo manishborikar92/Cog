@@ -1,0 +1,56 @@
+{
+  "video": "episodes\\2026-12-13-ep003-next-short\\render\\final.mp4",
+  "duration_s": 60.0,
+  "estimator": "opencv",
+  "hard_cuts": 5,
+  "hard_cut_times_s": [
+    3.27,
+    17.13,
+    33.63,
+    41.33,
+    43.3
+  ],
+  "hard_cuts_per_min": 5.0,
+  "framing_changes": 14,
+  "framing_change_times_s": [
+    3.3,
+    4.9,
+    9.5,
+    13.0,
+    14.9,
+    17.1,
+    22.7,
+    33.6,
+    37.3,
+    41.2,
+    43.3,
+    45.3,
+    46.7,
+    54.6
+  ],
+  "framing_changes_per_min": 14.0,
+  "speed_median_fws": 0.0972,
+  "speed_p90_fws": 0.3485,
+  "still_share": 0.001,
+  "longest_still_s": 0.08,
+  "motion_check_verdict": "FIX",
+  "motion_check_flags": [
+    "FIX   f0551-f0552  JERK+HARD-STOP  (peak accel 7)",
+    "check f0847-f0847  JERK  (peak accel 8)",
+    "check f0876-f0876  JERK  (peak accel 8)",
+    "check f1091-f1092  JERK  (peak accel 8)",
+    "FIX   f1095-f1096  JERK+DIR-SNAP  (peak accel 10)",
+    "FIX   f1118-f1119  ACCEL+JERK  (peak accel 13)",
+    "check f1126-f1126  JERK  (peak accel 5)",
+    "check f1130-f1130  JERK  (peak accel 6)"
+  ],
+  "motion_check_flags_at_cuts_ignored": [],
+  "verdict": "FAIL",
+  "fails": [
+    "motion_check FIX: FIX   f0551-f0552  JERK+HARD-STOP  (peak accel 7); check f0847-f0847  JERK  (peak accel 8); check f0876-f0876  JERK  (peak accel 8); check f1091-f1092  JERK  (peak accel 8); FIX   f1095-f1096  JERK+DIR-SNAP  (peak accel 10); FIX   f1118-f1119  ACCEL+JERK  (peak accel 13)"
+  ],
+  "warns": [
+    "14.0 framing changes/min (target 18-28)",
+    "median camera speed 0.0972 fw/s (target 0.04-0.08)"
+  ]
+}

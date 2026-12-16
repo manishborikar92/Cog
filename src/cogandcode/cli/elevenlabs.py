@@ -107,11 +107,10 @@ VALID_OUTPUT_FORMATS = (
     "ulaw_8000",
 )
 
-# Shorts narration pacing window (Cog & Code standard: 40-58s at 150-165 WPM)
-SHORTS_WPM_LOW = 150.0
+# Pacing estimation constants & YouTube Shorts platform ceiling (no arbitrary minimum duration)
+SHORTS_WPM_LOW = 140.0
 SHORTS_WPM_HIGH = 165.0
-SHORTS_MIN_SECS = 35.0
-SHORTS_MAX_SECS = 58.0
+SHORTS_PLATFORM_MAX_SECS = 180.0
 
 
 # ---------------------------------------------------------------------------
@@ -392,15 +391,10 @@ def analyze_script_preflight(
             f"which are designed for eleven_v4 / eleven_v3 and may be spoken literally by {model_id}."
         )
 
-    if est_sec_slow > SHORTS_MAX_SECS:
+    if est_sec_slow > SHORTS_PLATFORM_MAX_SECS:
         warnings.append(
             f"Estimated duration ({est_sec_fast:.0f}–{est_sec_slow:.0f}s for {word_count} words) "
-            f"exceeds Cog & Code's 40–58s standard Shorts target."
-        )
-    elif word_count > 0 and est_sec_fast < SHORTS_MIN_SECS:
-        warnings.append(
-            f"Estimated duration ({est_sec_fast:.0f}–{est_sec_slow:.0f}s for {word_count} words) "
-            "is shorter than the 40–58s target window."
+            f"exceeds YouTube Shorts' 180s platform limit."
         )
 
     # Check for unexpanded symbols/abbreviations per ElevenLabs Best Practices
@@ -1635,9 +1629,9 @@ def build_parser() -> argparse.ArgumentParser:
 
     # --- cast ---
     p_cast = subparsers.add_parser("cast", help="Voice a Cog & Code script.md per segment: voice.wav, voice_timeline.json, captions.srt, lock.")
-    p_cast.add_argument("--script", required=True, help="episodes/<id>/04_script/script.md (must be locked first).")
+    p_cast.add_argument("--script", required=True, help="episodes/<id>/02_script/script.md (must be locked first).")
     p_cast.add_argument("--cast", help='cast.json: {"NARRATOR": "<voice_id>" | {"voice_id", "settings", "model"}, "CHARACTER:Name": ...}')
-    p_cast.add_argument("--out-dir", required=True, help="episodes/<id>/05_audio/voice")
+    p_cast.add_argument("--out-dir", required=True, help="episodes/<id>/03_audio/voice")
     p_cast.add_argument("--model", default=DEFAULT_MODEL_ID)
     p_cast.add_argument("--output-format", choices=VALID_OUTPUT_FORMATS, default=DEFAULT_OUTPUT_FORMAT)
     p_cast.add_argument("--language", help="ISO 639-1 code (e.g. en).")

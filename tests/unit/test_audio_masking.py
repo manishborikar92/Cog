@@ -5,9 +5,10 @@ import json
 
 import numpy as np
 
-from cogandcode.audio import sfx, standin
+from cogandcode.audio import sfx
 from cogandcode.audio.dsp import SR, Bus, write_wav
 from cogandcode.audio.masking import check_files, word_masking
+from tests.unit import _audio_helpers as standin
 
 WORDS = [
     {"word": "one", "start": 0.6, "end": 1.0},

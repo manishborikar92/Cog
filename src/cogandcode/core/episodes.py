@@ -1,4 +1,4 @@
-"""Shared episode constants and CLI lookup helpers."""
+"""Shared episode constants and CLI lookup helpers for the 6-stage lean pipeline."""
 from __future__ import annotations
 
 import json
@@ -9,60 +9,66 @@ from pathlib import Path
 from .paths import repo_root
 
 STAGES = {
-    1: "01_analysis",
-    2: "02_pillar",
-    3: "03_research",
-    4: "04_script",
-    5: "05_audio",
-    6: "06_animation",
-    7: "07_thumbnail",
-    8: "08_qa",
-    9: "09_publish",
+    1: "01_research",
+    2: "02_script",
+    3: "03_audio",
+    4: "04_animation",
+    5: "05_qa",
+    6: "06_publish",
 }
 STAGE_NAMES = {
-    1: "analysis",
-    2: "pillar",
-    3: "research",
-    4: "script",
-    5: "audio",
-    6: "animation",
-    7: "thumbnail",
-    8: "qa",
-    9: "publish",
-    10: "retro",
+    1: "research",
+    2: "script",
+    3: "audio",
+    4: "animation",
+    5: "qa",
+    6: "publish",
+    7: "retro",
 }
-PUBLISH_STAGE, RETRO_STAGE = 9, 10             # current_stage 10 = published, retros pending
-AUTO_STAGES = {1, 2}                         # written by cog-conductor start (no agent)
-AGY_STAGES = {3, 7, 9, 10}                   # Antigravity may run these; never the script (4)
-CLAUDE_ONLY = {4: "the script", 5: "audio", 6: "animation/VFX", 8: "QA"}
-EARLY_START = {7: 5}   # the thumbnail may start once the episode reaches stage 5 (script locked) and run beside 5-6
+THUMBNAIL_DIR = "04_thumbnail"
+PUBLISH_STAGE, RETRO_STAGE = 6, 7
+AUTO_PREP = "cog-conductor start writes 01_research/channel_brief.md and pillar_decision.md automatically"
+AGY_RUN_STAGES = {1, 7}  # full stages cog-agy run handles; support turns cover thumbnail-designer & metadata
+AGY_TURN_SKILLS = {"researcher", "thumbnail-designer", "publisher", "visual-researcher"}
+CLAUDE_ONLY = {
+    2: "the script and creative direction",
+    3: "audio, alignment and master mix",
+    4: "HyperFrames animation and delivery render",
+    5: "QA suite and approval verdict",
+    6: "the single public YouTube upload",
+}
 GATES = ("topic_pick", "script_lock", "final_approval")
 
-# Stage 4 has three steps: 4a the story and script, 4b the scene and camera plan (04_script/scene_plan.json) and 4c
-# the animatic (04b_animatic/), all before script_lock. Every episode renders and delivers at 30 fps.
-ANIMATIC_DIR = "04b_animatic"
-
-# what each stage folder must hold (the code's copy of the AGENTS.md stage table; cog validate enforces it)
 STAGE_CONTRACTS = {
-    1: "channel_brief.md (automatic: cog-conductor start)",
-    2: "pillar_decision.md; pillar set in DB (automatic: cog-conductor start)",
-    3: "topic_candidates.md, research_dossier.md; topic + claims with sources in DB; topic_pick gate",
-    4: "story.md, script.md, storyboard.json, direction.md; plus 4b scene_plan.json (plan_check PASS) and 4c "
-       "04b_animatic/animatic.mp4 + motion.json (motion gate PASS) + frame_review.json; script_lock gate (hash)",
-    5: "mix/mix.wav, voice/voice_timeline.json + captions.srt (unless wordless); assets in DB (Claude only)",
-    6: "shot_plan.md, scenes/index.html, render/draft.mp4; episode_visuals in DB (Claude only)",
-    7: "brief.md, concepts.md, 3+ designs, thumbnail.jpg; passing checks and design review; asset in DB",
-    8: "qa_report.md, checks.json; passing qa_run in DB (Claude only, fresh context)",
-    9: "metadata.json; final_approval gate; video row (unless no upload)",
+    1: "channel_brief.md & pillar_decision.md (cog-conductor), topic_candidates.md, research_dossier.md; "
+       "pillar + topic + >= 3 sourced claims (>= 2 sources) in DB; topic_pick gate",
+    2: "script.md, direction.md, storyboard.json (auto-generated), viewer_read.json (1 cold read); "
+       "script_lock gate (hash)",
+    3: "voice/voice.wav, voice/voice_timeline.json, voice/words.json, voice/captions.srt (unless wordless); "
+       "mix/mix.wav & passing mix_report.json (master/stereo/masking); voice_generations + audio assets in DB (Claude only)",
+    4: "04_animation/shot_plan.md, 04_animation/scenes/index.html, scenes/data/timeline.js, render/final.mp4, "
+       "episode_visuals in DB; plus 04_thumbnail/brief.md, designs/main/index.html, thumbnail.jpg & passing "
+       "non-deferred thumbnail_report.json + asset in DB",
+    5: "05_qa/qa_report.md, checks.json, findings.json, frame_review.json (1 cold review); passing qa_run in DB; "
+       "06_publish/metadata.json, upload_plan.json & approval_packet.md ready for final_approval (Claude only)",
+    6: "final_approval gate; single scheduled upload verified + videos row in DB (unless publish=none); "
+       "retro.md at episode root completes post-publish retro (+7d, stage 7)",
 }
 
 
 def episode_readme(eid: str) -> str:
     rows = "\n".join(f"| {STAGES[n]}/ | {n} {STAGE_NAMES[n]} | {STAGE_CONTRACTS[n]} |" for n in STAGES)
-    return (f"# {eid}\n\nEpisode folder (creative files only). State lives in PostgreSQL: `cog episode status {eid}`. "
-            "The stage table is in AGENTS.md.\n\n"
-            f"| Folder | Stage | Contract (checked by `cog validate {eid} <stage>`) |\n| --- | --- | --- |\n{rows}\n"
-            "| render/ | outputs (gitignored) | draft.mp4, picture.mp4, final.mp4 |\n")
+    return (
+        f"# {eid}\n\n"
+        f"Episode folder (creative files only). State lives in PostgreSQL: `cog episode status {eid}`.\n"
+        "The lean one-pass stage contract is defined in `AGENTS.md` and `src/cogandcode/core/episodes.py`.\n\n"
+        f"| Folder | Stage | Contract (checked by `cog validate {eid} <stage>`) |\n"
+        f"| --- | --- | --- |\n"
+        f"{rows}\n"
+        f"| {THUMBNAIL_DIR}/ | 4 (parallel) | Custom 1-design 9:16 HTML/SVG thumbnail + `thumbnail_report.json` |\n"
+        "| render/ | outputs (gitignored) | `picture.mp4`, `final.mp4` |\n"
+        "| retro.md | 7 retro | Single consolidated +7d post-publish retrospective |\n"
+    )
 
 
 def cog_cmd() -> list[str]:

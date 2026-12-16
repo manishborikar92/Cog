@@ -1,0 +1,52 @@
+[
+ {
+  "t": 0.0,
+  "what": "ambience desert wind",
+  "gain_db": -22
+ },
+ {
+  "t": 0.0,
+  "what": "blackbird: tyres on clay and the propeller (procedural, speed-driven)",
+  "gain_db": 0.0
+ },
+ {
+  "t": 2.174,
+  "what": "ambience night crickets",
+  "gain_db": -26
+ },
+ {
+  "t": 3.485,
+  "what": "paper rustle as he reads [kenney/rpg-audio/Audio/cloth1.ogg]",
+  "gain_db": -18
+ },
+ {
+  "t": 16.188,
+  "what": "ambience desert wind",
+  "gain_db": -22
+ },
+ {
+  "t": 16.233,
+  "what": "professor shrug",
+  "gain_db": -26
+ },
+ {
+  "t": 21.214,
+  "what": "the brake comes off; tyres begin to crunch [kenney/impact-sounds/Audio/footstep_wood_001.ogg]",
+  "gain_db": -12
+ },
+ {
+  "t": 41.697,
+  "what": "the ribbon cracks taut [kenney/rpg-audio/Audio/dropLeather.ogg]",
+  "gain_db": -18
+ },
+ {
+  "t": 46.278,
+  "what": "the wheel scuffs the clay [kenney/impact-sounds/Audio/footstep_wood_003.ogg]",
+  "gain_db": -12
+ },
+ {
+  "t": 50.042,
+  "what": "the cart passes the balloon [kenney/rpg-audio/Audio/clothBelt2.ogg]",
+  "gain_db": -18
+ }
+]

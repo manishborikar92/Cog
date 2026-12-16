@@ -1,0 +1,101 @@
+﻿{
+    "voice":  "Microsoft Zira Desktop",
+    "rate":  0,
+    "stand_in":  true,
+    "lines":  [
+                  "At first, the wind pushes it.",
+                  "The ribbon on its nose shows the wind it feels."
+              ],
+    "line_starts":  [
+                        {
+                            "line":  0,
+                            "t":  0
+                        },
+                        {
+                            "line":  1,
+                            "t":  4.192
+                        }
+                    ],
+    "words":  [
+                  {
+                      "w":  "At",
+                      "t":  0.149,
+                      "line":  0
+                  },
+                  {
+                      "w":  "first",
+                      "t":  0.359,
+                      "line":  0
+                  },
+                  {
+                      "w":  "the",
+                      "t":  1.709,
+                      "line":  0
+                  },
+                  {
+                      "w":  "wind",
+                      "t":  1.852,
+                      "line":  0
+                  },
+                  {
+                      "w":  "pushes",
+                      "t":  2.219,
+                      "line":  0
+                  },
+                  {
+                      "w":  "it",
+                      "t":  2.804,
+                      "line":  0
+                  },
+                  {
+                      "w":  "The",
+                      "t":  4.717,
+                      "line":  1
+                  },
+                  {
+                      "w":  "ribbon",
+                      "t":  4.904,
+                      "line":  1
+                  },
+                  {
+                      "w":  "on",
+                      "t":  5.332,
+                      "line":  1
+                  },
+                  {
+                      "w":  "its",
+                      "t":  5.549,
+                      "line":  1
+                  },
+                  {
+                      "w":  "nose",
+                      "t":  5.842,
+                      "line":  1
+                  },
+                  {
+                      "w":  "shows",
+                      "t":  6.262,
+                      "line":  1
+                  },
+                  {
+                      "w":  "the",
+                      "t":  6.779,
+                      "line":  1
+                  },
+                  {
+                      "w":  "wind",
+                      "t":  6.937,
+                      "line":  1
+                  },
+                  {
+                      "w":  "it",
+                      "t":  7.304,
+                      "line":  1
+                  },
+                  {
+                      "w":  "feels",
+                      "t":  7.484,
+                      "line":  1
+                  }
+              ]
+}

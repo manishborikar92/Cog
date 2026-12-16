@@ -1,23 +1,19 @@
-r"""cogandcode.audio.build: render an episode's SFX track, BGM and master mix (stage 5, Claude Code only).
+r"""cog-audio (cogandcode.audio.build): scaffold and render an episode's SFX, ambience, BGM and master mix (Stage 3).
 
-    .venv\Scripts\python.exe -m cogandcode.audio.build scaffold <episode_id> [--force]
-    .venv\Scripts\python.exe -m cogandcode.audio.build render <episode_id> [--no-register]
+    cog-audio scaffold <episode_id> [--force]
+    cog-audio render <episode_id> [--no-register]
 
 Inputs (episode folder):
-  04_script/storyboard.json      beats (start_s from the voice timeline, else cumulative duration_s)
-  05_audio/cues.json             {"bgm": score, "sfx": [cue, ...]}
-                                 score = the episode's own BGM spec, designed from 04_script/direction.md:
-                                 {"key", "mode", "tempo", "progression", "instruments", "colour",
-                                  "sections": "auto"|[...], "motif_at"} (see cogandcode.audio.bgm; no default)
-                                 cue = {"name", "t" | ("beat", "offset"), "seed", "gain_db", "pan", "params"}
-                                 For reveal_hit, t is the impact time (the swell starts 0.35 s before).
-  05_audio/voice/voice.wav       assembled voice stem (cog-voice cast); absent for wordless pieces
+  02_script/storyboard.json        beats (reconciled against 03_audio/voice/words.json when present)
+  03_audio/cues.json               {"bgm": score_or_library_spec, "sfx": [cue, ...], "ambience": [bed, ...]}
+                                   procedural score = {"key", "mode", "tempo", "progression", "instruments", "colour",
+                                                       "sections": "auto"|[...], "motif_at"}
+                                   library music = {"file": "ytal/...", "bpm": 96, "reveal_t": ...} (sidecar required)
+                                   cue = {"name"|"file", "t" | ("beat", "offset"), "seed", "gain_db", "pan", "params"}
+  03_audio/voice/voice.wav         assembled voice stem (cog-voice cast); absent for wordless pieces
 Outputs:
-  05_audio/sfx/sfx.wav, 05_audio/bgm/bgm.wav (+ bgm/stems/*.wav), 05_audio/mix/mix.wav, mix/mix_report.json,
-  05_audio/mix/stems/{voice,sfx}.wav (the mix-level stems the per-word masking check reads)
-Checks (in mix_report.json; render exits non-zero if any fails): the master (-14 LUFS, <= -1 dBTP), the stereo
-width / AAC probe (>= 340 kbps at 384k), and per-word masking (no SFX masks a spoken word; cogandcode.audio.masking,
-the same check QA runs at stage 8).
+  03_audio/sfx/sfx.wav, 03_audio/bgm/bgm.wav (+ bgm/stems/*.wav), 03_audio/mix/mix.wav, mix/mix_report.json,
+  03_audio/mix/stems/{voice,sfx}.wav
 """
 from __future__ import annotations
 
@@ -28,15 +24,18 @@ import subprocess
 import sys
 from pathlib import Path
 
-from cogandcode.audio import bgm, masking, sfx
-from cogandcode.audio.dsp import Bus, SR, read_wav, write_wav
+import numpy as np
+import soundfile as sf
+
+from cogandcode.audio import bgm, library, masking, sfx
+from cogandcode.audio.dsp import Bus, SR, fade, hp, lp, read_wav, rng, write_wav
 from cogandcode.audio.mixer import mix
-from cogandcode.core.episodes import cog_cmd, episode_dir
+from cogandcode.core.episodes import STAGES, cog_cmd, episode_dir
 from cogandcode.core.paths import repo_root
 
-ARC_ENERGY = {"hook": 0.6, "stakes": 0.45, "obstacle": 0.35, "twist": 0.85, "payoff": 0.7, "loop": 0.5}
+ARC_ENERGY = {"hook": 0.65, "stakes": 0.45, "obstacle": 0.35, "twist": 0.85, "payoff": 0.72, "loop": 0.5}
 BGM_SKELETON = {
-    "brief": "TODO: one line on what this episode's music should feel like, from 04_script/direction.md",
+    "brief": "TODO: one line on what this episode's music should feel like, from 02_script/direction.md",
     "key": "TODO: tonic, e.g. F#",
     "mode": "TODO: major | minor | dorian | phrygian | lydian | mixolydian | harmonic_minor",
     "tempo": "TODO: BPM 50..180",
@@ -60,24 +59,62 @@ def beat_times(storyboard: dict) -> list[dict]:
     for b in storyboard["beats"]:
         start = b.get("start_s")
         start = float(start) if start is not None else t
-        out.append({**b, "start": start, "end": start + float(b["duration_s"])})
-        t = start + float(b["duration_s"])
+        dur = float(b.get("duration_s", 0.5))
+        out.append({**b, "start": start, "end": start + dur})
+        t = start + dur
     return out
+
+
+def _audio_dir(ep_dir: Path) -> Path:
+    return ep_dir / STAGES[3]
+
+
+def _script_dir(ep_dir: Path) -> Path:
+    return ep_dir / STAGES[2]
+
+
+def _load_audio_clip(path: Path, sr: int = SR) -> np.ndarray:
+    """Load any licensed WAV/OGG/MP3/FLAC clip as stereo float64 resampled cleanly to SR."""
+    data, in_sr = sf.read(str(path), dtype="float64", always_2d=True)
+    if data.shape[1] == 1:
+        data = np.repeat(data, 2, axis=1)
+    elif data.shape[1] > 2:
+        data = data[:, :2]
+    if in_sr != sr and len(data) > 1:
+        n_out = max(1, round(len(data) * sr / in_sr))
+        t_in = np.linspace(0.0, 1.0, len(data), endpoint=False)
+        t_out = np.linspace(0.0, 1.0, n_out, endpoint=False)
+        data = np.column_stack([np.interp(t_out, t_in, data[:, 0]), np.interp(t_out, t_in, data[:, 1])])
+    return data
+
+
+def _procedural_ambience(kind: str, dur: float, seed: int) -> np.ndarray:
+    n = max(1, int(round(dur * SR)))
+    r = rng(seed)
+    noise = r.standard_normal(n)
+    k = kind.lower()
+    if "cricket" in k or "night" in k:
+        bed = hp(lp(noise, 4800), 1200) * 0.015
+    elif "bird" in k or "dawn" in k:
+        bed = hp(lp(noise, 3200), 400) * 0.018
+    else:
+        bed = hp(lp(noise, 1400), 140) * 0.025
+    return fade(np.column_stack([bed, bed * 0.98]), 0.15, 0.25)
 
 
 def scaffold(eid: str, force: bool = False) -> Path:
     root = repo_root()
     d = episode_dir(eid, root=root)
-    p = d / "05_audio" / "cues.json"
+    p = _audio_dir(d) / "cues.json"
     if p.exists() and not force:
         raise SystemExit(f"build: {p.relative_to(root)} exists (it may hold a designed score); pass --force to overwrite")
-    sb = json.loads((d / "04_script" / "storyboard.json").read_text(encoding="utf-8"))
+    sb = json.loads((_script_dir(d) / "storyboard.json").read_text(encoding="utf-8"))
     beats = beat_times(sb)
-    cues = {"bgm": copy.deepcopy(BGM_SKELETON), "sfx": []}
+    cues: dict = {"bgm": copy.deepcopy(BGM_SKELETON), "sfx": [], "ambience": []}
     for b in beats:
-        if b.get("arc") == "twist" and not any(c["name"] == "reveal_hit" for c in cues["sfx"]):
+        if b.get("arc") == "twist" and not any(c.get("name") == "reveal_hit" for c in cues["sfx"]):
             cues["sfx"].append(
-                {"name": "reveal_hit", "beat": b["id"], "offset": 0.0, "gain_db": -2, "note": "gear-iris at the twist"}
+                {"name": "reveal_hit", "beat": b["id"], "offset": 0.0, "gain_db": -2, "note": "reveal punctuation"}
             )
         names = [
             s
@@ -98,114 +135,205 @@ def scaffold(eid: str, force: bool = False) -> Path:
             )
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(json.dumps(cues, indent=1), encoding="utf-8", newline="\n")
-    todo = sum(c["name"] == "TODO" for c in cues["sfx"])
+    todo = sum(c.get("name") == "TODO" for c in cues["sfx"])
     print(
         f"wrote {p.relative_to(root)}: a BGM score skeleton and {len(cues['sfx'])} SFX cue(s), {todo} TODO.\n"
-        f"  score: design it from 04_script/direction.md and fill every TODO "
+        f"  score: design it from 02_script/direction.md and fill every TODO "
         f"(.venv\\Scripts\\python.exe -m cogandcode.audio.bgm options; worked examples: ... bgm examples)\n"
-        f"  sfx: replace every TODO name with a registry name "
-        f"(.venv\\Scripts\\python.exe -m cogandcode.audio.listening list) and tune offsets to the picture; then render"
+        f"  sfx: replace every TODO name with a registry name or licensed library file; then cog-audio render {eid}"
     )
     return p
 
 
-def check_cues(cues: dict) -> dict:
-    """Refuse an unfinished cue sheet: TODO SFX names, a TODO or invalid score, or an unknown preset name.
-    Returns the BGM score."""
+def check_cues(cues: dict, audio_lib_index: dict | None = None) -> dict:
+    """Refuse an unfinished cue sheet: TODO SFX names, un-sidecared files, or invalid procedural score."""
     problems = []
-    todo = [c for c in cues.get("sfx", []) if c["name"] == "TODO"]
-    if todo:
-        problems.append(f"{len(todo)} SFX cue(s) still TODO")
+    lib_files = {f["path"] for f in (audio_lib_index or {}).get("files", [])}
+    for idx, c in enumerate(cues.get("sfx", []), 1):
+        if c.get("file"):
+            if audio_lib_index is not None and c["file"] not in lib_files:
+                problems.append(f"sfx#{idx}: library file '{c['file']}' lacks a valid sidecar in assets/audio/index.json")
+        elif c.get("name") == "TODO" or not c.get("name"):
+            problems.append(f"sfx#{idx}: SFX cue still TODO")
+
     bc = cues.get("bgm")
     if not isinstance(bc, dict):
         problems.append('no "bgm" score')
+    elif "file" in bc:
+        if audio_lib_index is not None and bc["file"] not in lib_files:
+            problems.append(f"bgm library file '{bc['file']}' lacks a valid sidecar in assets/audio/index.json")
     elif "preset" in bc:
         problems.append(
-            f"\"bgm\" names the preset '{bc['preset']}'; presets are only worked examples now: design this "
-            f"episode's own score (to study one: .venv\\Scripts\\python.exe -m cogandcode.audio.bgm example <name>)"
+            f"\"bgm\" names the preset '{bc['preset']}'; presets are only worked examples: design this "
+            f"episode's own score (.venv\\Scripts\\python.exe -m cogandcode.audio.bgm example <name>)"
         )
     else:
         try:
             bgm.resolve(bc)
         except bgm.SpecError as e:
             problems.append(f"bgm score: {e}")
+
     if problems:
         raise SystemExit("build: cues.json is not ready: " + "; ".join(problems))
     return bc
 
 
+def _load_voice_windows(audio_dir: Path) -> tuple[dict[str, dict], Path | None]:
+    for cand in (audio_dir / "voice" / "words.json", audio_dir / "voice" / "voice_timeline.json"):
+        if not cand.exists():
+            continue
+        doc = json.loads(cand.read_text(encoding="utf-8"))
+        beats_val = doc.get("beats")
+        if isinstance(beats_val, dict):
+            return {k: v for k, v in beats_val.items()}, cand
+        if isinstance(beats_val, list):
+            return {str(b["id"]): b for b in beats_val if "id" in b}, cand
+        if isinstance(doc.get("segments"), list):
+            return (
+                {
+                    str(s.get("beat") or s.get("id")): {"start": s["start"], "end": s["end"]}
+                    for s in doc["segments"]
+                    if (s.get("beat") or s.get("id"))
+                },
+                cand,
+            )
+        return {}, cand
+    return {}, None
+
+
 def render(eid: str, register: bool = True) -> dict:
     root = repo_root()
     d = episode_dir(eid, root=root)
-    sb = json.loads((d / "04_script" / "storyboard.json").read_text(encoding="utf-8"))
+    audio_dir = _audio_dir(d)
+    lib_root = root / "assets" / "audio"
+    idx = library.load_index(lib_root) if (lib_root / "index.json").exists() else {"files": [], "unlicensed": []}
+    lib_by_path = {f["path"]: f for f in idx.get("files", [])}
+
+    sb = json.loads((_script_dir(d) / "storyboard.json").read_text(encoding="utf-8"))
     beats = beat_times(sb)
-    vt = d / "05_audio" / "voice" / "voice_timeline.json"
-    if vt.exists():
-        win = json.loads(vt.read_text(encoding="utf-8"))["beats"]
-        beats = [{**b, "start": win[b["id"]]["start"], "end": win[b["id"]]["end"]} if b["id"] in win else b for b in beats]
+    win, timeline_path = _load_voice_windows(audio_dir)
+    if win:
+        beats = [{**b, "start": float(win[b["id"]]["start"]), "end": float(win[b["id"]]["end"])} if b["id"] in win else b
+                 for b in beats]
     by_id = {b["id"]: b for b in beats}
-    cues = json.loads((d / "05_audio" / "cues.json").read_text(encoding="utf-8"))
-    bc = check_cues(cues)
-    voice = d / "05_audio" / "voice" / "voice.wav"
+
+    cues = json.loads((audio_dir / "cues.json").read_text(encoding="utf-8"))
+    bc = check_cues(cues, idx if cues.get("bgm", {}).get("file") or any(c.get("file") for c in cues.get("sfx", [])) else None)
+
+    voice = audio_dir / "voice" / "voice.wav"
     duration = beats[-1]["end"]
     if voice.exists():
         duration = max(duration, len(read_wav(voice)) / SR)
 
+    used_library_files: list[dict] = []
+
     bus = Bus(duration)
-    for k, c in enumerate(cues["sfx"]):
+    for k, c in enumerate(cues.get("sfx", [])):
         t = float(c["t"]) if "t" in c else by_id[c["beat"]]["start"] + float(c.get("offset", 0))
-        x = sfx.render(c["name"], seed=int(c.get("seed", k)), **c.get("params", {}))
-        if c["name"] == "reveal_hit":
-            t -= 0.35
-        bus.add(x, t, float(c.get("gain_db", -6)), pan=float(c.get("pan", 0)))
-    write_wav(d / "05_audio" / "sfx" / "sfx.wav", bus.x)
+        if c.get("file"):
+            rel_lib = c["file"]
+            clip = _load_audio_clip(lib_root / rel_lib, SR)
+            bus.add(clip, t, float(c.get("gain_db", -6)), pan=float(c.get("pan", 0)))
+            if rel_lib in lib_by_path:
+                used_library_files.append(lib_by_path[rel_lib])
+        else:
+            x = sfx.render(c["name"], seed=int(c.get("seed", k)), **c.get("params", {}))
+            if c["name"] == "reveal_hit":
+                t -= 0.35
+            bus.add(x, t, float(c.get("gain_db", -6)), pan=float(c.get("pan", 0)))
+
+    # Optional ambience beds with automatic J-cuts (start 0.5 s early, fade across transitions)
+    amb_spec = cues.get("ambience") or []
+    if amb_spec:
+        amb_plan = library.ambience_cues(amb_spec, duration, idx)
+        for j, a_cue in enumerate(amb_plan):
+            seg_dur = max(0.2, a_cue["t_end"] - a_cue["t_start"])
+            if a_cue["file"] and (lib_root / a_cue["file"]).exists():
+                raw = _load_audio_clip(lib_root / a_cue["file"], SR)
+                need = int(round(seg_dur * SR))
+                reps = max(1, (need // max(len(raw), 1)) + 1)
+                bed = np.tile(raw, (reps, 1))[:need]
+                if a_cue["file"] in lib_by_path:
+                    used_library_files.append(lib_by_path[a_cue["file"]])
+            else:
+                bed = _procedural_ambience(a_cue["kind"], seg_dur, seed=100 + j)
+            bed = fade(bed, a_cue["fade_in"], a_cue["fade_out"])
+            src_spec = amb_spec[j] if j < len(amb_spec) else {}
+            bus.add(bed, a_cue["t_start"], float(src_spec.get("gain_db", -24)))
+
+    write_wav(audio_dir / "sfx" / "sfx.wav", bus.x)
 
     sections = bc.get("sections", "auto")
     if sections == "auto":
         sections = [{"start": b["start"], "energy": ARC_ENERGY.get(b.get("arc"), 0.5)} for b in beats]
-    stems = bgm.render(bc, duration, sections)
-    write_wav(d / "05_audio" / "bgm" / "bgm.wav", stems["mix"])
-    for name in ("pad", "bass", "pulse", "perc", "motif"):
-        write_wav(d / "05_audio" / "bgm" / "stems" / f"{name}.wav", stems[name])
 
-    vpath = None
-    if voice.exists():
-        vpath = voice
+    if "file" in bc:
+        rel_bgm = bc["file"]
+        track = _load_audio_clip(lib_root / rel_bgm, SR)
+        track_dur = len(track) / SR
+        bpm = float(bc.get("bpm") or library.estimate_bpm(track, SR))
+        twist = next((b["start"] for b in beats if b.get("arc") == "twist"), duration * 0.5)
+        reveal_t = float(bc.get("reveal_t", twist))
+        plan = library.bar_cut_plan(bpm, duration, reveal_t, track_dur)
+        bgm_bus = Bus(duration)
+        seg = track[int(plan["track_in_s"] * SR):]
+        tiled = np.tile(seg, (plan["loops"], 1))[:max(1, int((plan["t_out"] - plan["t_in"]) * SR))]
+        bgm_bus.add(fade(tiled, 0.08, 0.25), plan["t_in"], float(bc.get("gain_db", -16)))
+        write_wav(audio_dir / "bgm" / "bgm.wav", bgm_bus.x)
+        bgm_meta = {"source": "library", "file": rel_bgm, "plan": plan, "sections": sections}
+        if rel_bgm in lib_by_path:
+            used_library_files.append(lib_by_path[rel_bgm])
+    else:
+        stems = bgm.render(bc, duration, sections)
+        write_wav(audio_dir / "bgm" / "bgm.wav", stems["mix"])
+        for name in ("pad", "bass", "pulse", "perc", "motif"):
+            write_wav(audio_dir / "bgm" / "stems" / f"{name}.wav", stems[name])
+        bgm_meta = stems["meta"] | {"sections": sections}
 
+    vpath = voice if voice.exists() else None
     report = mix(
-        d / "05_audio" / "mix" / "mix.wav",
-        d / "05_audio" / "bgm" / "bgm.wav",
+        audio_dir / "mix" / "mix.wav",
+        audio_dir / "bgm" / "bgm.wav",
         vpath,
-        d / "05_audio" / "sfx" / "sfx.wav",
-        report=d / "05_audio" / "mix" / "mix_report.json",
-        stems_dir=d / "05_audio" / "mix" / "stems",
+        audio_dir / "sfx" / "sfx.wav",
+        report=audio_dir / "mix" / "mix_report.json",
+        stems_dir=audio_dir / "mix" / "stems",
     )
-    report["stand_in_voice"] = False
-    report["bgm"] = stems["meta"] | {"sections": sections}
-    if vpath is None or not vt.exists():
+    report["bgm"] = bgm_meta
+    if vpath is None or timeline_path is None:
         report["masking"] = {"skipped": "no voice timeline (wordless?)", "pass": True}
     else:
         report["masking"] = masking.check_files(
-            d / "05_audio" / "mix" / "stems" / "voice.wav", d / "05_audio" / "mix" / "stems" / "sfx.wav", vt
+            audio_dir / "mix" / "stems" / "voice.wav",
+            audio_dir / "mix" / "stems" / "sfx.wav",
+            timeline_path,
         )
-    (d / "05_audio" / "mix" / "mix_report.json").write_text(json.dumps(report, indent=1), encoding="utf-8", newline="\n")
+    report["library_assets"] = sorted({f["path"] for f in used_library_files})
+    (audio_dir / "mix" / "mix_report.json").write_text(json.dumps(report, indent=1), encoding="utf-8", newline="\n")
+
     if register:
         cog = cog_cmd()
-        for rel, kind in (("05_audio/sfx/sfx.wav", "sfx"), ("05_audio/bgm/bgm.wav", "bgm"), ("05_audio/mix/mix.wav", "mix")):
+        for rel, kind in (("03_audio/sfx/sfx.wav", "sfx"), ("03_audio/bgm/bgm.wav", "bgm"), ("03_audio/mix/mix.wav", "mix")):
             subprocess.run(
                 [
-                    *cog,
-                    "asset",
-                    "add",
-                    str((d / rel).relative_to(root)),
-                    "--episode",
-                    eid,
-                    "--kind",
-                    kind,
-                    "--origin",
-                    "code",
-                    "--licence",
-                    "original procedural audio (cogandcode.audio)",
+                    *cog, "asset", "add", str((d / rel).relative_to(root)),
+                    "--episode", eid, "--kind", kind,
+                    "--origin", "code", "--licence", "original procedural audio (cogandcode.audio)",
+                ],
+                cwd=root,
+                check=True,
+            )
+        seen_paths: set[str] = set()
+        for entry in used_library_files:
+            rel_asset = Path("assets/audio") / entry["path"]
+            if str(rel_asset) in seen_paths or not (root / rel_asset).exists():
+                continue
+            seen_paths.add(str(rel_asset))
+            subprocess.run(
+                [
+                    *cog, "asset", "add", str(rel_asset),
+                    "--episode", eid, "--kind", "music" if "music" in entry.get("tags", []) else "sfx",
+                    "--origin", entry["origin"], "--licence", entry["licence"],
                 ],
                 cwd=root,
                 check=True,
@@ -238,17 +366,22 @@ def main() -> int:
                 "ducking": rep.get("ducking"),
                 "stereo": {k: st[k] for k in ("master", "aac_probe_kbps", "aac_floor_kbps", "pass")},
                 "masking": {k: mk.get(k) for k in ("words_with_sfx", "min_speech_snr_db", "skipped", "pass") if k in mk},
-                "stand_in_voice": rep["stand_in_voice"],
+                "library_assets": rep.get("library_assets", []),
                 "pass": ok,
             },
             indent=1,
         )
     )
-    for r in mk.get("masked", []):
-        print(f"MASKED  {r['beat']} {r['start']:.2f}-{r['end']:.2f} s '{r['word']}': speech-band SNR "
-              f"{r['speech_snr_db']} dB, consonants {r['consonant_snr_db']} dB; move, trim or pan the SFX under it")
-    for r in mk.get("crowded", []):
-        print(f"crowded {r['beat']} {r['start']:.2f}-{r['end']:.2f} s '{r['word']}': speech-band SNR {r['speech_snr_db']} dB")
+    for row in mk.get("masked", []):
+        print(
+            f"MASKED  {row.get('beat', '')} {row['start']:.2f}-{row['end']:.2f} s '{row['word']}': "
+            f"speech-band SNR {row['speech_snr_db']} dB, consonants {row['consonant_snr_db']} dB"
+        )
+    for row in mk.get("crowded", []):
+        print(
+            f"crowded {row.get('beat', '')} {row['start']:.2f}-{row['end']:.2f} s '{row['word']}': "
+            f"speech-band SNR {row['speech_snr_db']} dB"
+        )
     return 0 if ok else 1
 
 

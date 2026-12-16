@@ -1,0 +1,32 @@
+[
+ {
+  "severity": "major",
+  "category": "caption_sync",
+  "description": "caption_data: got no data/timeline.js, want scenes data from the voice timeline"
+ },
+ {
+  "severity": "minor",
+  "category": "safe_zones",
+  "description": "safe_area_warnings: got ['#cap: <div> \"Common sense agrees: wind can only push you unti\" is outside the safe area: TikTok (bottom edge), Instagram Reels'], want no non-caption element outside the platform safe areas"
+ },
+ {
+  "severity": "blocker",
+  "category": "provenance",
+  "description": "media_registered: got ['assets/temp_mix.wav'], want every media file registered (cog asset add)"
+ },
+ {
+  "severity": "blocker",
+  "category": "motion_gate",
+  "description": "motion_gate: got FAIL: 14.0 framing changes/min, median 0.1263 fw/s, 5 hard cuts, still 0%, want motion gate PASS (cog-motion) (motion_check FIX: FIX   f0004-f0004  HARD-START  (peak accel 4); check f0551-f0551  JERK  (peak accel 7); check f0876-f0876  JERK  (peak accel 8); check f0895-f0895  JERK  (peak accel 7); check f1082-f1082  JERK  (peak accel 6); check f1091-f1092  JERK  (peak accel 8); median camera speed 0.1263 fw/)"
+ },
+ {
+  "severity": "major",
+  "category": "engagement",
+  "description": "avg_shot_len: got 10.01, want <= 2.0 s average shot length (5 cuts in 60.0 s; longest shot 43.30-60.03s)"
+ },
+ {
+  "severity": "major",
+  "category": "audio",
+  "description": "word_masking: got the@33.93s, want no spoken word masked by an SFX (146 words under SFX; crowded (minor): of@8.41s)"
+ }
+]

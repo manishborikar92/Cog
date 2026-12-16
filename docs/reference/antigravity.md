@@ -1,60 +1,32 @@
-# Antigravity CLI (`agy`): the optional text-stage runner
+# Antigravity CLI (`agy`): support stage & skill runner
 
-Antigravity may run **only** these stages, and only when the prompt asks (the stage table is in [AGENTS.md](../../AGENTS.md#how-a-short-is-made)):
+Antigravity runs only non-coding research, thumbnail, metadata, and retrospective support steps (canonical rules live in [AGENTS.md](../../AGENTS.md) and `src/cogandcode/core/episodes.py`):
 
-- 3 research;
-- 4 script and direction;
-- 7 thumbnail;
-- 9 publish;
-- 10 retro.
+- **`cog-agy run <ep> 1`**: Stage 1 research discovery (`researcher`);
+- **`cog-agy run <ep> 7`**: Stage 7 `+7 d` consolidated retro (`retro-analyst`);
+- **`cog-agy turn <ep> <skill>`**: single-turn helper for `researcher` (dossier after `topic_pick`), `thumbnail-designer` (`04_thumbnail/` parallel with Stage 4), `publisher` (`06_publish/` metadata prep during Stage 5), or `visual-researcher`.
 
-Stages 1–2 are automatic. Audio (5), animation and VFX (6) and QA (8) always belong to Claude Code. Three layers enforce this:
+Stages 2–6 (script, audio, HyperFrames animation, QA, upload) always belong to Claude. Code enforces this across `cog-agy`, `cog stage start --runner antigravity`, and `.agents/antigravity/permissions.template.json`.
 
-- `cog-agy` (`src/cogandcode/cli/agy_run.py`) refuses those stages with exit code 3;
-- `cog stage start --runner antigravity` refuses them;
-- the project permission list denies the tools they need.
-
-## Wrapper
+## Usage
 
 ```powershell
-.venv\Scripts\cog-agy.exe run <episode> <stage> [--model SLUG] [--direction "…"] [--timeout 30m] [--no-finish] [--dry-run]
-.venv\Scripts\cog-agy.exe turn --skill <skill> --message "…" [--episode ID] [--conversation ID] [--model SLUG]
+.venv\Scripts\cog-agy.exe run <episode> <stage> [--model SLUG] [--direction "..."] [--timeout 30m] [--no-finish] [--dry-run]
+.venv\Scripts\cog-agy.exe turn <episode> <skill> [--message "..."] [--conversation ID] [--model SLUG]
 .venv\Scripts\cog-agy.exe smoke [--model SLUG]
 .venv\Scripts\cog-agy.exe install-permissions [--dry-run]
 ```
 
-What `run` does:
+**Strict one-pass discipline:** `cog-agy` executes **once**—never silently retrying failed runs or re-validating in loops. If Antigravity returns an error or `cog stage finish` fails, `cog-agy` reports the failure immediately (exit code `2`) and halts for Producer/Owner review.
 
-1. Writes `episodes/<id>/<stage>/task.md`: the skill to follow, the inputs, your direction, and the definition of done.
-2. Opens the stage with `cog stage start --runner antigravity`.
-3. Runs `agy -p "Follow .agents/skills/<skill>/SKILL.md … Task: <task.md>" --model <slug> --print-timeout 30m`. It adds `--output-format json` only when the installed agy supports it, and it **never** passes `--dangerously-skip-permissions`.
-4. Runs `cog stage finish`. Contract validation catches a permission that was soft-denied: agy exits 0 but the files or rows are missing.
-5. If validation fails, it resumes the same conversation once with the error list. If it fails again, it exits 2, and the producer takes the stage over or reports.
-6. With `--no-finish` it stops after the worker's call and prints the conversation id. The producer can then send follow-ups to the same worker with `turn --conversation <id>` and finish the stage itself. `turn` accepts the stage skills plus the playbook refresh (`visual-researcher`). Reviews are not run in Antigravity: the script and picture reviews are Claude's `viewer` and `frame-reviewer` agents, and the owner judges the thumbnail.
-
-**Model:** `--model`, or the `AGY_MODEL` environment variable, or `default_model` in `.agents/antigravity/config.json`.
+**Model:** resolved from `--model`, `AGY_MODEL`, or `.agents/antigravity/config.json` (`default_model`).
 
 ## Permissions
 
-The template is `.agents/antigravity/permissions.template.json`. `install-permissions` expands `{{REPO_ROOT}}` and merges it into Antigravity's per-project grants (`%USERPROFILE%\.gemini\config\projects\<uuid>.json`), keeping a `.json.bak` backup.
+`.agents/antigravity/permissions.template.json` expands `{{REPO_ROOT}}` when installing into `%USERPROFILE%\.gemini\config\projects\<uuid>.json`.
 
 | Allowed | Denied |
 | --- | --- |
-| `cog`, `cog-yt`, `cog-publish`, `cog-script`, `git status`, `git diff`, reading the project folder | `ffmpeg`, `npx hyperframes`, `npm run render`, `cogandcode.audio`, `cog-voice`, `cog-qa`/`cog-spec`/`cog-finalize`, `git add`, `git commit`, `git push` |
+| `cog`, `cog-yt`, `cog-thumb`, `cog-publish --dry-run`, `cog-script`, read-only repo inspection | `ffmpeg`, `npx hyperframes`, `cog-audio`, `cog-align`, `cog-voice`, `cog-scene`, `cog-qa`, `cog-spec`, `cog-finalize`, `git add/commit/push` |
 
-The skills are in `.agents/skills/`, which Antigravity reads natively. Project rules (`GEMINI.md` → `AGENTS.md`) block the global `media-use` and `style-sampling` skills.
-
-## Output and reports
-
-With `--output-format json`, agy 1.5.x prints one envelope: `conversation_id`, `status` (`SUCCESS` on a good turn), `response` (the worker's reply), `duration_seconds`, `num_turns` and `usage` (token counts). `cog-agy` reads the report from `response` (older builds used `text` or `result`), treats any status other than `SUCCESS` as a failed turn, and prints `usage` so the Conductor can track cost.
-
-When a turn ends with an empty reply (agy may wait on its own background task and then return nothing), `cog-agy` asks the same conversation once for the 10-line report, so the producer never has to reconstruct it from the files.
-
-## Status on this machine
-
-| Item | Status |
-| --- | --- |
-| Installed version | 1.5.26 (checked 2026-12-10). It supports `--output-format json`, and `agy models` lists the models. |
-| Default model | `default_model` in `.agents/antigravity/config.json`. |
-| Permissions installed | Yes. Re-run `cog-agy install-permissions` after changing the template. |
-| Live smoke test | `cog-agy smoke` passes when it prints `"ok": true`. |
+Global blocked skills (`media-use`, `style-sampling`) remain forbidden via `GEMINI.md` -> `AGENTS.md`.

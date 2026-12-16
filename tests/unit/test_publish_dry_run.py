@@ -26,8 +26,8 @@ def test_ist_to_utc_conversions() -> None:
 def test_publish_dry_run_and_gate_enforcement(tmp_path, monkeypatch) -> None:
     ep = tmp_path / "ep"
     (ep / "render").mkdir(parents=True)
-    (ep / "05_audio" / "voice").mkdir(parents=True)
-    (ep / "09_publish").mkdir()
+    (ep / "03_audio" / "voice").mkdir(parents=True)
+    (ep / "06_publish").mkdir()
     subprocess.run(
         [
             "ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "testsrc2=s=1080x1920:r=60:d=1",
@@ -35,8 +35,8 @@ def test_publish_dry_run_and_gate_enforcement(tmp_path, monkeypatch) -> None:
         ],
         check=True,
     )
-    (ep / "05_audio" / "voice" / "captions.srt").write_text("1\n00:00:00,000 --> 00:00:01,000\nHello.\n", encoding="utf-8")
-    td = ep / "07_thumbnail"
+    (ep / "03_audio" / "voice" / "captions.srt").write_text("1\n00:00:00,000 --> 00:00:01,000\nHello.\n", encoding="utf-8")
+    td = ep / "04_thumbnail"
     td.mkdir(parents=True)
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", "testsrc2=s=1440x2560", "-frames:v", "1",
                     str(td / "thumbnail.jpg")], check=True)
@@ -50,10 +50,10 @@ def test_publish_dry_run_and_gate_enforcement(tmp_path, monkeypatch) -> None:
         "language": "en-US",
         "made_for_kids": False,
         "synthetic_media": False,
-        "captions": "05_audio/voice/captions.srt",
-        "thumbnail": "07_thumbnail/thumbnail.jpg",
+        "captions": "03_audio/voice/captions.srt",
+        "thumbnail": "04_thumbnail/thumbnail.jpg",
     }
-    (ep / "09_publish" / "metadata.json").write_text(json.dumps(md), encoding="utf-8")
+    (ep / "06_publish" / "metadata.json").write_text(json.dumps(md), encoding="utf-8")
 
     monkeypatch.setattr(publish, "ROOT", tmp_path)
     monkeypatch.setattr(
@@ -80,16 +80,16 @@ def test_publish_dry_run_and_gate_enforcement(tmp_path, monkeypatch) -> None:
     assert r["ok"], f"dry run failed: {r['plan']['errors']} {st}"
     assert st.get("publishAt") == want and st.get("privacyStatus") == "private"
     assert (r.get("preview") or {}).get("dry_run") is True
-    packet = ep / "09_publish" / "approval_packet.md"
+    packet = ep / "06_publish" / "approval_packet.md"
     text = packet.read_text(encoding="utf-8")
     assert want in text and "Goes public automatically" in text and "thumbnail.jpg" in text
 
     # the thumbnail is mandatory: missing path, missing file and a failing report are all refused
     no_thumb = {k: v for k, v in md.items() if k != "thumbnail"}
-    (ep / "09_publish" / "metadata.json").write_text(json.dumps(no_thumb), encoding="utf-8")
+    (ep / "06_publish" / "metadata.json").write_text(json.dumps(no_thumb), encoding="utf-8")
     assert any("thumbnail missing" in e for e in publish.build_plan("test-ep", slot)["errors"])
     (td / "thumbnail_report.json").write_text(json.dumps({"verdict": "fail", "checks": []}), encoding="utf-8")
-    (ep / "09_publish" / "metadata.json").write_text(json.dumps(md), encoding="utf-8")
+    (ep / "06_publish" / "metadata.json").write_text(json.dumps(md), encoding="utf-8")
     assert any("passing report" in e for e in publish.build_plan("test-ep", slot)["errors"])
     (td / "thumbnail_report.json").write_text(json.dumps({"verdict": "pass", "checks": []}), encoding="utf-8")
 
@@ -100,6 +100,6 @@ def test_publish_dry_run_and_gate_enforcement(tmp_path, monkeypatch) -> None:
         publish.upload("test-ep")
 
     bad = dict(md, title="Why the pump clicks off by itself #shorts and keeps going on and on")
-    (ep / "09_publish" / "metadata.json").write_text(json.dumps(bad), encoding="utf-8")
+    (ep / "06_publish" / "metadata.json").write_text(json.dumps(bad), encoding="utf-8")
     errs = publish.build_plan("test-ep", slot)["errors"]
     assert any("1-55" in e for e in errs) and any("hashtags" in e for e in errs)

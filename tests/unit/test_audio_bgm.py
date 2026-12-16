@@ -65,12 +65,12 @@ def test_render_refuses_preset_names_todos_and_bad_values() -> None:
 
 def _fake_episode(tmp_path, monkeypatch) -> object:
     d = tmp_path / "ep"
-    (d / "04_script").mkdir(parents=True)
+    (d / "02_script").mkdir(parents=True)
     sb = {"beats": [
         {"id": "B01", "arc": "hook", "duration_s": 2.0, "sfx": ["latch_click", "a big creaky door"], "family_hint": "micro-world"},
         {"id": "B02", "arc": "twist", "duration_s": 2.0, "sfx": []},
     ]}
-    (d / "04_script" / "storyboard.json").write_text(json.dumps(sb), encoding="utf-8")
+    (d / "02_script" / "storyboard.json").write_text(json.dumps(sb), encoding="utf-8")
     monkeypatch.setattr(build, "repo_root", lambda: tmp_path)
     monkeypatch.setattr(build, "episode_dir", lambda eid, root=None: d)
     return d
@@ -90,11 +90,11 @@ def test_scaffold_writes_a_score_skeleton_not_a_preset(tmp_path, monkeypatch) ->
         build.scaffold("ep")
     build.scaffold("ep", force=True)
 
-    with pytest.raises(SystemExit, match=r"SFX cue\(s\) still TODO.*bgm score: still TODO"):
+    with pytest.raises(SystemExit, match=r"SFX cue still TODO.*bgm score: still TODO"):
         build.check_cues(cues)
     cues["sfx"] = [c for c in cues["sfx"] if c["name"] != "TODO"]
     cues["bgm"] = {**_score(), "sections": "auto", "motif_at": None}
     assert build.check_cues(cues)["key"] == "D"
     with pytest.raises(SystemExit, match="worked examples"):
         build.check_cues({"bgm": {"preset": "diorama_night", "sections": "auto"}, "sfx": []})
-    assert (d / "05_audio" / "cues.json").exists()
+    assert (d / "03_audio" / "cues.json").exists()

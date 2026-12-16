@@ -1,14 +1,15 @@
 # `cogandcode.audio`: procedural sound reference (PowerShell)
 
-`src/cogandcode/audio/` makes every non-voice sound in a Short: sound effects, background music, the channel motif and the mastered mix. It is numpy/scipy plus ffmpeg, seeded and deterministic. It uses no samples, no AI and no credits. **Claude Code only** (stage 5); the rules are in [asset policy](../standards/asset-policy.md).
+`src/cogandcode/audio/` (`cog-audio`, `cog-align`) builds every non-voice sound in a Short and verifies speech alignment: local `faster-whisper` word alignment/transcript fidelity, licensed CC0/royalty-free sound libraries, procedural SFX/BGM/motif synthesis, J-cut ambience, and the mastered mix. **Claude only** (Stage 3); rules live in [asset policy](../standards/asset-policy.md).
 
 ```powershell
-.venv\Scripts\python.exe -m cogandcode.audio.build scaffold <episode_id> [--force]        # draft 05_audio\cues.json
-.venv\Scripts\python.exe -m cogandcode.audio.build render <episode_id> [--no-register]
+.venv\Scripts\cog-align.exe <episode_id> [--json]                                         # verify & emit 03_audio\voice\words.json + captions.srt
+.venv\Scripts\cog-audio.exe scaffold <episode_id> [--force]                                # draft 03_audio\cues.json
+.venv\Scripts\cog-audio.exe render <episode_id> [--no-register]
 .venv\Scripts\python.exe -m cogandcode.audio.bgm options                                  # what a score spec accepts
-.venv\Scripts\python.exe -m cogandcode.audio.bgm examples                                 # the worked example scores
+.venv\Scripts\python.exe -m cogandcode.audio.bgm examples                                 # worked example scores
 .venv\Scripts\python.exe -m cogandcode.audio.bgm example <name>                           # print one as JSON
-.venv\Scripts\python.exe -m cogandcode.audio.bgm check episodes\<folder>\05_audio\cues.json   # validate the score, show its chords
+.venv\Scripts\python.exe -m cogandcode.audio.bgm check episodes\<folder>\03_audio\cues.json   # validate score & chords
 .venv\Scripts\python.exe -m cogandcode.audio.listening list                               # SFX registry
 .venv\Scripts\python.exe -m cogandcode.audio.listening render                             # audition pack (.build/audio/listening)
 .venv\Scripts\python.exe -m cogandcode.audio.mixer --bgm b.wav [--voice v.wav] [--sfx s.wav] --out mix.wav [--report r.json]
@@ -19,15 +20,16 @@
 
 | Module | What it holds |
 | --- | --- |
-| `dsp.py` | 48 kHz primitives: filters, envelopes, detuned saws, Karplus-Strong plucks, FM bells, a procedural noise-IR reverb, the stereo `Bus`, and WAV read/write |
-| `sfx.py` | `REGISTRY` of 38 generators in 6 families. Every one takes `seed`, `pitch` (×1.0), `intensity` (0–1) and, where it applies, `dur` (s). `render(name, seed, **params)` returns a peak-normalised mono clip. |
-| `identity.py` | The channel motif (`cog_motif`: four rising notes, brass FM plus a cyan shimmer) and the `reveal_hit` used with the gear-iris |
-| `bgm.py` | The music engine. It renders the episode's own score spec (below); there is no default sound. Beat energy drives filters and layers, so changes land on story beats. `EXAMPLES` holds five worked scores. |
-| `standin.py` | Procedural formant babble with a voice's spectrum and rhythm but no words. For animatics and tests only, never delivered. |
-| `mixer.py` | The ffmpeg mix and master: voice chain, a mono-compatible width stage on the BGM and SFX beds, BGM ducked by a sidechain keyed on the voice, an SFX bus limiter, then an oversampled limiter loop, a linear trim and an AAC probe encode |
-| `masking.py` | The per-word masking check: speech-band (300–4000 Hz) and consonant-band (2–8 kHz) SNR of each spoken word over the SFX under it. `build render` runs it at stage 5; QA at stage 8 should import `check_episode` from here. |
-| `build.py` | The episode build: storyboard + `cues.json` (+ `voice.wav`) → SFX track, BGM and stems, mix, masking check, report, asset rows |
-| `listening.py` | The registry listing and the listening pack |
+| `align.py` | `cog-align`: local `faster-whisper` verification of `voice.wav` vs `script.md`; emits canonical `03_audio/voice/words.json` + `captions.srt` |
+| `dsp.py` | 48 kHz primitives: filters, envelopes, detuned saws, Karplus-Strong plucks, FM bells, seeded reverb, stereo `Bus`, WAV I/O |
+| `sfx.py` | `REGISTRY` of 38 generators across 6 families. Deterministic `render(name, seed, **params)` mono clips |
+| `library.py` | Indexed licensed CC0/royalty-free SFX & music packs (`assets/audio/index.json`), `ambience_cues` (J-cuts), `bar_cut_plan` |
+| `identity.py` | The channel motif (`cog_motif`) and `reveal_hit` |
+| `bgm.py` | Procedural score synthesizer driven by `03_audio/cues.json`; beat energy drives filters and layers |
+| `mixer.py` | FFmpeg mix & master: voice chain, stereo width bed stage, voice-keyed sidechain ducking, `-14 LUFS` limiter, AAC probe |
+| `masking.py` | Per-word speech & consonant SNR check read by both `cog-audio render` (Stage 3) and `cog-qa` (Stage 5) |
+| `build.py` | `cog-audio`: integrates storyboard, `words.json`, `cues.json`, procedural & library SFX/ambience/music into stems + `mix.wav` |
+| `listening.py` | Registry listing & audition generator |
 
 ## SFX families
 
@@ -45,7 +47,7 @@ The same name, seed and parameters always give the same samples. To vary a repea
 
 ## The BGM score
 
-Every episode gets its own music. The audio producer designs a **score spec** from the episode's creative direction (`04_script/direction.md`) and writes it to `05_audio/cues.json` as `"bgm"`. The engine is reusable; the sound is not. There is no preset to pick and no default: `build render` refuses a score that still has a `TODO`, and it refuses an old `"preset"` name.
+Every episode gets its own music. The audio producer designs a **score spec** (or selects a sidecar-verified CC0 track via `"file"`) from `02_script/direction.md` and writes it to `03_audio/cues.json` as `"bgm"`. `cog-audio render` refuses a score that still has a `TODO`, un-sidecared files, or an old `"preset"` name.
 
 ```json
 "bgm": {
@@ -96,10 +98,10 @@ They show the levers: tempo and the pulse layer set the motion, the mode and pro
 
 | File | Role |
 | --- | --- |
-| `04_script/storyboard.json` | Beats, arcs and planned durations |
-| `05_audio/voice/voice_timeline.json` | When present, its `beats` windows replace the planned timing (the real voice clock) |
-| `05_audio/voice/voice.wav` | The voice stem from `cog-voice cast`. Absent for a wordless piece. |
-| `05_audio/cues.json` | The cue sheet, written by the audio producer |
+| `02_script/storyboard.json` | Beats, arcs and auto-generated planned durations |
+| `03_audio/voice/words.json` | Aligned word timestamps and beat windows from `cog-align` (fallback `voice_timeline.json`) |
+| `03_audio/voice/voice.wav` | The voice stem from `cog-voice cast`. Absent for a wordless piece. |
+| `03_audio/cues.json` | The cue sheet, written by the audio producer |
 
 ### `cues.json`
 
@@ -127,11 +129,11 @@ They show the levers: tempo and the pulse layer set the motion, the mode and pro
 
 | File | Contents |
 | --- | --- |
-| `05_audio/sfx/sfx.wav` | The placed SFX track |
-| `05_audio/bgm/bgm.wav`, `bgm/stems/*.wav` | The music and its five stems |
-| `05_audio/mix/mix.wav` | The master: 48 kHz stereo, −14 LUFS, ≤ −1 dBTP |
-| `05_audio/mix/stems/voice.wav`, `sfx.wav` | The voice and SFX at mix level (after their chains, before the master), for the masking check |
-| `05_audio/mix/mix_report.json` | Levels, measured loudness and true peak, ducking depth, `stereo` (width and the AAC probe), `masking` (per-word check), the resolved BGM score (key, tempo, chords, instruments, colour) with its sections, and `stand_in_voice` |
+| `03_audio/sfx/sfx.wav` | The placed SFX track |
+| `03_audio/bgm/bgm.wav`, `bgm/stems/*.wav` | The music and stems |
+| `03_audio/mix/mix.wav` | The master: 48 kHz stereo, −14 LUFS, ≤ −1 dBTP |
+| `03_audio/mix/stems/voice.wav`, `sfx.wav` | Pre-master voice and SFX stems at mix level for per-word masking checks |
+| `03_audio/mix/mix_report.json` | Master loudness/TP, ducking depth, `stereo` AAC probe, `masking` results, BGM metadata, and `library_assets` |
 
 Unless `--no-register` is given, `render` registers `sfx.wav`, `bgm.wav` and `mix.wav` with `cog asset add --origin code`.
 
@@ -163,7 +165,7 @@ A near-mono master is cheap for the AAC encoder to code, so at 384k it can come 
 
 ### Per-word masking
 
-`masking.py` checks every word in `voice_timeline.json` against the SFX under it, on the mix-level stems in `05_audio/mix/stems/` (without them, it runs `voice.wav` and `sfx.wav` through the mixer's own chains). Words with no audible SFX under them are skipped. A masked word fails `build render`: move the cue off the word, trim it, or pan it away from the centre. Crowded words are listed for the listen in step 9. The thresholds come from Short #1's QA rounds ("shatters." at −4 to −8.5 dB was masked; +5 dB was clear).
+`masking.py` checks every word in `words.json` (fallback `voice_timeline.json`) against the SFX under it, on the mix-level stems in `03_audio/mix/stems/` (without them, it runs `voice.wav` and `sfx.wav` through the mixer's chains). Words with no audible SFX under them are skipped. A masked word fails `cog-audio render`: move the cue off the word, trim it, or pan it cleanly.
 
 ## Tests
 

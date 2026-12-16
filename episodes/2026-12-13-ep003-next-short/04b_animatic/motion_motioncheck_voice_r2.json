@@ -1,0 +1,59 @@
+{
+  "video": "C:\\Users\\manis\\Projects\\Cog&Code\\episodes\\2026-12-13-ep003-next-short\\04b_animatic\\motioncheck_voice_r2.mp4",
+  "duration_s": 59.92,
+  "estimator": "opencv",
+  "hard_cuts": 2,
+  "hard_cut_times_s": [
+    3.2,
+    17.07
+  ],
+  "hard_cuts_per_min": 2.0,
+  "framing_changes": 15,
+  "framing_change_times_s": [
+    3.1,
+    4.8,
+    9.4,
+    13.0,
+    14.9,
+    17.1,
+    22.7,
+    34.0,
+    35.8,
+    37.2,
+    40.2,
+    43.0,
+    45.2,
+    46.7,
+    54.5
+  ],
+  "framing_changes_per_min": 15.0,
+  "speed_median_fws": 0.0588,
+  "speed_p90_fws": 0.3568,
+  "still_share": 0.062,
+  "longest_still_s": 0.83,
+  "motion_check_verdict": "FIX",
+  "motion_check_flags": [
+    "FIX   f0693-f0695  HARD-STOP+HARD-START  (peak accel 4)",
+    "check f0802-f0802  JERK  (peak accel 7)",
+    "FIX   f0806-f0815  ACCEL+JERK  (peak accel 14)",
+    "FIX   f0823-f0828  ACCEL+JERK  (peak accel 20)",
+    "FIX   f0854-f0855  ACCEL+JERK  (peak accel 15)",
+    "FIX   f0866-f0868  ACCEL+JERK  (peak accel 14)",
+    "check f0971-f0971  JERK  (peak accel 4)",
+    "check f0978-f0978  JERK  (peak accel 9)",
+    "FIX   f0983-f0984  JERK+HARD-STOP  (peak accel 10)",
+    "FIX   f1032-f1035  ACCEL+JERK  (peak accel 17)",
+    "FIX   f1038-f1039  ACCEL+JERK  (peak accel 34)",
+    "check f1085-f1086  JERK  (peak accel 8)",
+    "check f1120-f1121  JERK  (peak accel 9)",
+    "FIX   f1327-f1327  HARD-START  (peak accel 3)"
+  ],
+  "motion_check_flags_at_cuts_ignored": [],
+  "verdict": "FAIL",
+  "fails": [
+    "motion_check FIX: FIX   f0693-f0695  HARD-STOP+HARD-START  (peak accel 4); check f0802-f0802  JERK  (peak accel 7); FIX   f0806-f0815  ACCEL+JERK  (peak accel 14); FIX   f0823-f0828  ACCEL+JERK  (peak accel 20); FIX   f0854-f0855  ACCEL+JERK  (peak accel 15); FIX   f0866-f0868  ACCEL+JERK  (peak accel 14)"
+  ],
+  "warns": [
+    "15.0 framing changes/min (target 18-28)"
+  ]
+}

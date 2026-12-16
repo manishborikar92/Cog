@@ -1,0 +1,91 @@
+﻿{
+    "voice":  "Microsoft Zira Desktop",
+    "rate":  0,
+    "stand_in":  true,
+    "lines":  [
+                  "So it keeps speeding up:",
+                  "two point eight times the speed of the wind."
+              ],
+    "line_starts":  [
+                        {
+                            "line":  0,
+                            "t":  0
+                        },
+                        {
+                            "line":  1,
+                            "t":  1.747
+                        }
+                    ],
+    "words":  [
+                  {
+                      "w":  "So",
+                      "t":  0.149,
+                      "line":  0
+                  },
+                  {
+                      "w":  "it",
+                      "t":  0.517,
+                      "line":  0
+                  },
+                  {
+                      "w":  "keeps",
+                      "t":  0.689,
+                      "line":  0
+                  },
+                  {
+                      "w":  "speeding",
+                      "t":  1.184,
+                      "line":  0
+                  },
+                  {
+                      "w":  "up",
+                      "t":  1.747,
+                      "line":  0
+                  },
+                  {
+                      "w":  "two",
+                      "t":  3.119,
+                      "line":  1
+                  },
+                  {
+                      "w":  "point",
+                      "t":  3.412,
+                      "line":  1
+                  },
+                  {
+                      "w":  "eight",
+                      "t":  3.922,
+                      "line":  1
+                  },
+                  {
+                      "w":  "times",
+                      "t":  4.199,
+                      "line":  1
+                  },
+                  {
+                      "w":  "the",
+                      "t":  4.724,
+                      "line":  1
+                  },
+                  {
+                      "w":  "speed",
+                      "t":  4.859,
+                      "line":  1
+                  },
+                  {
+                      "w":  "of",
+                      "t":  5.407,
+                      "line":  1
+                  },
+                  {
+                      "w":  "the",
+                      "t":  5.564,
+                      "line":  1
+                  },
+                  {
+                      "w":  "wind",
+                      "t":  5.714,
+                      "line":  1
+                  }
+              ]
+}

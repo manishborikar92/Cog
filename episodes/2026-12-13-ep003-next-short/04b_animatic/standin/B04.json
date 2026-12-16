@@ -1,0 +1,61 @@
+﻿{
+    "voice":  "Microsoft Zira Desktop",
+    "rate":  0,
+    "stand_in":  true,
+    "lines":  [
+                  "So watch the record run,",
+                  "back in twenty-ten."
+              ],
+    "line_starts":  [
+                        {
+                            "line":  0,
+                            "t":  0
+                        },
+                        {
+                            "line":  1,
+                            "t":  1.687
+                        }
+                    ],
+    "words":  [
+                  {
+                      "w":  "So",
+                      "t":  0.149,
+                      "line":  0
+                  },
+                  {
+                      "w":  "watch",
+                      "t":  0.517,
+                      "line":  0
+                  },
+                  {
+                      "w":  "the",
+                      "t":  0.952,
+                      "line":  0
+                  },
+                  {
+                      "w":  "record",
+                      "t":  1.162,
+                      "line":  0
+                  },
+                  {
+                      "w":  "run",
+                      "t":  1.687,
+                      "line":  0
+                  },
+                  {
+                      "w":  "back",
+                      "t":  3.172,
+                      "line":  1
+                  },
+                  {
+                      "w":  "in",
+                      "t":  3.584,
+                      "line":  1
+                  },
+                  {
+                      "w":  "twenty-ten",
+                      "t":  3.779,
+                      "line":  1
+                  }
+              ]
+}

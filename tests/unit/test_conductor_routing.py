@@ -2,16 +2,15 @@
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import json
 import subprocess
 import sys
-
-from cogandcode.cli import agy_run
-import datetime as dt
 from zoneinfo import ZoneInfo
 
 import pytest
 
+from cogandcode.cli import agy_run
 from cogandcode.cli.conductor import PlanError, episode_options, normalise
 
 
@@ -24,21 +23,21 @@ def _plan(**kw):
 
 
 def test_run_plan_rules() -> None:
-    # defaults: topic pick auto, script lock and final approval pause; stages 1-2 automatic
+    # defaults: topic pick auto, script lock and final approval pause; 6-stage pipeline defaults to claude
     r = _plan()
     assert r["gates"] == {"topic_pick": "auto", "script_lock": "pause", "final_approval": "pause"}
-    assert r["stages"] == list(range(1, 10)) and r["runners"][1] == r["runners"][2] == "auto"
+    assert r["stages"] == [1, 2, 3, 4, 5, 6]
+    assert all(r["runners"][s] == "claude" for s in (1, 2, 3, 4, 5, 6))
     assert len(r["paid_or_public"]) == 2
 
-    # routing: Antigravity is declined for audio, animation and QA in one line each
-    r = _plan(runners={"3": "antigravity", "5": "antigravity", "6": "antigravity", "8": "antigravity"})
-    assert r["runners"][3] == "antigravity" and all(r["runners"][s] == "claude" for s in (5, 6, 8))
-    assert sum("Antigravity can't run" in n for n in r["notes"]) == 3 and all(chr(10) not in n for n in r["notes"])
-    assert _plan(runners={"7": "antigravity"})["runners"][7] == "antigravity"
+    # routing: Antigravity is allowed for stage 1 & 7, declined cleanly for Claude-only stages (2..6)
+    r = _plan(runners={"1": "antigravity", "2": "antigravity", "3": "antigravity", "4": "antigravity", "5": "antigravity"})
+    assert r["runners"][1] == "antigravity" and all(r["runners"][s] == "claude" for s in (2, 3, 4, 5))
+    assert sum("Antigravity can't run" in n for n in r["notes"]) == 4 and all(chr(10) not in n for n in r["notes"])
 
-    # stop points, and nothing paid before the voice
-    r = _plan(stop_after=4)
-    assert r["stages"] == [1, 2, 3, 4] and not r["paid_or_public"]
+    # stop points, and nothing paid before stage 3 voice
+    r = _plan(stop_after=2)
+    assert r["stages"] == [1, 2] and not r["paid_or_public"]
 
     # publishing: a slot in the past is refused, a dry run never uploads, 'none' means no upload
     assert _plan(publish={"mode": "schedule", "at_ist": "2026-12-09 21:30"})["publish"]["at_ist"] == "2026-12-09 21:30"
@@ -64,14 +63,14 @@ def test_run_plan_rules() -> None:
 
 
 def test_cli_layers_refuse_antigravity_for_claude_only_stages(root_dir) -> None:
-    for s in (5, 6, 8):
+    for s in (2, 3, 4, 5, 6):
         p = subprocess.run(
             [sys.executable, "-m", "cogandcode.cli.cog", "stage", "start", "no-such-episode", str(s), "--runner", "antigravity"],
             capture_output=True,
             text=True,
             cwd=root_dir,
         )
-        assert p.returncode != 0 and "Claude Code only" in (p.stderr + p.stdout)
+        assert p.returncode != 0 and "Claude" in (p.stderr + p.stdout)
 
         p = subprocess.run(
             [sys.executable, "-m", "cogandcode.cli.agy_run", "run", "no-such-episode", str(s), "--dry-run"],

@@ -1,0 +1,965 @@
+{
+ "schema_version": 2,
+ "kind": "cast",
+ "generated_at_utc": "2026-12-14T02:52:42Z",
+ "model_id": "eleven_v4",
+ "output_format": "mp3_44100_128",
+ "cast": {
+  "NARRATOR": {
+   "voice_id": "iLODXmmvhNvcXUUOnMgO",
+   "settings": {
+    "stability": 0.5,
+    "similarity_boost": 0.8,
+    "style": 0.3,
+    "speed": 1.0
+   }
+  }
+ },
+ "text_sha256": "441849eaaef2ec320442456bc4f064f4a8cf793dbaee79d2fc5e5bc4458b31e0",
+ "character_count": 764,
+ "credits_this_run": 764,
+ "segments": [
+  {
+   "id": "S001",
+   "beat": "B01",
+   "speaker": "NARRATOR",
+   "text": "No motor. Outrunning the wind.",
+   "file": "S001_B01.mp3",
+   "request_id": "I9NpRKhcS8wLwjcM3eoe",
+   "words": [
+    {
+     "word": "No",
+     "start": 0.0,
+     "end": 0.32
+    },
+    {
+     "word": "motor.",
+     "start": 0.4,
+     "end": 1.2
+    },
+    {
+     "word": "Outrunning",
+     "start": 1.52,
+     "end": 2.16
+    },
+    {
+     "word": "the",
+     "start": 2.2,
+     "end": 2.24
+    },
+    {
+     "word": "wind.",
+     "start": 2.4,
+     "end": 2.96
+    }
+   ]
+  },
+  {
+   "id": "S002",
+   "beat": "B02",
+   "speaker": "NARRATOR",
+   "text": "A physics professor bet a science YouTuber ten thousand dollars it was a fluke of gusty wind.",
+   "file": "S002_B02.mp3",
+   "request_id": "a3n2SnlJSQ7QsABMkhuH",
+   "words": [
+    {
+     "word": "A",
+     "start": 0.0,
+     "end": 0.16
+    },
+    {
+     "word": "physics",
+     "start": 0.24,
+     "end": 0.56
+    },
+    {
+     "word": "professor",
+     "start": 0.64,
+     "end": 1.2
+    },
+    {
+     "word": "bet",
+     "start": 1.28,
+     "end": 1.36
+    },
+    {
+     "word": "a",
+     "start": 1.44,
+     "end": 1.52
+    },
+    {
+     "word": "science",
+     "start": 1.6,
+     "end": 2.0
+    },
+    {
+     "word": "YouTuber",
+     "start": 2.08,
+     "end": 2.72
+    },
+    {
+     "word": "ten",
+     "start": 2.8,
+     "end": 3.04
+    },
+    {
+     "word": "thousand",
+     "start": 3.12,
+     "end": 3.52
+    },
+    {
+     "word": "dollars",
+     "start": 3.6,
+     "end": 4.0
+    },
+    {
+     "word": "it",
+     "start": 4.08,
+     "end": 4.16
+    },
+    {
+     "word": "was",
+     "start": 4.24,
+     "end": 4.32
+    },
+    {
+     "word": "a",
+     "start": 4.56,
+     "end": 4.6
+    },
+    {
+     "word": "fluke",
+     "start": 4.64,
+     "end": 4.96
+    },
+    {
+     "word": "of",
+     "start": 5.04,
+     "end": 5.2
+    },
+    {
+     "word": "gusty",
+     "start": 5.28,
+     "end": 5.68
+    },
+    {
+     "word": "wind.",
+     "start": 6.24,
+     "end": 6.88
+    }
+   ]
+  },
+  {
+   "id": "S003",
+   "beat": "B03",
+   "speaker": "NARRATOR",
+   "text": "Common sense agrees: wind can only push you until you match its speed.",
+   "file": "S003_B03.mp3",
+   "request_id": "vYSVBhVk41QhjMR6N3uT",
+   "words": [
+    {
+     "word": "Common",
+     "start": 0.0,
+     "end": 0.24
+    },
+    {
+     "word": "sense",
+     "start": 0.4,
+     "end": 0.64
+    },
+    {
+     "word": "agrees:",
+     "start": 0.72,
+     "end": 1.76
+    },
+    {
+     "word": "wind",
+     "start": 1.92,
+     "end": 2.08
+    },
+    {
+     "word": "can",
+     "start": 2.2,
+     "end": 2.32
+    },
+    {
+     "word": "only",
+     "start": 2.4,
+     "end": 2.72
+    },
+    {
+     "word": "push",
+     "start": 2.8,
+     "end": 3.04
+    },
+    {
+     "word": "you",
+     "start": 3.12,
+     "end": 3.2
+    },
+    {
+     "word": "until",
+     "start": 3.28,
+     "end": 3.6
+    },
+    {
+     "word": "you",
+     "start": 3.68,
+     "end": 3.76
+    },
+    {
+     "word": "match",
+     "start": 3.88,
+     "end": 4.0
+    },
+    {
+     "word": "its",
+     "start": 4.08,
+     "end": 4.24
+    },
+    {
+     "word": "speed.",
+     "start": 4.32,
+     "end": 5.2
+    }
+   ]
+  },
+  {
+   "id": "S004",
+   "beat": "B03",
+   "speaker": "NARRATOR",
+   "text": "Then there's nothing left to push.",
+   "file": "S004_B03.mp3",
+   "request_id": "tfAT2qJlJfvO9kMTa4rX",
+   "words": [
+    {
+     "word": "Then",
+     "start": 0.0,
+     "end": 0.16
+    },
+    {
+     "word": "there's",
+     "start": 0.24,
+     "end": 0.48
+    },
+    {
+     "word": "nothing",
+     "start": 0.64,
+     "end": 0.96
+    },
+    {
+     "word": "left",
+     "start": 1.04,
+     "end": 1.2
+    },
+    {
+     "word": "to",
+     "start": 1.28,
+     "end": 1.36
+    },
+    {
+     "word": "push.",
+     "start": 1.44,
+     "end": 2.32
+    }
+   ]
+  },
+  {
+   "id": "S005",
+   "beat": "B04",
+   "speaker": "NARRATOR",
+   "text": "So watch the record run,",
+   "file": "S005_B04.mp3",
+   "request_id": "qog4LxQDod4OWa2GB9we",
+   "words": [
+    {
+     "word": "So",
+     "start": 0.0,
+     "end": 0.24
+    },
+    {
+     "word": "watch",
+     "start": 0.32,
+     "end": 0.56
+    },
+    {
+     "word": "the",
+     "start": 0.64,
+     "end": 0.72
+    },
+    {
+     "word": "record",
+     "start": 0.8,
+     "end": 1.2
+    },
+    {
+     "word": "run,",
+     "start": 1.28,
+     "end": 1.92
+    }
+   ]
+  },
+  {
+   "id": "S006",
+   "beat": "B04",
+   "speaker": "NARRATOR",
+   "text": "back in twenty-ten.",
+   "file": "S006_B04.mp3",
+   "request_id": "llPlqybba7iATz6nu7G1",
+   "words": [
+    {
+     "word": "back",
+     "start": 0.0,
+     "end": 0.32
+    },
+    {
+     "word": "in",
+     "start": 0.4,
+     "end": 0.48
+    },
+    {
+     "word": "twenty-ten.",
+     "start": 0.56,
+     "end": 1.92
+    }
+   ]
+  },
+  {
+   "id": "S007",
+   "beat": "B05",
+   "speaker": "NARRATOR",
+   "text": "At first, the wind pushes it.",
+   "file": "S007_B05.mp3",
+   "request_id": "zahfXUpj6KuKjJVvMRUn",
+   "words": [
+    {
+     "word": "At",
+     "start": 0.0,
+     "end": 0.16
+    },
+    {
+     "word": "first,",
+     "start": 0.24,
+     "end": 0.88
+    },
+    {
+     "word": "the",
+     "start": 0.96,
+     "end": 1.04
+    },
+    {
+     "word": "wind",
+     "start": 1.12,
+     "end": 1.44
+    },
+    {
+     "word": "pushes",
+     "start": 1.52,
+     "end": 1.84
+    },
+    {
+     "word": "it.",
+     "start": 1.92,
+     "end": 2.64
+    }
+   ]
+  },
+  {
+   "id": "S008",
+   "beat": "B05",
+   "speaker": "NARRATOR",
+   "text": "The ribbon on its nose shows the wind it feels.",
+   "file": "S008_B05.mp3",
+   "request_id": "t9ih0agaB22UEpksdWZx",
+   "words": [
+    {
+     "word": "The",
+     "start": 0.0,
+     "end": 0.08
+    },
+    {
+     "word": "ribbon",
+     "start": 0.16,
+     "end": 0.56
+    },
+    {
+     "word": "on",
+     "start": 0.64,
+     "end": 0.72
+    },
+    {
+     "word": "its",
+     "start": 0.84,
+     "end": 0.96
+    },
+    {
+     "word": "nose",
+     "start": 1.04,
+     "end": 1.6
+    },
+    {
+     "word": "shows",
+     "start": 1.68,
+     "end": 2.0
+    },
+    {
+     "word": "the",
+     "start": 2.08,
+     "end": 2.16
+    },
+    {
+     "word": "wind",
+     "start": 2.24,
+     "end": 2.48
+    },
+    {
+     "word": "it",
+     "start": 2.56,
+     "end": 2.72
+    },
+    {
+     "word": "feels.",
+     "start": 2.8,
+     "end": 3.76
+    }
+   ]
+  },
+  {
+   "id": "S009",
+   "beat": "B06",
+   "speaker": "NARRATOR",
+   "text": "It reaches wind speed,",
+   "file": "S009_B06.mp3",
+   "request_id": "ECKyzNZf2zp8doFLciDh",
+   "words": [
+    {
+     "word": "It",
+     "start": 0.0,
+     "end": 0.16
+    },
+    {
+     "word": "reaches",
+     "start": 0.24,
+     "end": 0.64
+    },
+    {
+     "word": "wind",
+     "start": 0.8,
+     "end": 0.96
+    },
+    {
+     "word": "speed,",
+     "start": 1.12,
+     "end": 1.84
+    }
+   ]
+  },
+  {
+   "id": "S010",
+   "beat": "B06",
+   "speaker": "NARRATOR",
+   "text": "the ribbon goes limp,",
+   "file": "S010_B06.mp3",
+   "request_id": "bQ8uqx0WFKnx0FIMszd8",
+   "words": [
+    {
+     "word": "the",
+     "start": 0.0,
+     "end": 0.08
+    },
+    {
+     "word": "ribbon",
+     "start": 0.16,
+     "end": 0.48
+    },
+    {
+     "word": "goes",
+     "start": 0.56,
+     "end": 0.88
+    },
+    {
+     "word": "limp,",
+     "start": 0.96,
+     "end": 1.6
+    }
+   ]
+  },
+  {
+   "id": "S011",
+   "beat": "B06",
+   "speaker": "NARRATOR",
+   "text": "and a sailboat would stall right here.",
+   "file": "S011_B06.mp3",
+   "request_id": "GERrLD7FVF3kZxw0Xplq",
+   "words": [
+    {
+     "word": "and",
+     "start": 0.0,
+     "end": 0.16
+    },
+    {
+     "word": "a",
+     "start": 0.24,
+     "end": 0.32
+    },
+    {
+     "word": "sailboat",
+     "start": 0.4,
+     "end": 0.96
+    },
+    {
+     "word": "would",
+     "start": 1.08,
+     "end": 1.2
+    },
+    {
+     "word": "stall",
+     "start": 1.28,
+     "end": 1.76
+    },
+    {
+     "word": "right",
+     "start": 1.84,
+     "end": 2.08
+    },
+    {
+     "word": "here.",
+     "start": 2.16,
+     "end": 2.96
+    }
+   ]
+  },
+  {
+   "id": "S012",
+   "beat": "B07",
+   "speaker": "NARRATOR",
+   "text": "But the ground is still racing past.",
+   "file": "S012_B07.mp3",
+   "request_id": "6ftM8FscTZbU3NrTG5RI",
+   "words": [
+    {
+     "word": "But",
+     "start": 0.0,
+     "end": 0.16
+    },
+    {
+     "word": "the",
+     "start": 0.24,
+     "end": 0.32
+    },
+    {
+     "word": "ground",
+     "start": 0.52,
+     "end": 0.72
+    },
+    {
+     "word": "is",
+     "start": 0.8,
+     "end": 0.96
+    },
+    {
+     "word": "still",
+     "start": 1.12,
+     "end": 1.44
+    },
+    {
+     "word": "racing",
+     "start": 1.48,
+     "end": 1.92
+    },
+    {
+     "word": "past.",
+     "start": 2.4,
+     "end": 2.96
+    }
+   ]
+  },
+  {
+   "id": "S013",
+   "beat": "B07",
+   "speaker": "NARRATOR",
+   "text": "The wheels turn the propeller,",
+   "file": "S013_B07.mp3",
+   "request_id": "Hepko31x3vcopoJ9A0OB",
+   "words": [
+    {
+     "word": "The",
+     "start": 0.0,
+     "end": 0.16
+    },
+    {
+     "word": "wheels",
+     "start": 0.24,
+     "end": 0.64
+    },
+    {
+     "word": "turn",
+     "start": 0.72,
+     "end": 0.96
+    },
+    {
+     "word": "the",
+     "start": 1.0,
+     "end": 1.04
+    },
+    {
+     "word": "propeller,",
+     "start": 1.12,
+     "end": 1.92
+    }
+   ]
+  },
+  {
+   "id": "S014",
+   "beat": "B07",
+   "speaker": "NARRATOR",
+   "text": "and it shoves that still air backwards.",
+   "file": "S014_B07.mp3",
+   "request_id": "eSKuNbKStg98YXUHKhrm",
+   "words": [
+    {
+     "word": "and",
+     "start": 0.0,
+     "end": 0.16
+    },
+    {
+     "word": "it",
+     "start": 0.24,
+     "end": 0.32
+    },
+    {
+     "word": "shoves",
+     "start": 0.4,
+     "end": 0.72
+    },
+    {
+     "word": "that",
+     "start": 0.8,
+     "end": 1.04
+    },
+    {
+     "word": "still",
+     "start": 1.2,
+     "end": 1.44
+    },
+    {
+     "word": "air",
+     "start": 1.6,
+     "end": 1.76
+    },
+    {
+     "word": "backwards.",
+     "start": 1.88,
+     "end": 2.96
+    }
+   ]
+  },
+  {
+   "id": "S015",
+   "beat": "B08",
+   "speaker": "NARRATOR",
+   "text": "It's low gear on a bike.",
+   "file": "S015_B08.mp3",
+   "request_id": "W6K7BF8UFMM44YZACshS",
+   "words": [
+    {
+     "word": "It's",
+     "start": 0.0,
+     "end": 0.24
+    },
+    {
+     "word": "low",
+     "start": 0.32,
+     "end": 0.56
+    },
+    {
+     "word": "gear",
+     "start": 0.64,
+     "end": 0.96
+    },
+    {
+     "word": "on",
+     "start": 1.0,
+     "end": 1.04
+    },
+    {
+     "word": "a",
+     "start": 1.12,
+     "end": 1.2
+    },
+    {
+     "word": "bike.",
+     "start": 1.4,
+     "end": 2.24
+    }
+   ]
+  },
+  {
+   "id": "S016",
+   "beat": "B08",
+   "speaker": "NARRATOR",
+   "text": "The ground rushes past fast, so a light drag on the wheels",
+   "file": "S016_B08.mp3",
+   "request_id": "TU0vjtFr9sbaYHAdeCyI",
+   "words": [
+    {
+     "word": "The",
+     "start": 0.0,
+     "end": 0.08
+    },
+    {
+     "word": "ground",
+     "start": 0.16,
+     "end": 0.56
+    },
+    {
+     "word": "rushes",
+     "start": 0.72,
+     "end": 1.12
+    },
+    {
+     "word": "past",
+     "start": 1.2,
+     "end": 1.52
+    },
+    {
+     "word": "fast,",
+     "start": 1.68,
+     "end": 2.36
+    },
+    {
+     "word": "so",
+     "start": 2.4,
+     "end": 2.48
+    },
+    {
+     "word": "a",
+     "start": 2.56,
+     "end": 2.72
+    },
+    {
+     "word": "light",
+     "start": 2.84,
+     "end": 2.96
+    },
+    {
+     "word": "drag",
+     "start": 3.04,
+     "end": 3.28
+    },
+    {
+     "word": "on",
+     "start": 3.32,
+     "end": 3.36
+    },
+    {
+     "word": "the",
+     "start": 3.44,
+     "end": 3.6
+    },
+    {
+     "word": "wheels",
+     "start": 3.733,
+     "end": 4.0
+    }
+   ]
+  },
+  {
+   "id": "S017",
+   "beat": "B08",
+   "speaker": "NARRATOR",
+   "text": "becomes a strong shove on the slow air.",
+   "file": "S017_B08.mp3",
+   "request_id": "hGa9DPFb3wlzQbun9Qup",
+   "words": [
+    {
+     "word": "becomes",
+     "start": 0.0,
+     "end": 0.4
+    },
+    {
+     "word": "a",
+     "start": 0.48,
+     "end": 0.56
+    },
+    {
+     "word": "strong",
+     "start": 0.72,
+     "end": 1.2
+    },
+    {
+     "word": "shove",
+     "start": 1.28,
+     "end": 1.68
+    },
+    {
+     "word": "on",
+     "start": 1.76,
+     "end": 1.84
+    },
+    {
+     "word": "the",
+     "start": 1.92,
+     "end": 2.0
+    },
+    {
+     "word": "slow",
+     "start": 2.08,
+     "end": 2.4
+    },
+    {
+     "word": "air.",
+     "start": 2.56,
+     "end": 3.52
+    }
+   ]
+  },
+  {
+   "id": "S018",
+   "beat": "B09",
+   "speaker": "NARRATOR",
+   "text": "So it keeps speeding up:",
+   "file": "S018_B09.mp3",
+   "request_id": "C4Olo5ePODg0PX8qCOZt",
+   "words": [
+    {
+     "word": "So",
+     "start": 0.0,
+     "end": 0.08
+    },
+    {
+     "word": "it",
+     "start": 0.16,
+     "end": 0.32
+    },
+    {
+     "word": "keeps",
+     "start": 0.4,
+     "end": 0.72
+    },
+    {
+     "word": "speeding",
+     "start": 0.8,
+     "end": 1.2
+    },
+    {
+     "word": "up:",
+     "start": 1.28,
+     "end": 1.92
+    }
+   ]
+  },
+  {
+   "id": "S019",
+   "beat": "B09",
+   "speaker": "NARRATOR",
+   "text": "two point eight times the speed of the wind.",
+   "file": "S019_B09.mp3",
+   "request_id": "ojX1v3kyiuzumIP5tGoG",
+   "words": [
+    {
+     "word": "two",
+     "start": 0.0,
+     "end": 0.16
+    },
+    {
+     "word": "point",
+     "start": 0.24,
+     "end": 0.56
+    },
+    {
+     "word": "eight",
+     "start": 0.64,
+     "end": 0.8
+    },
+    {
+     "word": "times",
+     "start": 0.88,
+     "end": 1.28
+    },
+    {
+     "word": "the",
+     "start": 1.36,
+     "end": 1.44
+    },
+    {
+     "word": "speed",
+     "start": 1.52,
+     "end": 1.76
+    },
+    {
+     "word": "of",
+     "start": 1.84,
+     "end": 1.92
+    },
+    {
+     "word": "the",
+     "start": 2.0,
+     "end": 2.08
+    },
+    {
+     "word": "wind.",
+     "start": 2.52,
+     "end": 3.04
+    }
+   ]
+  },
+  {
+   "id": "S020",
+   "beat": "B10",
+   "speaker": "NARRATOR",
+   "text": "The professor paid up.",
+   "file": "S020_B10.mp3",
+   "request_id": "rC0eUQvb7biweZdHuJyu",
+   "words": [
+    {
+     "word": "The",
+     "start": 0.0,
+     "end": 0.08
+    },
+    {
+     "word": "professor",
+     "start": 0.16,
+     "end": 0.72
+    },
+    {
+     "word": "paid",
+     "start": 0.88,
+     "end": 1.12
+    },
+    {
+     "word": "up.",
+     "start": 1.2,
+     "end": 1.92
+    }
+   ]
+  },
+  {
+   "id": "S021",
+   "beat": "B10",
+   "speaker": "NARRATOR",
+   "text": "Ten thousand dollars.",
+   "file": "S021_B10.mp3",
+   "request_id": "9R27BDyVV7zhpknH6tAW",
+   "words": [
+    {
+     "word": "Ten",
+     "start": 0.0,
+     "end": 0.24
+    },
+    {
+     "word": "thousand",
+     "start": 0.4,
+     "end": 0.8
+    },
+    {
+     "word": "dollars.",
+     "start": 0.96,
+     "end": 1.84
+    }
+   ]
+  }
+ ],
+ "duration_s": 65.34,
+ "regeneration_history": []
+}

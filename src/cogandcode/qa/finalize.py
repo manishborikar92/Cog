@@ -1,8 +1,8 @@
 r"""cogandcode.qa.finalize: make the delivery file from the rendered picture and the mastered mix.
 
     cog-finalize --episode <id>
-        picture  episodes/<id>/render/picture.mp4   (falls back to draft.mp4 with a warning)
-        mix      episodes/<id>/05_audio/mix/mix.wav
+        picture  episodes/<id>/render/picture.mp4
+        mix      episodes/<id>/03_audio/mix/mix.wav
         out      episodes/<id>/render/final.mp4
     cog-finalize <picture.mp4> <mix.wav> <out.mp4>
 """
@@ -125,15 +125,7 @@ def episode_paths(eid: str) -> tuple[Path, Path, Path, float | None, int]:
     ep = ep.get("episode", ep)
     d = root / ep["folder_path"]
     pic = d / "render" / "picture.mp4"
-    if not pic.exists():
-        print(
-            "finalize: WARNING render/picture.mp4 is missing; using the draft render (render with --quality delivery for "
-            "the real delivery file)",
-            file=sys.stderr,
-        )
-        pic = d / "render" / "draft.mp4"
-    return (pic, d / "05_audio" / "mix" / "mix.wav", d / "render" / "final.mp4", ep.get("duration_target_s"),
-            FPS)
+    return (pic, d / "03_audio" / "mix" / "mix.wav", d / "render" / "final.mp4", None, FPS)
 
 
 def main() -> int:

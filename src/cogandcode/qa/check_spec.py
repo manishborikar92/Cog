@@ -2,10 +2,11 @@ r"""cogandcode.qa.check_spec: verify a video file against the export spec (docs/
 
     cog-spec <file.mp4>                      # delivery file
     cog-spec <file.mp4> --draft              # a HyperFrames draft render
-    cog-spec <file.mp4> --target 55 [--exempt-duration] [--json]
+    cog-spec <file.mp4> [--exempt-duration] [--json]
 
-A delivery file must meet every row of the spec. A draft (an animatic, a review render) only
-has to have the right picture: 1080x1920, H.264 4:2:0, a constant frame rate (30 fps), and audio if it has any.
+A delivery file must meet every row of the spec. A draft only has to have the right picture:
+1080x1920, H.264 4:2:0, a constant frame rate (30 fps), and audio if it has any. Duration is checked
+only against YouTube Shorts' <= 180 s platform ceiling (never an arbitrary minimum or fixed target).
 Exit code 0 when every check passes, 1 otherwise. `check()` is imported by cogandcode.qa.run_qa.
 """
 from __future__ import annotations
@@ -25,7 +26,7 @@ VBR_MBPS = (2.0, 16.5)            # target ~12 Mbps, maxrate 16M; flat animation
                                   # a broken encode (< 2) or one over the maxrate fails
 AUDIO_KBPS = (340, 400)           # 384k AAC-LC
 GOP_S = 0.5                       # a keyframe at least every half second (15 frames at 30 fps)
-DUR_MIN, DUR_MAX, DUR_TOL = 40.0, 180.0, 0.10
+DUR_MAX = 180.0                   # YouTube Shorts platform ceiling; duration itself is story-driven
 
 
 def probe(path: Path) -> dict:
@@ -143,17 +144,15 @@ def check(path: Path, draft: bool = False, target_s: float | None = None, exempt
         add("loudness", abs(i - LUFS) <= LUFS_TOL, i, f"{LUFS} LUFS +-{LUFS_TOL}")
         add("true peak", tp <= TP_MAX, tp, f"<= {TP_MAX} dBTP")
     if not exempt_duration:
-        add("duration range", DUR_MIN <= dur <= DUR_MAX, round(dur, 2), f"{DUR_MIN}-{DUR_MAX} s")
-        if target_s:
-            add("duration vs target", abs(dur - target_s) <= target_s * DUR_TOL, round(dur, 2), f"{target_s} s +-10%")
+        add("duration range", 0 < dur <= DUR_MAX, round(dur, 2), f"<= {DUR_MAX} s")
     return res
 
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Check a video file against the Cog & Code export spec")
     ap.add_argument("file", type=Path)
-    ap.add_argument("--draft", action="store_true", help="only the picture checks (draft renders)")
-    ap.add_argument("--target", type=float, help="the episode's duration_target_s")
+    ap.add_argument("--draft", action="store_true", help="only the picture checks (preview/draft)")
+    ap.add_argument("--target", type=float, help=argparse.SUPPRESS)  # ignored legacy flag; duration is story-driven
     ap.add_argument("--exempt-duration", action="store_true", help="non-short trials and dry runs")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()

@@ -1,7 +1,7 @@
 # Thumbnail playbook
 
-**Status:** the researched design knowledge behind stage 7. The [thumbnail standard](../standards/thumbnail-standard.md) makes it binding; the [thumbnail-designer](../../.agents/skills/thumbnail-designer/SKILL.md) skill applies it.
-**Maintained by:** the pipeline itself. The 48 h retro adds what our own click-through data teaches (section 7), and the designer may refresh section 6 with new research when a story needs it.
+**Status:** researched design knowledge behind Stage 4 parallel thumbnail craft. [Thumbnail standard](../standards/thumbnail-standard.md) makes it binding; [thumbnail-designer](../../.agents/skills/thumbnail-designer/SKILL.md) applies it.
+**Maintained by:** the Stage 7 `+7 d` retro adds what click-through data teaches (section 7).
 
 ## 1. What a thumbnail is for
 
@@ -43,7 +43,7 @@ Evidence quality, stated honestly: most published guidance comes from creators a
 
 ## 6. Concept patterns (starting points, never templates)
 
-Every episode starts from its own story (the brief), then tries these lenses to find three genuinely different concepts:
+Every episode starts from its own story (`04_thumbnail/brief.md`) and picks the single strongest lens from these patterns for its `designs/main/index.html` composition:
 
 | Pattern | The question it plants | Example |
 | --- | --- | --- |
@@ -60,7 +60,7 @@ Each pattern only works when it carries *this* story's specific twist. A thumbna
 
 ## 7. What our own data teaches (retro-maintained)
 
-At each 48 h and 7 d retro, record the thumbnail's concept pattern, emotion, headline form and click-through rate (Home and Suggested in the first 24 h, per [YouTube Help](https://support.google.com/youtube/answer/12340300)), then add a line here when a pattern clearly wins or loses. When YouTube's Test & Compare is available for Shorts on this channel, use it to compare the top two concepts.
+At each Stage 7 (`+7 d`) retro, record the thumbnail's concept pattern, emotion, headline form and click-through rate (Home and Suggested in the first 24 h, per [YouTube Help](https://support.google.com/youtube/answer/12340300)), then add a line here when a pattern clearly wins or loses.
 
 | Episode | Pattern | Emotion | Headline form | CTR (24 h) | Lesson |
 | --- | --- | --- | --- | --- | --- |

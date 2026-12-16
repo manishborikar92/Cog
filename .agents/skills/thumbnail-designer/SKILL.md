@@ -1,46 +1,30 @@
 ---
 name: thumbnail-designer
-description: "Stage 7 of a Cog & Code Short (Antigravity by default, or Claude): researches and writes a thumbnail brief, develops 3+ distinct concepts, designs each as a code-drawn composition (never a video frame), renders and checks them with cog-thumb, scores the pick against the design criteria and refines it; the owner judges it at final approval. Use when an episode is at stage 7."
+description: Stage 4 parallel thumbnail design (Antigravity, one design): write 04_thumbnail/brief.md, craft one bold code-drawn 9:16 HTML/SVG thumbnail in 04_thumbnail/designs/main/index.html, render thumbnail.jpg and validate once via cog-thumb.
 ---
 
-# Thumbnail designer (stage 7)
+# Thumbnail Designer: Stage 4 Parallel (`04_thumbnail/`)
 
-**Runner:** Antigravity by default (`cog-agy run <id> 7`), or Claude. There is no separate critic: you judge your concepts against the design criteria (standard, section 5) as honestly as a stranger would, and the owner judges the result at final approval.
+Read `AGENTS.md`, `GEMINI.md`, `02_script/direction.md`, `02_script/script.md`, `01_research/research_dossier.md`, `docs/standards/thumbnail-standard.md`, and `docs/creative/thumbnail-playbook.md`. Check recent episode thumbnails so titles, compositions, and colour palettes never repeat back-to-back.
 
-**Reads:**
-- the [thumbnail standard](../../../docs/standards/thumbnail-standard.md) (binding) and the [thumbnail playbook](../../../docs/creative/thumbnail-playbook.md) (principles, concept patterns, our data);
-- `04_script/direction.md` first (the accent colour, set pieces and signature shot: the thumbnail belongs to the same piece, in the house style), then `story.md` (the dinner-table sentence, hook, stakes, payoff), `script.md`, `storyboard.json`;
-- `03_research/research_dossier.md` and `cog claim list <id>` (what is true);
-- the house kit (`render/brand/`). This stage usually starts right after `script_lock`, beside audio and animation, so they may not exist yet.
-- the draft render, once it exists: take a few snapshots to know what the video really shows (for honesty, never as the image). Before it exists, `cog-thumb check` defers `not_a_frame`; re-run the check when `render/draft.mp4` appears, because QA refuses a deferred check.
+## Rules
 
-**Writes:** `07_thumbnail/` only, and the database only through `cog`.
+1. **One sharp concept, never three concepts or a video still:** Spend all craft budget on a single bespoke composition in `episodes/<id>/04_thumbnail/designs/main/index.html`.
+2. **Code-drawn HTML/SVG only:** Build bold geometry, custom illustration, crisp display typography (`Space Grotesk` / `Inter` / `JetBrains Mono` from `render/brand/fonts/`), lighting gradients, and tactile contrast cleanly in code. Zero AI-generated images, zero remote URLs, zero narrator mascot/logo.
+3. **Curiosity + Instant Phone Readability:** Max `<= 3` focal elements, at most 3 bold words (only if text adds unmistakable punch beyond the picture), strong contrast silhouette readable at `160 px` height, clean margins inside YouTube Shorts safe zones.
 
-`thumb` means `.venv\Scripts\cog-thumb.exe` (or `.venv\Scripts\python.exe -m cogandcode.cli.thumb`). `cog` means `.venv\Scripts\cog.exe`.
+## One-Pass Workflow (`04_thumbnail/`)
 
-Read `AGENTS.md` first; its hard rules apply: zero-AI media (everything drawn in code), never invoke `media-use` or `style-sampling`, no mascot or logo in any pixel, no git writes.
-
-## Steps
-
-1. `cog stage start <id> 7 --runner claude|antigravity` (`cog-agy run <id> 7 --no-finish` does this for Antigravity), then `thumb init <id>` (scaffolds `brief.md`, `concepts.md`, `thumbnail.json` and `designs/a`, `b`, `c`).
-2. **Brief.** Fill every section of `brief.md` from the story: audience, promise, emotion, curiosity gap, subject, title pairing (write a working title that the thumbnail text will complement), honesty (what the video shows that you will depict).
-3. **Research when it helps.** If the subject, era or object has a strong visual language (WWII posters, lab equipment, a famous machine), study how good references depict it, and write the *abstracted* lessons into the brief (palette, silhouette, lighting, the angle that reads best). Analysis only: never copy or trace a specific image.
-4. **Three concepts.** In `concepts.md`, write at least three genuinely different ideas, using the playbook's concept patterns as lenses (impossible object, moment before, absurd scale, before/after, cutaway, the number, human reaction, odd one out). For each: subject and scale, emotion, headline (1–5 words) and accent word, palette and lighting, the three-read hierarchy, and why it opens the gap. Record each in `thumbnail.json` (`name`, `concept`, `headline`, `accent`) with the `working_title`.
-5. **Design each concept** in `designs/<name>/index.html` as a static 1080×1920 composition. Draw it for the click, not for the video:
-   - the subject large (its box ≥ 18 % of the frame, usually much more), cropped boldly, separated from the ground with a rim light, glow, shadow or vignette; mark it `data-thumb="subject"`;
-   - a simple background (a gradient, one silhouette or texture) and one motivated key light;
-   - the headline in the brand display face (Space Grotesk 700), with a dark stroke or plate and one accent word, inside y 6–80 %, where the subject is not; mark it `data-thumb="headline"`;
-   - two or three colour masses; bright enough for a feed;
-   - reuse the brand tokens (`kit/brand/tokens.css`) when they help, but compose a new image: bigger, closer, more dramatic than any frame.
-
-   Keep it static: no timeline, no animation.
-6. **Render and self-check.** `thumb build <id>` renders every design (with subject and headline masks), then `thumb check <id>`. Look at each render at full size, at 360 px and at 180 px wide (`preview.jpg` shows them). Improve weak concepts, not only failing ones. Set `pick` in `thumbnail.json` to the strongest and rebuild until `thumb check` prints **PASS**.
-7. **Judge the pick.** Score your strongest concept against the design criteria (standard, section 5) and write the scores, with one honest line each, into `concepts.md`. Rework anything under 4 before you go on.
-8. **Register and finish:** `cog asset add episodes\<id>\07_thumbnail\thumbnail.jpg --episode <id> --kind thumbnail --origin code --licence "original, designed in code for this episode"`, then `cog stage finish <id> 7`.
-
-## Done when
-
-- `brief.md` and `concepts.md` are complete, and three or more distinct concepts are designed and rendered;
-- `thumb check` passes, and the pick scores 4 or more on every design criterion in `concepts.md`;
-- the thumbnail is story-specific, honest, readable at shelf size, with no mascot or logo;
-- `cog stage finish <id> 7` validates.
+1. Write **`04_thumbnail/brief.md`**: the visual question/curiosity gap, focal subject hierarchy, contrast palette, and why this avoids repeating recent thumbnails.
+2. Author **`04_thumbnail/designs/main/index.html`** (`1080×1920` viewport, self-contained HTML/CSS/SVG referencing local fonts only).
+3. Render JPEG and run automated checks once:
+   ```powershell
+   .venv\Scripts\cog-thumb.exe build <id>
+   .venv\Scripts\cog-thumb.exe check <id> --json
+   ```
+   This emits `04_thumbnail/thumbnail.jpg` (`<= 2 MB`, `1080×1920`) and `04_thumbnail/thumbnail_report.json` (`verdict: "pass"`).
+4. Register the generated thumbnail asset in PostgreSQL:
+   ```powershell
+   .venv\Scripts\cog.exe asset add episodes/<id>/04_thumbnail/thumbnail.jpg --episode <id> --kind thumbnail --origin code --licence "original HTML/SVG thumbnail"
+   ```
+5. Validate: `.venv\Scripts\cog.exe validate <id> 4` (or check `cog-thumb check <id>` passes; `animator` completes Stage 4). If `cog-thumb check` fails critically, stop and report exact finding + fix in `<= 10` lines rather than looping.

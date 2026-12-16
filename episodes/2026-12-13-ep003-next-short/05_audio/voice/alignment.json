@@ -1,0 +1,6585 @@
+{
+ "model": "torchaudio WAV2VEC2_ASR_BASE_960H via whisperx",
+ "audio": "voice.wav",
+ "segments": [
+  {
+   "start": 0.322,
+   "end": 1.006,
+   "text": "No motor.",
+   "words": [
+    {
+     "word": "No",
+     "start": 0.322,
+     "end": 0.523,
+     "score": 0.792
+    },
+    {
+     "word": "motor.",
+     "start": 0.624,
+     "end": 1.006,
+     "score": 0.899
+    }
+   ],
+   "chars": [
+    {
+     "char": "N",
+     "start": 0.322,
+     "end": 0.443,
+     "score": 0.834
+    },
+    {
+     "char": "o",
+     "start": 0.443,
+     "end": 0.523,
+     "score": 0.751
+    },
+    {
+     "char": " ",
+     "start": 0.523,
+     "end": 0.624,
+     "score": 0.659
+    },
+    {
+     "char": "m",
+     "start": 0.624,
+     "end": 0.704,
+     "score": 1.0
+    },
+    {
+     "char": "o",
+     "start": 0.704,
+     "end": 0.805,
+     "score": 0.935
+    },
+    {
+     "char": "t",
+     "start": 0.805,
+     "end": 0.905,
+     "score": 1.0
+    },
+    {
+     "char": "o",
+     "start": 0.905,
+     "end": 0.946,
+     "score": 0.505
+    },
+    {
+     "char": "r",
+     "start": 0.946,
+     "end": 0.986,
+     "score": 0.955
+    },
+    {
+     "char": ".",
+     "start": 0.986,
+     "end": 1.006,
+     "score": 1.0
+    },
+    {
+     "char": " ",
+     "start": 1.006,
+     "end": 1.75,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "start": 1.75,
+   "end": 2.877,
+   "text": "Outrunning the wind.",
+   "words": [
+    {
+     "word": "Outrunning",
+     "start": 1.75,
+     "end": 2.354,
+     "score": 0.853
+    },
+    {
+     "word": "the",
+     "start": 2.414,
+     "end": 2.495,
+     "score": 0.834
+    },
+    {
+     "word": "wind.",
+     "start": 2.555,
+     "end": 2.877,
+     "score": 0.909
+    }
+   ],
+   "chars": [
+    {
+     "char": "O",
+     "start": 1.75,
+     "end": 1.771,
+     "score": 1.0
+    },
+    {
+     "char": "u",
+     "start": 1.771,
+     "end": 1.851,
+     "score": 0.75
+    },
+    {
+     "char": "t",
+     "start": 1.851,
+     "end": 2.052,
+     "score": 0.761
+    },
+    {
+     "char": "r",
+     "start": 2.052,
+     "end": 2.113,
+     "score": 0.995
+    },
+    {
+     "char": "u",
+     "start": 2.113,
+     "end": 2.133,
+     "score": 1.0
+    },
+    {
+     "char": "n",
+     "start": 2.133,
+     "end": 2.213,
+     "score": 0.933
+    },
+    {
+     "char": "n",
+     "start": 2.213,
+     "end": 2.253,
+     "score": 0.751
+    },
+    {
+     "char": "i",
+     "start": 2.253,
+     "end": 2.274,
+     "score": 1.0
+    },
+    {
+     "char": "n",
+     "start": 2.274,
+     "end": 2.294,
+     "score": 1.0
+    },
+    {
+     "char": "g",
+     "start": 2.294,
+     "end": 2.354,
+     "score": 0.339
+    },
+    {
+     "char": " ",
+     "start": 2.354,
+     "end": 2.414,
+     "score": 0.341
+    },
+    {
+     "char": "t",
+     "start": 2.414,
+     "end": 2.434,
+     "score": 1.0
+    },
+    {
+     "char": "h",
+     "start": 2.434,
+     "end": 2.455,
+     "score": 1.0
+    },
+    {
+     "char": "e",
+     "start": 2.455,
+     "end": 2.495,
+     "score": 0.501
+    },
+    {
+     "char": " ",
+     "start": 2.495,
+     "end": 2.555,
+     "score": 0.694
+    },
+    {
+     "char": "w",
+     "start": 2.555,
+     "end": 2.676,
+     "score": 0.836
+    },
+    {
+     "char": "i",
+     "start": 2.676,
+     "end": 2.716,
+     "score": 0.997
+    },
+    {
+     "char": "n",
+     "start": 2.716,
+     "end": 2.797,
+     "score": 0.716
+    },
+    {
+     "char": "d",
+     "start": 2.797,
+     "end": 2.857,
+     "score": 0.998
+    },
+    {
+     "char": ".",
+     "start": 2.857,
+     "end": 2.877,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "start": 3.463,
+   "end": 9.419,
+   "text": "A physics professor bet a science YouTuber ten thousand dollars it was a fluke of gusty wind.",
+   "words": [
+    {
+     "word": "A",
+     "start": 3.463,
+     "end": 3.503,
+     "score": 0.999
+    },
+    {
+     "word": "physics",
+     "start": 3.603,
+     "end": 3.964,
+     "score": 0.805
+    },
+    {
+     "word": "professor",
+     "start": 4.024,
+     "end": 4.526,
+     "score": 0.802
+    },
+    {
+     "word": "bet",
+     "start": 4.606,
+     "end": 4.786,
+     "score": 0.922
+    },
+    {
+     "word": "a",
+     "start": 4.826,
+     "end": 4.867,
+     "score": 0.738
+    },
+    {
+     "word": "science",
+     "start": 4.967,
+     "end": 5.368,
+     "score": 0.896
+    },
+    {
+     "word": "YouTuber",
+     "start": 5.408,
+     "end": 5.99,
+     "score": 0.768
+    },
+    {
+     "word": "ten",
+     "start": 6.13,
+     "end": 6.391,
+     "score": 0.757
+    },
+    {
+     "word": "thousand",
+     "start": 6.471,
+     "end": 6.892,
+     "score": 0.689
+    },
+    {
+     "word": "dollars",
+     "start": 6.952,
+     "end": 7.373,
+     "score": 0.784
+    },
+    {
+     "word": "it",
+     "start": 7.494,
+     "end": 7.554,
+     "score": 0.752
+    },
+    {
+     "word": "was",
+     "start": 7.614,
+     "end": 7.734,
+     "score": 0.667
+    },
+    {
+     "word": "a",
+     "start": 7.795,
+     "end": 7.815,
+     "score": 0.999
+    },
+    {
+     "word": "fluke",
+     "start": 7.995,
+     "end": 8.376,
+     "score": 0.869
+    },
+    {
+     "word": "of",
+     "start": 8.416,
+     "end": 8.476,
+     "score": 0.755
+    },
+    {
+     "word": "gusty",
+     "start": 8.637,
+     "end": 9.038,
+     "score": 0.889
+    },
+    {
+     "word": "wind.",
+     "start": 9.098,
+     "end": 9.419,
+     "score": 0.867
+    }
+   ],
+   "chars": [
+    {
+     "char": "A",
+     "start": 3.463,
+     "end": 3.503,
+     "score": 0.999
+    },
+    {
+     "char": " ",
+     "start": 3.503,
+     "end": 3.603,
+     "score": 0.849
+    },
+    {
+     "char": "p",
+     "start": 3.603,
+     "end": 3.643,
+     "score": 0.594
+    },
+    {
+     "char": "h",
+     "start": 3.643,
+     "end": 3.683,
+     "score": 0.999
+    },
+    {
+     "char": "y",
+     "start": 3.683,
+     "end": 3.743,
+     "score": 1.0
+    },
+    {
+     "char": "s",
+     "start": 3.743,
+     "end": 3.824,
+     "score": 0.906
+    },
+    {
+     "char": "i",
+     "start": 3.824,
+     "end": 3.844,
+     "score": 1.0
+    },
+    {
+     "char": "c",
+     "start": 3.844,
+     "end": 3.924,
+     "score": 0.638
+    },
+    {
+     "char": "s",
+     "start": 3.924,
+     "end": 3.964,
+     "score": 0.498
+    },
+    {
+     "char": " ",
+     "start": 3.964,
+     "end": 4.024,
+     "score": 0.998
+    },
+    {
+     "char": "p",
+     "start": 4.024,
+     "end": 4.064,
+     "score": 0.987
+    },
+    {
+     "char": "r",
+     "start": 4.064,
+     "end": 4.124,
+     "score": 0.88
+    },
+    {
+     "char": "o",
+     "start": 4.124,
+     "end": 4.185,
+     "score": 1.0
+    },
+    {
+     "char": "f",
+     "start": 4.185,
+     "end": 4.245,
+     "score": 1.0
+    },
+    {
+     "char": "e",
+     "start": 4.245,
+     "end": 4.285,
+     "score": 0.501
+    },
+    {
+     "char": "s",
+     "start": 4.285,
+     "end": 4.345,
+     "score": 1.0
+    },
+    {
+     "char": "s",
+     "start": 4.345,
+     "end": 4.425,
+     "score": 0.992
+    },
+    {
+     "char": "o",
+     "start": 4.425,
+     "end": 4.465,
+     "score": 0.51
+    },
+    {
+     "char": "r",
+     "start": 4.465,
+     "end": 4.526,
+     "score": 0.35
+    },
+    {
+     "char": " ",
+     "start": 4.526,
+     "end": 4.606,
+     "score": 0.745
+    },
+    {
+     "char": "b",
+     "start": 4.606,
+     "end": 4.666,
+     "score": 0.857
+    },
+    {
+     "char": "e",
+     "start": 4.666,
+     "end": 4.746,
+     "score": 0.959
+    },
+    {
+     "char": "t",
+     "start": 4.746,
+     "end": 4.786,
+     "score": 0.95
+    },
+    {
+     "char": " ",
+     "start": 4.786,
+     "end": 4.826,
+     "score": 0.499
+    },
+    {
+     "char": "a",
+     "start": 4.826,
+     "end": 4.867,
+     "score": 0.738
+    },
+    {
+     "char": " ",
+     "start": 4.867,
+     "end": 4.967,
+     "score": 0.745
+    },
+    {
+     "char": "s",
+     "start": 4.967,
+     "end": 5.007,
+     "score": 0.947
+    },
+    {
+     "char": "c",
+     "start": 5.007,
+     "end": 5.127,
+     "score": 0.954
+    },
+    {
+     "char": "i",
+     "start": 5.127,
+     "end": 5.207,
+     "score": 0.999
+    },
+    {
+     "char": "e",
+     "start": 5.207,
+     "end": 5.228,
+     "score": 0.999
+    },
+    {
+     "char": "n",
+     "start": 5.228,
+     "end": 5.288,
+     "score": 0.667
+    },
+    {
+     "char": "c",
+     "start": 5.288,
+     "end": 5.308,
+     "score": 0.997
+    },
+    {
+     "char": "e",
+     "start": 5.308,
+     "end": 5.368,
+     "score": 0.709
+    },
+    {
+     "char": " ",
+     "start": 5.368,
+     "end": 5.408,
+     "score": 0.98
+    },
+    {
+     "char": "Y",
+     "start": 5.408,
+     "end": 5.488,
+     "score": 0.897
+    },
+    {
+     "char": "o",
+     "start": 5.488,
+     "end": 5.508,
+     "score": 0.163
+    },
+    {
+     "char": "u",
+     "start": 5.508,
+     "end": 5.609,
+     "score": 0.808
+    },
+    {
+     "char": "T",
+     "start": 5.609,
+     "end": 5.729,
+     "score": 0.986
+    },
+    {
+     "char": "u",
+     "start": 5.729,
+     "end": 5.809,
+     "score": 0.845
+    },
+    {
+     "char": "b",
+     "start": 5.809,
+     "end": 5.869,
+     "score": 0.999
+    },
+    {
+     "char": "e",
+     "start": 5.869,
+     "end": 5.909,
+     "score": 0.956
+    },
+    {
+     "char": "r",
+     "start": 5.909,
+     "end": 5.99,
+     "score": 0.494
+    },
+    {
+     "char": " ",
+     "start": 5.99,
+     "end": 6.13,
+     "score": 0.756
+    },
+    {
+     "char": "t",
+     "start": 6.13,
+     "end": 6.25,
+     "score": 0.88
+    },
+    {
+     "char": "e",
+     "start": 6.25,
+     "end": 6.29,
+     "score": 0.605
+    },
+    {
+     "char": "n",
+     "start": 6.29,
+     "end": 6.391,
+     "score": 0.786
+    },
+    {
+     "char": " ",
+     "start": 6.391,
+     "end": 6.471,
+     "score": 0.743
+    },
+    {
+     "char": "t",
+     "start": 6.471,
+     "end": 6.511,
+     "score": 0.501
+    },
+    {
+     "char": "h",
+     "start": 6.511,
+     "end": 6.611,
+     "score": 0.981
+    },
+    {
+     "char": "o",
+     "start": 6.611,
+     "end": 6.631,
+     "score": 1.0
+    },
+    {
+     "char": "u",
+     "start": 6.631,
+     "end": 6.712,
+     "score": 0.518
+    },
+    {
+     "char": "s",
+     "start": 6.712,
+     "end": 6.772,
+     "score": 0.67
+    },
+    {
+     "char": "a",
+     "start": 6.772,
+     "end": 6.812,
+     "score": 0.501
+    },
+    {
+     "char": "n",
+     "start": 6.812,
+     "end": 6.852,
+     "score": 0.57
+    },
+    {
+     "char": "d",
+     "start": 6.852,
+     "end": 6.892,
+     "score": 0.77
+    },
+    {
+     "char": " ",
+     "start": 6.892,
+     "end": 6.952,
+     "score": 0.582
+    },
+    {
+     "char": "d",
+     "start": 6.952,
+     "end": 7.073,
+     "score": 0.833
+    },
+    {
+     "char": "o",
+     "start": 7.073,
+     "end": 7.093,
+     "score": 1.0
+    },
+    {
+     "char": "l",
+     "start": 7.093,
+     "end": 7.153,
+     "score": 1.0
+    },
+    {
+     "char": "l",
+     "start": 7.153,
+     "end": 7.213,
+     "score": 0.652
+    },
+    {
+     "char": "a",
+     "start": 7.213,
+     "end": 7.253,
+     "score": 0.789
+    },
+    {
+     "char": "r",
+     "start": 7.253,
+     "end": 7.313,
+     "score": 0.841
+    },
+    {
+     "char": "s",
+     "start": 7.313,
+     "end": 7.373,
+     "score": 0.375
+    },
+    {
+     "char": " ",
+     "start": 7.373,
+     "end": 7.494,
+     "score": 0.993
+    },
+    {
+     "char": "i",
+     "start": 7.494,
+     "end": 7.514,
+     "score": 1.0
+    },
+    {
+     "char": "t",
+     "start": 7.514,
+     "end": 7.554,
+     "score": 0.503
+    },
+    {
+     "char": " ",
+     "start": 7.554,
+     "end": 7.614,
+     "score": 0.535
+    },
+    {
+     "char": "w",
+     "start": 7.614,
+     "end": 7.654,
+     "score": 0.999
+    },
+    {
+     "char": "a",
+     "start": 7.654,
+     "end": 7.694,
+     "score": 0.5
+    },
+    {
+     "char": "s",
+     "start": 7.694,
+     "end": 7.734,
+     "score": 0.502
+    },
+    {
+     "char": " ",
+     "start": 7.734,
+     "end": 7.795,
+     "score": 0.336
+    },
+    {
+     "char": "a",
+     "start": 7.795,
+     "end": 7.815,
+     "score": 0.999
+    },
+    {
+     "char": " ",
+     "start": 7.815,
+     "end": 7.995,
+     "score": 0.905
+    },
+    {
+     "char": "f",
+     "start": 7.995,
+     "end": 8.075,
+     "score": 0.762
+    },
+    {
+     "char": "l",
+     "start": 8.075,
+     "end": 8.196,
+     "score": 0.854
+    },
+    {
+     "char": "u",
+     "start": 8.196,
+     "end": 8.256,
+     "score": 1.0
+    },
+    {
+     "char": "k",
+     "start": 8.256,
+     "end": 8.296,
+     "score": 0.983
+    },
+    {
+     "char": "e",
+     "start": 8.296,
+     "end": 8.376,
+     "score": 0.744
+    },
+    {
+     "char": " ",
+     "start": 8.376,
+     "end": 8.416,
+     "score": 1.0
+    },
+    {
+     "char": "o",
+     "start": 8.416,
+     "end": 8.436,
+     "score": 1.0
+    },
+    {
+     "char": "f",
+     "start": 8.436,
+     "end": 8.476,
+     "score": 0.51
+    },
+    {
+     "char": " ",
+     "start": 8.476,
+     "end": 8.637,
+     "score": 0.75
+    },
+    {
+     "char": "g",
+     "start": 8.637,
+     "end": 8.737,
+     "score": 0.999
+    },
+    {
+     "char": "u",
+     "start": 8.737,
+     "end": 8.797,
+     "score": 0.715
+    },
+    {
+     "char": "s",
+     "start": 8.797,
+     "end": 8.857,
+     "score": 0.983
+    },
+    {
+     "char": "t",
+     "start": 8.857,
+     "end": 8.978,
+     "score": 0.993
+    },
+    {
+     "char": "y",
+     "start": 8.978,
+     "end": 9.038,
+     "score": 0.753
+    },
+    {
+     "char": " ",
+     "start": 9.038,
+     "end": 9.098,
+     "score": 0.748
+    },
+    {
+     "char": "w",
+     "start": 9.098,
+     "end": 9.218,
+     "score": 0.938
+    },
+    {
+     "char": "i",
+     "start": 9.218,
+     "end": 9.279,
+     "score": 0.675
+    },
+    {
+     "char": "n",
+     "start": 9.279,
+     "end": 9.339,
+     "score": 0.73
+    },
+    {
+     "char": "d",
+     "start": 9.339,
+     "end": 9.399,
+     "score": 0.999
+    },
+    {
+     "char": ".",
+     "start": 9.399,
+     "end": 9.419,
+     "score": 0.991
+    }
+   ]
+  },
+  {
+   "start": 9.945,
+   "end": 14.601,
+   "text": "Common sense agrees: wind can only push you until you match its speed.",
+   "words": [
+    {
+     "word": "Common",
+     "start": 9.945,
+     "end": 10.246,
+     "score": 0.895
+    },
+    {
+     "word": "sense",
+     "start": 10.306,
+     "end": 10.587,
+     "score": 0.89
+    },
+    {
+     "word": "agrees:",
+     "start": 10.667,
+     "end": 11.169,
+     "score": 0.863
+    },
+    {
+     "word": "wind",
+     "start": 11.711,
+     "end": 11.972,
+     "score": 0.864
+    },
+    {
+     "word": "can",
+     "start": 12.012,
+     "end": 12.193,
+     "score": 0.892
+    },
+    {
+     "word": "only",
+     "start": 12.353,
+     "end": 12.574,
+     "score": 0.643
+    },
+    {
+     "word": "push",
+     "start": 12.674,
+     "end": 12.935,
+     "score": 0.852
+    },
+    {
+     "word": "you",
+     "start": 12.976,
+     "end": 13.116,
+     "score": 0.871
+    },
+    {
+     "word": "until",
+     "start": 13.216,
+     "end": 13.457,
+     "score": 0.873
+    },
+    {
+     "word": "you",
+     "start": 13.497,
+     "end": 13.638,
+     "score": 0.848
+    },
+    {
+     "word": "match",
+     "start": 13.718,
+     "end": 13.979,
+     "score": 0.878
+    },
+    {
+     "word": "its",
+     "start": 14.019,
+     "end": 14.16,
+     "score": 0.763
+    },
+    {
+     "word": "speed.",
+     "start": 14.22,
+     "end": 14.601,
+     "score": 0.933
+    }
+   ],
+   "chars": [
+    {
+     "char": "C",
+     "start": 9.945,
+     "end": 10.005,
+     "score": 1.0
+    },
+    {
+     "char": "o",
+     "start": 10.005,
+     "end": 10.025,
+     "score": 1.0
+    },
+    {
+     "char": "m",
+     "start": 10.025,
+     "end": 10.105,
+     "score": 0.736
+    },
+    {
+     "char": "m",
+     "start": 10.105,
+     "end": 10.166,
+     "score": 0.782
+    },
+    {
+     "char": "o",
+     "start": 10.166,
+     "end": 10.186,
+     "score": 1.0
+    },
+    {
+     "char": "n",
+     "start": 10.186,
+     "end": 10.246,
+     "score": 0.852
+    },
+    {
+     "char": " ",
+     "start": 10.246,
+     "end": 10.306,
+     "score": 0.999
+    },
+    {
+     "char": "s",
+     "start": 10.306,
+     "end": 10.406,
+     "score": 1.0
+    },
+    {
+     "char": "e",
+     "start": 10.406,
+     "end": 10.447,
+     "score": 0.5
+    },
+    {
+     "char": "n",
+     "start": 10.447,
+     "end": 10.507,
+     "score": 1.0
+    },
+    {
+     "char": "s",
+     "start": 10.507,
+     "end": 10.547,
+     "score": 0.983
+    },
+    {
+     "char": "e",
+     "start": 10.547,
+     "end": 10.587,
+     "score": 0.966
+    },
+    {
+     "char": " ",
+     "start": 10.587,
+     "end": 10.667,
+     "score": 0.488
+    },
+    {
+     "char": "a",
+     "start": 10.667,
+     "end": 10.728,
+     "score": 1.0
+    },
+    {
+     "char": "g",
+     "start": 10.728,
+     "end": 10.788,
+     "score": 0.994
+    },
+    {
+     "char": "r",
+     "start": 10.788,
+     "end": 10.888,
+     "score": 0.682
+    },
+    {
+     "char": "e",
+     "start": 10.888,
+     "end": 10.968,
+     "score": 0.999
+    },
+    {
+     "char": "e",
+     "start": 10.968,
+     "end": 11.089,
+     "score": 0.706
+    },
+    {
+     "char": "s",
+     "start": 11.089,
+     "end": 11.149,
+     "score": 0.662
+    },
+    {
+     "char": ":",
+     "start": 11.149,
+     "end": 11.169,
+     "score": 1.0
+    },
+    {
+     "char": " ",
+     "start": 11.169,
+     "end": 11.711,
+     "score": 0.963
+    },
+    {
+     "char": "w",
+     "start": 11.711,
+     "end": 11.791,
+     "score": 0.995
+    },
+    {
+     "char": "i",
+     "start": 11.791,
+     "end": 11.831,
+     "score": 0.991
+    },
+    {
+     "char": "n",
+     "start": 11.831,
+     "end": 11.892,
+     "score": 0.72
+    },
+    {
+     "char": "d",
+     "start": 11.892,
+     "end": 11.972,
+     "score": 0.75
+    },
+    {
+     "char": " ",
+     "start": 11.972,
+     "end": 12.012,
+     "score": 1.0
+    },
+    {
+     "char": "c",
+     "start": 12.012,
+     "end": 12.092,
+     "score": 0.967
+    },
+    {
+     "char": "a",
+     "start": 12.092,
+     "end": 12.112,
+     "score": 1.0
+    },
+    {
+     "char": "n",
+     "start": 12.112,
+     "end": 12.193,
+     "score": 0.709
+    },
+    {
+     "char": " ",
+     "start": 12.193,
+     "end": 12.353,
+     "score": 1.0
+    },
+    {
+     "char": "o",
+     "start": 12.353,
+     "end": 12.393,
+     "score": 0.564
+    },
+    {
+     "char": "n",
+     "start": 12.393,
+     "end": 12.474,
+     "score": 0.831
+    },
+    {
+     "char": "l",
+     "start": 12.474,
+     "end": 12.534,
+     "score": 0.669
+    },
+    {
+     "char": "y",
+     "start": 12.534,
+     "end": 12.574,
+     "score": 0.507
+    },
+    {
+     "char": " ",
+     "start": 12.574,
+     "end": 12.674,
+     "score": 0.6
+    },
+    {
+     "char": "p",
+     "start": 12.674,
+     "end": 12.775,
+     "score": 1.0
+    },
+    {
+     "char": "u",
+     "start": 12.775,
+     "end": 12.835,
+     "score": 0.665
+    },
+    {
+     "char": "s",
+     "start": 12.835,
+     "end": 12.875,
+     "score": 0.974
+    },
+    {
+     "char": "h",
+     "start": 12.875,
+     "end": 12.935,
+     "score": 0.77
+    },
+    {
+     "char": " ",
+     "start": 12.935,
+     "end": 12.976,
+     "score": 0.607
+    },
+    {
+     "char": "y",
+     "start": 12.976,
+     "end": 13.036,
+     "score": 0.94
+    },
+    {
+     "char": "o",
+     "start": 13.036,
+     "end": 13.056,
+     "score": 1.0
+    },
+    {
+     "char": "u",
+     "start": 13.056,
+     "end": 13.116,
+     "score": 0.674
+    },
+    {
+     "char": " ",
+     "start": 13.116,
+     "end": 13.216,
+     "score": 0.611
+    },
+    {
+     "char": "u",
+     "start": 13.216,
+     "end": 13.236,
+     "score": 0.999
+    },
+    {
+     "char": "n",
+     "start": 13.236,
+     "end": 13.297,
+     "score": 1.0
+    },
+    {
+     "char": "t",
+     "start": 13.297,
+     "end": 13.357,
+     "score": 0.994
+    },
+    {
+     "char": "i",
+     "start": 13.357,
+     "end": 13.397,
+     "score": 0.78
+    },
+    {
+     "char": "l",
+     "start": 13.397,
+     "end": 13.457,
+     "score": 0.593
+    },
+    {
+     "char": " ",
+     "start": 13.457,
+     "end": 13.497,
+     "score": 0.501
+    },
+    {
+     "char": "y",
+     "start": 13.497,
+     "end": 13.538,
+     "score": 0.958
+    },
+    {
+     "char": "o",
+     "start": 13.538,
+     "end": 13.558,
+     "score": 1.0
+    },
+    {
+     "char": "u",
+     "start": 13.558,
+     "end": 13.638,
+     "score": 0.585
+    },
+    {
+     "char": " ",
+     "start": 13.638,
+     "end": 13.718,
+     "score": 0.502
+    },
+    {
+     "char": "m",
+     "start": 13.718,
+     "end": 13.798,
+     "score": 0.884
+    },
+    {
+     "char": "a",
+     "start": 13.798,
+     "end": 13.819,
+     "score": 1.0
+    },
+    {
+     "char": "t",
+     "start": 13.819,
+     "end": 13.879,
+     "score": 1.0
+    },
+    {
+     "char": "c",
+     "start": 13.879,
+     "end": 13.899,
+     "score": 1.0
+    },
+    {
+     "char": "h",
+     "start": 13.899,
+     "end": 13.979,
+     "score": 0.505
+    },
+    {
+     "char": " ",
+     "start": 13.979,
+     "end": 14.019,
+     "score": 0.95
+    },
+    {
+     "char": "i",
+     "start": 14.019,
+     "end": 14.059,
+     "score": 0.98
+    },
+    {
+     "char": "t",
+     "start": 14.059,
+     "end": 14.12,
+     "score": 0.761
+    },
+    {
+     "char": "s",
+     "start": 14.12,
+     "end": 14.16,
+     "score": 0.548
+    },
+    {
+     "char": " ",
+     "start": 14.16,
+     "end": 14.22,
+     "score": 0.99
+    },
+    {
+     "char": "s",
+     "start": 14.22,
+     "end": 14.32,
+     "score": 0.8
+    },
+    {
+     "char": "p",
+     "start": 14.32,
+     "end": 14.381,
+     "score": 0.999
+    },
+    {
+     "char": "e",
+     "start": 14.381,
+     "end": 14.501,
+     "score": 0.826
+    },
+    {
+     "char": "e",
+     "start": 14.501,
+     "end": 14.561,
+     "score": 0.98
+    },
+    {
+     "char": "d",
+     "start": 14.561,
+     "end": 14.581,
+     "score": 1.0
+    },
+    {
+     "char": ".",
+     "start": 14.581,
+     "end": 14.601,
+     "score": 0.994
+    }
+   ]
+  },
+  {
+   "start": 15.058,
+   "end": 16.731,
+   "text": "Then there's nothing left to push.",
+   "words": [
+    {
+     "word": "Then",
+     "start": 15.058,
+     "end": 15.24,
+     "score": 0.75
+    },
+    {
+     "word": "there's",
+     "start": 15.28,
+     "end": 15.502,
+     "score": 0.831
+    },
+    {
+     "word": "nothing",
+     "start": 15.663,
+     "end": 16.005,
+     "score": 0.931
+    },
+    {
+     "word": "left",
+     "start": 16.066,
+     "end": 16.247,
+     "score": 0.807
+    },
+    {
+     "word": "to",
+     "start": 16.288,
+     "end": 16.368,
+     "score": 0.72
+    },
+    {
+     "word": "push.",
+     "start": 16.429,
+     "end": 16.731,
+     "score": 0.946
+    }
+   ],
+   "chars": [
+    {
+     "char": "T",
+     "start": 15.058,
+     "end": 15.099,
+     "score": 0.826
+    },
+    {
+     "char": "h",
+     "start": 15.099,
+     "end": 15.139,
+     "score": 1.0
+    },
+    {
+     "char": "e",
+     "start": 15.139,
+     "end": 15.179,
+     "score": 0.509
+    },
+    {
+     "char": "n",
+     "start": 15.179,
+     "end": 15.24,
+     "score": 0.667
+    },
+    {
+     "char": " ",
+     "start": 15.24,
+     "end": 15.28,
+     "score": 0.815
+    },
+    {
+     "char": "t",
+     "start": 15.28,
+     "end": 15.3,
+     "score": 0.999
+    },
+    {
+     "char": "h",
+     "start": 15.3,
+     "end": 15.32,
+     "score": 1.0
+    },
+    {
+     "char": "e",
+     "start": 15.32,
+     "end": 15.361,
+     "score": 0.525
+    },
+    {
+     "char": "r",
+     "start": 15.361,
+     "end": 15.381,
+     "score": 1.0
+    },
+    {
+     "char": "e",
+     "start": 15.381,
+     "end": 15.441,
+     "score": 0.667
+    },
+    {
+     "char": "'",
+     "start": 15.441,
+     "end": 15.461,
+     "score": 0.992
+    },
+    {
+     "char": "s",
+     "start": 15.461,
+     "end": 15.502,
+     "score": 0.635
+    },
+    {
+     "char": " ",
+     "start": 15.502,
+     "end": 15.663,
+     "score": 0.875
+    },
+    {
+     "char": "n",
+     "start": 15.663,
+     "end": 15.764,
+     "score": 0.8
+    },
+    {
+     "char": "o",
+     "start": 15.764,
+     "end": 15.824,
+     "score": 1.0
+    },
+    {
+     "char": "t",
+     "start": 15.824,
+     "end": 15.844,
+     "score": 1.0
+    },
+    {
+     "char": "h",
+     "start": 15.844,
+     "end": 15.905,
+     "score": 0.96
+    },
+    {
+     "char": "i",
+     "start": 15.905,
+     "end": 15.925,
+     "score": 1.0
+    },
+    {
+     "char": "n",
+     "start": 15.925,
+     "end": 15.965,
+     "score": 0.891
+    },
+    {
+     "char": "g",
+     "start": 15.965,
+     "end": 16.005,
+     "score": 0.867
+    },
+    {
+     "char": " ",
+     "start": 16.005,
+     "end": 16.066,
+     "score": 0.667
+    },
+    {
+     "char": "l",
+     "start": 16.066,
+     "end": 16.126,
+     "score": 1.0
+    },
+    {
+     "char": "e",
+     "start": 16.126,
+     "end": 16.146,
+     "score": 1.0
+    },
+    {
+     "char": "f",
+     "start": 16.146,
+     "end": 16.207,
+     "score": 0.726
+    },
+    {
+     "char": "t",
+     "start": 16.207,
+     "end": 16.247,
+     "score": 0.502
+    },
+    {
+     "char": " ",
+     "start": 16.247,
+     "end": 16.288,
+     "score": 0.52
+    },
+    {
+     "char": "t",
+     "start": 16.288,
+     "end": 16.328,
+     "score": 0.935
+    },
+    {
+     "char": "o",
+     "start": 16.328,
+     "end": 16.368,
+     "score": 0.505
+    },
+    {
+     "char": " ",
+     "start": 16.368,
+     "end": 16.429,
+     "score": 0.668
+    },
+    {
+     "char": "p",
+     "start": 16.429,
+     "end": 16.57,
+     "score": 0.955
+    },
+    {
+     "char": "u",
+     "start": 16.57,
+     "end": 16.67,
+     "score": 0.792
+    },
+    {
+     "char": "s",
+     "start": 16.67,
+     "end": 16.69,
+     "score": 1.0
+    },
+    {
+     "char": "h",
+     "start": 16.69,
+     "end": 16.711,
+     "score": 0.985
+    },
+    {
+     "char": ".",
+     "start": 16.711,
+     "end": 16.731,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "start": 17.377,
+   "end": 18.809,
+   "text": "So watch the record run,",
+   "words": [
+    {
+     "word": "So",
+     "start": 17.377,
+     "end": 17.538,
+     "score": 0.878
+    },
+    {
+     "word": "watch",
+     "start": 17.619,
+     "end": 17.881,
+     "score": 0.853
+    },
+    {
+     "word": "the",
+     "start": 17.942,
+     "end": 18.043,
+     "score": 0.908
+    },
+    {
+     "word": "record",
+     "start": 18.144,
+     "end": 18.507,
+     "score": 0.815
+    },
+    {
+     "word": "run,",
+     "start": 18.628,
+     "end": 18.809,
+     "score": 0.953
+    }
+   ],
+   "chars": [
+    {
+     "char": "S",
+     "start": 17.377,
+     "end": 17.458,
+     "score": 0.795
+    },
+    {
+     "char": "o",
+     "start": 17.458,
+     "end": 17.538,
+     "score": 0.961
+    },
+    {
+     "char": " ",
+     "start": 17.538,
+     "end": 17.619,
+     "score": 0.501
+    },
+    {
+     "char": "w",
+     "start": 17.619,
+     "end": 17.68,
+     "score": 1.0
+    },
+    {
+     "char": "a",
+     "start": 17.68,
+     "end": 17.72,
+     "score": 0.508
+    },
+    {
+     "char": "t",
+     "start": 17.72,
+     "end": 17.781,
+     "score": 1.0
+    },
+    {
+     "char": "c",
+     "start": 17.781,
+     "end": 17.801,
+     "score": 0.999
+    },
+    {
+     "char": "h",
+     "start": 17.801,
+     "end": 17.881,
+     "score": 0.757
+    },
+    {
+     "char": " ",
+     "start": 17.881,
+     "end": 17.942,
+     "score": 0.671
+    },
+    {
+     "char": "t",
+     "start": 17.942,
+     "end": 17.962,
+     "score": 1.0
+    },
+    {
+     "char": "h",
+     "start": 17.962,
+     "end": 18.002,
+     "score": 0.961
+    },
+    {
+     "char": "e",
+     "start": 18.002,
+     "end": 18.043,
+     "score": 0.763
+    },
+    {
+     "char": " ",
+     "start": 18.043,
+     "end": 18.144,
+     "score": 0.625
+    },
+    {
+     "char": "r",
+     "start": 18.144,
+     "end": 18.204,
+     "score": 0.945
+    },
+    {
+     "char": "e",
+     "start": 18.204,
+     "end": 18.265,
+     "score": 0.983
+    },
+    {
+     "char": "c",
+     "start": 18.265,
+     "end": 18.366,
+     "score": 0.8
+    },
+    {
+     "char": "o",
+     "start": 18.366,
+     "end": 18.386,
+     "score": 1.0
+    },
+    {
+     "char": "r",
+     "start": 18.386,
+     "end": 18.466,
+     "score": 0.593
+    },
+    {
+     "char": "d",
+     "start": 18.466,
+     "end": 18.507,
+     "score": 0.567
+    },
+    {
+     "char": " ",
+     "start": 18.507,
+     "end": 18.628,
+     "score": 0.548
+    },
+    {
+     "char": "r",
+     "start": 18.628,
+     "end": 18.749,
+     "score": 1.0
+    },
+    {
+     "char": "u",
+     "start": 18.749,
+     "end": 18.769,
+     "score": 1.0
+    },
+    {
+     "char": "n",
+     "start": 18.769,
+     "end": 18.789,
+     "score": 0.811
+    },
+    {
+     "char": ",",
+     "start": 18.789,
+     "end": 18.809,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "start": 19.374,
+   "end": 20.524,
+   "text": "back in twenty-ten.",
+   "words": [
+    {
+     "word": "back",
+     "start": 19.374,
+     "end": 19.616,
+     "score": 0.999
+    },
+    {
+     "word": "in",
+     "start": 19.677,
+     "end": 19.778,
+     "score": 0.875
+    },
+    {
+     "word": "twenty-ten.",
+     "start": 19.858,
+     "end": 20.524,
+     "score": 0.908
+    }
+   ],
+   "chars": [
+    {
+     "char": "b",
+     "start": 19.374,
+     "end": 19.475,
+     "score": 0.998
+    },
+    {
+     "char": "a",
+     "start": 19.475,
+     "end": 19.495,
+     "score": 1.0
+    },
+    {
+     "char": "c",
+     "start": 19.495,
+     "end": 19.535,
+     "score": 1.0
+    },
+    {
+     "char": "k",
+     "start": 19.535,
+     "end": 19.616,
+     "score": 0.999
+    },
+    {
+     "char": " ",
+     "start": 19.616,
+     "end": 19.677,
+     "score": 0.715
+    },
+    {
+     "char": "i",
+     "start": 19.677,
+     "end": 19.697,
+     "score": 0.999
+    },
+    {
+     "char": "n",
+     "start": 19.697,
+     "end": 19.778,
+     "score": 0.751
+    },
+    {
+     "char": " ",
+     "start": 19.778,
+     "end": 19.858,
+     "score": 0.991
+    },
+    {
+     "char": "t",
+     "start": 19.858,
+     "end": 19.899,
+     "score": 0.563
+    },
+    {
+     "char": "w",
+     "start": 19.899,
+     "end": 19.979,
+     "score": 1.0
+    },
+    {
+     "char": "e",
+     "start": 19.979,
+     "end": 19.999,
+     "score": 0.999
+    },
+    {
+     "char": "n",
+     "start": 19.999,
+     "end": 20.08,
+     "score": 0.938
+    },
+    {
+     "char": "t",
+     "start": 20.08,
+     "end": 20.161,
+     "score": 0.986
+    },
+    {
+     "char": "y",
+     "start": 20.161,
+     "end": 20.181,
+     "score": 1.0
+    },
+    {
+     "char": "-",
+     "start": 20.181,
+     "end": 20.282,
+     "score": 0.6
+    },
+    {
+     "char": "t",
+     "start": 20.282,
+     "end": 20.443,
+     "score": 1.0
+    },
+    {
+     "char": "e",
+     "start": 20.443,
+     "end": 20.484,
+     "score": 0.999
+    },
+    {
+     "char": "n",
+     "start": 20.484,
+     "end": 20.504,
+     "score": 0.898
+    },
+    {
+     "char": ".",
+     "start": 20.504,
+     "end": 20.524,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "start": 21.214,
+   "end": 23.167,
+   "text": "At first, the wind pushes it.",
+   "words": [
+    {
+     "word": "At",
+     "start": 21.214,
+     "end": 21.295,
+     "score": 0.8
+    },
+    {
+     "word": "first,",
+     "start": 21.396,
+     "end": 21.818,
+     "score": 0.861
+    },
+    {
+     "word": "the",
+     "start": 22.1,
+     "end": 22.201,
+     "score": 0.841
+    },
+    {
+     "word": "wind",
+     "start": 22.281,
+     "end": 22.543,
+     "score": 0.869
+    },
+    {
+     "word": "pushes",
+     "start": 22.644,
+     "end": 23.006,
+     "score": 0.825
+    },
+    {
+     "word": "it.",
+     "start": 23.107,
+     "end": 23.167,
+     "score": 0.927
+    }
+   ],
+   "chars": [
+    {
+     "char": "A",
+     "start": 21.214,
+     "end": 21.235,
+     "score": 1.0
+    },
+    {
+     "char": "t",
+     "start": 21.235,
+     "end": 21.295,
+     "score": 0.601
+    },
+    {
+     "char": " ",
+     "start": 21.295,
+     "end": 21.396,
+     "score": 0.804
+    },
+    {
+     "char": "f",
+     "start": 21.396,
+     "end": 21.516,
+     "score": 0.996
+    },
+    {
+     "char": "i",
+     "start": 21.516,
+     "end": 21.557,
+     "score": 0.857
+    },
+    {
+     "char": "r",
+     "start": 21.557,
+     "end": 21.678,
+     "score": 0.667
+    },
+    {
+     "char": "s",
+     "start": 21.678,
+     "end": 21.738,
+     "score": 0.982
+    },
+    {
+     "char": "t",
+     "start": 21.738,
+     "end": 21.758,
+     "score": 1.0
+    },
+    {
+     "char": ",",
+     "start": 21.758,
+     "end": 21.818,
+     "score": 0.667
+    },
+    {
+     "char": " ",
+     "start": 21.818,
+     "end": 22.1,
+     "score": 0.961
+    },
+    {
+     "char": "t",
+     "start": 22.1,
+     "end": 22.12,
+     "score": 1.0
+    },
+    {
+     "char": "h",
+     "start": 22.12,
+     "end": 22.161,
+     "score": 0.939
+    },
+    {
+     "char": "e",
+     "start": 22.161,
+     "end": 22.201,
+     "score": 0.584
+    },
+    {
+     "char": " ",
+     "start": 22.201,
+     "end": 22.281,
+     "score": 0.583
+    },
+    {
+     "char": "w",
+     "start": 22.281,
+     "end": 22.362,
+     "score": 1.0
+    },
+    {
+     "char": "i",
+     "start": 22.362,
+     "end": 22.402,
+     "score": 0.997
+    },
+    {
+     "char": "n",
+     "start": 22.402,
+     "end": 22.463,
+     "score": 0.667
+    },
+    {
+     "char": "d",
+     "start": 22.463,
+     "end": 22.543,
+     "score": 0.813
+    },
+    {
+     "char": " ",
+     "start": 22.543,
+     "end": 22.644,
+     "score": 0.64
+    },
+    {
+     "char": "p",
+     "start": 22.644,
+     "end": 22.745,
+     "score": 0.952
+    },
+    {
+     "char": "u",
+     "start": 22.745,
+     "end": 22.785,
+     "score": 0.788
+    },
+    {
+     "char": "s",
+     "start": 22.785,
+     "end": 22.825,
+     "score": 0.824
+    },
+    {
+     "char": "h",
+     "start": 22.825,
+     "end": 22.906,
+     "score": 0.997
+    },
+    {
+     "char": "e",
+     "start": 22.906,
+     "end": 22.946,
+     "score": 0.983
+    },
+    {
+     "char": "s",
+     "start": 22.946,
+     "end": 23.006,
+     "score": 0.409
+    },
+    {
+     "char": " ",
+     "start": 23.006,
+     "end": 23.107,
+     "score": 0.602
+    },
+    {
+     "char": "i",
+     "start": 23.107,
+     "end": 23.127,
+     "score": 1.0
+    },
+    {
+     "char": "t",
+     "start": 23.127,
+     "end": 23.147,
+     "score": 1.0
+    },
+    {
+     "char": ".",
+     "start": 23.147,
+     "end": 23.167,
+     "score": 0.782
+    }
+   ]
+  },
+  {
+   "start": 23.647,
+   "end": 26.742,
+   "text": "The ribbon on its nose shows the wind it feels.",
+   "words": [
+    {
+     "word": "The",
+     "start": 23.647,
+     "end": 23.748,
+     "score": 0.912
+    },
+    {
+     "word": "ribbon",
+     "start": 23.828,
+     "end": 24.129,
+     "score": 0.886
+    },
+    {
+     "word": "on",
+     "start": 24.23,
+     "end": 24.31,
+     "score": 0.834
+    },
+    {
+     "word": "its",
+     "start": 24.35,
+     "end": 24.511,
+     "score": 0.638
+    },
+    {
+     "word": "nose",
+     "start": 24.632,
+     "end": 25.014,
+     "score": 0.788
+    },
+    {
+     "word": "shows",
+     "start": 25.255,
+     "end": 25.556,
+     "score": 0.834
+    },
+    {
+     "word": "the",
+     "start": 25.637,
+     "end": 25.737,
+     "score": 0.847
+    },
+    {
+     "word": "wind",
+     "start": 25.817,
+     "end": 26.119,
+     "score": 0.874
+    },
+    {
+     "word": "it",
+     "start": 26.179,
+     "end": 26.26,
+     "score": 0.808
+    },
+    {
+     "word": "feels.",
+     "start": 26.34,
+     "end": 26.742,
+     "score": 0.816
+    }
+   ],
+   "chars": [
+    {
+     "char": "T",
+     "start": 23.647,
+     "end": 23.667,
+     "score": 1.0
+    },
+    {
+     "char": "h",
+     "start": 23.667,
+     "end": 23.707,
+     "score": 1.0
+    },
+    {
+     "char": "e",
+     "start": 23.707,
+     "end": 23.748,
+     "score": 0.737
+    },
+    {
+     "char": " ",
+     "start": 23.748,
+     "end": 23.828,
+     "score": 0.75
+    },
+    {
+     "char": "r",
+     "start": 23.828,
+     "end": 23.888,
+     "score": 0.967
+    },
+    {
+     "char": "i",
+     "start": 23.888,
+     "end": 23.908,
+     "score": 1.0
+    },
+    {
+     "char": "b",
+     "start": 23.908,
+     "end": 23.969,
+     "score": 0.998
+    },
+    {
+     "char": "b",
+     "start": 23.969,
+     "end": 24.029,
+     "score": 1.0
+    },
+    {
+     "char": "o",
+     "start": 24.029,
+     "end": 24.069,
+     "score": 0.65
+    },
+    {
+     "char": "n",
+     "start": 24.069,
+     "end": 24.129,
+     "score": 0.703
+    },
+    {
+     "char": " ",
+     "start": 24.129,
+     "end": 24.23,
+     "score": 1.0
+    },
+    {
+     "char": "o",
+     "start": 24.23,
+     "end": 24.25,
+     "score": 1.0
+    },
+    {
+     "char": "n",
+     "start": 24.25,
+     "end": 24.31,
+     "score": 0.669
+    },
+    {
+     "char": " ",
+     "start": 24.31,
+     "end": 24.35,
+     "score": 0.999
+    },
+    {
+     "char": "i",
+     "start": 24.35,
+     "end": 24.391,
+     "score": 0.902
+    },
+    {
+     "char": "t",
+     "start": 24.391,
+     "end": 24.471,
+     "score": 0.478
+    },
+    {
+     "char": "s",
+     "start": 24.471,
+     "end": 24.511,
+     "score": 0.534
+    },
+    {
+     "char": " ",
+     "start": 24.511,
+     "end": 24.632,
+     "score": 0.742
+    },
+    {
+     "char": "n",
+     "start": 24.632,
+     "end": 24.793,
+     "score": 0.963
+    },
+    {
+     "char": "o",
+     "start": 24.793,
+     "end": 24.913,
+     "score": 0.681
+    },
+    {
+     "char": "s",
+     "start": 24.913,
+     "end": 24.933,
+     "score": 1.0
+    },
+    {
+     "char": "e",
+     "start": 24.933,
+     "end": 25.014,
+     "score": 0.507
+    },
+    {
+     "char": " ",
+     "start": 25.014,
+     "end": 25.255,
+     "score": 0.904
+    },
+    {
+     "char": "s",
+     "start": 25.255,
+     "end": 25.275,
+     "score": 1.0
+    },
+    {
+     "char": "h",
+     "start": 25.275,
+     "end": 25.375,
+     "score": 0.8
+    },
+    {
+     "char": "o",
+     "start": 25.375,
+     "end": 25.395,
+     "score": 0.996
+    },
+    {
+     "char": "w",
+     "start": 25.395,
+     "end": 25.496,
+     "score": 0.713
+    },
+    {
+     "char": "s",
+     "start": 25.496,
+     "end": 25.556,
+     "score": 0.661
+    },
+    {
+     "char": " ",
+     "start": 25.556,
+     "end": 25.637,
+     "score": 0.504
+    },
+    {
+     "char": "t",
+     "start": 25.637,
+     "end": 25.657,
+     "score": 1.0
+    },
+    {
+     "char": "h",
+     "start": 25.657,
+     "end": 25.697,
+     "score": 1.0
+    },
+    {
+     "char": "e",
+     "start": 25.697,
+     "end": 25.737,
+     "score": 0.541
+    },
+    {
+     "char": " ",
+     "start": 25.737,
+     "end": 25.817,
+     "score": 0.603
+    },
+    {
+     "char": "w",
+     "start": 25.817,
+     "end": 25.918,
+     "score": 0.997
+    },
+    {
+     "char": "i",
+     "start": 25.918,
+     "end": 25.958,
+     "score": 1.0
+    },
+    {
+     "char": "n",
+     "start": 25.958,
+     "end": 26.039,
+     "score": 0.75
+    },
+    {
+     "char": "d",
+     "start": 26.039,
+     "end": 26.119,
+     "score": 0.75
+    },
+    {
+     "char": " ",
+     "start": 26.119,
+     "end": 26.179,
+     "score": 0.97
+    },
+    {
+     "char": "i",
+     "start": 26.179,
+     "end": 26.199,
+     "score": 1.0
+    },
+    {
+     "char": "t",
+     "start": 26.199,
+     "end": 26.26,
+     "score": 0.615
+    },
+    {
+     "char": " ",
+     "start": 26.26,
+     "end": 26.34,
+     "score": 0.798
+    },
+    {
+     "char": "f",
+     "start": 26.34,
+     "end": 26.44,
+     "score": 0.8
+    },
+    {
+     "char": "e",
+     "start": 26.44,
+     "end": 26.521,
+     "score": 1.0
+    },
+    {
+     "char": "e",
+     "start": 26.521,
+     "end": 26.561,
+     "score": 0.501
+    },
+    {
+     "char": "l",
+     "start": 26.561,
+     "end": 26.682,
+     "score": 0.834
+    },
+    {
+     "char": "s",
+     "start": 26.682,
+     "end": 26.722,
+     "score": 0.763
+    },
+    {
+     "char": ".",
+     "start": 26.722,
+     "end": 26.742,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "start": 27.194,
+   "end": 28.546,
+   "text": "It reaches wind speed,",
+   "words": [
+    {
+     "word": "It",
+     "start": 27.194,
+     "end": 27.275,
+     "score": 0.832
+    },
+    {
+     "word": "reaches",
+     "start": 27.376,
+     "end": 27.779,
+     "score": 0.78
+    },
+    {
+     "word": "wind",
+     "start": 27.9,
+     "end": 28.163,
+     "score": 0.8
+    },
+    {
+     "word": "speed,",
+     "start": 28.223,
+     "end": 28.546,
+     "score": 0.937
+    }
+   ],
+   "chars": [
+    {
+     "char": "I",
+     "start": 27.194,
+     "end": 27.214,
+     "score": 1.0
+    },
+    {
+     "char": "t",
+     "start": 27.214,
+     "end": 27.275,
+     "score": 0.665
+    },
+    {
+     "char": " ",
+     "start": 27.275,
+     "end": 27.376,
+     "score": 0.811
+    },
+    {
+     "char": "r",
+     "start": 27.376,
+     "end": 27.436,
+     "score": 0.712
+    },
+    {
+     "char": "e",
+     "start": 27.436,
+     "end": 27.477,
+     "score": 1.0
+    },
+    {
+     "char": "a",
+     "start": 27.477,
+     "end": 27.537,
+     "score": 0.999
+    },
+    {
+     "char": "c",
+     "start": 27.537,
+     "end": 27.577,
+     "score": 0.5
+    },
+    {
+     "char": "h",
+     "start": 27.577,
+     "end": 27.658,
+     "score": 0.998
+    },
+    {
+     "char": "e",
+     "start": 27.658,
+     "end": 27.698,
+     "score": 0.991
+    },
+    {
+     "char": "s",
+     "start": 27.698,
+     "end": 27.779,
+     "score": 0.261
+    },
+    {
+     "char": " ",
+     "start": 27.779,
+     "end": 27.9,
+     "score": 0.659
+    },
+    {
+     "char": "w",
+     "start": 27.9,
+     "end": 28.001,
+     "score": 0.984
+    },
+    {
+     "char": "i",
+     "start": 28.001,
+     "end": 28.042,
+     "score": 0.554
+    },
+    {
+     "char": "n",
+     "start": 28.042,
+     "end": 28.082,
+     "score": 0.925
+    },
+    {
+     "char": "d",
+     "start": 28.082,
+     "end": 28.163,
+     "score": 0.735
+    },
+    {
+     "char": " ",
+     "start": 28.163,
+     "end": 28.223,
+     "score": 0.661
+    },
+    {
+     "char": "s",
+     "start": 28.223,
+     "end": 28.304,
+     "score": 1.0
+    },
+    {
+     "char": "p",
+     "start": 28.304,
+     "end": 28.364,
+     "score": 0.67
+    },
+    {
+     "char": "e",
+     "start": 28.364,
+     "end": 28.465,
+     "score": 0.954
+    },
+    {
+     "char": "e",
+     "start": 28.465,
+     "end": 28.506,
+     "score": 1.0
+    },
+    {
+     "char": "d",
+     "start": 28.506,
+     "end": 28.526,
+     "score": 0.997
+    },
+    {
+     "char": ",",
+     "start": 28.526,
+     "end": 28.546,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "start": 29.003,
+   "end": 30.276,
+   "text": "the ribbon goes limp,",
+   "words": [
+    {
+     "word": "the",
+     "start": 29.003,
+     "end": 29.104,
+     "score": 0.816
+    },
+    {
+     "word": "ribbon",
+     "start": 29.164,
+     "end": 29.467,
+     "score": 0.82
+    },
+    {
+     "word": "goes",
+     "start": 29.528,
+     "end": 29.811,
+     "score": 0.619
+    },
+    {
+     "word": "limp,",
+     "start": 29.973,
+     "end": 30.276,
+     "score": 0.964
+    }
+   ],
+   "chars": [
+    {
+     "char": "t",
+     "start": 29.003,
+     "end": 29.023,
+     "score": 1.0
+    },
+    {
+     "char": "h",
+     "start": 29.023,
+     "end": 29.063,
+     "score": 0.503
+    },
+    {
+     "char": "e",
+     "start": 29.063,
+     "end": 29.104,
+     "score": 0.946
+    },
+    {
+     "char": " ",
+     "start": 29.104,
+     "end": 29.164,
+     "score": 0.828
+    },
+    {
+     "char": "r",
+     "start": 29.164,
+     "end": 29.225,
+     "score": 0.668
+    },
+    {
+     "char": "i",
+     "start": 29.225,
+     "end": 29.245,
+     "score": 1.0
+    },
+    {
+     "char": "b",
+     "start": 29.245,
+     "end": 29.306,
+     "score": 0.998
+    },
+    {
+     "char": "b",
+     "start": 29.306,
+     "end": 29.366,
+     "score": 1.0
+    },
+    {
+     "char": "o",
+     "start": 29.366,
+     "end": 29.407,
+     "score": 0.505
+    },
+    {
+     "char": "n",
+     "start": 29.407,
+     "end": 29.467,
+     "score": 0.75
+    },
+    {
+     "char": " ",
+     "start": 29.467,
+     "end": 29.528,
+     "score": 1.0
+    },
+    {
+     "char": "g",
+     "start": 29.528,
+     "end": 29.649,
+     "score": 0.962
+    },
+    {
+     "char": "o",
+     "start": 29.649,
+     "end": 29.69,
+     "score": 0.528
+    },
+    {
+     "char": "e",
+     "start": 29.69,
+     "end": 29.75,
+     "score": 0.519
+    },
+    {
+     "char": "s",
+     "start": 29.75,
+     "end": 29.811,
+     "score": 0.469
+    },
+    {
+     "char": " ",
+     "start": 29.811,
+     "end": 29.973,
+     "score": 0.835
+    },
+    {
+     "char": "l",
+     "start": 29.973,
+     "end": 30.053,
+     "score": 1.0
+    },
+    {
+     "char": "i",
+     "start": 30.053,
+     "end": 30.114,
+     "score": 0.835
+    },
+    {
+     "char": "m",
+     "start": 30.114,
+     "end": 30.175,
+     "score": 1.0
+    },
+    {
+     "char": "p",
+     "start": 30.175,
+     "end": 30.255,
+     "score": 0.988
+    },
+    {
+     "char": ",",
+     "start": 30.255,
+     "end": 30.276,
+     "score": 0.999
+    }
+   ]
+  },
+  {
+   "start": 30.822,
+   "end": 33.176,
+   "text": "and a sailboat would stall right here.",
+   "words": [
+    {
+     "word": "and",
+     "start": 30.822,
+     "end": 30.923,
+     "score": 0.748
+    },
+    {
+     "word": "a",
+     "start": 30.983,
+     "end": 31.023,
+     "score": 0.257
+    },
+    {
+     "word": "sailboat",
+     "start": 31.144,
+     "end": 31.727,
+     "score": 0.813
+    },
+    {
+     "word": "would",
+     "start": 31.768,
+     "end": 31.949,
+     "score": 0.973
+    },
+    {
+     "word": "stall",
+     "start": 32.07,
+     "end": 32.452,
+     "score": 0.888
+    },
+    {
+     "word": "right",
+     "start": 32.633,
+     "end": 32.874,
+     "score": 0.803
+    },
+    {
+     "word": "here.",
+     "start": 32.935,
+     "end": 33.176,
+     "score": 0.83
+    }
+   ],
+   "chars": [
+    {
+     "char": "a",
+     "start": 30.822,
+     "end": 30.842,
+     "score": 1.0
+    },
+    {
+     "char": "n",
+     "start": 30.842,
+     "end": 30.882,
+     "score": 0.7
+    },
+    {
+     "char": "d",
+     "start": 30.882,
+     "end": 30.923,
+     "score": 0.543
+    },
+    {
+     "char": " ",
+     "start": 30.923,
+     "end": 30.983,
+     "score": 0.383
+    },
+    {
+     "char": "a",
+     "start": 30.983,
+     "end": 31.023,
+     "score": 0.257
+    },
+    {
+     "char": " ",
+     "start": 31.023,
+     "end": 31.144,
+     "score": 0.999
+    },
+    {
+     "char": "s",
+     "start": 31.144,
+     "end": 31.265,
+     "score": 0.835
+    },
+    {
+     "char": "a",
+     "start": 31.265,
+     "end": 31.285,
+     "score": 1.0
+    },
+    {
+     "char": "i",
+     "start": 31.285,
+     "end": 31.365,
+     "score": 0.734
+    },
+    {
+     "char": "l",
+     "start": 31.365,
+     "end": 31.506,
+     "score": 0.708
+    },
+    {
+     "char": "b",
+     "start": 31.506,
+     "end": 31.567,
+     "score": 1.0
+    },
+    {
+     "char": "o",
+     "start": 31.567,
+     "end": 31.607,
+     "score": 0.562
+    },
+    {
+     "char": "a",
+     "start": 31.607,
+     "end": 31.667,
+     "score": 0.755
+    },
+    {
+     "char": "t",
+     "start": 31.667,
+     "end": 31.727,
+     "score": 0.907
+    },
+    {
+     "char": " ",
+     "start": 31.727,
+     "end": 31.768,
+     "score": 0.987
+    },
+    {
+     "char": "w",
+     "start": 31.768,
+     "end": 31.808,
+     "score": 0.923
+    },
+    {
+     "char": "o",
+     "start": 31.808,
+     "end": 31.848,
+     "score": 0.976
+    },
+    {
+     "char": "u",
+     "start": 31.848,
+     "end": 31.868,
+     "score": 0.997
+    },
+    {
+     "char": "l",
+     "start": 31.868,
+     "end": 31.909,
+     "score": 0.998
+    },
+    {
+     "char": "d",
+     "start": 31.909,
+     "end": 31.949,
+     "score": 0.969
+    },
+    {
+     "char": " ",
+     "start": 31.949,
+     "end": 32.07,
+     "score": 0.834
+    },
+    {
+     "char": "s",
+     "start": 32.07,
+     "end": 32.15,
+     "score": 0.75
+    },
+    {
+     "char": "t",
+     "start": 32.15,
+     "end": 32.311,
+     "score": 0.999
+    },
+    {
+     "char": "a",
+     "start": 32.311,
+     "end": 32.331,
+     "score": 0.983
+    },
+    {
+     "char": "l",
+     "start": 32.331,
+     "end": 32.391,
+     "score": 0.999
+    },
+    {
+     "char": "l",
+     "start": 32.391,
+     "end": 32.452,
+     "score": 0.709
+    },
+    {
+     "char": " ",
+     "start": 32.452,
+     "end": 32.633,
+     "score": 0.776
+    },
+    {
+     "char": "r",
+     "start": 32.633,
+     "end": 32.713,
+     "score": 1.0
+    },
+    {
+     "char": "i",
+     "start": 32.713,
+     "end": 32.754,
+     "score": 0.933
+    },
+    {
+     "char": "g",
+     "start": 32.754,
+     "end": 32.794,
+     "score": 0.504
+    },
+    {
+     "char": "h",
+     "start": 32.794,
+     "end": 32.814,
+     "score": 0.997
+    },
+    {
+     "char": "t",
+     "start": 32.814,
+     "end": 32.874,
+     "score": 0.581
+    },
+    {
+     "char": " ",
+     "start": 32.874,
+     "end": 32.935,
+     "score": 0.97
+    },
+    {
+     "char": "h",
+     "start": 32.935,
+     "end": 33.055,
+     "score": 0.758
+    },
+    {
+     "char": "e",
+     "start": 33.055,
+     "end": 33.096,
+     "score": 0.998
+    },
+    {
+     "char": "r",
+     "start": 33.096,
+     "end": 33.136,
+     "score": 0.501
+    },
+    {
+     "char": "e",
+     "start": 33.136,
+     "end": 33.156,
+     "score": 0.999
+    },
+    {
+     "char": ".",
+     "start": 33.156,
+     "end": 33.176,
+     "score": 0.895
+    }
+   ]
+  },
+  {
+   "start": 33.699,
+   "end": 36.053,
+   "text": "But the ground is still racing past.",
+   "words": [
+    {
+     "word": "But",
+     "start": 33.699,
+     "end": 33.82,
+     "score": 0.839
+    },
+    {
+     "word": "the",
+     "start": 33.88,
+     "end": 33.981,
+     "score": 0.887
+    },
+    {
+     "word": "ground",
+     "start": 34.041,
+     "end": 34.443,
+     "score": 0.897
+    },
+    {
+     "word": "is",
+     "start": 34.524,
+     "end": 34.584,
+     "score": 0.984
+    },
+    {
+     "word": "still",
+     "start": 34.725,
+     "end": 35.067,
+     "score": 0.841
+    },
+    {
+     "word": "racing",
+     "start": 35.188,
+     "end": 35.55,
+     "score": 0.856
+    },
+    {
+     "word": "past.",
+     "start": 35.63,
+     "end": 36.053,
+     "score": 0.788
+    }
+   ],
+   "chars": [
+    {
+     "char": "B",
+     "start": 33.699,
+     "end": 33.759,
+     "score": 0.998
+    },
+    {
+     "char": "u",
+     "start": 33.759,
+     "end": 33.8,
+     "score": 0.518
+    },
+    {
+     "char": "t",
+     "start": 33.8,
+     "end": 33.82,
+     "score": 1.0
+    },
+    {
+     "char": " ",
+     "start": 33.82,
+     "end": 33.88,
+     "score": 0.404
+    },
+    {
+     "char": "t",
+     "start": 33.88,
+     "end": 33.9,
+     "score": 1.0
+    },
+    {
+     "char": "h",
+     "start": 33.9,
+     "end": 33.92,
+     "score": 1.0
+    },
+    {
+     "char": "e",
+     "start": 33.92,
+     "end": 33.981,
+     "score": 0.662
+    },
+    {
+     "char": " ",
+     "start": 33.981,
+     "end": 34.041,
+     "score": 0.987
+    },
+    {
+     "char": "g",
+     "start": 34.041,
+     "end": 34.121,
+     "score": 0.982
+    },
+    {
+     "char": "r",
+     "start": 34.121,
+     "end": 34.262,
+     "score": 1.0
+    },
+    {
+     "char": "o",
+     "start": 34.262,
+     "end": 34.282,
+     "score": 1.0
+    },
+    {
+     "char": "u",
+     "start": 34.282,
+     "end": 34.323,
+     "score": 1.0
+    },
+    {
+     "char": "n",
+     "start": 34.323,
+     "end": 34.383,
+     "score": 0.668
+    },
+    {
+     "char": "d",
+     "start": 34.383,
+     "end": 34.443,
+     "score": 0.729
+    },
+    {
+     "char": " ",
+     "start": 34.443,
+     "end": 34.524,
+     "score": 0.742
+    },
+    {
+     "char": "i",
+     "start": 34.524,
+     "end": 34.544,
+     "score": 1.0
+    },
+    {
+     "char": "s",
+     "start": 34.544,
+     "end": 34.584,
+     "score": 0.968
+    },
+    {
+     "char": " ",
+     "start": 34.584,
+     "end": 34.725,
+     "score": 0.856
+    },
+    {
+     "char": "s",
+     "start": 34.725,
+     "end": 34.826,
+     "score": 0.8
+    },
+    {
+     "char": "t",
+     "start": 34.826,
+     "end": 34.906,
+     "score": 0.769
+    },
+    {
+     "char": "i",
+     "start": 34.906,
+     "end": 34.926,
+     "score": 1.0
+    },
+    {
+     "char": "l",
+     "start": 34.926,
+     "end": 35.007,
+     "score": 1.0
+    },
+    {
+     "char": "l",
+     "start": 35.007,
+     "end": 35.067,
+     "score": 0.635
+    },
+    {
+     "char": " ",
+     "start": 35.067,
+     "end": 35.188,
+     "score": 0.766
+    },
+    {
+     "char": "r",
+     "start": 35.188,
+     "end": 35.248,
+     "score": 1.0
+    },
+    {
+     "char": "a",
+     "start": 35.248,
+     "end": 35.329,
+     "score": 0.909
+    },
+    {
+     "char": "c",
+     "start": 35.329,
+     "end": 35.429,
+     "score": 1.0
+    },
+    {
+     "char": "i",
+     "start": 35.429,
+     "end": 35.449,
+     "score": 1.0
+    },
+    {
+     "char": "n",
+     "start": 35.449,
+     "end": 35.49,
+     "score": 0.582
+    },
+    {
+     "char": "g",
+     "start": 35.49,
+     "end": 35.55,
+     "score": 0.642
+    },
+    {
+     "char": " ",
+     "start": 35.55,
+     "end": 35.63,
+     "score": 0.858
+    },
+    {
+     "char": "p",
+     "start": 35.63,
+     "end": 35.852,
+     "score": 1.0
+    },
+    {
+     "char": "a",
+     "start": 35.852,
+     "end": 35.912,
+     "score": 0.375
+    },
+    {
+     "char": "s",
+     "start": 35.912,
+     "end": 36.013,
+     "score": 0.855
+    },
+    {
+     "char": "t",
+     "start": 36.013,
+     "end": 36.033,
+     "score": 0.711
+    },
+    {
+     "char": ".",
+     "start": 36.033,
+     "end": 36.053,
+     "score": 1.0
+    }
+   ]
+  },
+  {
+   "start": 36.503,
+   "end": 38.097,
+   "text": "The wheels turn the propeller,",
+   "words": [
+    {
+     "word": "The",
+     "start": 36.503,
+     "end": 36.584,
+     "score": 0.986
+    },
+    {
+     "word": "wheels",
+     "start": 36.644,
+     "end": 37.028,
+     "score": 0.756
+    },
+    {
+     "word": "turn",
+     "start": 37.128,
+     "end": 37.411,
+     "score": 0.8
+    },
+    {
+     "word": "the",
+     "start": 37.431,
+     "end": 37.512,
+     "score": 0.835
+    },
+    {
+     "word": "propeller,",
+     "start": 37.552,
+     "end": 38.097,
+     "score": 0.954
+    }
+   ],
+   "chars": [
+    {
+     "char": "T",
+     "start": 36.503,
+     "end": 36.523,
+     "score": 1.0
+    },
+    {
+     "char": "h",
+     "start": 36.523,
+     "end": 36.543,
+     "score": 1.0
+    },
+    {
+     "char": "e",
+     "start": 36.543,
+     "end": 36.584,
+     "score": 0.958
+    },
+    {
+     "char": " ",
+     "start": 36.584,
+     "end": 36.644,
+     "score": 0.669
+    },
+    {
+     "char": "w",
+     "start": 36.644,
+     "end": 36.664,
+     "score": 1.0
+    },
+    {
+     "char": "h",
+     "start": 36.664,
+     "end": 36.725,
+     "score": 0.692
+    },
+    {
+     "char": "e",
+     "start": 36.725,
+     "end": 36.745,
+     "score": 1.0
+    },
+    {
+     "char": "e",
+     "start": 36.745,
+     "end": 36.866,
+     "score": 0.504
+    },
+    {
+     "char": "l",
+     "start": 36.866,
+     "end": 36.967,
+     "score": 0.967
+    },
+    {
+     "char": "s",
+     "start": 36.967,
+     "end": 37.028,
+     "score": 0.375
+    },
+    {
+     "char": " ",
+     "start": 37.028,
+     "end": 37.128,
+     "score": 0.836
+    },
+    {
+     "char": "t",
+     "start": 37.128,
+     "end": 37.25,
+     "score": 1.0
+    },
+    {
+     "char": "u",
+     "start": 37.25,
+     "end": 37.27,
+     "score": 0.999
+    },
+    {
+     "char": "r",
+     "start": 37.27,
+     "end": 37.31,
+     "score": 0.593
+    },
+    {
+     "char": "n",
+     "start": 37.31,
+     "end": 37.411,
+     "score": 0.61
+    },
+    {
+     "char": " ",
+     "start": 37.411,
+     "end": 37.431,
+     "score": 1.0
+    },
+    {
+     "char": "t",
+     "start": 37.431,
+     "end": 37.451,
+     "score": 1.0
+    },
+    {
+     "char": "h",
+     "start": 37.451,
+     "end": 37.471,
+     "score": 1.0
+    },
+    {
+     "char": "e",
+     "start": 37.471,
+     "end": 37.512,
+     "score": 0.505
+    },
+    {
+     "char": " ",
+     "start": 37.512,
+     "end": 37.552,
+     "score": 0.528
+    },
+    {
+     "char": "p",
+     "start": 37.552,
+     "end": 37.572,
+     "score": 1.0
+    },
+    {
+     "char": "r",
+     "start": 37.572,
+     "end": 37.633,
+     "score": 0.672
+    },
+    {
+     "char": "o",
+     "start": 37.633,
+     "end": 37.714,
+     "score": 0.999
+    },
+    {
+     "char": "p",
+     "start": 37.714,
+     "end": 37.855,
+     "score": 0.999
+    },
+    {
+     "char": "e",
+     "start": 37.855,
+     "end": 37.875,
+     "score": 1.0
+    },
+    {
+     "char": "l",
+     "start": 37.875,
+     "end": 37.956,
+     "score": 0.976
+    },
+    {
+     "char": "l",
+     "start": 37.956,
+     "end": 38.036,
+     "score": 0.953
+    },
+    {
+     "char": "e",
+     "start": 38.036,
+     "end": 38.056,
+     "score": 0.999
+    },
+    {
+     "char": "r",
+     "start": 38.056,
+     "end": 38.077,
+     "score": 0.998
+    },
+    {
+     "char": ",",
+     "start": 38.077,
+     "end": 38.097,
+     "score": 0.942
+    }
+   ]
+  },
+  {
+   "start": 38.502,
+   "end": 40.735,
+   "text": "and it shoves that still air backwards.",
+   "words": [
+    {
+     "word": "and",
+     "start": 38.502,
+     "end": 38.623,
+     "score": 0.773
+    },
+    {
+     "word": "it",
+     "start": 38.663,
+     "end": 38.724,
+     "score": 0.998
+    },
+    {
+     "word": "shoves",
+     "start": 38.864,
+     "end": 39.166,
+     "score": 0.856
+    },
+    {
+     "word": "that",
+     "start": 39.227,
+     "end": 39.428,
+     "score": 0.876
+    },
+    {
+     "word": "still",
+     "start": 39.548,
+     "end": 39.89,
+     "score": 0.943
+    },
+    {
+     "word": "air",
+     "start": 39.951,
+     "end": 40.112,
+     "score": 0.805
+    },
+    {
+     "word": "backwards.",
+     "start": 40.232,
+     "end": 40.735,
+     "score": 0.972
+    }
+   ],
+   "chars": [
+    {
+     "char": "a",
+     "start": 38.502,
+     "end": 38.522,
+     "score": 0.997
+    },
+    {
+     "char": "n",
+     "start": 38.522,
+     "end": 38.563,
+     "score": 0.688
+    },
+    {
+     "char": "d",
+     "start": 38.563,
+     "end": 38.623,
+     "score": 0.633
+    },
+    {
+     "char": " ",
+     "start": 38.623,
+     "end": 38.663,
+     "score": 0.967
+    },
+    {
+     "char": "i",
+     "start": 38.663,
+     "end": 38.683,
+     "score": 0.997
+    },
+    {
+     "char": "t",
+     "start": 38.683,
+     "end": 38.724,
+     "score": 0.998
+    },
+    {
+     "char": " ",
+     "start": 38.724,
+     "end": 38.864,
+     "score": 0.857
+    },
+    {
+     "char": "s",
+     "start": 38.864,
+     "end": 38.884,
+     "score": 1.0
+    },
+    {
+     "char": "h",
+     "start": 38.884,
+     "end": 38.985,
+     "score": 1.0
+    },
+    {
+     "char": "o",
+     "start": 38.985,
+     "end": 39.025,
+     "score": 1.0
+    },
+    {
+     "char": "v",
+     "start": 39.025,
+     "end": 39.066,
+     "score": 0.515
+    },
+    {
+     "char": "e",
+     "start": 39.066,
+     "end": 39.126,
+     "score": 0.665
+    },
+    {
+     "char": "s",
+     "start": 39.126,
+     "end": 39.166,
+     "score": 0.955
+    },
+    {
+     "char": " ",
+     "start": 39.166,
+     "end": 39.227,
+     "score": 0.362
+    },
+    {
+     "char": "t",
+     "start": 39.227,
+     "end": 39.247,
+     "score": 1.0
+    },
+    {
+     "char": "h",
+     "start": 39.247,
+     "end": 39.307,
+     "score": 0.986
+    },
+    {
+     "char": "a",
+     "start": 39.307,
+     "end": 39.347,
+     "score": 0.999
+    },
+    {
+     "char": "t",
+     "start": 39.347,
+     "end": 39.428,
+     "score": 0.517
+    },
+    {
+     "char": " ",
+     "start": 39.428,
+     "end": 39.548,
+     "score": 0.992
+    },
+    {
+     "char": "s",
+     "start": 39.548,
+     "end": 39.649,
+     "score": 0.8
+    },
+    {
+     "char": "t",
+     "start": 39.649,
+     "end": 39.75,
+     "score": 0.973
+    },
+    {
+     "char": "i",
+     "start": 39.75,
+     "end": 39.77,
+     "score": 1.0
+    },
+    {
+     "char": "l",
+     "start": 39.77,
+     "end": 39.85,
+     "score": 1.0
+    },
+    {
+     "char": "l",
+     "start": 39.85,
+     "end": 39.89,
+     "score": 0.942
+    },
+    {
+     "char": " ",
+     "start": 39.89,
+     "end": 39.951,
+     "score": 0.753
+    },
+    {
+     "char": "a",
+     "start": 39.951,
+     "end": 39.991,
+     "score": 0.935
+    },
+    {
+     "char": "i",
+     "start": 39.991,
+     "end": 40.051,
+     "score": 0.805
+    },
+    {
+     "char": "r",
+     "start": 40.051,
+     "end": 40.112,
+     "score": 0.676
+    },
+    {
+     "char": " ",
+     "start": 40.112,
+     "end": 40.232,
+     "score": 0.833
+    },
+    {
+     "char": "b",
+     "start": 40.232,
+     "end": 40.313,
+     "score": 1.0
+    },
+    {
+     "char": "a",
+     "start": 40.313,
+     "end": 40.333,
+     "score": 1.0
+    },
+    {
+     "char": "c",
+     "start": 40.333,
+     "end": 40.393,
+     "score": 0.99
+    },
+    {
+     "char": "k",
+     "start": 40.393,
+     "end": 40.514,
+     "score": 0.864
+    },
+    {
+     "char": "w",
+     "start": 40.514,
+     "end": 40.595,
+     "score": 1.0
+    },
+    {
+     "char": "a",
+     "start": 40.595,
+     "end": 40.615,
+     "score": 0.999
+    },
+    {
+     "char": "r",
+     "start": 40.615,
+     "end": 40.655,
+     "score": 0.996
+    },
+    {
+     "char": "d",
+     "start": 40.655,
+     "end": 40.695,
+     "score": 1.0
+    },
+    {
+     "char": "s",
+     "start": 40.695,
+     "end": 40.715,
+     "score": 0.98
+    },
+    {
+     "char": ".",
+     "start": 40.715,
+     "end": 40.735,
+     "score": 0.892
+    }
+   ]
+  },
+  {
+   "start": 41.349,
+   "end": 42.84,
+   "text": "It's low gear on a bike.",
+   "words": [
+    {
+     "word": "It's",
+     "start": 41.349,
+     "end": 41.49,
+     "score": 0.495
+    },
+    {
+     "word": "low",
+     "start": 41.631,
+     "end": 41.852,
+     "score": 0.933
+    },
+    {
+     "word": "gear",
+     "start": 41.913,
+     "end": 42.256,
+     "score": 0.877
+    },
+    {
+     "word": "on",
+     "start": 42.316,
+     "end": 42.397,
+     "score": 0.845
+    },
+    {
+     "word": "a",
+     "start": 42.437,
+     "end": 42.457,
+     "score": 0.994
+    },
+    {
+     "word": "bike.",
+     "start": 42.518,
+     "end": 42.84,
+     "score": 0.933
+    }
+   ],
+   "chars": [
+    {
+     "char": "I",
+     "start": 41.349,
+     "end": 41.369,
+     "score": 1.0
+    },
+    {
+     "char": "t",
+     "start": 41.369,
+     "end": 41.409,
+     "score": 0.552
+    },
+    {
+     "char": "'",
+     "start": 41.409,
+     "end": 41.429,
+     "score": 0.066
+    },
+    {
+     "char": "s",
+     "start": 41.429,
+     "end": 41.49,
+     "score": 0.363
+    },
+    {
+     "char": " ",
+     "start": 41.49,
+     "end": 41.631,
+     "score": 0.999
+    },
+    {
+     "char": "l",
+     "start": 41.631,
+     "end": 41.752,
+     "score": 0.997
+    },
+    {
+     "char": "o",
+     "start": 41.752,
+     "end": 41.772,
+     "score": 1.0
+    },
+    {
+     "char": "w",
+     "start": 41.772,
+     "end": 41.852,
+     "score": 0.801
+    },
+    {
+     "char": " ",
+     "start": 41.852,
+     "end": 41.913,
+     "score": 0.766
+    },
+    {
+     "char": "g",
+     "start": 41.913,
+     "end": 42.034,
+     "score": 1.0
+    },
+    {
+     "char": "e",
+     "start": 42.034,
+     "end": 42.114,
+     "score": 1.0
+    },
+    {
+     "char": "a",
+     "start": 42.114,
+     "end": 42.155,
+     "score": 0.91
+    },
+    {
+     "char": "r",
+     "start": 42.155,
+     "end": 42.256,
+     "score": 0.598
+    },
+    {
+     "char": " ",
+     "start": 42.256,
+     "end": 42.316,
+     "score": 0.999
+    },
+    {
+     "char": "o",
+     "start": 42.316,
+     "end": 42.336,
+     "score": 0.999
+    },
+    {
+     "char": "n",
+     "start": 42.336,
+     "end": 42.397,
+     "score": 0.692
+    },
+    {
+     "char": " ",
+     "start": 42.397,
+     "end": 42.437,
+     "score": 0.5
+    },
+    {
+     "char": "a",
+     "start": 42.437,
+     "end": 42.457,
+     "score": 0.994
+    },
+    {
+     "char": " ",
+     "start": 42.457,
+     "end": 42.518,
+     "score": 0.675
+    },
+    {
+     "char": "b",
+     "start": 42.518,
+     "end": 42.679,
+     "score": 1.0
+    },
+    {
+     "char": "i",
+     "start": 42.679,
+     "end": 42.739,
+     "score": 0.999
+    },
+    {
+     "char": "k",
+     "start": 42.739,
+     "end": 42.78,
+     "score": 0.999
+    },
+    {
+     "char": "e",
+     "start": 42.78,
+     "end": 42.82,
+     "score": 0.978
+    },
+    {
+     "char": ".",
+     "start": 42.82,
+     "end": 42.84,
+     "score": 0.69
+    }
+   ]
+  },
+  {
+   "start": 43.244,
+   "end": 47.162,
+   "text": "The ground rushes past fast, so a light drag on the wheels",
+   "words": [
+    {
+     "word": "The",
+     "start": 43.244,
+     "end": 43.344,
+     "score": 0.849
+    },
+    {
+     "word": "ground",
+     "start": 43.384,
+     "end": 43.786,
+     "score": 0.801
+    },
+    {
+     "word": "rushes",
+     "start": 43.947,
+     "end": 44.289,
+     "score": 0.91
+    },
+    {
+     "word": "past",
+     "start": 44.389,
+     "end": 44.69,
+     "score": 0.879
+    },
+    {
+     "word": "fast,",
+     "start": 44.871,
+     "end": 45.293,
+     "score": 0.873
+    },
+    {
+     "word": "so",
+     "start": 45.615,
+     "end": 45.775,
+     "score": 0.95
+    },
+    {
+     "word": "a",
+     "start": 45.836,
+     "end": 45.856,
+     "score": 0.999
+    },
+    {
+     "word": "light",
+     "start": 45.956,
+     "end": 46.197,
+     "score": 0.864
+    },
+    {
+     "word": "drag",
+     "start": 46.278,
+     "end": 46.519,
+     "score": 0.913
+    },
+    {
+     "word": "on",
+     "start": 46.559,
+     "end": 46.639,
+     "score": 0.832
+    },
+    {
+     "word": "the",
+     "start": 46.659,
+     "end": 46.74,
+     "score": 0.831
+    },
+    {
+     "word": "wheels",
+     "start": 46.82,
+     "end": 47.162,
+     "score": 0.831
+    }
+   ],
+   "chars": [
+    {
+     "char": "T",
+     "start": 43.244,
+     "end": 43.264,
+     "score": 0.999
+    },
+    {
+     "char": "h",
+     "start": 43.264,
+     "end": 43.304,
+     "score": 0.999
+    },
+    {
+     "char": "e",
+     "start": 43.304,
+     "end": 43.344,
+     "score": 0.549
+    },
+    {
+     "char": " ",
+     "start": 43.344,
+     "end": 43.384,
+     "score": 0.998
+    },
+    {
+     "char": "g",
+     "start": 43.384,
+     "end": 43.465,
+     "score": 0.75
+    },
+    {
+     "char": "r",
+     "start": 43.465,
+     "end": 43.565,
+     "score": 1.0
+    },
+    {
+     "char": "o",
+     "start": 43.565,
+     "end": 43.585,
+     "score": 1.0
+    },
+    {
+     "char": "u",
+     "start": 43.585,
+     "end": 43.646,
+     "score": 0.67
+    },
+    {
+     "char": "n",
+     "start": 43.646,
+     "end": 43.686,
+     "score": 0.793
+    },
+    {
+     "char": "d",
+     "start": 43.686,
+     "end": 43.786,
+     "score": 0.595
+    },
+    {
+     "char": " ",
+     "start": 43.786,
+     "end": 43.947,
+     "score": 0.855
+    },
+    {
+     "char": "r",
+     "start": 43.947,
+     "end": 44.047,
+     "score": 0.8
+    },
+    {
+     "char": "u",
+     "start": 44.047,
+     "end": 44.088,
+     "score": 0.998
+    },
+    {
+     "char": "s",
+     "start": 44.088,
+     "end": 44.128,
+     "score": 0.989
+    },
+    {
+     "char": "h",
+     "start": 44.128,
+     "end": 44.208,
+     "score": 0.992
+    },
+    {
+     "char": "e",
+     "start": 44.208,
+     "end": 44.248,
+     "score": 0.997
+    },
+    {
+     "char": "s",
+     "start": 44.248,
+     "end": 44.289,
+     "score": 0.685
+    },
+    {
+     "char": " ",
+     "start": 44.289,
+     "end": 44.389,
+     "score": 0.777
+    },
+    {
+     "char": "p",
+     "start": 44.389,
+     "end": 44.51,
+     "score": 1.0
+    },
+    {
+     "char": "a",
+     "start": 44.51,
+     "end": 44.55,
+     "score": 0.544
+    },
+    {
+     "char": "s",
+     "start": 44.55,
+     "end": 44.63,
+     "score": 0.999
+    },
+    {
+     "char": "t",
+     "start": 44.63,
+     "end": 44.69,
+     "score": 0.971
+    },
+    {
+     "char": " ",
+     "start": 44.69,
+     "end": 44.871,
+     "score": 0.907
+    },
+    {
+     "char": "f",
+     "start": 44.871,
+     "end": 45.072,
+     "score": 0.996
+    },
+    {
+     "char": "a",
+     "start": 45.072,
+     "end": 45.132,
+     "score": 0.381
+    },
+    {
+     "char": "s",
+     "start": 45.132,
+     "end": 45.213,
+     "score": 0.996
+    },
+    {
+     "char": "t",
+     "start": 45.213,
+     "end": 45.273,
+     "score": 0.992
+    },
+    {
+     "char": ",",
+     "start": 45.273,
+     "end": 45.293,
+     "score": 0.999
+    },
+    {
+     "char": " ",
+     "start": 45.293,
+     "end": 45.615,
+     "score": 0.972
+    },
+    {
+     "char": "s",
+     "start": 45.615,
+     "end": 45.695,
+     "score": 0.964
+    },
+    {
+     "char": "o",
+     "start": 45.695,
+     "end": 45.775,
+     "score": 0.936
+    },
+    {
+     "char": " ",
+     "start": 45.775,
+     "end": 45.836,
+     "score": 0.366
+    },
+    {
+     "char": "a",
+     "start": 45.836,
+     "end": 45.856,
+     "score": 0.999
+    },
+    {
+     "char": " ",
+     "start": 45.856,
+     "end": 45.956,
+     "score": 0.719
+    },
+    {
+     "char": "l",
+     "start": 45.956,
+     "end": 46.057,
+     "score": 0.816
+    },
+    {
+     "char": "i",
+     "start": 46.057,
+     "end": 46.097,
+     "score": 0.993
+    },
+    {
+     "char": "g",
+     "start": 46.097,
+     "end": 46.117,
+     "score": 1.0
+    },
+    {
+     "char": "h",
+     "start": 46.117,
+     "end": 46.157,
+     "score": 0.511
+    },
+    {
+     "char": "t",
+     "start": 46.157,
+     "end": 46.197,
+     "score": 0.998
+    },
+    {
+     "char": " ",
+     "start": 46.197,
+     "end": 46.278,
+     "score": 0.745
+    },
+    {
+     "char": "d",
+     "start": 46.278,
+     "end": 46.338,
+     "score": 0.667
+    },
+    {
+     "char": "r",
+     "start": 46.338,
+     "end": 46.398,
+     "score": 0.992
+    },
+    {
+     "char": "a",
+     "start": 46.398,
+     "end": 46.458,
+     "score": 1.0
+    },
+    {
+     "char": "g",
+     "start": 46.458,
+     "end": 46.519,
+     "score": 0.994
+    },
+    {
+     "char": " ",
+     "start": 46.519,
+     "end": 46.559,
+     "score": 0.671
+    },
+    {
+     "char": "o",
+     "start": 46.559,
+     "end": 46.579,
+     "score": 0.999
+    },
+    {
+     "char": "n",
+     "start": 46.579,
+     "end": 46.639,
+     "score": 0.664
+    },
+    {
+     "char": " ",
+     "start": 46.639,
+     "end": 46.659,
+     "score": 1.0
+    },
+    {
+     "char": "t",
+     "start": 46.659,
+     "end": 46.679,
+     "score": 0.996
+    },
+    {
+     "char": "h",
+     "start": 46.679,
+     "end": 46.7,
+     "score": 0.997
+    },
+    {
+     "char": "e",
+     "start": 46.7,
+     "end": 46.74,
+     "score": 0.5
+    },
+    {
+     "char": " ",
+     "start": 46.74,
+     "end": 46.82,
+     "score": 0.5
+    },
+    {
+     "char": "w",
+     "start": 46.82,
+     "end": 46.84,
+     "score": 1.0
+    },
+    {
+     "char": "h",
+     "start": 46.84,
+     "end": 46.921,
+     "score": 0.5
+    },
+    {
+     "char": "e",
+     "start": 46.921,
+     "end": 47.001,
+     "score": 1.0
+    },
+    {
+     "char": "e",
+     "start": 47.001,
+     "end": 47.041,
+     "score": 0.692
+    },
+    {
+     "char": "l",
+     "start": 47.041,
+     "end": 47.142,
+     "score": 0.8
+    },
+    {
+     "char": "s",
+     "start": 47.142,
+     "end": 47.162,
+     "score": 0.996
+    }
+   ]
+  },
+  {
+   "start": 47.476,
+   "end": 50.13,
+   "text": "becomes a strong shove on the slow air.",
+   "words": [
+    {
+     "word": "becomes",
+     "start": 47.476,
+     "end": 47.838,
+     "score": 0.944
+    },
+    {
+     "word": "a",
+     "start": 47.898,
+     "end": 47.938,
+     "score": 0.5
+    },
+    {
+     "word": "strong",
+     "start": 48.059,
+     "end": 48.501,
+     "score": 0.785
+    },
+    {
+     "word": "shove",
+     "start": 48.662,
+     "end": 49.044,
+     "score": 0.856
+    },
+    {
+     "word": "on",
+     "start": 49.165,
+     "end": 49.245,
+     "score": 0.833
+    },
+    {
+     "word": "the",
+     "start": 49.285,
+     "end": 49.366,
+     "score": 0.856
+    },
+    {
+     "word": "slow",
+     "start": 49.466,
+     "end": 49.828,
+     "score": 0.9
+    },
+    {
+     "word": "air.",
+     "start": 50.029,
+     "end": 50.13,
+     "score": 0.998
+    }
+   ],
+   "chars": [
+    {
+     "char": "b",
+     "start": 47.476,
+     "end": 47.516,
+     "score": 1.0
+    },
+    {
+     "char": "e",
+     "start": 47.516,
+     "end": 47.597,
+     "score": 1.0
+    },
+    {
+     "char": "c",
+     "start": 47.597,
+     "end": 47.677,
+     "score": 1.0
+    },
+    {
+     "char": "o",
+     "start": 47.677,
+     "end": 47.697,
+     "score": 0.999
+    },
+    {
+     "char": "m",
+     "start": 47.697,
+     "end": 47.737,
+     "score": 0.999
+    },
+    {
+     "char": "e",
+     "start": 47.737,
+     "end": 47.778,
+     "score": 0.998
+    },
+    {
+     "char": "s",
+     "start": 47.778,
+     "end": 47.838,
+     "score": 0.615
+    },
+    {
+     "char": " ",
+     "start": 47.838,
+     "end": 47.898,
+     "score": 0.371
+    },
+    {
+     "char": "a",
+     "start": 47.898,
+     "end": 47.938,
+     "score": 0.5
+    },
+    {
+     "char": " ",
+     "start": 47.938,
+     "end": 48.059,
+     "score": 0.755
+    },
+    {
+     "char": "s",
+     "start": 48.059,
+     "end": 48.14,
+     "score": 1.0
+    },
+    {
+     "char": "t",
+     "start": 48.14,
+     "end": 48.2,
+     "score": 0.706
+    },
+    {
+     "char": "r",
+     "start": 48.2,
+     "end": 48.32,
+     "score": 0.838
+    },
+    {
+     "char": "o",
+     "start": 48.32,
+     "end": 48.341,
+     "score": 1.0
+    },
+    {
+     "char": "n",
+     "start": 48.341,
+     "end": 48.401,
+     "score": 0.445
+    },
+    {
+     "char": "g",
+     "start": 48.401,
+     "end": 48.501,
+     "score": 0.723
+    },
+    {
+     "char": " ",
+     "start": 48.501,
+     "end": 48.662,
+     "score": 0.946
+    },
+    {
+     "char": "s",
+     "start": 48.662,
+     "end": 48.702,
+     "score": 0.5
+    },
+    {
+     "char": "h",
+     "start": 48.702,
+     "end": 48.863,
+     "score": 1.0
+    },
+    {
+     "char": "o",
+     "start": 48.863,
+     "end": 48.944,
+     "score": 0.852
+    },
+    {
+     "char": "v",
+     "start": 48.944,
+     "end": 48.984,
+     "score": 0.999
+    },
+    {
+     "char": "e",
+     "start": 48.984,
+     "end": 49.044,
+     "score": 0.928
+    },
+    {
+     "char": " ",
+     "start": 49.044,
+     "end": 49.165,
+     "score": 0.833
+    },
+    {
+     "char": "o",
+     "start": 49.165,
+     "end": 49.185,
+     "score": 1.0
+    },
+    {
+     "char": "n",
+     "start": 49.185,
+     "end": 49.245,
+     "score": 0.666
+    },
+    {
+     "char": " ",
+     "start": 49.245,
+     "end": 49.285,
+     "score": 0.5
+    },
+    {
+     "char": "t",
+     "start": 49.285,
+     "end": 49.305,
+     "score": 0.998
+    },
+    {
+     "char": "h",
+     "start": 49.305,
+     "end": 49.326,
+     "score": 0.999
+    },
+    {
+     "char": "e",
+     "start": 49.326,
+     "end": 49.366,
+     "score": 0.572
+    },
+    {
+     "char": " ",
+     "start": 49.366,
+     "end": 49.466,
+     "score": 0.602
+    },
+    {
+     "char": "s",
+     "start": 49.466,
+     "end": 49.587,
+     "score": 0.834
+    },
+    {
+     "char": "l",
+     "start": 49.587,
+     "end": 49.687,
+     "score": 1.0
+    },
+    {
+     "char": "o",
+     "start": 49.687,
+     "end": 49.728,
+     "score": 0.966
+    },
+    {
+     "char": "w",
+     "start": 49.728,
+     "end": 49.828,
+     "score": 0.8
+    },
+    {
+     "char": " ",
+     "start": 49.828,
+     "end": 50.029,
+     "score": 0.916
+    },
+    {
+     "char": "a",
+     "start": 50.029,
+     "end": 50.049,
+     "score": 1.0
+    },
+    {
+     "char": "i",
+     "start": 50.049,
+     "end": 50.089,
+     "score": 1.0
+    },
+    {
+     "char": "r",
+     "start": 50.089,
+     "end": 50.11,
+     "score": 1.0
+    },
+    {
+     "char": ".",
+     "start": 50.11,
+     "end": 50.13,
+     "score": 0.993
+    }
+   ]
+  },
+  {
+   "start": 50.668,
+   "end": 52.1,
+   "text": "So it keeps speeding up:",
+   "words": [
+    {
+     "word": "So",
+     "start": 50.668,
+     "end": 50.789,
+     "score": 0.931
+    },
+    {
+     "word": "it",
+     "start": 50.849,
+     "end": 50.93,
+     "score": 0.828
+    },
+    {
+     "word": "keeps",
+     "start": 51.011,
+     "end": 51.333,
+     "score": 0.787
+    },
+    {
+     "word": "speeding",
+     "start": 51.434,
+     "end": 51.858,
+     "score": 0.896
+    },
+    {
+     "word": "up:",
+     "start": 51.999,
+     "end": 52.1,
+     "score": 0.998
+    }
+   ],
+   "chars": [
+    {
+     "char": "S",
+     "start": 50.668,
+     "end": 50.748,
+     "score": 0.862
+    },
+    {
+     "char": "o",
+     "start": 50.748,
+     "end": 50.789,
+     "score": 1.0
+    },
+    {
+     "char": " ",
+     "start": 50.789,
+     "end": 50.849,
+     "score": 0.673
+    },
+    {
+     "char": "i",
+     "start": 50.849,
+     "end": 50.869,
+     "score": 0.998
+    },
+    {
+     "char": "t",
+     "start": 50.869,
+     "end": 50.93,
+     "score": 0.659
+    },
+    {
+     "char": " ",
+     "start": 50.93,
+     "end": 51.011,
+     "score": 0.999
+    },
+    {
+     "char": "k",
+     "start": 51.011,
+     "end": 51.071,
+     "score": 0.998
+    },
+    {
+     "char": "e",
+     "start": 51.071,
+     "end": 51.172,
+     "score": 0.801
+    },
+    {
+     "char": "e",
+     "start": 51.172,
+     "end": 51.192,
+     "score": 1.0
+    },
+    {
+     "char": "p",
+     "start": 51.192,
+     "end": 51.273,
+     "score": 0.76
+    },
+    {
+     "char": "s",
+     "start": 51.273,
+     "end": 51.333,
+     "score": 0.377
+    },
+    {
+     "char": " ",
+     "start": 51.333,
+     "end": 51.434,
+     "score": 0.851
+    },
+    {
+     "char": "s",
+     "start": 51.434,
+     "end": 51.515,
+     "score": 1.0
+    },
+    {
+     "char": "p",
+     "start": 51.515,
+     "end": 51.575,
+     "score": 0.782
+    },
+    {
+     "char": "e",
+     "start": 51.575,
+     "end": 51.656,
+     "score": 1.0
+    },
+    {
+     "char": "e",
+     "start": 51.656,
+     "end": 51.696,
+     "score": 1.0
+    },
+    {
+     "char": "d",
+     "start": 51.696,
+     "end": 51.757,
+     "score": 1.0
+    },
+    {
+     "char": "i",
+     "start": 51.757,
+     "end": 51.777,
+     "score": 1.0
+    },
+    {
+     "char": "n",
+     "start": 51.777,
+     "end": 51.817,
+     "score": 0.587
+    },
+    {
+     "char": "g",
+     "start": 51.817,
+     "end": 51.858,
+     "score": 0.8
+    },
+    {
+     "char": " ",
+     "start": 51.858,
+     "end": 51.999,
+     "score": 0.858
+    },
+    {
+     "char": "u",
+     "start": 51.999,
+     "end": 52.039,
+     "score": 0.995
+    },
+    {
+     "char": "p",
+     "start": 52.039,
+     "end": 52.08,
+     "score": 1.0
+    },
+    {
+     "char": ":",
+     "start": 52.08,
+     "end": 52.1,
+     "score": 0.998
+    }
+   ]
+  },
+  {
+   "start": 52.549,
+   "end": 54.943,
+   "text": "two point eight times the speed of the wind.",
+   "words": [
+    {
+     "word": "two",
+     "start": 52.549,
+     "end": 52.71,
+     "score": 0.87
+    },
+    {
+     "word": "point",
+     "start": 52.79,
+     "end": 53.032,
+     "score": 0.809
+    },
+    {
+     "word": "eight",
+     "start": 53.173,
+     "end": 53.354,
+     "score": 0.689
+    },
+    {
+     "word": "times",
+     "start": 53.414,
+     "end": 53.796,
+     "score": 0.785
+    },
+    {
+     "word": "the",
+     "start": 53.877,
+     "end": 53.957,
+     "score": 0.998
+    },
+    {
+     "word": "speed",
+     "start": 54.038,
+     "end": 54.36,
+     "score": 0.795
+    },
+    {
+     "word": "of",
+     "start": 54.38,
+     "end": 54.46,
+     "score": 0.832
+    },
+    {
+     "word": "the",
+     "start": 54.5,
+     "end": 54.581,
+     "score": 0.832
+    },
+    {
+     "word": "wind.",
+     "start": 54.641,
+     "end": 54.943,
+     "score": 0.947
+    }
+   ],
+   "chars": [
+    {
+     "char": "t",
+     "start": 52.549,
+     "end": 52.589,
+     "score": 0.611
+    },
+    {
+     "char": "w",
+     "start": 52.589,
+     "end": 52.65,
+     "score": 1.0
+    },
+    {
+     "char": "o",
+     "start": 52.65,
+     "end": 52.71,
+     "score": 1.0
+    },
+    {
+     "char": " ",
+     "start": 52.71,
+     "end": 52.79,
+     "score": 0.537
+    },
+    {
+     "char": "p",
+     "start": 52.79,
+     "end": 52.851,
+     "score": 1.0
+    },
+    {
+     "char": "o",
+     "start": 52.851,
+     "end": 52.871,
+     "score": 1.0
+    },
+    {
+     "char": "i",
+     "start": 52.871,
+     "end": 52.911,
+     "score": 0.502
+    },
+    {
+     "char": "n",
+     "start": 52.911,
+     "end": 52.951,
+     "score": 1.0
+    },
+    {
+     "char": "t",
+     "start": 52.951,
+     "end": 53.032,
+     "score": 0.542
+    },
+    {
+     "char": " ",
+     "start": 53.032,
+     "end": 53.173,
+     "score": 0.965
+    },
+    {
+     "char": "e",
+     "start": 53.173,
+     "end": 53.193,
+     "score": 1.0
+    },
+    {
+     "char": "i",
+     "start": 53.193,
+     "end": 53.233,
+     "score": 0.556
+    },
+    {
+     "char": "g",
+     "start": 53.233,
+     "end": 53.253,
+     "score": 1.0
+    },
+    {
+     "char": "h",
+     "start": 53.253,
+     "end": 53.313,
+     "score": 0.348
+    },
+    {
+     "char": "t",
+     "start": 53.313,
+     "end": 53.354,
+     "score": 0.543
+    },
+    {
+     "char": " ",
+     "start": 53.354,
+     "end": 53.414,
+     "score": 0.979
+    },
+    {
+     "char": "t",
+     "start": 53.414,
+     "end": 53.595,
+     "score": 1.0
+    },
+    {
+     "char": "i",
+     "start": 53.595,
+     "end": 53.635,
+     "score": 0.915
+    },
+    {
+     "char": "m",
+     "start": 53.635,
+     "end": 53.676,
+     "score": 0.997
+    },
+    {
+     "char": "e",
+     "start": 53.676,
+     "end": 53.736,
+     "score": 0.68
+    },
+    {
+     "char": "s",
+     "start": 53.736,
+     "end": 53.796,
+     "score": 0.333
+    },
+    {
+     "char": " ",
+     "start": 53.796,
+     "end": 53.877,
+     "score": 0.556
+    },
+    {
+     "char": "t",
+     "start": 53.877,
+     "end": 53.897,
+     "score": 0.998
+    },
+    {
+     "char": "h",
+     "start": 53.897,
+     "end": 53.917,
+     "score": 0.999
+    },
+    {
+     "char": "e",
+     "start": 53.917,
+     "end": 53.957,
+     "score": 0.998
+    },
+    {
+     "char": " ",
+     "start": 53.957,
+     "end": 54.038,
+     "score": 0.741
+    },
+    {
+     "char": "s",
+     "start": 54.038,
+     "end": 54.118,
+     "score": 1.0
+    },
+    {
+     "char": "p",
+     "start": 54.118,
+     "end": 54.179,
+     "score": 0.669
+    },
+    {
+     "char": "e",
+     "start": 54.179,
+     "end": 54.259,
+     "score": 1.0
+    },
+    {
+     "char": "e",
+     "start": 54.259,
+     "end": 54.299,
+     "score": 0.64
+    },
+    {
+     "char": "d",
+     "start": 54.299,
+     "end": 54.36,
+     "score": 0.668
+    },
+    {
+     "char": " ",
+     "start": 54.36,
+     "end": 54.38,
+     "score": 1.0
+    },
+    {
+     "char": "o",
+     "start": 54.38,
+     "end": 54.4,
+     "score": 0.999
+    },
+    {
+     "char": "f",
+     "start": 54.4,
+     "end": 54.46,
+     "score": 0.666
+    },
+    {
+     "char": " ",
+     "start": 54.46,
+     "end": 54.5,
+     "score": 0.5
+    },
+    {
+     "char": "t",
+     "start": 54.5,
+     "end": 54.521,
+     "score": 0.998
+    },
+    {
+     "char": "h",
+     "start": 54.521,
+     "end": 54.541,
+     "score": 0.999
+    },
+    {
+     "char": "e",
+     "start": 54.541,
+     "end": 54.581,
+     "score": 0.499
+    },
+    {
+     "char": " ",
+     "start": 54.581,
+     "end": 54.641,
+     "score": 0.713
+    },
+    {
+     "char": "w",
+     "start": 54.641,
+     "end": 54.742,
+     "score": 0.989
+    },
+    {
+     "char": "i",
+     "start": 54.742,
+     "end": 54.782,
+     "score": 0.996
+    },
+    {
+     "char": "n",
+     "start": 54.782,
+     "end": 54.863,
+     "score": 0.75
+    },
+    {
+     "char": "d",
+     "start": 54.863,
+     "end": 54.923,
+     "score": 1.0
+    },
+    {
+     "char": ".",
+     "start": 54.923,
+     "end": 54.943,
+     "score": 0.998
+    }
+   ]
+  },
+  {
+   "start": 55.49,
+   "end": 56.781,
+   "text": "The professor paid up.",
+   "words": [
+    {
+     "word": "The",
+     "start": 55.49,
+     "end": 55.57,
+     "score": 0.954
+    },
+    {
+     "word": "professor",
+     "start": 55.611,
+     "end": 56.196,
+     "score": 0.807
+    },
+    {
+     "word": "paid",
+     "start": 56.317,
+     "end": 56.599,
+     "score": 0.87
+    },
+    {
+     "word": "up.",
+     "start": 56.72,
+     "end": 56.781,
+     "score": 0.994
+    }
+   ],
+   "chars": [
+    {
+     "char": "T",
+     "start": 55.49,
+     "end": 55.51,
+     "score": 1.0
+    },
+    {
+     "char": "h",
+     "start": 55.51,
+     "end": 55.53,
+     "score": 1.0
+    },
+    {
+     "char": "e",
+     "start": 55.53,
+     "end": 55.57,
+     "score": 0.862
+    },
+    {
+     "char": " ",
+     "start": 55.57,
+     "end": 55.611,
+     "score": 0.682
+    },
+    {
+     "char": "p",
+     "start": 55.611,
+     "end": 55.651,
+     "score": 1.0
+    },
+    {
+     "char": "r",
+     "start": 55.651,
+     "end": 55.712,
+     "score": 0.671
+    },
+    {
+     "char": "o",
+     "start": 55.712,
+     "end": 55.792,
+     "score": 0.999
+    },
+    {
+     "char": "f",
+     "start": 55.792,
+     "end": 55.873,
+     "score": 0.996
+    },
+    {
+     "char": "e",
+     "start": 55.873,
+     "end": 55.893,
+     "score": 1.0
+    },
+    {
+     "char": "s",
+     "start": 55.893,
+     "end": 55.994,
+     "score": 0.602
+    },
+    {
+     "char": "s",
+     "start": 55.994,
+     "end": 56.075,
+     "score": 1.0
+    },
+    {
+     "char": "o",
+     "start": 56.075,
+     "end": 56.115,
+     "score": 0.501
+    },
+    {
+     "char": "r",
+     "start": 56.115,
+     "end": 56.196,
+     "score": 0.498
+    },
+    {
+     "char": " ",
+     "start": 56.196,
+     "end": 56.317,
+     "score": 0.833
+    },
+    {
+     "char": "p",
+     "start": 56.317,
+     "end": 56.418,
+     "score": 1.0
+    },
+    {
+     "char": "a",
+     "start": 56.418,
+     "end": 56.478,
+     "score": 0.819
+    },
+    {
+     "char": "i",
+     "start": 56.478,
+     "end": 56.539,
+     "score": 0.995
+    },
+    {
+     "char": "d",
+     "start": 56.539,
+     "end": 56.599,
+     "score": 0.666
+    },
+    {
+     "char": " ",
+     "start": 56.599,
+     "end": 56.72,
+     "score": 0.991
+    },
+    {
+     "char": "u",
+     "start": 56.72,
+     "end": 56.741,
+     "score": 1.0
+    },
+    {
+     "char": "p",
+     "start": 56.741,
+     "end": 56.761,
+     "score": 0.999
+    },
+    {
+     "char": ".",
+     "start": 56.761,
+     "end": 56.781,
+     "score": 0.983
+    }
+   ]
+  },
+  {
+   "start": 57.261,
+   "end": 58.733,
+   "text": "Ten thousand dollars.",
+   "words": [
+    {
+     "word": "Ten",
+     "start": 57.261,
+     "end": 57.517,
+     "score": 0.651
+    },
+    {
+     "word": "thousand",
+     "start": 57.645,
+     "end": 58.136,
+     "score": 0.738
+    },
+    {
+     "word": "dollars.",
+     "start": 58.242,
+     "end": 58.733,
+     "score": 0.899
+    }
+   ],
+   "chars": [
+    {
+     "char": "T",
+     "start": 57.261,
+     "end": 57.368,
+     "score": 0.801
+    },
+    {
+     "char": "e",
+     "start": 57.368,
+     "end": 57.41,
+     "score": 0.501
+    },
+    {
+     "char": "n",
+     "start": 57.41,
+     "end": 57.517,
+     "score": 0.65
+    },
+    {
+     "char": " ",
+     "start": 57.517,
+     "end": 57.645,
+     "score": 0.683
+    },
+    {
+     "char": "t",
+     "start": 57.645,
+     "end": 57.688,
+     "score": 0.538
+    },
+    {
+     "char": "h",
+     "start": 57.688,
+     "end": 57.837,
+     "score": 0.778
+    },
+    {
+     "char": "o",
+     "start": 57.837,
+     "end": 57.858,
+     "score": 1.0
+    },
+    {
+     "char": "u",
+     "start": 57.858,
+     "end": 57.922,
+     "score": 1.0
+    },
+    {
+     "char": "s",
+     "start": 57.922,
+     "end": 58.008,
+     "score": 0.745
+    },
+    {
+     "char": "a",
+     "start": 58.008,
+     "end": 58.029,
+     "score": 1.0
+    },
+    {
+     "char": "n",
+     "start": 58.029,
+     "end": 58.072,
+     "score": 0.501
+    },
+    {
+     "char": "d",
+     "start": 58.072,
+     "end": 58.136,
+     "score": 0.346
+    },
+    {
+     "char": " ",
+     "start": 58.136,
+     "end": 58.242,
+     "score": 0.799
+    },
+    {
+     "char": "d",
+     "start": 58.242,
+     "end": 58.392,
+     "score": 0.872
+    },
+    {
+     "char": "o",
+     "start": 58.392,
+     "end": 58.413,
+     "score": 1.0
+    },
+    {
+     "char": "l",
+     "start": 58.413,
+     "end": 58.498,
+     "score": 0.758
+    },
+    {
+     "char": "l",
+     "start": 58.498,
+     "end": 58.562,
+     "score": 0.77
+    },
+    {
+     "char": "a",
+     "start": 58.562,
+     "end": 58.584,
+     "score": 1.0
+    },
+    {
+     "char": "r",
+     "start": 58.584,
+     "end": 58.69,
+     "score": 0.799
+    },
+    {
+     "char": "s",
+     "start": 58.69,
+     "end": 58.712,
+     "score": 1.0
+    },
+    {
+     "char": ".",
+     "start": 58.712,
+     "end": 58.733,
+     "score": 0.993
+    }
+   ]
+  }
+ ],
+ "words": [
+  {
+   "word": "No",
+   "start": 0.322,
+   "end": 0.523,
+   "score": 0.792
+  },
+  {
+   "word": "motor.",
+   "start": 0.624,
+   "end": 1.006,
+   "score": 0.899
+  },
+  {
+   "word": "Outrunning",
+   "start": 1.75,
+   "end": 2.354,
+   "score": 0.853
+  },
+  {
+   "word": "the",
+   "start": 2.414,
+   "end": 2.495,
+   "score": 0.834
+  },
+  {
+   "word": "wind.",
+   "start": 2.555,
+   "end": 2.877,
+   "score": 0.909
+  },
+  {
+   "word": "A",
+   "start": 3.463,
+   "end": 3.503,
+   "score": 0.999
+  },
+  {
+   "word": "physics",
+   "start": 3.603,
+   "end": 3.964,
+   "score": 0.805
+  },
+  {
+   "word": "professor",
+   "start": 4.024,
+   "end": 4.526,
+   "score": 0.802
+  },
+  {
+   "word": "bet",
+   "start": 4.606,
+   "end": 4.786,
+   "score": 0.922
+  },
+  {
+   "word": "a",
+   "start": 4.826,
+   "end": 4.867,
+   "score": 0.738
+  },
+  {
+   "word": "science",
+   "start": 4.967,
+   "end": 5.368,
+   "score": 0.896
+  },
+  {
+   "word": "YouTuber",
+   "start": 5.408,
+   "end": 5.99,
+   "score": 0.768
+  },
+  {
+   "word": "ten",
+   "start": 6.13,
+   "end": 6.391,
+   "score": 0.757
+  },
+  {
+   "word": "thousand",
+   "start": 6.471,
+   "end": 6.892,
+   "score": 0.689
+  },
+  {
+   "word": "dollars",
+   "start": 6.952,
+   "end": 7.373,
+   "score": 0.784
+  },
+  {
+   "word": "it",
+   "start": 7.494,
+   "end": 7.554,
+   "score": 0.752
+  },
+  {
+   "word": "was",
+   "start": 7.614,
+   "end": 7.734,
+   "score": 0.667
+  },
+  {
+   "word": "a",
+   "start": 7.795,
+   "end": 7.815,
+   "score": 0.999
+  },
+  {
+   "word": "fluke",
+   "start": 7.995,
+   "end": 8.376,
+   "score": 0.869
+  },
+  {
+   "word": "of",
+   "start": 8.416,
+   "end": 8.476,
+   "score": 0.755
+  },
+  {
+   "word": "gusty",
+   "start": 8.637,
+   "end": 9.038,
+   "score": 0.889
+  },
+  {
+   "word": "wind.",
+   "start": 9.098,
+   "end": 9.419,
+   "score": 0.867
+  },
+  {
+   "word": "Common",
+   "start": 9.945,
+   "end": 10.246,
+   "score": 0.895
+  },
+  {
+   "word": "sense",
+   "start": 10.306,
+   "end": 10.587,
+   "score": 0.89
+  },
+  {
+   "word": "agrees:",
+   "start": 10.667,
+   "end": 11.169,
+   "score": 0.863
+  },
+  {
+   "word": "wind",
+   "start": 11.711,
+   "end": 11.972,
+   "score": 0.864
+  },
+  {
+   "word": "can",
+   "start": 12.012,
+   "end": 12.193,
+   "score": 0.892
+  },
+  {
+   "word": "only",
+   "start": 12.353,
+   "end": 12.574,
+   "score": 0.643
+  },
+  {
+   "word": "push",
+   "start": 12.674,
+   "end": 12.935,
+   "score": 0.852
+  },
+  {
+   "word": "you",
+   "start": 12.976,
+   "end": 13.116,
+   "score": 0.871
+  },
+  {
+   "word": "until",
+   "start": 13.216,
+   "end": 13.457,
+   "score": 0.873
+  },
+  {
+   "word": "you",
+   "start": 13.497,
+   "end": 13.638,
+   "score": 0.848
+  },
+  {
+   "word": "match",
+   "start": 13.718,
+   "end": 13.979,
+   "score": 0.878
+  },
+  {
+   "word": "its",
+   "start": 14.019,
+   "end": 14.16,
+   "score": 0.763
+  },
+  {
+   "word": "speed.",
+   "start": 14.22,
+   "end": 14.601,
+   "score": 0.933
+  },
+  {
+   "word": "Then",
+   "start": 15.058,
+   "end": 15.24,
+   "score": 0.75
+  },
+  {
+   "word": "there's",
+   "start": 15.28,
+   "end": 15.502,
+   "score": 0.831
+  },
+  {
+   "word": "nothing",
+   "start": 15.663,
+   "end": 16.005,
+   "score": 0.931
+  },
+  {
+   "word": "left",
+   "start": 16.066,
+   "end": 16.247,
+   "score": 0.807
+  },
+  {
+   "word": "to",
+   "start": 16.288,
+   "end": 16.368,
+   "score": 0.72
+  },
+  {
+   "word": "push.",
+   "start": 16.429,
+   "end": 16.731,
+   "score": 0.946
+  },
+  {
+   "word": "So",
+   "start": 17.377,
+   "end": 17.538,
+   "score": 0.878
+  },
+  {
+   "word": "watch",
+   "start": 17.619,
+   "end": 17.881,
+   "score": 0.853
+  },
+  {
+   "word": "the",
+   "start": 17.942,
+   "end": 18.043,
+   "score": 0.908
+  },
+  {
+   "word": "record",
+   "start": 18.144,
+   "end": 18.507,
+   "score": 0.815
+  },
+  {
+   "word": "run,",
+   "start": 18.628,
+   "end": 18.809,
+   "score": 0.953
+  },
+  {
+   "word": "back",
+   "start": 19.374,
+   "end": 19.616,
+   "score": 0.999
+  },
+  {
+   "word": "in",
+   "start": 19.677,
+   "end": 19.778,
+   "score": 0.875
+  },
+  {
+   "word": "twenty-ten.",
+   "start": 19.858,
+   "end": 20.524,
+   "score": 0.908
+  },
+  {
+   "word": "At",
+   "start": 21.214,
+   "end": 21.295,
+   "score": 0.8
+  },
+  {
+   "word": "first,",
+   "start": 21.396,
+   "end": 21.818,
+   "score": 0.861
+  },
+  {
+   "word": "the",
+   "start": 22.1,
+   "end": 22.201,
+   "score": 0.841
+  },
+  {
+   "word": "wind",
+   "start": 22.281,
+   "end": 22.543,
+   "score": 0.869
+  },
+  {
+   "word": "pushes",
+   "start": 22.644,
+   "end": 23.006,
+   "score": 0.825
+  },
+  {
+   "word": "it.",
+   "start": 23.107,
+   "end": 23.167,
+   "score": 0.927
+  },
+  {
+   "word": "The",
+   "start": 23.647,
+   "end": 23.748,
+   "score": 0.912
+  },
+  {
+   "word": "ribbon",
+   "start": 23.828,
+   "end": 24.129,
+   "score": 0.886
+  },
+  {
+   "word": "on",
+   "start": 24.23,
+   "end": 24.31,
+   "score": 0.834
+  },
+  {
+   "word": "its",
+   "start": 24.35,
+   "end": 24.511,
+   "score": 0.638
+  },
+  {
+   "word": "nose",
+   "start": 24.632,
+   "end": 25.014,
+   "score": 0.788
+  },
+  {
+   "word": "shows",
+   "start": 25.255,
+   "end": 25.556,
+   "score": 0.834
+  },
+  {
+   "word": "the",
+   "start": 25.637,
+   "end": 25.737,
+   "score": 0.847
+  },
+  {
+   "word": "wind",
+   "start": 25.817,
+   "end": 26.119,
+   "score": 0.874
+  },
+  {
+   "word": "it",
+   "start": 26.179,
+   "end": 26.26,
+   "score": 0.808
+  },
+  {
+   "word": "feels.",
+   "start": 26.34,
+   "end": 26.742,
+   "score": 0.816
+  },
+  {
+   "word": "It",
+   "start": 27.194,
+   "end": 27.275,
+   "score": 0.832
+  },
+  {
+   "word": "reaches",
+   "start": 27.376,
+   "end": 27.779,
+   "score": 0.78
+  },
+  {
+   "word": "wind",
+   "start": 27.9,
+   "end": 28.163,
+   "score": 0.8
+  },
+  {
+   "word": "speed,",
+   "start": 28.223,
+   "end": 28.546,
+   "score": 0.937
+  },
+  {
+   "word": "the",
+   "start": 29.003,
+   "end": 29.104,
+   "score": 0.816
+  },
+  {
+   "word": "ribbon",
+   "start": 29.164,
+   "end": 29.467,
+   "score": 0.82
+  },
+  {
+   "word": "goes",
+   "start": 29.528,
+   "end": 29.811,
+   "score": 0.619
+  },
+  {
+   "word": "limp,",
+   "start": 29.973,
+   "end": 30.276,
+   "score": 0.964
+  },
+  {
+   "word": "and",
+   "start": 30.822,
+   "end": 30.923,
+   "score": 0.748
+  },
+  {
+   "word": "a",
+   "start": 30.983,
+   "end": 31.023,
+   "score": 0.257
+  },
+  {
+   "word": "sailboat",
+   "start": 31.144,
+   "end": 31.727,
+   "score": 0.813
+  },
+  {
+   "word": "would",
+   "start": 31.768,
+   "end": 31.949,
+   "score": 0.973
+  },
+  {
+   "word": "stall",
+   "start": 32.07,
+   "end": 32.452,
+   "score": 0.888
+  },
+  {
+   "word": "right",
+   "start": 32.633,
+   "end": 32.874,
+   "score": 0.803
+  },
+  {
+   "word": "here.",
+   "start": 32.935,
+   "end": 33.176,
+   "score": 0.83
+  },
+  {
+   "word": "But",
+   "start": 33.699,
+   "end": 33.82,
+   "score": 0.839
+  },
+  {
+   "word": "the",
+   "start": 33.88,
+   "end": 33.981,
+   "score": 0.887
+  },
+  {
+   "word": "ground",
+   "start": 34.041,
+   "end": 34.443,
+   "score": 0.897
+  },
+  {
+   "word": "is",
+   "start": 34.524,
+   "end": 34.584,
+   "score": 0.984
+  },
+  {
+   "word": "still",
+   "start": 34.725,
+   "end": 35.067,
+   "score": 0.841
+  },
+  {
+   "word": "racing",
+   "start": 35.188,
+   "end": 35.55,
+   "score": 0.856
+  },
+  {
+   "word": "past.",
+   "start": 35.63,
+   "end": 36.053,
+   "score": 0.788
+  },
+  {
+   "word": "The",
+   "start": 36.503,
+   "end": 36.584,
+   "score": 0.986
+  },
+  {
+   "word": "wheels",
+   "start": 36.644,
+   "end": 37.028,
+   "score": 0.756
+  },
+  {
+   "word": "turn",
+   "start": 37.128,
+   "end": 37.411,
+   "score": 0.8
+  },
+  {
+   "word": "the",
+   "start": 37.431,
+   "end": 37.512,
+   "score": 0.835
+  },
+  {
+   "word": "propeller,",
+   "start": 37.552,
+   "end": 38.097,
+   "score": 0.954
+  },
+  {
+   "word": "and",
+   "start": 38.502,
+   "end": 38.623,
+   "score": 0.773
+  },
+  {
+   "word": "it",
+   "start": 38.663,
+   "end": 38.724,
+   "score": 0.998
+  },
+  {
+   "word": "shoves",
+   "start": 38.864,
+   "end": 39.166,
+   "score": 0.856
+  },
+  {
+   "word": "that",
+   "start": 39.227,
+   "end": 39.428,
+   "score": 0.876
+  },
+  {
+   "word": "still",
+   "start": 39.548,
+   "end": 39.89,
+   "score": 0.943
+  },
+  {
+   "word": "air",
+   "start": 39.951,
+   "end": 40.112,
+   "score": 0.805
+  },
+  {
+   "word": "backwards.",
+   "start": 40.232,
+   "end": 40.735,
+   "score": 0.972
+  },
+  {
+   "word": "It's",
+   "start": 41.349,
+   "end": 41.49,
+   "score": 0.495
+  },
+  {
+   "word": "low",
+   "start": 41.631,
+   "end": 41.852,
+   "score": 0.933
+  },
+  {
+   "word": "gear",
+   "start": 41.913,
+   "end": 42.256,
+   "score": 0.877
+  },
+  {
+   "word": "on",
+   "start": 42.316,
+   "end": 42.397,
+   "score": 0.845
+  },
+  {
+   "word": "a",
+   "start": 42.437,
+   "end": 42.457,
+   "score": 0.994
+  },
+  {
+   "word": "bike.",
+   "start": 42.518,
+   "end": 42.84,
+   "score": 0.933
+  },
+  {
+   "word": "The",
+   "start": 43.244,
+   "end": 43.344,
+   "score": 0.849
+  },
+  {
+   "word": "ground",
+   "start": 43.384,
+   "end": 43.786,
+   "score": 0.801
+  },
+  {
+   "word": "rushes",
+   "start": 43.947,
+   "end": 44.289,
+   "score": 0.91
+  },
+  {
+   "word": "past",
+   "start": 44.389,
+   "end": 44.69,
+   "score": 0.879
+  },
+  {
+   "word": "fast,",
+   "start": 44.871,
+   "end": 45.293,
+   "score": 0.873
+  },
+  {
+   "word": "so",
+   "start": 45.615,
+   "end": 45.775,
+   "score": 0.95
+  },
+  {
+   "word": "a",
+   "start": 45.836,
+   "end": 45.856,
+   "score": 0.999
+  },
+  {
+   "word": "light",
+   "start": 45.956,
+   "end": 46.197,
+   "score": 0.864
+  },
+  {
+   "word": "drag",
+   "start": 46.278,
+   "end": 46.519,
+   "score": 0.913
+  },
+  {
+   "word": "on",
+   "start": 46.559,
+   "end": 46.639,
+   "score": 0.832
+  },
+  {
+   "word": "the",
+   "start": 46.659,
+   "end": 46.74,
+   "score": 0.831
+  },
+  {
+   "word": "wheels",
+   "start": 46.82,
+   "end": 47.162,
+   "score": 0.831
+  },
+  {
+   "word": "becomes",
+   "start": 47.476,
+   "end": 47.838,
+   "score": 0.944
+  },
+  {
+   "word": "a",
+   "start": 47.898,
+   "end": 47.938,
+   "score": 0.5
+  },
+  {
+   "word": "strong",
+   "start": 48.059,
+   "end": 48.501,
+   "score": 0.785
+  },
+  {
+   "word": "shove",
+   "start": 48.662,
+   "end": 49.044,
+   "score": 0.856
+  },
+  {
+   "word": "on",
+   "start": 49.165,
+   "end": 49.245,
+   "score": 0.833
+  },
+  {
+   "word": "the",
+   "start": 49.285,
+   "end": 49.366,
+   "score": 0.856
+  },
+  {
+   "word": "slow",
+   "start": 49.466,
+   "end": 49.828,
+   "score": 0.9
+  },
+  {
+   "word": "air.",
+   "start": 50.029,
+   "end": 50.13,
+   "score": 0.998
+  },
+  {
+   "word": "So",
+   "start": 50.668,
+   "end": 50.789,
+   "score": 0.931
+  },
+  {
+   "word": "it",
+   "start": 50.849,
+   "end": 50.93,
+   "score": 0.828
+  },
+  {
+   "word": "keeps",
+   "start": 51.011,
+   "end": 51.333,
+   "score": 0.787
+  },
+  {
+   "word": "speeding",
+   "start": 51.434,
+   "end": 51.858,
+   "score": 0.896
+  },
+  {
+   "word": "up:",
+   "start": 51.999,
+   "end": 52.1,
+   "score": 0.998
+  },
+  {
+   "word": "two",
+   "start": 52.549,
+   "end": 52.71,
+   "score": 0.87
+  },
+  {
+   "word": "point",
+   "start": 52.79,
+   "end": 53.032,
+   "score": 0.809
+  },
+  {
+   "word": "eight",
+   "start": 53.173,
+   "end": 53.354,
+   "score": 0.689
+  },
+  {
+   "word": "times",
+   "start": 53.414,
+   "end": 53.796,
+   "score": 0.785
+  },
+  {
+   "word": "the",
+   "start": 53.877,
+   "end": 53.957,
+   "score": 0.998
+  },
+  {
+   "word": "speed",
+   "start": 54.038,
+   "end": 54.36,
+   "score": 0.795
+  },
+  {
+   "word": "of",
+   "start": 54.38,
+   "end": 54.46,
+   "score": 0.832
+  },
+  {
+   "word": "the",
+   "start": 54.5,
+   "end": 54.581,
+   "score": 0.832
+  },
+  {
+   "word": "wind.",
+   "start": 54.641,
+   "end": 54.943,
+   "score": 0.947
+  },
+  {
+   "word": "The",
+   "start": 55.49,
+   "end": 55.57,
+   "score": 0.954
+  },
+  {
+   "word": "professor",
+   "start": 55.611,
+   "end": 56.196,
+   "score": 0.807
+  },
+  {
+   "word": "paid",
+   "start": 56.317,
+   "end": 56.599,
+   "score": 0.87
+  },
+  {
+   "word": "up.",
+   "start": 56.72,
+   "end": 56.781,
+   "score": 0.994
+  },
+  {
+   "word": "Ten",
+   "start": 57.261,
+   "end": 57.517,
+   "score": 0.651
+  },
+  {
+   "word": "thousand",
+   "start": 57.645,
+   "end": 58.136,
+   "score": 0.738
+  },
+  {
+   "word": "dollars.",
+   "start": 58.242,
+   "end": 58.733,
+   "score": 0.899
+  }
+ ],
+ "corrections": [
+  {
+   "word": "pushes it (B05)",
+   "from": [
+    [
+     22.644,
+     23.006
+    ],
+    [
+     23.107,
+     23.167
+    ]
+   ],
+   "to": [
+    [
+     22.644,
+     22.97
+    ],
+    [
+     22.99,
+     23.1
+    ]
+   ],
+   "why": "whisperx put 'it' on the trailing silence (-47..-61 dBFS); moved to the energy burst at 22.99-23.10"
+  },
+  {
+   "word": "the ground (B07)",
+   "file": "voice_timeline.json",
+   "from": [
+    [
+     33.928,
+     34.008
+    ]
+   ],
+   "to": [
+    [
+     33.85,
+     33.95
+    ]
+   ],
+   "why": "the timeline put 'the' on the gap before 'ground' (-33 dB at 33.95-34.00); moved to the energy burst at 33.85-33.95 (-18 dB). Found by cog-qa word_masking, QA round 1."
+  }
+ ]
+}

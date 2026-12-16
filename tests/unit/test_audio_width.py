@@ -3,9 +3,10 @@ from __future__ import annotations
 
 import numpy as np
 
-from cogandcode.audio import bgm, sfx, standin
+from cogandcode.audio import bgm, sfx
 from cogandcode.audio.dsp import Bus, write_wav
 from cogandcode.audio.mixer import AAC_FLOOR_KBPS, WIDTH_MAX_GAIN, mix, stereo_stats, widen
+from tests.unit import _audio_helpers as standin
 
 
 def _mono_bed(seconds: float = 6.0) -> np.ndarray:

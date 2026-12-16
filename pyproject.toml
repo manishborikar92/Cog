@@ -18,6 +18,8 @@ dependencies = [
     # Procedural audio synthesis and QA signal analysis
     "numpy>=2.0,<3",
     "scipy>=1.13,<2",
+    "soundfile>=0.12,<1",
+    "faster-whisper>=1.1,<2",
 ]
 
 [project.optional-dependencies]
@@ -35,15 +37,15 @@ cog-conductor = "cogandcode.cli.conductor:main"
 cog-agy = "cogandcode.cli.agy_run:main"
 cog-script = "cogandcode.cli.cogscript:main"
 cog-voice = "cogandcode.cli.elevenlabs:main"
+cog-align = "cogandcode.audio.align:main"
+cog-audio = "cogandcode.audio.build:main"
+cog-scene = "cogandcode.cli.scene:main"
 cog-yt = "cogandcode.cli.yt:main"
 cog-publish = "cogandcode.cli.publish:main"
 cog-qa = "cogandcode.qa.run_qa:main"
 cog-spec = "cogandcode.qa.check_spec:main"
 cog-finalize = "cogandcode.qa.finalize:main"
 cog-thumb = "cogandcode.cli.thumb:main"
-cog-motion = "cogandcode.qa.motion_gate:main"
-cog-acting = "cogandcode.qa.acting_check:main"
-cog-framing = "cogandcode.qa.framing:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

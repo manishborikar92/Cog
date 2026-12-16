@@ -1,13 +1,11 @@
 #!/usr/bin/env python3
-"""cogscript: parse a Cog & Code script.md (.agents/skills/writer/SKILL.md, step 6).
+"""cogscript: parse a Cog & Code script.md and auto-generate storyboard.json.
 
-Used by cogandcode.cli.elevenlabs (preflight --cog-script, cast) and the writer's checks, so every tool
-reads the same beats. Standard library only.
-
-    cog-script episodes/<id>/04_script/script.md            # summary
-    cog-script … --json                                      # beats as JSON
-    cog-script … --speech                                    # only what TTS will say
-    cog-script … --check-storyboard episodes/<id>/04_script/storyboard.json
+    cog-script episodes/<id>/02_script/script.md
+    cog-script ... --json
+    cog-script ... --speech
+    cog-script ... --write-storyboard episodes/<id>/02_script/storyboard.json
+    cog-script ... --check-storyboard episodes/<id>/02_script/storyboard.json
 """
 from __future__ import annotations
 
@@ -18,16 +16,14 @@ import sys
 from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
-WPM = 155          # how fast the narrator actually speaks; used for the speech estimate
-BUDGET_WPM = 130   # word budget per planned minute : the gap to WPM is written-in silence
-# Pacing A/B: the script header's `pace:` names the arm. `current` keeps the 130 budget;
-# `fast` allows 150-165 wpm (about 150 words for 60 s). The retros decide which arm becomes the rule.
-PACE_BUDGETS = {"current": BUDGET_WPM, "fast": 165}
+WPM = 155                     # realistic conversational TTS speaking rate for duration estimates
+EXTREME_WPM = 205             # advisory upper ceiling so delivery doesn't blur together
+SHORTS_MAX_S = 180.0          # YouTube Shorts platform ceiling
 BEAT_RE = re.compile(r"^##\s+(B\d{2,3})\s*[·\-|]\s*([a-z ]+?)\s*[·\-|]\s*([\d.]+)\s*s\s*$", re.I)
 SPEAKER_RE = re.compile(r"^(NARRATOR|NONE|CHARACTER:[A-Za-z][\w .'-]*?)\s*:\s*(.*)$")
-DIRECTION_RE = re.compile(r"^(ON-SCREEN|VISUAL|SFX|CAMERA|NOTE)\s*:\s*(.*)$", re.I)
+DIRECTION_RE = re.compile(r"^(ON-SCREEN|VISUAL|SFX|CAMERA|NOTE|CLAIMS)\s*:\s*(.*)$", re.I)
 PAUSE_RE = re.compile(r"\[pause\s+([\d.]+)\]", re.I)
-TAG_RE = re.compile(r"\[[a-z][a-z \-]*\]", re.I)        # audio tags like [curious]; pauses handled first
+TAG_RE = re.compile(r"\[[a-z][a-z \-]*\]", re.I)
 ARCS = ("hook", "stakes", "obstacle", "twist", "payoff", "loop")
 
 
@@ -35,7 +31,7 @@ ARCS = ("hook", "stakes", "obstacle", "twist", "payoff", "loop")
 class Line:
     speaker: str
     raw: str
-    speech: str            # text sent to TTS (pauses removed, audio tags kept)
+    speech: str
     pauses: list[float] = field(default_factory=list)
 
 
@@ -56,6 +52,7 @@ def parse(text: str) -> dict:
     header: dict[str, str] = {}
     beats: list[Beat] = []
     errors: list[str] = []
+    warnings: list[str] = []
     for n, raw in enumerate(text.splitlines(), 1):
         line = raw.strip()
         if not line:
@@ -90,6 +87,7 @@ def parse(text: str) -> dict:
             beats[-1].directions[m.group(1).upper()] = m.group(2).strip()
             continue
         errors.append(f"line {n}: not a speaker, direction or beat line: {line[:60]}")
+
     for b in beats:
         if b.arc not in ARCS:
             errors.append(f"{b.id}: arc '{b.arc}' is not one of {', '.join(ARCS)}")
@@ -100,29 +98,77 @@ def parse(text: str) -> dict:
     if not beats:
         errors.append("no beats found")
     elif beats[0].duration_s > 2.0:
-        errors.append(f"hook beat {beats[0].id} is {beats[0].duration_s}s; it must be <= 2.0s")
+        errors.append(f"hook beat {beats[0].id} is {beats[0].duration_s}s; hook must open within <= 2.0s")
+
     words = sum(b.words for b in beats)
     planned = sum(b.duration_s for b in beats)
     pause_total = sum(p for b in beats for ln in b.lines for p in ln.pauses)
-    speech_s = words / WPM * 60
-    pace = header.get("pace", "current").lower()
-    budget = PACE_BUDGETS.get(pace)
-    if budget is None:
-        errors.append(f"pace '{pace}' is not one of {', '.join(PACE_BUDGETS)} (the pacing A/B arm)")
-        budget = BUDGET_WPM
-    if planned and words and words / planned * 60 > budget + 0.5:
-        errors.append(f"{words} words in {planned:g} s is {words / planned * 60:.0f} wpm; the budget is "
-                      f"{budget} wpm for pace '{pace}' (about {int(planned * budget / 60)} words), with silences on the "
-                      "big moments")
-    return {"header": header, "beats": beats, "errors": errors, "words": words,
-            "planned_s": round(planned, 2), "speech_s": round(speech_s + pause_total, 2),
-            "speakers": sorted({ln.speaker for b in beats for ln in b.lines if ln.speaker != "NONE"})}
+    speech_s = words / WPM * 60 + pause_total
+    if speech_s > SHORTS_MAX_S or planned > SHORTS_MAX_S:
+        errors.append(
+            f"estimated duration ({max(speech_s, planned):.1f}s) exceeds YouTube Shorts 180s ceiling"
+        )
+    if planned and words and words / planned * 60 > EXTREME_WPM:
+        warnings.append(
+            f"{words} words in {planned:g} s ({words / planned * 60:.0f} wpm) may sound rushed; add breathing room if needed"
+        )
+
+    return {
+        "header": header,
+        "beats": beats,
+        "errors": errors,
+        "warnings": warnings,
+        "words": words,
+        "planned_s": round(planned, 2),
+        "speech_s": round(speech_s, 2),
+        "wpm": round(words / planned * 60, 1) if planned and words else 0.0,
+        "speakers": sorted({ln.speaker for b in beats for ln in b.lines if ln.speaker != "NONE"}),
+    }
 
 
 def speech_text(parsed: dict, speaker: str | None = None) -> str:
-    """Plain text TTS will receive, one line per spoken line (optionally for one speaker)."""
-    return "\n".join(ln.speech for b in parsed["beats"] for ln in b.lines
-                     if ln.speech and (speaker is None or ln.speaker == speaker))
+    """Plain text TTS will receive, one line per spoken line."""
+    return "\n".join(
+        ln.speech for b in parsed["beats"] for ln in b.lines if ln.speech and (speaker is None or ln.speaker == speaker)
+    )
+
+
+def to_storyboard(parsed: dict, episode: str = "") -> dict:
+    """Build deterministic storyboard.json structure directly from parsed script.md beats."""
+    out_beats = []
+    for b in parsed["beats"]:
+        spks = [ln.speaker for ln in b.lines if ln.speaker != "NONE"]
+        speaker = spks[0] if len(set(spks)) == 1 else ("MIXED" if spks else "NONE")
+        text = " ".join(TAG_RE.sub("", ln.speech).strip() for ln in b.lines if ln.speech).strip()
+        ost = b.directions.get("ON-SCREEN", "")
+        if ost.lower() in ("(none)", "none", "-"):
+            ost = ""
+        sfx_raw = b.directions.get("SFX", "")
+        sfx_list = [s.strip() for s in sfx_raw.split(",") if s.strip() and s.strip().lower() not in ("(none)", "none", "-")]
+        claims_raw = b.directions.get("CLAIMS", "")
+        claims = [int(c) for c in re.findall(r"\d+", claims_raw)]
+        chars = [spk.split(":", 1)[1].strip() for spk in sorted(set(spks)) if spk.startswith("CHARACTER:")]
+        out_beats.append(
+            {
+                "id": b.id,
+                "arc": b.arc,
+                "speaker": speaker,
+                "text": text,
+                "duration_s": b.duration_s,
+                "visual": b.directions.get("VISUAL", ""),
+                "on_screen_text": ost,
+                "characters": chars,
+                "sfx": sfx_list,
+                "claims": claims,
+                "start_s": None,
+            }
+        )
+    return {
+        "episode": episode,
+        "fps": 30,
+        "planned_s": parsed["planned_s"],
+        "beats": out_beats,
+    }
 
 
 def check_storyboard(parsed: dict, storyboard: dict) -> list[str]:
@@ -135,7 +181,7 @@ def check_storyboard(parsed: dict, storyboard: dict) -> list[str]:
             continue
         if abs(float(s.get("duration_s", 0)) - b.duration_s) > 0.05:
             errs.append(f"{b.id}: duration differs (script {b.duration_s}, storyboard {s.get('duration_s')})")
-        spoken = " ".join(TAG_RE.sub("", ln.speech) for ln in b.lines).split()
+        spoken = " ".join(TAG_RE.sub("", ln.speech) for ln in b.lines if ln.speech).split()
         if " ".join(spoken) != " ".join(TAG_RE.sub("", str(s.get("text", ""))).split()):
             errs.append(f"{b.id}: storyboard text differs from the script's spoken text")
     for k in sb:
@@ -149,9 +195,16 @@ def main() -> int:
     ap.add_argument("script")
     ap.add_argument("--json", action="store_true")
     ap.add_argument("--speech", action="store_true")
+    ap.add_argument("--write-storyboard", help="auto-generate storyboard.json from script.md")
+    ap.add_argument("--episode", default="", help="episode id embedded into generated storyboard.json")
     ap.add_argument("--check-storyboard")
     a = ap.parse_args()
     p = parse(Path(a.script).read_text(encoding="utf-8"))
+    if a.write_storyboard:
+        sb_path = Path(a.write_storyboard)
+        sb_path.parent.mkdir(parents=True, exist_ok=True)
+        sb = to_storyboard(p, episode=a.episode)
+        sb_path.write_text(json.dumps(sb, indent=1, ensure_ascii=False), encoding="utf-8", newline="\n")
     if a.check_storyboard:
         p["errors"] += check_storyboard(p, json.loads(Path(a.check_storyboard).read_text(encoding="utf-8")))
     if a.speech:
@@ -159,9 +212,13 @@ def main() -> int:
     elif a.json:
         print(json.dumps({**p, "beats": [asdict(b) | {"words": b.words} for b in p["beats"]]}, indent=1))
     else:
-        print(f"{p['header'].get('title', '?')}: {len(p['beats'])} beats, {p['words']} words, "
-              f"planned {p['planned_s']} s, speech estimate {p['speech_s']} s at {WPM} wpm; "
-              f"speakers: {', '.join(p['speakers']) or 'none (wordless)'}")
+        print(
+            f"{p['header'].get('title', '?')}: {len(p['beats'])} beats, {p['words']} words ({p['wpm']} wpm), "
+            f"planned {p['planned_s']} s, speech estimate {p['speech_s']} s; "
+            f"speakers: {', '.join(p['speakers']) or 'none (wordless)'}"
+        )
+        for w in p["warnings"]:
+            print("  WARN ", w)
         for e in p["errors"]:
             print("  ERROR", e)
     return 1 if p["errors"] else 0

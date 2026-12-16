@@ -39,7 +39,7 @@ cmd /c mklink /J .claude\skills .agents\skills
 ```
 
 - **Render kit:** GSAP, Three.js and the OFL fonts are vendored and tracked in `render/vendor/` and `render/brand/fonts/`, so a clone renders without `npm`. Run `npm install; npm run vendor` at the repo root only to change their versions (pinned in `package.json`).
-- **Kit copies:** every HyperFrames project gets its own copy of the vendored runtime in `kit/`; `node render/studio/director/direct.mjs build <episode>` writes it.
+- **Kit copies:** every HyperFrames project gets its own copy of `render/brand/` and `render/vendor/` in `scenes/kit/` via `.venv\Scripts\cog-scene.exe scaffold <episode>`.
 
 - **Skills junction:** `.claude\skills` must be a junction to `.agents\skills`, so Claude Code and Antigravity share one copy. Check it with `Get-Item .claude\skills | Select-Object LinkType,Target`. Recreate it if needed: `cmd /c mklink /J .claude\skills .agents\skills`.
 - **HyperFrames CLI:** `node $env:USERPROFILE\.claude\skills\hyperframes\scripts\plugin-cli.mjs --version`
@@ -123,11 +123,11 @@ Copy-Item .env.example .env
 1. `[you]` Create the key on the new account (step 2) and run `.venv\Scripts\cog-voice.exe auth set-key`.
 2. `[you]` Add the narrator to the new account: a library voice from the Voice Library; a designed voice has to be designed again (or another voice chosen).
 3. If the voice id changed, register it with `cog voice add --role narrator`; recreate any pronunciation dictionary with `cog-voice dict create`.
-4. Run `.venv\Scripts\cog-conductor.exe preflight --stages 5`: the check "narrator voice on this ElevenLabs account" must pass before a voice run.
+4. Run `.venv\Scripts\cog-conductor.exe preflight --stages 3`: the check "narrator voice on this ElevenLabs account" must pass before a voice run.
 
 ## Antigravity CLI
 
-Antigravity is optional. It can run research, the script, the thumbnail, publishing and retros (stages 3, 4, 7, 9 and 10), only when the prompt asks.
+Antigravity is optional for text/research stages (`1` research, parallel `04_thumbnail`, Stage 5 `publisher` metadata, and Stage 7 `+7d` retro), and runs in one strict pass without automatic retries.
 
 1. `[you]` Run `agy update`, then `agy --version`. The target is 1.5.x or newer; 1.0.7 lacks headless JSON output.
 2. `[you]` Run `agy` once in the repo folder. Confirm the signed-in account is the one you want, then exit.
@@ -191,8 +191,8 @@ For a full dry run, give Claude the prompt: *"Make a Short about <topic>. Stop b
 | --- | --- |
 | `cog`: connection refused | Docker or the container is down. Run `docker start local-postgres`. |
 | `cog`: password authentication failed | `.env` is out of sync with the role. Rotate the password (see [Secrets](#4-secrets)). |
-| `cog stage finish` exits 2 | The contract failed. Read the error list, fix the files or rows, and finish again. |
-| `agy_run` exits 2 with files missing | A soft-denied permission. Re-run `install-permissions`, or let Claude take the stage over. |
+| `cog stage finish` exits 2 | The contract failed. Fix the reported defect only after reviewing cause with owner (one-pass halt rule). |
+| `agy_run` exits 2 with files missing | Antigravity failed or hit a soft-denied permission cleanly in one pass. Check permissions or proceed in Claude with owner go-ahead. |
 | `agy`: model error | The slug is wrong. Re-run `agy models` and update `default_model`. |
 | `cog-yt`: `invalid_grant` | The token expired. Run `auth login --force`. |
 | Render fails `check` | Fix every error that `hyperframes check --json` lists. Each one has a `Fix:` line. |

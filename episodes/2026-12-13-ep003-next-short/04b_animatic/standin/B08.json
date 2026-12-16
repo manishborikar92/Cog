@@ -1,0 +1,156 @@
+﻿{
+    "voice":  "Microsoft Zira Desktop",
+    "rate":  0,
+    "stand_in":  true,
+    "lines":  [
+                  "It\u0027s low gear on a bike.",
+                  "The ground rushes past fast, so a light drag on the wheels",
+                  "becomes a strong shove on the slow air."
+              ],
+    "line_starts":  [
+                        {
+                            "line":  0,
+                            "t":  0
+                        },
+                        {
+                            "line":  1,
+                            "t":  3.179
+                        },
+                        {
+                            "line":  2,
+                            "t":  8.639
+                        }
+                    ],
+    "words":  [
+                  {
+                      "w":  "It\u0027s",
+                      "t":  0.149,
+                      "line":  0
+                  },
+                  {
+                      "w":  "low",
+                      "t":  0.457,
+                      "line":  0
+                  },
+                  {
+                      "w":  "gear",
+                      "t":  0.727,
+                      "line":  0
+                  },
+                  {
+                      "w":  "on",
+                      "t":  1.147,
+                      "line":  0
+                  },
+                  {
+                      "w":  "a",
+                      "t":  1.349,
+                      "line":  0
+                  },
+                  {
+                      "w":  "bike",
+                      "t":  1.454,
+                      "line":  0
+                  },
+                  {
+                      "w":  "The",
+                      "t":  3.704,
+                      "line":  1
+                  },
+                  {
+                      "w":  "ground",
+                      "t":  3.854,
+                      "line":  1
+                  },
+                  {
+                      "w":  "rushes",
+                      "t":  4.439,
+                      "line":  1
+                  },
+                  {
+                      "w":  "past",
+                      "t":  4.994,
+                      "line":  1
+                  },
+                  {
+                      "w":  "fast",
+                      "t":  5.579,
+                      "line":  1
+                  },
+                  {
+                      "w":  "so",
+                      "t":  6.922,
+                      "line":  1
+                  },
+                  {
+                      "w":  "a",
+                      "t":  7.289,
+                      "line":  1
+                  },
+                  {
+                      "w":  "light",
+                      "t":  7.402,
+                      "line":  1
+                  },
+                  {
+                      "w":  "drag",
+                      "t":  7.799,
+                      "line":  1
+                  },
+                  {
+                      "w":  "on",
+                      "t":  8.294,
+                      "line":  1
+                  },
+                  {
+                      "w":  "the",
+                      "t":  8.497,
+                      "line":  1
+                  },
+                  {
+                      "w":  "wheels",
+                      "t":  8.639,
+                      "line":  1
+                  },
+                  {
+                      "w":  "becomes",
+                      "t":  9.689,
+                      "line":  2
+                  },
+                  {
+                      "w":  "a",
+                      "t":  10.304,
+                      "line":  2
+                  },
+                  {
+                      "w":  "strong",
+                      "t":  10.379,
+                      "line":  2
+                  },
+                  {
+                      "w":  "shove",
+                      "t":  10.972,
+                      "line":  2
+                  },
+                  {
+                      "w":  "on",
+                      "t":  11.542,
+                      "line":  2
+                  },
+                  {
+                      "w":  "the",
+                      "t":  11.752,
+                      "line":  2
+                  },
+                  {
+                      "w":  "slow",
+                      "t":  11.864,
+                      "line":  2
+                  },
+                  {
+                      "w":  "air",
+                      "t":  12.344,
+                      "line":  2
+                  }
+              ]
+}

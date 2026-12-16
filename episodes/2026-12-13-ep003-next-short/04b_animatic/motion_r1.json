@@ -1,0 +1,60 @@
+{
+  "video": "C:\\Users\\manis\\Projects\\Cog&Code\\episodes\\2026-12-13-ep003-next-short\\04b_animatic\\animatic.mp4",
+  "duration_s": 56.42,
+  "estimator": "opencv",
+  "hard_cuts": 1,
+  "hard_cut_times_s": [
+    2.7
+  ],
+  "hard_cuts_per_min": 1.1,
+  "framing_changes": 18,
+  "framing_change_times_s": [
+    2.6,
+    4.2,
+    8.1,
+    11.0,
+    13.4,
+    15.7,
+    21.2,
+    27.3,
+    30.5,
+    33.0,
+    34.8,
+    37.8,
+    40.9,
+    43.1,
+    44.6,
+    47.5,
+    51.8,
+    53.5
+  ],
+  "framing_changes_per_min": 19.1,
+  "speed_median_fws": 0.0472,
+  "speed_p90_fws": 0.2781,
+  "still_share": 0.055,
+  "longest_still_s": 0.5,
+  "motion_check_verdict": "FIX",
+  "motion_check_flags": [
+    "check f0107-f0107  JERK  (peak accel 7)",
+    "check f0200-f0200  JERK  (peak accel 7)",
+    "check f0262-f0263  JERK  (peak accel 9)",
+    "FIX   f0375-f0379  ACCEL+JERK+HARD-STOP  (peak accel 99)",
+    "FIX   f0660-f0660  HARD-STOP  (peak accel 6)",
+    "FIX   f0728-f0729  ACCEL+JERK  (peak accel 46)",
+    "FIX   f0735-f0736  ACCEL+JERK  (peak accel 27)",
+    "FIX   f0739-f0742  ACCEL+JERK+HARD-STOP  (peak accel 51)",
+    "FIX   f0783-f0783  HARD-START  (peak accel 3)",
+    "FIX   f0816-f0816  HARD-STOP  (peak accel 6)",
+    "FIX   f0906-f0907  JERK+HARD-START  (peak accel 7)",
+    "FIX   f1034-f1044  ACCEL+JERK+HARD-STOP  (peak accel 17)",
+    "FIX   f1068-f1071  ACCEL+JERK+HARD-START  (peak accel 20)",
+    "check f1075-f1080  JERK  (peak accel 11)",
+    "check f1138-f1139  JERK  (peak accel 8)"
+  ],
+  "motion_check_flags_at_cuts_ignored": [],
+  "verdict": "FAIL",
+  "fails": [
+    "motion_check FIX: check f0107-f0107  JERK  (peak accel 7); check f0200-f0200  JERK  (peak accel 7); check f0262-f0263  JERK  (peak accel 9); FIX   f0375-f0379  ACCEL+JERK+HARD-STOP  (peak accel 99); FIX   f0660-f0660  HARD-STOP  (peak accel 6); FIX   f0728-f0729  ACCEL+JERK  (peak accel 46)"
+  ],
+  "warns": []
+}

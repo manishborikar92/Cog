@@ -1,6 +1,6 @@
 # Creative bible: how a Cog & Code Short tells its story, looks and sounds 
 
-**Status:** binding. This is the one creative document the producer reads before making a Short. It describes a lit 3D world with 2D cut-out characters standing in it and one moving camera per scene. The measured bars are in [architecture](../architecture.md), which wins any disagreement; the camera, transition and continuity rules are in [camera and continuity](camera-and-continuity.md). The [visual playbook](visual-playbook.md) keeps the research notes, and the [thumbnail playbook](thumbnail-playbook.md) covers stage 7.
+**Status:** binding. This is the core creative craft guide for making a Short. Visuals are authored directly in HyperFrames code (HTML/CSS/SVG/Canvas/GSAP, plus Three.js when 3D perspective clarifies the mechanism) following `02_script/direction.md`. The technical quality gates live in [architecture](../architecture.md), motion/camera rules in [camera and continuity](camera-and-continuity.md), visual pattern notes in [visual playbook](visual-playbook.md), and parallel Stage 4 thumbnail craft in [thumbnail playbook](thumbnail-playbook.md).
 
 ## 1. Who we make it for
 
@@ -14,18 +14,18 @@
 
 **One idea, fully paid off.** A Short is one surprising truth, told through a story with people in it, with a twist an informed viewer still enjoys.
 
-### Choosing it: the hard filters (stage 3)
+### Choosing it: the hard filters (Stage 1 research)
 
 A candidate is pitched only if it passes all six:
 
 1. A real person or group with stakes.
 2. One concrete, strange, **showable act or object** ("he built a house overnight on the road's line").
 3. A hidden reason that the ending reveals.
-4. **The picture test:** its signature shot can be staged from the studio library, or built in a day at most.
+4. **The picture test:** the mechanism and core turn can be clearly animated in bespoke HyperFrames scenes (2D/SVG/GSAP or Three.js).
 5. At most one number needed to understand it. No puzzles, paradoxes or textbook explanations.
 6. At least 2 independent sources.
 
-Each pitch also shows its **scene budget** (the places and times it needs; more than about 5 jumps in 60 s is a warning) and names its **signature shot and signature move**: the image a viewer remembers and the camera move that delivers it ("crane off the porch to the aerial of the bent road").
+Each pitch also keeps transitions purposeful and names its **signature shot and signature move**: the memorable visual reveal and motion that delivers it.
 
 ### Telling it
 
@@ -58,9 +58,8 @@ A **scene** is one place and one time, filmed as one continuous camera unit. It 
 
 ### Length, pace and voice
 
-- **40–60 s** by default; longer only with two or more real reveals, a re-hook every 15–20 s and a written retention plan.
-- **Pacing is an A/B test** The script header's `pace:` names the arm: `current` keeps at most 130 words per planned minute; `fast` allows 150–165 (about 150 words for 60 s). Arms alternate Short by Short, starting with `fast`; `cog-script` enforces the arm's budget; the retros decide which becomes the rule.
-- Silence is written in: `[pause 0.2–0.4]` before and after the big moments.
+- **Story-driven duration:** there is no fixed `40–60 s` target or floor. Keep the script as tight and vivid as the story needs—often `20–55 s`, or longer only when genuine reveals justify it, up to YouTube Shorts' `180 s` ceiling.
+- **Natural conversational cadence:** write crisp spoken sentences anchored around clear beats (~140–170 WPM conversational pace, without rigid A/B word-count quotas). Silence (`[pause 0.2–0.4]`) gives twists weight.
 - **Short spoken sentences.** Spell out what the voice must say ("nineteen-hundreds", "N-A-S-A"). Audio tags only where the current model's docs list them.
 - **The narrator is an off-screen guide**, heard and never seen. Characters may speak a line or two in their fixed cast voices (`CHARACTER:<Name>:`). Real people appear only as stylised archetypes, never a likeness.
 
@@ -71,54 +70,29 @@ A **scene** is one place and one time, filmed as one continuous camera unit. It 
 3. **Camera:** one continuous, motivated path per scene, and **one signature move** a viewer would remember.
 4. **Staging:** every moment shows exactly what the narration is saying, no earlier and no later; the characters act it.
 
-### The camera
+### Camera & Scene Motion
 
-Every scene is planned in `scene_plan.json` (stage 4b) as one camera path: waypoints, each with a subject, a framing size (wide, medium, close, insert), the word it lands on and its hold, built as one smooth spline.
+Stage 4 (`04_animation/shot_plan.md`) maps camera and layer motion directly to the aligned voice beats (`data/timeline.js`):
 
-- **Presets:** tracking follow, push-in-land-hold, pull-out reveal, crane up or down, out-and-back reveal, pan with a subject, slow orbit (story moments only), locked hold with a creep.
-- **Eye level by default** (the lens at about 0.8× character height); a low angle only when the story calls for it.
-- **Every move is motivated:** it follows, reveals, emphasises or gives scale.
-- **Land before the word** (0.2–1.5 s early; 6–12 frames is the aim) and **hold still during payoffs**: the characters change the picture then, not the camera.
-- **Always alive:** the camera creeps at least 0.01 frame widths a second; no framing lasts longer than 6 s.
-- **Speeds:** median 0.04–0.08 frame widths a second; a whip over 1.2 fields of view a second fails, over 0.6 warns. Fast moves happen between beats and land composed.
-- **Line of action:** each scene has a side; the camera stays on it unless it visibly travels across.
-
-### Transitions (the allowed list)
-
-| Transition | Use for | Rule |
-| --- | --- | --- |
-| Continuous move to the next subject | the default inside a scene | lands 6–12 frames before its word |
-| Cut on an action | a change of scene where the action carries across | the action starts in shot A and completes in shot B; its sound bridges the cut |
-| Locked relight (time-lapse) | time passing at one place | the camera is locked; sky, light and shadows race, then settle |
-| Push-through | into a 2D explanation, a memory or a new place | through a window, an eye, a map or a document, then out |
-| Foreground wipe | a place or time change | a real object in the scene crosses the lens |
-| Match cut | then and now, or map and place | shape, position and size line up across the cut |
-| Short dissolve (6–8 frames) | a place change when nothing above fits | at most 2 per Short |
-| Rewind | a flash-forward hook returning to the start | the world plays backwards while the camera moves continuously |
-
-**Never:** a hard cut inside a scene, more than about 1 cut per 10 s overall, whip-pan smears, swish or riser sounds, fog pull-outs, long crossfades, a cut that interrupts a pull-out, a camera move during a time-lapse.
-
-### Continuity
-
-- **One set per place, built in full**, with fixed coordinates, so a continuous move never reveals a hole and every scene at that place matches.
-- **Positions come from one blocking timeline** through the whole film; nobody is placed per shot. Walking is at most 2.6 m/s; entrances and exits are declared.
-- **The world-state timeline** decides what exists when (stakes, fences, a half-built house, lanterns). Nothing pops in or out on screen without an entrance, a cause or an anticipation.
-- **Wardrobe and props are attached to the character rig**, so they never change between shots.
+- **Motivated motion:** follow an action, reveal hidden context, push in for detail, or pull out for scale. Ease transitions cleanly; never oscillate idly.
+- **Land cleanly & stay alive:** arrive just ahead of key words so the eye reads before the explanation hits, keep ambient visual life (`motion_density >= 0.95`), and avoid dead holds over `1.0 s` (`max_hold`).
+- **Clear transitions:** use continuous camera/world moves, action cuts, locked lighting shifts, push-throughs, match cuts, or physical wipes—never repetitive blurry swishes.
+- **Visual continuity:** consistent object scale, screen direction, and spatial positions across cuts so the viewer never re-orients blindly.
 
 ## 4. The look
 
 | Layer | The rule |
 | --- | --- |
-| **World** | 3D in Three.js inside HyperFrames. Busy, specific sets: background people doing things, real props, a sky that is never flat, textured ground so camera motion reads. |
-| **Light** | One key (sun or moon), soft fill, and practical lights that really light their surroundings and glow themselves (lanterns, windows). Night is lit enough to read. **At least 2 light states per Short, and the light change carries the story turn.** |
-| **Characters** | 2D cut-outs, lit and shadow-casting, in the house character style: about 4.6 heads tall, a visible neck, a jaw, elbows and knees, arms layered in front of the head, hands with a thumb and drawn grips ([the cast library](../../render/studio/cast/README.md)). The drawn view (front, three-quarter, profile, back) follows the camera angle. |
-| **Faces and acting** | The face carries the acting: 12+ expressions, gaze, blinks, breathing, lip sync from the word alignment. **Every emotional beat has an expression and a gesture.** The expression changes just before its word. Actions have anticipation, accent and settle, and holds stay alive. Faces read at phone size. |
-| **Explanations** | 2D on surfaces in the world (a map on a table, a plan painted on the ground, a sign), reached by a camera move or a push-through, never a cut to a different film. |
-| **VFX** | In the world, with causes: dust in light, rain, smoke, lantern glow, time-lapse skies, debris. **One big VFX moment per Short**, on the signature shot or the payoff. Screen-space effects are only grain, vignette and depth of field. |
-| **Colour** | Natural, readable light. One accent colour per Short for labels and the caption highlight; red only for what goes wrong. |
-| **Text** | Captions in screen space at the house position. Labels projected onto the world beside what they name, never a floating chip naming two things. A chip only for a number or date the voice also says. Text 28 px or larger, held 1.0 s + 0.3 s a word. |
+| **World** | Bespoke HTML/CSS/SVG/Canvas/GSAP stage (and Three.js where 3D depth serves the explanation). Rich, clear geometry, strong foreground/background hierarchy, textured atmospheric depth. |
+| **Light** | Clear key-fill lighting separation; emissive accents where objects emit light (`finish.css` / SVG glow). **At least 2 light or palette mood states carrying the turn.** |
+| **Characters & Props** | Bespoke code-drawn vector characters or tactile schematic objects tailored to the story—clean silhouettes readable at phone scale. |
+| **Acting & Timing** | Expressive motion arcs with anticipation, follow-through, and settle timed directly to `words.json` / `data/timeline.js`. |
+| **Explanations** | Animated cleanly in context on crisp visual surfaces or diagrams—never dense slides. |
+| **VFX** | Grounded particles, light reveals, sweeps, or shader motion with narrative cause (`cc-finish` grain & subtle vignette optional). |
+| **Colour** | Palette designed per episode in `02_script/direction.md` (`scenes/ep/look.css`), using one clear accent per beat for callouts and caption highlights. |
+| **Text** | Captions pinned via `render/brand/captions.js`. Labels concise (<= 3 words), legible at phone size, clear of the caption band. |
 
-The reference renders are in `tests/fixtures/pilot/04b_animatic/` (`pilot_reference.mp4`). The owner approves any change to the house character style.
+`render/brand/` provides typography (`tokens.css`), `captions.js`, `finish.css`, and seeded determinism (`cc-runtime.js`).
 
 ## 5. Picture craft
 
@@ -146,29 +120,24 @@ Captions sit at the house position: the band from y = 0.64 to 0.78 of the frame 
 
 ## 6. Sound
 
-- **The voice** is generated once from the locked script and never regenerated; voice issues are fixed in the mix.
-- **One music bed carried through the whole Short**, from the curated human-made library (cut to length on bar lines, the reveal on a downbeat) or the procedural score as a fallback. It ducks under the voice by 8 dB or more. **A swell only at the turn or the reveal.**
-- **SFX:** one real sound per visible action, placed from the plan's events (footsteps per surface, doors, tools, impacts). Never over a key word.
-- **Ambience comes with the set** (birds, crickets, city, room tone). At a transition the next scene's ambience starts 0.3–0.5 s before its picture (a J-cut); a cut on an action carries the action's sound across.
-- **The channel motif** (about 1 s, four notes, `src/cogandcode/audio/identity.py`) lands on the loop beat.
-- **The mix:** −14 LUFS integrated, true peak ≤ −1 dBTP, no SFX masking a word.
-- The animatic has temp sound (the stand-in voice, a music bed, ambience and key SFX), so rhythm and transitions are judged with sound before the lock.
+- **The voice** is generated once from the locked script (`cog-voice cast`), verified via `cog-align`, and synced cleanly into `04_animation/scenes/data/timeline.js`.
+- **One music bed carried through the whole Short**, designed in `03_audio/cues.json` (custom procedural score or licensed CC0 library track cut on bar lines), ducked `>= 8 dB` under voice.
+- **SFX:** synced crisp sound impacts matched within `±80 ms` of visible animation hits, never masking spoken words.
+- **Ambience & J-cuts:** `0.3–0.5 s` ambience leads across location shifts where applicable.
+- **The channel motif** (`src/cogandcode/audio/identity.py`) lands cleanly on the turn or loop.
+- **The mix:** `−14 LUFS` integrated, true peak `<= −1 dBTP`, zero masked spoken words.
 
 ## 7. What the checks measure
 
-These are feedback, not rules to memorise: the tools measure them and the producer fixes what they report. The full list is in [architecture](../architecture.md#3-quality-bars-each-one-is-measured).
+Automated QA measures technical reliability and engagement motion after the single delivery render ([architecture](../architecture.md#3-quality-bars-each-one-is-measured)):
 
 | Area | Target | Tool |
 | --- | --- | --- |
-| Cuts | 0 hard cuts inside a scene; about 1 per 10 s overall (FAIL above 6 a minute); allowed transitions only; at most 2 dissolves | `plan_check`, `cog-motion` |
-| Camera | 18–28 framing changes a minute; median 0.04–0.08 frame widths/s (FAIL outside 0.03–0.12); stillness ≤ 30%; creep ≥ 0.01 fw/s; no framing over 6 s; `motion_check` never FIX | `plan_check`, `cog-motion` |
-| Landings | each framing lands 0.2–1.5 s before its word; still during payoffs | `plan_check` |
-| Continuity | no jumps (≤ 2.6 m/s), no unexplained pops, the line of action held, no move during a time-lapse | `plan_check` |
-| Framing | the named subject in frame and big enough; nothing important in the caption band | frame probe, framing check |
-| Characters and acting | the proportion spec; an expression and a gesture per emotional beat; drawn grips; no rig breaks | acting check , `frame-reviewer` |
-| Lip sync | lead ≤ 45 ms, lag ≤ 125 ms; lips closed ≥ 2 frames on m, b, p | lip-sync score against the whisperx alignment |
-| Pace | within the script's `pace` arm | `cog-script` |
-| Sound | −14 LUFS, −1 dBTP, ducking ≥ 8 dB, no masked word | the mix report |
-| Delivery | 1080×1920, 30 fps constant, the export spec, no black or frozen frames | `cog-spec`, `cog-qa`, `cog-motion` |
+| Story & Clarity | One-sentence cold comprehension, crisp `<= 2.0 s` hook, zero unexplained jargon | `cog-script`, `viewer` (1 pass) |
+| Voice & Alignment | Clean local `faster-whisper` transcript fidelity + accurate `words.json` timings | `cog-align` |
+| Sound & Masking | `-14 LUFS`, `<= -1 dBTP`, healthy stereo width, zero masked words | `cog-audio render`, `cog-qa` |
+| Engagement Motion | `max_hold` (no static hold `> 1.0 s`), `motion_density >= 0.95`, `sfx_visual_sync >= 80%` | `cog-qa` |
+| Safe Zones & Caption Sync | `hf check` 0 errors, caption words within `40 ms`, zero remote URLs, all assets registered | `hf check`, `cog-qa` |
+| Delivery Spec & Review | `1080×1920`, `30 fps`, no black/frozen frames, creative craft & dossier accuracy | `cog-spec`, `cog-qa`, `frame-reviewer` (1 pass) |
 
-The judgment no tool can make (is it clear, is it gripping, is it beautiful, do the characters feel alive) comes from the `viewer`, the `frame-reviewer` and the owner.
+The human judgment no machine provides comes cleanly in **one cold pass** from `viewer`, `frame-reviewer`, and the owner's three touchpoints.

@@ -1,0 +1,56 @@
+{
+  "video": "C:\\Users\\manis\\Projects\\Cog&Code\\episodes\\2026-12-13-ep003-next-short\\04b_animatic\\motioncheck_voice_r6.mp4",
+  "duration_s": 59.92,
+  "estimator": "opencv",
+  "hard_cuts": 4,
+  "hard_cut_times_s": [
+    3.2,
+    17.07,
+    33.57,
+    41.27
+  ],
+  "hard_cuts_per_min": 4.0,
+  "framing_changes": 15,
+  "framing_change_times_s": [
+    3.2,
+    4.8,
+    9.4,
+    13.0,
+    14.9,
+    17.1,
+    22.7,
+    33.5,
+    35.5,
+    37.3,
+    41.3,
+    43.3,
+    45.4,
+    46.8,
+    54.5
+  ],
+  "framing_changes_per_min": 15.0,
+  "speed_median_fws": 0.0533,
+  "speed_p90_fws": 0.2895,
+  "still_share": 0.063,
+  "longest_still_s": 1.0,
+  "motion_check_verdict": "FIX",
+  "motion_check_flags": [
+    "check f0842-f0843  JERK  (peak accel 8)",
+    "check f0860-f0860  JERK  (peak accel 7)",
+    "check f1039-f1040  JERK  (peak accel 8)",
+    "FIX   f1079-f1079  HARD-START  (peak accel 3)",
+    "FIX   f1082-f1083  ACCEL+JERK  (peak accel 12)",
+    "FIX   f1094-f1096  ACCEL+JERK+DIR-SNAP  (peak accel 13)",
+    "check f1120-f1122  JERK  (peak accel 10)",
+    "check f1127-f1128  JERK  (peak accel 8)",
+    "check f1131-f1131  JERK  (peak accel 8)"
+  ],
+  "motion_check_flags_at_cuts_ignored": [],
+  "verdict": "FAIL",
+  "fails": [
+    "motion_check FIX: check f0842-f0843  JERK  (peak accel 8); check f0860-f0860  JERK  (peak accel 7); check f1039-f1040  JERK  (peak accel 8); FIX   f1079-f1079  HARD-START  (peak accel 3); FIX   f1082-f1083  ACCEL+JERK  (peak accel 12); FIX   f1094-f1096  ACCEL+JERK+DIR-SNAP  (peak accel 13)"
+  ],
+  "warns": [
+    "15.0 framing changes/min (target 18-28)"
+  ]
+}

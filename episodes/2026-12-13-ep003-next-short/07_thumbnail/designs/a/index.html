@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <link rel="stylesheet" href="kit/brand/tokens.css" />
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: #142038;
+        font-family: var(--font-display);
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+      }
+      .bg-canvas {
+        position: absolute;
+        inset: 0;
+        width: 1080px;
+        height: 1920px;
+      }
+      .headline {
+        position: absolute;
+        top: 128px;
+        left: 48px;
+        right: 48px;
+        text-align: center;
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 132px;
+        line-height: 0.95;
+        letter-spacing: -0.03em;
+        text-transform: uppercase;
+        color: #f3eee4;
+        -webkit-text-stroke: 16px #090e18;
+        paint-order: stroke fill;
+        filter: drop-shadow(0 14px 26px rgba(5, 8, 15, 0.88));
+        z-index: 10;
+      }
+      .headline .line { display: block; }
+      .headline .accent { color: #f2c230; }
+      .subject-wrap {
+        position: absolute;
+        left: 20px;
+        top: 440px;
+        width: 1040px;
+        height: 1080px;
+        z-index: 6;
+      }
+      .cue-balloon {
+        position: absolute;
+        left: 26px;
+        top: 445px;
+        width: 260px;
+        height: 390px;
+        z-index: 4;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1080" data-height="1920" data-fps="30">
+      <!-- Golden-hour El Mirage lakebed sky, distant ridges, cracked clay, and propeller dust plume -->
+      <svg class="bg-canvas" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="skyA" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0e192d" />
+            <stop offset="28%" stop-color="#1e365b" />
+            <stop offset="52%" stop-color="#b8642e" />
+            <stop offset="64%" stop-color="#f3b661" />
+          </linearGradient>
+          <radialGradient id="sunGlow" cx="84%" cy="52%" r="48%">
+            <stop offset="0%" stop-color="#ffeab3" stop-opacity="0.95" />
+            <stop offset="34%" stop-color="#f5a646" stop-opacity="0.45" />
+            <stop offset="100%" stop-color="#f5a646" stop-opacity="0" />
+          </radialGradient>
+          <linearGradient id="clayGround" x1="0" y1="0" x2="0.1" y2="1">
+            <stop offset="0%" stop-color="#ecd3a7" />
+            <stop offset="42%" stop-color="#d2af7d" />
+            <stop offset="78%" stop-color="#8b6841" />
+            <stop offset="100%" stop-color="#2b2117" />
+          </linearGradient>
+          <linearGradient id="dustPlume" x1="1" y1="0.4" x2="0" y2="0.65">
+            <stop offset="0%" stop-color="#ffe2a8" stop-opacity="0.9" />
+            <stop offset="42%" stop-color="#b88854" stop-opacity="0.68" />
+            <stop offset="100%" stop-color="#8f6d4a" stop-opacity="0" />
+          </linearGradient>
+          <linearGradient id="botFadeA" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0b1019" stop-opacity="0" />
+            <stop offset="100%" stop-color="#0b1019" stop-opacity="0.72" />
+          </linearGradient>
+        </defs>
+
+        <!-- Sky & Golden Sun -->
+        <rect x="0" y="0" width="1080" height="1180" fill="url(#skyA)" />
+        <rect x="0" y="0" width="1080" height="1180" fill="url(#sunGlow)" />
+
+        <!-- Subtle desert cloud bands -->
+        <path d="M-40 410 Q 260 375 560 400 T 1120 370 L 1120 415 Q 780 440 440 422 T -40 445 Z" fill="#ffd9a0" opacity="0.14" />
+
+        <!-- Distant El Mirage ridges (darkened slightly behind yellow ribbon for pop) -->
+        <path d="M0 1095 L150 1030 L330 1062 L490 998 L700 1042 L880 985 L1080 1032 L1080 1165 L0 1165 Z" fill="#463e4f" opacity="0.92" />
+        <path d="M0 1120 L230 1070 L450 1094 L640 1054 L910 1080 L1080 1062 L1080 1175 L0 1175 Z" fill="#63535e" opacity="0.95" />
+
+        <!-- Cracked clay dry lakebed -->
+        <rect x="0" y="1145" width="1080" height="775" fill="url(#clayGround)" />
+        <!-- Perspective tyre tracks -->
+        <polygon points="0,1295 1080,1525 1080,1565 0,1322" fill="#9a7952" opacity="0.45" />
+        <polygon points="0,1360 1080,1648 1080,1698 0,1392" fill="#85633f" opacity="0.52" />
+        <!-- Cracked clay polygons -->
+        <g stroke="#7d5e39" stroke-width="3" fill="none" opacity="0.34">
+          <path d="M40 1440 L170 1465 L230 1545 L95 1590 L10 1525 Z" />
+          <path d="M170 1465 L350 1480 L410 1565 L230 1545" />
+          <path d="M350 1480 L540 1520 L600 1615 L410 1565" />
+          <path d="M540 1520 L740 1555 L820 1670 L600 1615" />
+          <path d="M740 1555 L960 1595 L1050 1720 L820 1670" />
+        </g>
+
+        <!-- Lit dust plume kicked backwards off the blades -->
+        <path d="M405 1010 Q 220 1050 -50 1185 L -50 1430 Q 225 1300 420 1205 Z" fill="url(#dustPlume)" />
+        <ellipse cx="195" cy="1210" rx="235" ry="70" transform="rotate(-12 195 1210)" fill="#f4cb87" opacity="0.3" />
+
+        <!-- Calm bottom vignette -->
+        <rect x="0" y="1520" width="1080" height="400" fill="url(#botFadeA)" />
+      </svg>
+
+      <!-- Supporting cue: Sky-blue wind balloon falling behind -->
+      <svg class="cue-balloon" viewBox="0 0 280 410" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="balloonGradA" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#c4ebff" />
+            <stop offset="45%" stop-color="#4aa8ff" />
+            <stop offset="100%" stop-color="#175ca8" />
+          </radialGradient>
+        </defs>
+        <path d="M140 232 Q 126 292 138 338 T 122 398" stroke="#f3eee4" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.95" />
+        <circle cx="140" cy="124" r="108" fill="#4aa8ff" opacity="0.24" />
+        <ellipse cx="140" cy="122" rx="78" ry="94" fill="url(#balloonGradA)" stroke="#dff3ff" stroke-width="4" />
+        <ellipse cx="112" cy="85" rx="18" ry="32" transform="rotate(-18 112 85)" fill="#ffffff" opacity="0.62" />
+        <polygon points="132,216 148,216 140,232" fill="#2c84db" />
+        <rect x="30" y="250" width="220" height="44" rx="10" fill="#0b111c" fill-opacity="0.88" stroke="#4aa8ff" stroke-width="3" />
+        <text x="140" y="280" text-anchor="middle" font-family="Space Grotesk, Inter, sans-serif" font-weight="700" font-size="24" fill="#c4ebff" letter-spacing="1.2">WIND · 10 MPH</text>
+      </svg>
+
+      <!-- Headline -->
+      <div class="headline" data-thumb="headline">
+        <span class="line">NO MOTOR.</span>
+        <span class="line"><span class="accent">2.8×</span> FASTER</span>
+      </div>
+
+      <!-- Dominant Subject: Blackbird cart tilted dynamically with giant angled 17.5-ft propeller & fierce snapping yellow ribbon -->
+      <svg class="subject-wrap" data-thumb="subject" viewBox="0 0 1040 1080" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="chassisBody" x1="0" y1="0" x2="0.2" y2="1">
+            <stop offset="0%" stop-color="#454c5c" />
+            <stop offset="38%" stop-color="#191d26" />
+            <stop offset="100%" stop-color="#090b10" />
+          </linearGradient>
+          <linearGradient id="bladeGrad" x1="0" y1="0" x2="1" y2="0.2">
+            <stop offset="0%" stop-color="#ffffff" />
+            <stop offset="55%" stop-color="#e3e7ee" />
+            <stop offset="100%" stop-color="#8b95a5" />
+          </linearGradient>
+          <linearGradient id="canopyGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#93c6ff" />
+            <stop offset="45%" stop-color="#1d2b3e" />
+            <stop offset="100%" stop-color="#090d15" />
+          </linearGradient>
+          <linearGradient id="ribbonGrad" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#ffe878" />
+            <stop offset="55%" stop-color="#f2c230" />
+            <stop offset="100%" stop-color="#d49612" />
+          </linearGradient>
+          <filter id="rimShadow" x="-10%" y="-10%" width="120%" height="120%">
+            <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#05080f" flood-opacity="0.68" />
+          </filter>
+        </defs>
+
+        <!-- Cast shadow on clay lakebed -->
+        <ellipse cx="535" cy="952" rx="455" ry="48" fill="#3a2815" opacity="0.66" />
+
+        <!-- Subtle speed lines -->
+        <g stroke="#ffe3a3" stroke-linecap="round" opacity="0.6">
+          <line x1="25" y1="740" x2="210" y2="758" stroke-width="6" />
+          <line x1="65" y1="810" x2="255" y2="825" stroke-width="8" />
+        </g>
+
+        <g filter="url(#rimShadow)">
+          <!-- Far rear wheel -->
+          <g transform="translate(268, 828)">
+            <ellipse cx="0" cy="0" rx="68" ry="80" fill="#12151d" stroke="#5b6475" stroke-width="6" />
+            <ellipse cx="0" cy="0" rx="46" ry="54" fill="#232934" />
+            <circle cx="0" cy="0" r="15" fill="#d9dde2" />
+          </g>
+
+          <!-- Propeller swept motion disc (shows huge 17.5-ft rotor arc clearly at 180px!) -->
+          <ellipse cx="382" cy="408" rx="135" ry="370" transform="rotate(14 382 408)" fill="#ffffff" opacity="0.06" stroke="#fff3cf" stroke-width="5" stroke-dasharray="32 20" />
+          <ellipse cx="382" cy="408" rx="104" ry="345" transform="rotate(14 382 408)" fill="none" stroke="#93c6ff" stroke-width="3" stroke-dasharray="16 26" opacity="0.45" />
+
+          <!-- Twin pylons & highlighted yellow chain drive from rear axle up to hub -->
+          <line x1="286" y1="846" x2="382" y2="408" stroke="#151922" stroke-width="28" stroke-linecap="round" />
+          <line x1="364" y1="858" x2="386" y2="408" stroke="#2c3340" stroke-width="24" stroke-linecap="round" />
+          <line x1="360" y1="846" x2="384" y2="416" stroke="#ffdca4" stroke-width="3.5" opacity="0.65" />
+          <!-- Yellow chain -->
+          <line x1="350" y1="854" x2="380" y2="420" stroke="#f2c230" stroke-width="8" stroke-dasharray="12 6" />
+
+          <!-- Giant 17.5-ft two-blade propeller tilted forward (+24 deg) so upper blade separates cleanly from the balloon! -->
+          <g transform="translate(382, 408) rotate(24)">
+            <!-- Upper blade -->
+            <path d="M-16 -18 C -34 -125, -42 -260, -18 -375 C -8 -390, 14 -390, 22 -373 C 38 -258, 28 -125, 14 -18 Z" fill="url(#bladeGrad)" stroke="#ffdca4" stroke-width="4" />
+            <rect x="-18" y="-338" width="36" height="26" fill="#f2c230" />
+            <!-- Lower blade -->
+            <path d="M-14 18 C -30 125, -36 258, -16 373 C -6 388, 14 388, 22 371 C 38 256, 28 125, 16 18 Z" fill="url(#bladeGrad)" stroke="#505c70" stroke-width="4" />
+            <rect x="-18" y="310" width="36" height="26" fill="#f2c230" />
+            <!-- Hub & spinner -->
+            <circle cx="0" cy="0" r="34" fill="#242934" stroke="#f3eee4" stroke-width="4" />
+            <circle cx="0" cy="0" r="18" fill="#f2c230" />
+            <path d="M12 -28 L66 0 L12 28 Z" fill="#d9dde2" stroke="#181c24" stroke-width="2" />
+          </g>
+
+          <!-- Sleek needle fuselage charging right -->
+          <path d="M225 832 L925 742 Q 992 736 1002 752 Q 990 772 918 788 L262 886 Q 210 886 210 858 Z" fill="url(#chassisBody)" stroke="#ffdca4" stroke-width="4" />
+          <path d="M350 850 L928 762 L922 773 L355 861 Z" fill="#d9dde2" opacity="0.85" />
+          <!-- Tinted canopy -->
+          <path d="M580 792 Q 685 722 802 760 L 774 778 L 592 804 Z" fill="url(#canopyGrad)" stroke="#93c6ff" stroke-width="3" />
+          <path d="M645 758 Q 698 742 752 758" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" fill="none" opacity="0.6" />
+
+          <!-- Nose wheel & fork -->
+          <line x1="910" y1="774" x2="922" y2="868" stroke="#d9dde2" stroke-width="11" stroke-linecap="round" />
+          <g transform="translate(922, 876)">
+            <ellipse cx="0" cy="0" rx="52" ry="58" fill="#10131a" stroke="#ffdca4" stroke-width="4.5" />
+            <ellipse cx="0" cy="0" rx="32" ry="36" fill="#28303e" />
+            <circle cx="0" cy="0" r="12" fill="#d9dde2" />
+          </g>
+
+          <!-- Foreground near rear wheel -->
+          <g transform="translate(362, 868)">
+            <ellipse cx="0" cy="0" rx="94" ry="104" fill="#10131a" stroke="#ffdca4" stroke-width="5.5" />
+            <ellipse cx="0" cy="0" rx="66" ry="74" fill="#232936" stroke="#6f7789" stroke-width="4" />
+            <g stroke="#b9c0cc" stroke-width="5" opacity="0.82">
+              <line x1="-64" y1="0" x2="64" y2="0" />
+              <line x1="0" y1="-72" x2="0" y2="72" />
+              <line x1="-46" y1="-52" x2="46" y2="52" />
+              <line x1="-46" y1="52" x2="46" y2="-52" />
+            </g>
+            <circle cx="0" cy="0" r="24" fill="#f2c230" stroke="#11151d" stroke-width="4.5" />
+            <circle cx="0" cy="0" r="9" fill="#11151d" />
+          </g>
+
+          <!-- Nose mast & HERO TELLTALE YELLOW RIBBON snapping fiercely BACKWARDS -->
+          <line x1="974" y1="748" x2="974" y2="594" stroke="#f3eee4" stroke-width="8" stroke-linecap="round" />
+          <circle cx="974" cy="592" r="9" fill="#f2c230" stroke="#11151d" stroke-width="2" />
+          <path d="M974 594 C 878 564, 775 620, 660 582 C 585 558, 525 588, 465 572 L 482 612 C 542 628, 602 598, 678 622 C 790 658, 888 604, 974 622 Z"
+                fill="url(#ribbonGrad)" stroke="#181205" stroke-width="4.5" />
+        </g>
+      </svg>
+    </div>
+  </body>
+</html>

@@ -1,13 +1,12 @@
-r"""cogandcode.audio.masking: does an SFX mask a spoken word? (per-word check, stage 5 build and stage 8 QA)
+r"""cogandcode.audio.masking: does an SFX mask a spoken word? (per-word check, Stage 3 build and Stage 5 QA)
 
     .venv\Scripts\python.exe -m cogandcode.audio.masking <episode_id>
 
-For every word in 05_audio/voice/voice_timeline.json it compares, over the word's window, the voice with the SFX
-track in two bands: the speech band (300-4000 Hz, where vowels carry intelligibility) and the consonant band
-(2-8 kHz). Both stems are read at mix level: `build render` has the mixer write the pre-master voice and SFX
-it actually summed to 05_audio/mix/stems/ (the master's gain is common to both, so ratios hold). Without those
-stems it runs 05_audio/voice/voice.wav and 05_audio/sfx/sfx.wav through the mixer's own voice and SFX chains at
-the mix report's levels, which gives the same stems.
+For every word in 03_audio/voice/words.json (or voice_timeline.json) it compares, over the word's window, the voice
+with the SFX track in two bands: the speech band (300-4000 Hz, where vowels carry intelligibility) and the consonant
+band (2-8 kHz). Both stems are read at mix level: `cog-audio render` writes the pre-master voice and SFX stems to
+03_audio/mix/stems/. Without those stems it runs 03_audio/voice/voice.wav and 03_audio/sfx/sfx.wav through the mixer's
+own voice and SFX chains at the mix report's levels.
 
   masked  (major): speech-band SNR < MASKED_DB and consonant-band SNR < CONSONANT_OK_DB
   crowded (minor): speech-band SNR < CROWDED_DB
@@ -114,11 +113,16 @@ def check_files(voice: Path, sfx: Path, timeline: Path, sfx_gain_db: float = 0.0
     return summarise(rows, len(words)) | {"voice": str(voice), "sfx": str(sfx), "sfx_gain_db": sfx_gain_db}
 
 
+def _resolve_timeline(voice_dir: Path) -> Path:
+    words = voice_dir / "words.json"
+    return words if words.exists() else voice_dir / "voice_timeline.json"
+
+
 def check_episode(d: Path) -> dict | None:
     """The check for an episode folder, on the mix-level stems when present. None when there is nothing to check
     (no voice timeline or no SFX track: wordless or not built yet)."""
-    a = Path(d) / "05_audio"
-    timeline = a / "voice" / "voice_timeline.json"
+    a = Path(d) / "03_audio"
+    timeline = _resolve_timeline(a / "voice")
     stems = a / "mix" / "stems"
     if (stems / "voice.wav").exists() and (stems / "sfx.wav").exists() and timeline.exists():
         return check_files(stems / "voice.wav", stems / "sfx.wav", timeline) | {"stems": "mix-level"}

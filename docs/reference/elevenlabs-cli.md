@@ -16,7 +16,7 @@ The key lives in `%USERPROFILE%\.config\cog-and-code\elevenlabs_api_key`, or in 
 | `account status` | Plan, credits left, reset date |
 | `models list` | The live TTS models. Run it **before every episode's TTS formatting** to confirm the latest model and its rules. |
 | `voices list [--query --accent …]` | Find library voices (for characters) |
-| `preflight --script 04_script\script.md --cog-script --model <id> --check-quota` | Sends only the spoken lines to the checks: length, cost, syntax (no SSML `<break>` on v3/v4), quota, and the speech estimate against the planned beats |
+| `preflight --script 02_script\script.md --cog-script --model <id> --check-quota` | Sends only the spoken lines to the checks: length, cost, syntax (no SSML `<break>` on v3/v4), quota, and the speech estimate against the planned beats |
 | `cast … --dry-run` | Parses the speaker tags, lists every TTS segment, flags speakers with no voice in `cast.json`, and estimates credits. No key needed. |
 | `voices design … --dry-run` / `voices save-design … --dry-run` | Show the exact request without calling the API |
 | `history list` / `history download ID --out …` | Recover a lost file at 0 credits |
@@ -28,7 +28,7 @@ The key lives in `%USERPROFILE%\.config\cog-and-code\elevenlabs_api_key`, or in 
 | --- | --- |
 | `voices design --description "…" (--text "…" \| --text-file F \| --auto-text) --out-dir .build\voice_design\narrator [--model eleven_ttv_v3] [--seed N]` | **Narrator setup only (paid, owner-approved).** ElevenLabs Voice Design: three previews from a description. Preview text must be 100–1000 characters. It writes `preview_N.mp3` (gitignored) and `previews.json` with each `generated_voice_id`. |
 | `voices save-design --generated-voice-id ID --name "<name>" --description "…" [--not-selected id2,id3]` | Keeps the chosen preview as a library voice and prints its `voice_id`. Then register it with `cog voice add --role narrator --name <name> --voice-id <id> --model <model>`. |
-| `cast --script episodes\<id>\04_script\script.md --cast episodes\<id>\05_audio\cast.json --out-dir episodes\<id>\05_audio\voice` | **The standard path, after the script lock.** One locked run that voices every segment with its speaker's voice (see below). It refuses to run when `metadata.json` exists. |
+| `cast --script episodes\<id>\02_script\script.md --cast episodes\<id>\03_audio\cast.json --out-dir episodes\<id>\03_audio\voice` | **The standard path, after `script_lock` (one run).** Voices every segment once, then verify locally via `cog-align <id>`. Refuses when `metadata.json` exists. |
 | `cast … --allow-regenerate --only-lines S003,S007 --reason "<root cause>"` | A corrective pass, only when the owner asks for it. It regenerates only the named segments and reuses the rest (their text must be unchanged). |
 | `generate --script … --voice-id … --out-dir …` | The original single-voice command. It stays for ad-hoc narration, but episodes use `cast`, which writes the beat timeline. |
 
@@ -51,7 +51,7 @@ The key lives in `%USERPROFILE%\.config\cog-and-code\elevenlabs_api_key`, or in 
 | `captions.srt` | Short caption cues from the word times |
 | `metadata.json` | The lockfile: model, cast, text hash, per-segment request ids and words, credits, regeneration history |
 
-`cogandcode.audio.build render` and the animator read `voice_timeline.json`, so the music, SFX cues and scenes follow the real voice timing instead of the planned beat lengths. The command warns when the voice is more than 15% longer or shorter than planned.
+Then run `cog-align <id>` (which writes canonical `words.json` and verifies transcript fidelity via local `faster-whisper`), followed by `cog-audio render <id>`.
 
 After a real run, record it: `cog voice record-generation --episode <id> --voice-db-id <n> --characters <c> --credits <c> --lock-hash <script_lock hash>`.
 

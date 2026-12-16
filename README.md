@@ -2,177 +2,80 @@
 
 **Story-driven YouTube Shorts about hidden mechanics and clever systems, made from a one-line prompt.**
 
-Cog & Code (`@cogandcode`) explains the engineering, physics, algorithms and design tricks inside everyday things in 40–60 second vertical videos. This repository is the production system behind the channel. An owner types a prompt such as *"Make a Short about a hidden everyday mechanism"*. Agents then research it, script it, voice it, animate it in code, check it against a broadcast spec and schedule it on YouTube. They stop for the owner's approval at the points that matter.
+Cog & Code (`@cogandcode`) explains the engineering, physics, algorithms and design tricks inside everyday things in tight vertical videos sized naturally to each story (`<= 180 s`). Agents research the facts, script the narrative, voice it once, craft bespoke HyperFrames code animation synced to the audio clock, check the finished cut, and schedule the private YouTube upload—stopping concisely for owner approval at the three gates.
 
 ## Principles
 
 | Principle | What it means in practice |
 | --- | --- |
-| **Zero-AI media** | No AI-generated image, video, music, sound effect or VFX. Visuals are built in code (Three.js, GSAP, SVG) from a studio library and licensed human-made CC0 or royalty-free kits; sound comes from licensed libraries and a procedural kit. ElevenLabs is used for the narrator's voice only. No remote media. |
-| **The narrator is heard, never seen** | The narrator is a voice only. No mascot, logo or brand mark appears in any frame. |
-| **Facts are sourced** | Every factual line in a script traces to a claim with sources in the database. Key mechanism claims need two independent sources. |
-| **Gates before money or publicity** | Paid steps (voice generation) and public steps (uploads) run only after an approval gate has passed in the database. |
-| **State lives in the database** | Every stage writes through one CLI (`cog`), so any session can resume any episode without chat history. |
+| **Zero-AI media** | No AI-generated image, video, music, sound effect or VFX. Visuals are coded directly in HTML/SVG/CSS/Canvas/GSAP (and Three.js where helpful) using licensed CC0/royalty-free kits and vendored fonts; sound uses licensed libraries and a procedural engine. ElevenLabs supplies voice only. Zero remote media URLs. |
+| **The narrator is heard, never seen** | Voice only—no mascot, logo or brand mark appears in any frame. |
+| **Facts are sourced** | Every factual claim in a script traces to PostgreSQL claims with at least two independent sources. |
+| **One-pass discipline & gates** | Every review, voice cast, delivery render, and upload runs **once** after its gate. Failures halt immediately and surface a clear fix plan to the owner instead of looping retries. |
+| **State lives in the database** | Every stage writes through `cog`, so any fresh session resumes from `cog episode resume <id>`. |
 
 ## How it works
 
 ```text
-prompt ──► producer ──► 1–2 brief, pillar ─► 3 research ──[topic_pick]──► 4 story, script ──[script_lock]──┐
-           (Claude main    (automatic)        (Antigravity)                 (producer + viewer)              │
-            session)        ◄──────────────── PostgreSQL state (via cog) ───────────────────────────────────┤
-                                                                                                           ▼
-           10 retro ◄── 9 publish ◄──[final_approval]── 8 QA ◄── 6 animation ◄── 5 audio
-           (Antigravity)  (Antigravity + producer)      (auto)    (producer + frame-reviewer)  (producer)
-                                                                  ◄── 7 thumbnail (Antigravity, beside 6)
+prompt ─► 1 research (Antigravity) ─► [★1 topic_pick] ─► 1 dossier ─► 2 script (Producer + viewer) ─► [★2 script_lock]
+                                                                                                             │
+   7 retro (+7d) ◄─ 6 publish ◄─ [★3 final_approval] ◄─ 5 QA + frame-reviewer ◄─ 4 animation (HyperFrames) ◄─ 3 audio
+   (Antigravity)    (Producer)                            (+ 06_publish meta)      (+ parallel 04_thumbnail)  (voice + align + mix)
 ```
 
-The **producer** (the Claude main session, one fresh session per Short) writes the story, script and direction, builds the sound and the picture, runs the automated QA, holds every gate and makes every paid or public call itself. Fresh eyes come from two agents, the `viewer` (a cold read of the script) and the `frame-reviewer` (the draft, frame by frame), and from you at the three gates. **Antigravity** does the support work: research gathering, the thumbnail, metadata and retros. The stage table and the roles live in [AGENTS.md](AGENTS.md#how-a-short-is-made).
-
-Each stage follows the same three steps: `cog stage start`, then the work, then `cog stage finish`, which validates the stage's contract (its files, hashes, gates and measured checks) before the episode moves on.
-
-**One house style.** Every Short is built from the channel's house style and studio library, so quality compounds from one Short to the next. Each episode varies the accent colour, the subjects, the set pieces and its signature shot. The storytelling bar, the style and the sound are in the [creative bible](docs/creative/creative-bible.md).
+The **producer** (Claude Code main session) writes the script & creative direction, builds aligned voice and sound (`cog-voice`, `cog-align`, `cog-audio`), scaffolds and authors bespoke HyperFrames animation (`cog-scene`), executes one delivery render + `cog-finalize`, runs `cog-qa`, and performs the single scheduled upload. Fresh cold reviews run **once** via `viewer` (script) and `frame-reviewer` (final cut). **Antigravity** supports Stage 1 (`researcher`), parallel `04_thumbnail/` (`thumbnail-designer`), `06_publish/` metadata (`publisher`), and Stage 7 (`retro-analyst`). See [AGENTS.md](AGENTS.md#how-a-short-is-made).
 
 ## Architecture
 
 | Component | Location | Role |
 | --- | --- | --- |
-| Agent entry point | [`AGENTS.md`](AGENTS.md) (with `CLAUDE.md` and `GEMINI.md` forwarding to it) | Hard rules, routing, defaults and the docs map for every agent |
-| Skills and agents | [`.agents/skills/`](.agents/skills/), [`.claude/agents/`](.claude/agents/) | The producer skill and the stage how-tos (researcher, writer, audio-producer, animator, thumbnail-designer, publisher, retro-analyst, visual-researcher); the `viewer` and `frame-reviewer` agents |
-| Run plan | `src/cogandcode/cli/conductor.py` (`cog-conductor`) | Validates the producer's run plan (routing, gates, paid and public steps), runs the preflight checks, starts the episode and writes stages 1–2 |
-| State and contracts | `src/cogandcode/cli/cog.py` (`cog`), `db/migrations/` | PostgreSQL 18 (`pgvector/pgvector:0.8.6-pg18`): episodes, gates, stage runs, topics (`pg_trgm` similarity), claims, assets, visual fingerprints, voice ledger, QA, videos, metrics, learnings |
-| Script format | `src/cogandcode/cli/cogscript.py` (`cog-script`) | One parser for timed-beat scripts, shared by the writer, the voice caster and the checks |
-| Voice | `src/cogandcode/cli/elevenlabs.py` (`cog-voice`) | Preflight, lockfile-guarded casting, a word-level voice timeline |
-| Sound | [`src/cogandcode/audio/`](src/cogandcode/audio/) | Licensed SFX and music libraries with a sidecar licence for every file, seeded procedural SFX and a score engine as the fallback, ambience with J-cuts, a ducking mixer |
-| Picture | [`render/`](render/) (`render/studio/cast`, `render/studio/director`, `render/vendor`, `render/brand`) | Pinned HyperFrames, GSAP and Three.js, the 2D cast and the director engine (`direct.mjs`), the caption engine and safe zones |
-| QA | [`src/cogandcode/qa/`](src/cogandcode/qa/) (`cog-qa`, `cog-spec`, `cog-finalize`) | Export-spec check, automated QA suite, delivery encode |
-| Publishing | `src/cogandcode/cli/publish.py` (`cog-publish`), `src/cogandcode/cli/yt.py` (`cog-yt`) | Approval packet, IST→UTC scheduling, private upload, verification |
-| Antigravity bridge | `src/cogandcode/cli/agy_run.py` (`cog-agy`), `.agents/antigravity/` | A generic runner: one stage, or a follow-up turn in the same conversation, in Antigravity under an allow-list |
-| Tests | [`tests/`](tests/) | `pytest` suite (`unit/`, `integration/`, `fixtures/`) |
+| Agent entry point | [`AGENTS.md`](AGENTS.md) (`CLAUDE.md`, `GEMINI.md` forward here) | Rules, routing, 6-stage + retro workflow, docs map |
+| Skills & subagents | [`.agents/skills/`](.agents/skills/), [`.claude/agents/`](.claude/agents/) | Stage playbooks plus one-pass `viewer` and `frame-reviewer` agents |
+| Conductor | `src/cogandcode/cli/conductor.py` (`cog-conductor`) | Validates run plans, checks prerequisites, prepares `01_research/` |
+| DB state & contracts | `src/cogandcode/cli/cog.py` (`cog`), `db/migrations/` | PostgreSQL 18 (`pgvector`): episodes, gates, stages, claims, assets, QA, metrics, learnings |
+| Script parser | `src/cogandcode/cli/cogscript.py` (`cog-script`) | Parses timed beat scripts & auto-generates `storyboard.json` |
+| Voice & Aligner | `elevenlabs.py` (`cog-voice`), `align.py` (`cog-align`) | One-time locked TTS + local `faster-whisper` transcript check (`words.json`, `captions.srt`) |
+| Audio Builder | [`src/cogandcode/audio/`](src/cogandcode/audio/) (`cog-audio`) | Procedural + licensed CC0 SFX/music, J-cut ambience, ducking mixer & masking check |
+| Animation Kit & Scaffolder | [`render/`](render/), `scene.py` (`cog-scene`) | Brand tokens, finish grain/vignette, captions engine, GSAP + Three.js vendored bundles |
+| QA & Finalize | [`src/cogandcode/qa/`](src/cogandcode/qa/) (`cog-qa`, `cog-spec`, `cog-finalize`) | Export spec, dead frames, silence gaps, caption sync, provenance, motion density & hold checks |
+| Thumbnail | `src/cogandcode/cli/thumb.py` (`cog-thumb`) | Renders & checks one bespoke 9:16 HTML/SVG thumbnail (`04_thumbnail/`) |
+| Publishing & Retro | `publish.py` (`cog-publish`), `yt.py` (`cog-yt`), `agy_run.py` (`cog-agy`) | Approval packet, IST→UTC scheduled private upload, +7 d analytics & Antigravity bridge |
 
 ## Getting started
 
-**Requirements:** Windows 11 with PowerShell 7, Python 3.10+, Node.js 22.19+, Docker Desktop, FFmpeg 7 with libx264, Chrome or Chromium, and Claude Code with the HyperFrames skill. An ElevenLabs key and YouTube OAuth credentials are needed for the paid and publishing stages.
+**Requirements:** Windows 11 with PowerShell 7, Python 3.10+, Node.js 22+, Docker Desktop, FFmpeg 7 with `libx264`, Chrome/Chromium, and Claude Code with `/hyperframes`.
 
 ```powershell
 python -m venv .venv
 .venv\Scripts\python.exe -m pip install -e ".[dev]"
 npm ci
 cmd /c mklink /J .claude\skills .agents\skills
-```
-
-Then follow [docs/SETUP.md](docs/SETUP.md) for PostgreSQL, secrets, the YouTube API, ElevenLabs, Antigravity and the YouTube Studio settings. Verify the machine:
-
-```powershell
 .venv\Scripts\cog-conductor.exe preflight
+.venv\Scripts\pytest.exe -m "not slow"
 ```
 
-```powershell
-.venv\Scripts\pytest.exe -m "not slow"   # fast unit + DB tests; omit filter for full suite
-```
-
-Configuration starts from [`.env.example`](.env.example): copy it to `.env` and set the database connection string (setup section 3 does this for you). It lists every environment variable the system reads, with placeholders only. Secrets live in `.env` and `%USERPROFILE%\.config\cog-and-code\`, and both stay out of git.
-
-## Prompts
-
-Open Claude Code in the repository and say what you want in plain words. The producer reads your intent, writes the run plan (`cog-conductor template` shows every field), has the code validate it, and tells you the plan in one line before it starts. There is no phrase grammar to learn. These are examples:
-
-| You say | What happens |
-| --- | --- |
-| *Make the next Short. Use Antigravity for every stage it's allowed to run. Run any due retro first. Schedule it for YYYY-MM-DD 9:30 PM IST.* | **The standard start.** Due retros run first, so their learnings shape the next Short. Antigravity gathers research, designs the thumbnail, writes the metadata and runs retros (stages 3, 7, 9, 10); the producer writes the script and builds the sound and picture. It pauses at the script lock and the final approval, then uploads privately and goes public at the slot. The topic is the researcher's pick unless you add "about …". |
-| *Make a Short about how elevators decide which floor to stop at.* | The full run with the defaults. It pauses at the script lock (the story, the script, the runner-up hook and the viewer's cold read), then voices it (paid, once), builds the picture to the voice, reviews it frame by frame, runs QA, and pauses again with the approval packet before the scheduled private upload. |
-| *Make a Short about a hidden everyday mechanism. Stop before audio.* | Stages 1–4, then it stops at the script lock. Nothing paid happens. |
-| *Make a pillar B Short about why progress bars lie, 45 seconds, show me the topics.* | Pins the pillar and duration, and pauses after research so you pick the topic. |
-| *Make a Short about tides, no review needed, schedule it for 2026-12-20 18:30.* | Runs end to end without pausing; the upload is private and goes public automatically at 18:30 IST. |
-| *Make our next Short but don't publish yet; we plan to schedule it for 9:30 PM today.* | Holds at the final approval; on your yes it is uploaded and goes public automatically at 21:30 IST. |
-| *…, don't upload it.* | Stage 9 writes the metadata and the approval packet, but nothing is uploaded. |
-| *…, wordless.* | No voice: music, SFX and captions only. |
-| *…, use Antigravity for research and the thumbnail.* | Stages 3 and 7 run in Antigravity. The script, audio, animation and QA are always the producer's; asking Antigravity for them is declined in one line. |
-| *Continue the door closer Short.* / *Where were we?* | Resumes from the database (`cog episode resume`). |
-| *The script is good, lock it.* / *Approved, upload it.* | The producer passes the gate (`--by user`) and continues. |
-| *Redo the script for ep004: the hook is too slow.* | Re-runs stage 4 with your note. The new script needs a new lock, and every later stage re-validates. |
-| *What's the status of my Shorts?* | `cog episode list`, plus the next action for each open episode. |
-| *Run the retros that are due.* | Pulls the 48 h and 7 d metrics, writes `retro.md` and updates the learnings. |
-
-Paid voice generation happens once, after the script lock. Every upload is private with YouTube scheduled publishing and carries the custom thumbnail from stage 7.
-
-### When something goes wrong
-
-| Situation | Say or do |
-| --- | --- |
-| A stage failed its contract | "Fix stage N for `<id>`". `cog validate <id> N` lists exactly what is missing. |
-| Antigravity failed a stage (exit 2) | Nothing to do: the producer takes the stage over. |
-| You rejected a gate | "Redo the script/topic with: …". The stage re-runs from your note. |
-| QA or a review is still failing after 2 rounds | Read the report, then say what to change, or approve one more round. |
-| The voice has a genuine defect | "Fix line S00N": one corrective pass (`cog-voice cast --only-lines`), never a full re-cast. |
-| The upload time is wrong | "Reschedule `<id>` to 2026-12-21 18:00". It needs your yes, then runs `cog-yt videos schedule`. |
-| The database is down | `docker start local-postgres`, then `.venv\Scripts\cog.exe preflight` |
-| The YouTube token expired (Testing mode: 7 days) | `.venv\Scripts\cog-yt.exe auth login` |
-| A session ended mid-stage | "Resume `<id>`". The stage restarts from its files; nothing is lost. |
-
-### Resuming a paused Short
-
-A run that stopped waits in the database, and `cog episode list` shows it. Approve what it is waiting for in chat (or `cog gate pass <id> <gate>`). If the plan had a stop point, clear it with `cog episode set <id> --options '{"stop_after": null}'`. Then say *"Continue the <topic> Short."* To throw an episode away: `cog db backup`, `cog episode set <id> --status abandoned`, `cog episode delete <id> --yes`, then remove its folder.
-
-The underlying commands are in [docs/reference/cog-cli.md](docs/reference/cog-cli.md). Useful ones:
-
-```powershell
-.venv\Scripts\cog.exe episode list
-```
-
-```powershell
-.venv\Scripts\cog.exe episode status <episode-id>
-```
+See [docs/SETUP.md](docs/SETUP.md) for PostgreSQL, secrets (`.env` from `.env.example`, `%USERPROFILE%\.config\cog-and-code\`), YouTube OAuth, ElevenLabs, and Antigravity setup.
 
 ## Where files go
 
-Each Short gets a folder, `episodes/<YYYY-MM-DD>-epNNN-<slug>/`. Its `README.md` (written by `cog episode new`) maps every stage folder to its contract:
+Each Short gets `episodes/<YYYY-MM-DD-epNNN-slug>/` (`cog episode new` / `cog-conductor start`):
 
 ```text
-run_plan.json  the validated run plan
-01_analysis/   channel_brief.md                         (automatic)
-02_pillar/     pillar_decision.md                       (automatic)
-03_research/   topic_candidates.md, research_dossier.md
-04_script/     angles.md, story.md, script.md, storyboard.json, direction.md, viewer_read.json (the viewer)
-05_audio/      cues.json, voice/ (lines, timeline, captions), sfx/, bgm/, mix/
-06_animation/  shot_plan.md, frame_review.json (the frame reviewer),
-               scenes/ (the compiled HyperFrames project)
-07_thumbnail/  brief.md, concepts.md, designs/, thumbnail.jpg, thumbnail_report.json
-08_qa/         checks.json, findings.json, qa_report.md
-09_publish/    metadata.json, approval_packet.md, upload_plan.json, upload_receipt.json
-render/        draft.mp4, picture.mp4, final.mp4   (gitignored)
-retro.md
+run_plan.json   validated execution plan
+01_research/    channel_brief.md, pillar_decision.md, topic_candidates.md, research_dossier.md
+02_script/      story.md, script.md, direction.md, storyboard.json, viewer_read.json
+03_audio/       cues.json, voice/ (voice.wav, words.json, captions.srt), sfx/, bgm/, mix/
+04_animation/   shot_plan.md, scenes/ (bespoke HyperFrames project + data/timeline.js + kit/)
+04_thumbnail/   brief.md, designs/main/index.html, thumbnail.jpg, thumbnail_report.json
+05_qa/          checks.json, findings.json, frame_review.json, qa_report.md
+06_publish/     metadata.json, upload_plan.json, approval_packet.md, upload_receipt.json
+render/         picture.mp4, final.mp4   (gitignored)
+retro.md        consolidated +7d post-publish retrospective
 ```
-
-Scripts, timelines, scene plans and reports are tracked in git. Renders, `.wav` stems and compiled projects are gitignored because they can be rebuilt. Episode state (stages, gates, claims, assets, visual fingerprints, the voice ledger, QA, videos, metrics, learnings) lives in PostgreSQL; `cog episode status <id>` and `cog --json brief` show it. Keys and OAuth tokens live in `%USERPROFILE%\.config\cog-and-code\` and never go in git or chat.
 
 ### Keeping it healthy
 
-| Task | Command or prompt |
-| --- | --- |
-| Run every test | `.venv\Scripts\pytest.exe` (or `-m "not slow"` for the fast unit and DB checks) |
-| Check the machine | `.venv\Scripts\cog-conductor.exe preflight` |
-| Back up the database | `.venv\Scripts\cog.exe db backup` |
-| Audition the sound library | `.venv\Scripts\python.exe -m cogandcode.audio.listening render`, then open `.build/audio/listening/index.html` |
-| Refresh the visual playbook (every 10 Shorts or monthly) | "Refresh the visual playbook": the visual-researcher skill studies top niche Shorts (`cog-yt videos search`) and updates `docs/creative/visual-playbook.md` |
-| Design or replace the narrator voice (paid) | "Design a new narrator voice": `cog-voice voices design`, then `save-design` and `cog voice add`, after your yes |
-| Update GSAP, Three.js or the fonts | Change the versions in root `package.json`, then `npm install; npm run vendor`, then run the tests |
-| Re-apply Antigravity's permissions | `.venv\Scripts\cog-agy.exe install-permissions` |
-
-## Documentation
-
-| Topic | Document |
-| --- | --- |
-| Rules, stages and roles (for agents) | [AGENTS.md](AGENTS.md) |
-| Machine setup | [docs/SETUP.md](docs/SETUP.md) |
-| Channel strategy and KPIs | [docs/strategy/channel.md](docs/strategy/channel.md) |
-| Pillar, topic and learning rules | [docs/strategy/decision-rules.md](docs/strategy/decision-rules.md) |
-| Storytelling, house style and sound | [docs/creative/creative-bible.md](docs/creative/creative-bible.md) |
-| Export spec, asset policy, QA, metadata | [docs/standards/](docs/standards/) |
-| CLI references | [docs/reference/](docs/reference/) |
-
-## Contributing
-
-- Work on a feature branch. `main` holds released system changes.
-- Run `.venv\Scripts\pytest.exe` before committing, and use conventional commit messages (`feat(render): …`, `fix(cog): …`, `docs: …`).
-- Write to the database only through `cog` (`cogandcode.cli.cog`), never through raw SQL.
-- Never commit secrets, renders or rebuildable audio.
+- Tests: `.venv\Scripts\pytest.exe -m "not slow"` (add `-m ""` for full render + DB QA suite)
+- Machine preflight: `.venv\Scripts\cog-conductor.exe preflight`
+- DB backup / restore test: `.venv\Scripts\cog.exe db backup`, `cog db restore-test`
+- Antigravity permissions: `.venv\Scripts\cog-agy.exe install-permissions`

@@ -16,27 +16,15 @@ While the channel has no data, decisions run on strategy and research alone. Per
 | Table or view | Holds | Written by |
 | --- | --- | --- |
 | `episodes`, `topics`, `episode_visuals` | For every Short: pillar, topic, angle, duration, a direction summary, the key frames' hashes, characters | `cog episode`, `cog topic`, `cog visual` |
-| `metric_snapshots` | Views, engaged views, APV, average duration, likes, subscribers gained, at 48 h, 7 d and 28 d | `cog metrics pull` (wraps `cog-yt analytics videos --video-id`) |
+| `metric_snapshots` | Views, engaged views, APV, average duration, likes, subscribers gained (7 d consolidated retro & optional 28 d follow-up) | `cog metrics pull` (wraps `cog-yt analytics videos --video-id`) |
 | `manual_metrics` | "Stayed to watch vs swiped away", which is Studio only | `cog metrics manual` |
 | `learnings` | A heuristic plus its evidence, n and status (`hypothesis`, `rule` or `retired`) | Retro Analyst (`cog learning`) |
 | `v_channel_brief` | All of the above, summarised for ideation | read with `cog brief` |
 
-## Stage 2: pillar selection (`cog pillar suggest --episode <id>`)
+## Stage 1: pillar & topic selection (`cog pillar suggest`, `cog topic score`)
 
-1. **History:** every committed Short (published, scheduled, or in production with a pillar set), newest first. The episode being planned is excluded. Counting in-production Shorts keeps the 1–2 Short buffer from repeating a pillar.
-2. **Deficit:** a pillar's target share (A 0.40, B 0.25, C 0.20, D 0.15) minus its share of the last 20 Shorts.
-3. **Performance multiplier:** used only when the pillar has 5 or more Shorts with metrics. It is the pillar's median engaged views divided by the channel median, clamped to **0.7–1.3**.
-4. **Score** = (deficit + 0.01) × multiplier.
-5. **Run rules:**
-   - A pillar used in each of the last 2 Shorts is **blocked**, so no pillar runs 3 times in a row.
-   - Once there are 6 or more Shorts, a pillar missing from the last 6 is **forced**, so every pillar appears at least once in any 7.
-6. **Override:** the prompt ("pillar B") always wins. Record it in `pillar_decision.md`.
-
-Tested by `tests/integration/test_pillar_rules.py`.
-
-## Stage 3: topic scoring (`cog topic score`)
-
-Antigravity's researcher gathers **6–8 candidates**, looking for stories rather than bare mechanisms, and scores the top 5 from 0 to 10 on each criterion. **Every score cites its evidence** (`{"score": n, "evidence": "…"}`; `cog` refuses a bare number). `cog` computes the weighted total out of 100:
+1. **History & Deficit:** same automated pillar logic inside `cog-conductor start` (`01_research/pillar_decision.md`), balancing 40/25/20/15 across the last 20 committed Shorts with performance weighting once `n >= 5`.
+2. **Candidate Scoring:** Antigravity's researcher gathers **5–6 candidates**, scores them 0–10 per evidence-backed criterion, and `cog topic score` computes the weighted total out of 100. Every score cites concrete evidence.
 
 | Criterion | Weight | Test | Evidence it cites |
 | --- | ---: | --- | --- |
@@ -74,7 +62,7 @@ Self-judged freshness is no longer a criterion; timeliness counts only inside `d
 
 ## Learning loop
 
-1. The Publisher registers the upload (`cog video add`), which sets the retros due at +48 h and +7 d.
-2. On the next prompt, the producer sees the due retro (`cog episode list` and `db status`) and runs the Retro Analyst. It pulls metrics with `cog metrics pull`, writes `retro.md`, and adds or updates `learnings`.
+1. Stage 6 (`cog video add`) schedules the single consolidated Stage 7 retro due at `+7 d`.
+2. When due, Antigravity runs **once** (`cog-agy run <id> 7`), pulls analytics (`cog metrics pull`), writes `retro.md` at episode root, and logs `learnings`.
 3. A learning starts as a `hypothesis`. It becomes a `rule` only when n ≥ 5 (`cog` refuses otherwise). It is `retired` when later data contradicts it.
 4. Every ideation stage reads the current learnings through `cog brief`. Rules are applied by default. Hypotheses are tested on purpose, as exploration.

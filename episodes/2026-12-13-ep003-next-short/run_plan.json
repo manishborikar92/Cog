@@ -1,0 +1,58 @@
+{
+ "prompt": "Make the next Short. Use Antigravity for every stage it's allowed to run. Run any due retro first. Schedule it for 2026-12-14 9:30 PM IST.",
+ "kind": "short",
+ "topic_hint": null,
+ "pillar": null,
+ "duration_s": null,
+ "stop_after": null,
+ "wordless": false,
+ "gates": {
+  "topic_pick": "pause",
+  "script_lock": "pause",
+  "final_approval": "pause"
+ },
+ "publish": {
+  "mode": "schedule",
+  "at_ist": "2026-12-14 21:30"
+ },
+ "stages": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9
+ ],
+ "runners": {
+  "1": "auto",
+  "2": "auto",
+  "3": "antigravity",
+  "4": "claude",
+  "5": "claude",
+  "6": "claude",
+  "7": "antigravity",
+  "8": "claude",
+  "9": "antigravity"
+ },
+ "paid_or_public": [
+  "ElevenLabs voice generation (stage 5, once, after script_lock)",
+  "YouTube scheduled upload (stage 9, once, after final_approval)"
+ ],
+ "notes": [
+  "Retro check at start: none due (ep001 7d due 2026-12-16 21:30 IST, ep002 48h due 2026-12-14 18:00 IST)"
+ ],
+ "summary": "stages 1-9 (1-2 automatic); Claude runs all but 3, 7, 9 (Antigravity); gates: topic_pick pause, script_lock pause, final_approval pause; goes public at 2026-12-14 21:30 IST | Retro check at start: none due (ep001 7d due 2026-12-16 21:30 IST, ep002 48h due 2026-12-14 18:00 IST)",
+ "episode": {
+  "id": "2026-12-13-ep003-next-short",
+  "folder": "episodes/2026-12-13-ep003-next-short",
+  "gates": {
+   "topic_pick": "pause",
+   "script_lock": "pause",
+   "final_approval": "pause"
+  }
+ },
+ "pillar_chosen": "C"
+}

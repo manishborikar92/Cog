@@ -1,0 +1,179 @@
+{
+ "levels_db": {
+  "voice": 0.0,
+  "bgm": -9.0,
+  "sfx": -5.0
+ },
+ "inputs": {
+  "voice": "episodes\\2026-12-13-ep003-next-short\\05_audio\\mix\\voice.wav",
+  "bgm": "episodes\\2026-12-13-ep003-next-short\\05_audio\\mix\\bgm.wav",
+  "sfx": "episodes\\2026-12-13-ep003-next-short\\05_audio\\mix\\sfx.wav"
+ },
+ "master": {
+  "raw": {
+   "I": -16.24,
+   "TP": -0.18,
+   "LRA": 1.5
+  },
+  "makeup_db": 2.24,
+  "trim_db": 0.12,
+  "final": {
+   "I": -14.0,
+   "TP": -3.07,
+   "LRA": 1.7
+  },
+  "pass": true
+ },
+ "stereo": {
+  "master": {
+   "side_mid_db": -14.23,
+   "correlation": 0.927,
+   "mono_fold_db": -0.16
+  },
+  "beds": {
+   "bgm": {
+    "before": {
+     "side_mid_db": -6.86,
+     "correlation": 0.659,
+     "mono_fold_db": -0.81
+    },
+    "gain": 0.314,
+    "after": {
+     "side_mid_db": -6.0,
+     "correlation": 0.6,
+     "mono_fold_db": -0.97
+    }
+   },
+   "sfx": {
+    "before": {
+     "side_mid_db": -31.36,
+     "correlation": 0.999,
+     "mono_fold_db": -0.0
+    },
+    "gain": 0.741,
+    "after": {
+     "side_mid_db": -6.02,
+     "correlation": 0.608,
+     "mono_fold_db": -0.97
+    }
+   }
+  },
+  "target_side_mid_db": -6.0,
+  "bgm_width_ducking": "gentle",
+  "passes": 1,
+  "probe_kbps_by_pass": [
+   384.5
+  ],
+  "aac_probe_kbps": 384.5,
+  "aac_floor_kbps": 340,
+  "aac_target_kbps": 352,
+  "pass": true
+ },
+ "ducking": {
+  "during_voice_db": 10.25,
+  "between_lines_db": 1.69,
+  "voiced_fraction": 0.746
+ },
+ "out": "episodes\\2026-12-13-ep003-next-short\\05_audio\\mix\\mix.wav",
+ "masking": {
+  "words": 146,
+  "words_with_sfx": 146,
+  "masked": [],
+  "crowded": [
+   {
+    "word": "a",
+    "beat": "B08",
+    "start": 42.44,
+    "end": 42.46,
+    "speech_snr_db": 1.0,
+    "consonant_snr_db": -24.8,
+    "worst_frame_snr_db": -0.0,
+    "level": "crowded"
+   },
+   {
+    "word": "it",
+    "beat": "B09",
+    "start": 50.85,
+    "end": 50.93,
+    "speech_snr_db": 1.8,
+    "consonant_snr_db": 10.3,
+    "worst_frame_snr_db": 1.1,
+    "level": "crowded"
+   },
+   {
+    "word": "up",
+    "beat": "B09",
+    "start": 52.0,
+    "end": 52.1,
+    "speech_snr_db": 3.6,
+    "consonant_snr_db": -6.6,
+    "worst_frame_snr_db": 6.0,
+    "level": "crowded"
+   },
+   {
+    "word": "of",
+    "beat": "B09",
+    "start": 54.38,
+    "end": 54.46,
+    "speech_snr_db": 2.5,
+    "consonant_snr_db": 13.1,
+    "worst_frame_snr_db": 1.1,
+    "level": "crowded"
+   }
+  ],
+  "min_speech_snr_db": 1.0,
+  "thresholds": {
+   "masked_db": 0.0,
+   "consonant_ok_db": 6.0,
+   "crowded_db": 4.0,
+   "sfx_floor_dbfs": -50.0
+  },
+  "pass": true
+ },
+ "score": {
+  "track": "ytal/Jimmy Cares - A Person Unknown.mp3",
+  "licence": "YouTube Audio Library: free to use, monetised YouTube use allowed, attribution not required",
+  "bar_cut": {
+   "bpm": 105.5,
+   "stretch": 0.98771,
+   "bar_s": 2.3032,
+   "t_in": 0.0,
+   "track_in_s": 0.0,
+   "reveal_t": 50.67,
+   "reveal_bar_index": 22,
+   "reveal_on_downbeat": true,
+   "t_out": 59.8827,
+   "bars": 26,
+   "loops": 1
+  },
+  "sections": [
+   {
+    "start": 0.0,
+    "energy": 0.5
+   },
+   {
+    "start": 3.191,
+    "energy": 0.5
+   },
+   {
+    "start": 17.055,
+    "energy": 0.5
+   },
+   {
+    "start": 33.543,
+    "energy": 0.5
+   },
+   {
+    "start": 41.234,
+    "energy": 0.5
+   },
+   {
+    "start": 43.218,
+    "energy": 0.5
+   }
+  ],
+  "motif": false
+ },
+ "stand_in_voice": false,
+ "voice": "episodes\\2026-12-13-ep003-next-short\\05_audio\\voice\\voice.wav"
+}

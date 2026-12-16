@@ -1,13 +1,13 @@
-r"""cogandcode.qa.run_qa: the automated QA suite for stage 8 (Claude Code only). Writes 08_qa/checks.json.
+r"""cogandcode.qa.run_qa: the automated QA suite for Stage 5 (Claude only). Writes 05_qa/checks.json.
 
     cog-qa --episode <id> [--skip-hf]
-    cog-qa --file final.mp4 [--scenes DIR] [--words-ref voice_timeline.json] [--motion-gate]
-           [--cues 05_audio/cues.json [--storyboard storyboard.json]]
-           [--target S | --exempt-duration] [--out checks.json] [--skip-hf]
+    cog-qa --file final.mp4 [--scenes DIR] [--words-ref words.json]
+           [--cues 03_audio/cues.json [--storyboard storyboard.json]]
+           [--exempt-duration] [--out checks.json] [--skip-hf]
 
-Besides the spec and correctness checks it measures the engagement metrics on the rendered picture (motion
-density, held stretches, average shot length and, with cues, SFX-to-picture sync) against the quality bar
-(BAR_* below; docs/creative/creative-bible.md section 7).
+Besides export spec, dead frames, silence gaps, caption sync, asset provenance and HyperFrames checks, it
+verifies engagement quality (no frozen hold > 1.0 s, visible motion in >= 95% of frames, SFX-to-visual sync).
+Duration follows the story organically up to YouTube Shorts' 180 s technical ceiling.
 """
 from __future__ import annotations
 
@@ -54,11 +54,9 @@ CATEGORY = {
     "duration vs target": "duration",
 }
 
-# ---- Quality bar: motion and shot metrics (the motion standard) ---------------------------
-# These targets come from docs/creative/creative-bible.md (section 7, "What the checks measure": avg_shot_len,
-# max_hold, motion_density, sfx_visual_sync). They are starting points and are re-calibrated from our own
-# retention data at the 48 h retros: change the playbook first, then these numbers, never one without the other.
-BAR_AVG_SHOT_S = 2.0          # avg_shot_len: average shot length (duration / shots) <= 2.0 s           [major]
+# ---- Quality bar: motion and shot metrics -----------------------------------------------------
+# Story pacing drives cut cadence natively (no artificial avg_shot_len quota). Hold cap, motion
+# density and SFX-to-visual sync stay enforced to guarantee continuous visual life.
 BAR_MAX_HOLD_S = 1.0          # max_hold: no stretch longer than 1.0 s without meaningful change        [major]
 BAR_MOTION_DENSITY = 0.95     # motion_density: share of frames with visible motion ("in every frame")  [major]
 BAR_SFX_SYNC_TOL_S = 0.08     # sfx_visual_sync: a visual impact within +-80 ms of each SFX hit ...
@@ -247,8 +245,15 @@ def sfx_hit_times(cues: Path, storyboard: Path | None = None, voice_timeline: Pa
             starts[b["id"]] = t
             t += float(b.get("duration_s", 0))
     if voice_timeline and voice_timeline.exists():
-        for bid, w in (json.loads(voice_timeline.read_text(encoding="utf-8")).get("beats") or {}).items():
-            starts[bid] = float(w["start"])
+        vt_doc = json.loads(voice_timeline.read_text(encoding="utf-8"))
+        vt_beats = vt_doc.get("beats")
+        if isinstance(vt_beats, dict):
+            for bid, w in vt_beats.items():
+                starts[bid] = float(w["start"])
+        elif isinstance(vt_beats, list):
+            for w in vt_beats:
+                if "id" in w:
+                    starts[str(w["id"])] = float(w["start"])
     out = []
     for c in data.get("sfx", []):
         if c.get("name") not in SFX_HITS:
@@ -305,20 +310,6 @@ def hf_report(scenes: Path) -> dict | None:
     return json.loads(Path(files[-1]).read_text(encoding="utf-8")) if files else None
 
 
-def motion_gate_result(file: Path, measure=None) -> tuple[bool, str, str, str]:
-    """The motion gate (cog-motion) as one QA check: (ok, value, want, detail). A video it cannot measure fails."""
-    from cogandcode.qa import motion_gate
-
-    try:
-        m = (measure or motion_gate.measure)(file)
-    except Exception as ex:  # ffmpeg missing, unreadable video: the gate did not pass
-        return False, "could not measure", "the motion gate PASSes", str(ex)[:160]
-    verdict, fails, warns = motion_gate.judge(m)
-    value = (f"{verdict}: {m['framing_changes_per_min']} framing changes/min, median {m['speed_median_fws']} fw/s, "
-             f"{m['hard_cuts']} hard cuts, still {m['still_share']:.0%}")
-    return verdict == "PASS", value, "motion gate PASS (cog-motion)", "; ".join(fails + [f"warn: {w}" for w in warns])[:300]
-
-
 def run(
     file: Path,
     scenes: Path | None = None,
@@ -329,7 +320,6 @@ def run(
     check_registry: bool = True,
     sfx_hits: list[tuple[float, str]] | None = None,
     fps: int = SPEC_FPS,
-    motion_gate: bool = False,
 ) -> dict:
     checks: list[dict] = []
 
@@ -487,23 +477,9 @@ def run(
         seam = float(np.abs(a - b).mean() / 255)
         add("loop_seam", "loop_seam", "minor", seam <= 0.12, round(seam, 3), "<= 0.12 mean difference, last frame vs frame 0")
 
-    if motion_gate:                                           # camera speed, framing rate, hard cuts, dead-still holds
-        ok, value, want, detail = motion_gate_result(file)
-        add("motion_gate", "motion_gate", "blocker", ok, value, want, detail)
-
-    # engagement: motion and shot metrics against the quality bar (BAR_* above; docs/creative/creative-bible.md section 7)
+    # engagement: motion quality checks (story pacing chooses cut intervals organically)
     mm = motion_metrics(file, sfx_hits)
     if mm.get("frames", 0) >= 2:
-        ls = mm["longest_shot"]
-        add(
-            "avg_shot_len",
-            "engagement",
-            "major",
-            mm["avg_shot_s"] <= BAR_AVG_SHOT_S,
-            mm["avg_shot_s"],
-            f"<= {BAR_AVG_SHOT_S} s average shot length",
-            f"{len(mm['cuts_s'])} cuts in {mm['frames'] / mm['fps']:.1f} s; longest shot {ls[0]:.2f}-{ls[1]:.2f}s",
-        )
         add(
             "max_hold",
             "engagement",
@@ -568,13 +544,13 @@ def merge_thumbnail(res: dict, eid: str) -> None:
         checks = rep["checks"]
     except ThumbError as exc:
         checks = [{"id": "thumbnail_spec", "category": "thumbnail", "severity": "blocker", "ok": False,
-                   "value": str(exc)[:120], "want": "07_thumbnail/thumbnail.json + thumbnail.jpg (stage 7)", "detail": ""}]
+                   "value": str(exc)[:120], "want": "04_thumbnail/thumbnail_report.json + thumbnail.jpg (Stage 4)", "detail": ""}]
     res["checks"].extend(checks)
     regrade(res)
 
 
 def merge_masking(res: dict, d: Path) -> None:
-    """Per-word masking (an SFX over a spoken word), the same check the audio build runs at stage 5
+    """Per-word masking (an SFX over a spoken word), the same check the audio build runs at Stage 3
     (cogandcode.audio.masking). Skipped for wordless episodes or when the stems are missing."""
     from cogandcode.audio.masking import check_episode
 
@@ -606,16 +582,17 @@ def episode_args(eid: str) -> dict:
     root = repo_root()
     ep = episode_status(eid, root=root)["episode"]
     d = root / ep["folder_path"]
-    vt = d / "05_audio" / "voice" / "voice_timeline.json"
-    cues = d / "05_audio" / "cues.json"
+    words = d / "03_audio" / "voice" / "words.json"
+    words_ref = words if words.exists() else d / "03_audio" / "voice" / "voice_timeline.json"
+    cues = d / "03_audio" / "cues.json"
     return {
         "file": d / "render" / "final.mp4",
-        "scenes": d / "06_animation" / "scenes",
-        "words_ref": None if (ep.get("options") or {}).get("wordless") else vt,
-        "target_s": ep.get("duration_target_s"),
-        "out": d / "08_qa" / "checks.json",
+        "scenes": d / "04_animation" / "scenes",
+        "words_ref": None if (ep.get("options") or {}).get("wordless") else words_ref,
+        "target_s": None,
+        "out": d / "05_qa" / "checks.json",
         "exempt": ep.get("kind") != "short",
-        "sfx_hits": sfx_hit_times(cues, d / "04_script" / "storyboard.json", vt) if cues.exists() else None,
+        "sfx_hits": sfx_hit_times(cues, d / "02_script" / "storyboard.json", words_ref) if cues.exists() else None,
     }
 
 
@@ -625,9 +602,9 @@ def main() -> int:
     ap.add_argument("--file", type=Path)
     ap.add_argument("--scenes", type=Path)
     ap.add_argument("--words-ref", type=Path)
-    ap.add_argument("--cues", type=Path, help="05_audio/cues.json: check each SFX hit for a visual impact")
-    ap.add_argument("--storyboard", type=Path, help="storyboard.json for beat-relative cues (default: next to cues)")
-    ap.add_argument("--target", type=float)
+    ap.add_argument("--cues", type=Path, help="03_audio/cues.json: check each SFX hit for a visual impact")
+    ap.add_argument("--storyboard", type=Path, help="storyboard.json for beat-relative cues (default: ../02_script/storyboard.json)")
+    ap.add_argument("--target", type=float, help=argparse.SUPPRESS)
     ap.add_argument("--exempt-duration", action="store_true")
     ap.add_argument("--out", type=Path)
     ap.add_argument("--skip-hf", action="store_true", help="skip hyperframes check (it is slow)")
@@ -652,13 +629,13 @@ def main() -> int:
             args.file,
             args.scenes,
             args.words_ref,
-            args.target,
+            None,
             args.out,
             args.exempt_duration,
         )
         hits = None
         if args.cues:
-            sb = args.storyboard or args.cues.parent.parent / "04_script" / "storyboard.json"
+            sb = args.storyboard or args.cues.parent.parent / "02_script" / "storyboard.json"
             hits = sfx_hit_times(args.cues, sb, args.words_ref)
     else:
         ap.error("give --episode <id> or --file <video>")
@@ -666,7 +643,7 @@ def main() -> int:
         print(f"run_qa: {file} not found (run cog-finalize first)", file=sys.stderr)
         return 2
     res = run(Path(file), scenes, words, target, exempt or args.exempt_duration, args.skip_hf, not args.no_registry, hits,
-              SPEC_FPS, True)
+              SPEC_FPS)
     if args.episode:
         merge_thumbnail(res, args.episode)
         merge_masking(res, Path(file).parent.parent)

@@ -1,0 +1,1827 @@
+{
+ "_doc": "Stage 4b scene and camera plan for 2026-12-13-ep003-next-short (the wind cart), compiled by the director engine (director/1). Metres; +x east (the cart's travel and the wind); the track is z = 0 on the lakebed; the street is far off at (-300, 300). The cart and balloon travel on speed keys (runs); S1 is the end of the S3 run, so the cart's first run starts where its last ends (the loop). Camera keys in S1 and S3 ride with the cart (drift = the cart's travel over the hold, plus a small pan).",
+ "engine": "director/1",
+ "episode": "2026-12-13-ep003-next-short",
+ "duration_s": 59.95,
+ "words": "05_audio/voice/words.json",
+ "loop": true,
+ "render": {
+  "shadowFollow": true,
+  "shadowBox": 32,
+  "grain": 0.01
+ },
+ "set": {
+  "id": "el-mirage-and-street",
+  "shadow_centre": [
+   0,
+   0
+  ],
+  "pieces": [
+   {
+    "id": "lakebed",
+    "type": "ground",
+    "size": 2400,
+    "color": "#dcc6a2",
+    "texture": "clay"
+   },
+   {
+    "id": "tyre-tracks-n",
+    "type": "flat",
+    "rect": [
+     -60,
+     420,
+     1.2,
+     1.9
+    ],
+    "color": "#c8ad86",
+    "texture": "dirt",
+    "y": 0.012
+   },
+   {
+    "id": "tyre-tracks-s",
+    "type": "flat",
+    "rect": [
+     -60,
+     420,
+     -1.9,
+     -1.2
+    ],
+    "color": "#c8ad86",
+    "texture": "dirt",
+    "y": 0.012
+   },
+   {
+    "id": "ridges",
+    "type": "ridges",
+    "centre": [
+     80,
+     0
+    ],
+    "radius": 380,
+    "color": "#9a8790",
+    "height": 20,
+    "width": 80
+   },
+   {
+    "id": "start-line",
+    "type": "stake_line",
+    "flag": "#ece6da",
+    "items": [
+     {
+      "at": [
+       5.0,
+       -6
+      ]
+     },
+     {
+      "at": [
+       5.0,
+       -4
+      ]
+     },
+     {
+      "at": [
+       5.0,
+       4
+      ]
+     },
+     {
+      "at": [
+       5.0,
+       6
+      ]
+     }
+    ]
+   },
+   {
+    "id": "distance-stakes",
+    "type": "stake_line",
+    "flag": "#ece6da",
+    "items": [
+     {
+      "at": [
+       12,
+       6.5
+      ]
+     },
+     {
+      "at": [
+       24,
+       6.5
+      ]
+     },
+     {
+      "at": [
+       36,
+       6.5
+      ]
+     },
+     {
+      "at": [
+       48,
+       6.5
+      ]
+     },
+     {
+      "at": [
+       60,
+       6.5
+      ]
+     },
+     {
+      "at": [
+       72,
+       6.5
+      ]
+     },
+     {
+      "at": [
+       84,
+       6.5
+      ]
+     },
+     {
+      "at": [
+       96,
+       6.5
+      ]
+     },
+     {
+      "at": [
+       108,
+       6.5
+      ]
+     },
+     {
+      "at": [
+       120,
+       6.5
+      ]
+     },
+     {
+      "at": [
+       132,
+       6.5
+      ]
+     },
+     {
+      "at": [
+       144,
+       6.5
+      ]
+     },
+     {
+      "at": [
+       156,
+       6.5
+      ]
+     },
+     {
+      "at": [
+       168,
+       6.5
+      ]
+     },
+     {
+      "at": [
+       180,
+       6.5
+      ]
+     },
+     {
+      "at": [
+       192,
+       6.5
+      ]
+     },
+     {
+      "at": [
+       18,
+       -7.5
+      ]
+     },
+     {
+      "at": [
+       30,
+       -7.5
+      ]
+     },
+     {
+      "at": [
+       42,
+       -7.5
+      ]
+     },
+     {
+      "at": [
+       54,
+       -7.5
+      ]
+     },
+     {
+      "at": [
+       66,
+       -7.5
+      ]
+     },
+     {
+      "at": [
+       78,
+       -7.5
+      ]
+     },
+     {
+      "at": [
+       90,
+       -7.5
+      ]
+     },
+     {
+      "at": [
+       102,
+       -7.5
+      ]
+     },
+     {
+      "at": [
+       114,
+       -7.5
+      ]
+     },
+     {
+      "at": [
+       126,
+       -7.5
+      ]
+     },
+     {
+      "at": [
+       138,
+       -7.5
+      ]
+     },
+     {
+      "at": [
+       150,
+       -7.5
+      ]
+     },
+     {
+      "at": [
+       162,
+       -7.5
+      ]
+     },
+     {
+      "at": [
+       174,
+       -7.5
+      ]
+     },
+     {
+      "at": [
+       186,
+       -7.5
+      ]
+     },
+     {
+      "at": [
+       198,
+       -7.5
+      ]
+     }
+    ]
+   },
+   {
+    "id": "blackbird",
+    "type": "land_yacht",
+    "accent": "#f2c230",
+    "dust_life": 1.3,
+    "dust_count": 2600,
+    "dust": "#b48a5e",
+    "wash_alpha": 0.32,
+    "wash_size": 0.42,
+    "wash_spread": 0.6,
+    "wash_grow": 1.4,
+    "wash_rise": 0.12,
+    "ribbon_k": 0.3,
+    "ribbon_snap": 41.697,
+    "ribbon_hold_from": 17.055,
+    "puffs": [
+     [
+      46.28,
+      1.0
+     ]
+    ],
+    "wheel_life": 2.4,
+    "wheel_alpha": 0.4,
+    "prop_gear": 2.4,
+    "blur_from": 4,
+    "blur_full": 12,
+    "colors": {
+     "body": "#41454f"
+    },
+    "wash_from": 0.6,
+    "wash_speed": 4.5,
+    "wash_keys": [
+     [
+      0.0,
+      0.35
+     ],
+     [
+      38.597,
+      0.3
+     ],
+     [
+      39.025,
+      1.0
+     ],
+     [
+      51.811,
+      1.0
+     ],
+     [
+      52.943,
+      0.35
+     ]
+    ],
+    "ribbon_length": 0.8,
+    "disc_opacity": 0.1,
+    "disc_from": 2.0,
+    "disc_full": 4.5,
+    "wind": {
+     "speed": 1.6,
+     "dir": [
+      1,
+      0
+     ]
+    },
+    "vmax": 4.48,
+    "runs": [
+     {
+      "t0": 0.0,
+      "from": [
+       92.671,
+       0
+      ],
+      "dir": [
+       1,
+       0
+      ],
+      "speeds": [
+       [
+        0,
+        4.48
+       ]
+      ],
+      "pre": 3.0
+     },
+     {
+      "t0": 17.055,
+      "from": [
+       0,
+       0
+      ],
+      "dir": [
+       1,
+       0
+      ],
+      "speeds": [
+       [
+        17.055,
+        0
+       ],
+       [
+        21.111,
+        0
+       ],
+       [
+        27.642,
+        1.6
+       ],
+       [
+        38.91,
+        1.6
+       ],
+       [
+        43.557,
+        2.1
+       ],
+       [
+        48.607,
+        3.2
+       ],
+       [
+        53.886,
+        4.48
+       ]
+      ]
+     }
+    ],
+    "note": "one cart, two runs: S1 is the end of the S3 run (the loop), so S1 starts where S3 ends, at the same speed"
+   },
+   {
+    "id": "balloon",
+    "type": "balloon",
+    "color": "#4aa8ff",
+    "height": 2.4,
+    "glow": 0.35,
+    "fog": false,
+    "radius": 0.8,
+    "string": 0.6,
+    "runs": [
+     {
+      "t0": 0.0,
+      "from": [
+       65.438,
+       -3.0
+      ],
+      "dir": [
+       1,
+       0
+      ],
+      "speeds": [
+       [
+        0,
+        1.6
+       ]
+      ],
+      "pre": 3.0
+     },
+     {
+      "t0": 17.055,
+      "from": [
+       -3.194,
+       -3.0
+      ],
+      "dir": [
+       1,
+       0
+      ],
+      "speeds": [
+       [
+        17.055,
+        1.6
+       ]
+      ]
+     }
+    ],
+    "note": "drifts at exactly the wind's speed: the viewer's wind gauge"
+   },
+   {
+    "id": "street-lawn",
+    "type": "lawn",
+    "poly": [
+     [
+      -340,
+      270
+     ],
+     [
+      -260,
+      270
+     ],
+     [
+      -260,
+      330
+     ],
+     [
+      -340,
+      330
+     ]
+    ],
+    "color": "#5f7a45"
+   },
+   {
+    "id": "street-road",
+    "type": "flat",
+    "rect": [
+     -340,
+     -260,
+     303.5,
+     310
+    ],
+    "color": "#6e6a64",
+    "texture": "gravel",
+    "y": 0.016
+   },
+   {
+    "id": "street-houses",
+    "type": "kenney",
+    "kit": "city-kit-suburban",
+    "height": 8,
+    "items": [
+     {
+      "model": "building-type-a",
+      "at": [
+       -311,
+       288
+      ],
+      "ry": 0
+     },
+     {
+      "model": "building-type-c",
+      "at": [
+       -298,
+       287
+      ],
+      "ry": 0
+     },
+     {
+      "model": "building-type-e",
+      "at": [
+       -285,
+       289
+      ],
+      "ry": 0
+     }
+    ]
+   },
+   {
+    "id": "street-trees",
+    "type": "kenney",
+    "kit": "city-kit-suburban",
+    "height": 7,
+    "items": [
+     {
+      "model": "tree-large",
+      "at": [
+       -296.8,
+       305.2
+      ],
+      "ry": 30
+     },
+     {
+      "model": "tree-small",
+      "at": [
+       -306,
+       296
+      ],
+      "ry": 0,
+      "height": 4.5
+     }
+    ]
+   },
+   {
+    "id": "street-lantern",
+    "type": "lantern_post",
+    "height": 1.2,
+    "intensity": 14,
+    "items": [
+     {
+      "at": [
+       -301.4,
+       297.0
+      ]
+     }
+    ],
+    "note": "a garden lamp behind him: its glow takes the balloon's place across the match cut"
+   }
+  ]
+ },
+ "cast": {
+  "professor": {
+   "cast": "rival",
+   "vary": {
+    "name": "The professor (a stylised archetype, no likeness)",
+    "body": {
+     "height": 1.78,
+     "build": 0.1
+    },
+    "hair": {
+     "style": "balding",
+     "color": "#8f8a82"
+    },
+    "beard": {
+     "style": "none"
+    },
+    "hat": {
+     "style": "none"
+    },
+    "clothes": {
+     "vest": null,
+     "bowtie": null,
+     "tie": "#3a4f7a",
+     "coat": "jacket",
+     "coatColor": "#6b5a48",
+     "trousers": "#4a4a50",
+     "buttons": "#3a3028"
+    },
+    "face": {
+     "nose": "round",
+     "lines": 0.4
+    }
+   }
+  }
+ },
+ "scenes": [
+  {
+   "id": "S1",
+   "name": "El Mirage dry lake, golden afternoon: the hook, the cart already beating the wind (the end of the run)",
+   "t0": 0.0,
+   "t1": 3.191,
+   "beats": [
+    "B01"
+   ],
+   "line_of_action": {
+    "axis": "x",
+    "camera_side": "north",
+    "rule": "camera z > 0"
+   },
+   "transition_in": {
+    "type": "start"
+   },
+   "time_changes": [],
+   "camera": [
+    {
+     "t": 0.0,
+     "pass": true,
+     "pos": [
+      106.978,
+      1.789,
+      4.324
+     ],
+     "look": [
+      94.599,
+      1.3,
+      0.0
+     ],
+     "fov": 44,
+     "size": "MS",
+     "subject": "the cart in full flight, ribbon blown back, the balloon falling back behind it (matches the last frame: the loop seam)"
+    },
+    {
+     "t": 1.188,
+     "hold": 1.622,
+     "pos": [
+      112.302,
+      1.789,
+      4.324
+     ],
+     "look": [
+      98.995,
+      1.3,
+      0.0
+     ],
+     "drift": [
+      7.267,
+      0,
+      0
+     ],
+     "look_end": [
+      106.985,
+      1.3,
+      0.0
+     ],
+     "fov": 44,
+     "size": "MS",
+     "subject": "the cart outrunning the wind; the balloon falls back on the left",
+     "word": "B01:Outrunning"
+    }
+   ]
+  },
+  {
+   "id": "S2",
+   "name": "a quiet street at night: the professor and his ten-thousand-dollar bet",
+   "t0": 3.191,
+   "t1": 17.055,
+   "beats": [
+    "B02",
+    "B03"
+   ],
+   "line_of_action": {
+    "axis": "x",
+    "camera_side": "north",
+    "rule": "camera z > 300"
+   },
+   "transition_in": {
+    "type": "match_cut",
+    "note": "the small blue balloon high in the last S1 frame becomes the lantern's glow in the same place"
+   },
+   "time_changes": [
+    {
+     "type": "match_cut",
+     "t0": 3.19,
+     "t1": 3.191,
+     "from": "golden",
+     "to": "night",
+     "note": "a new place and time across the cut"
+    }
+   ],
+   "camera": [
+    {
+     "t": 3.191,
+     "hold": 0.928,
+     "pos": [
+      -299.0,
+      1.4,
+      306.5
+     ],
+     "look": [
+      -299.6,
+      1.05,
+      300.0
+     ],
+     "fov": 36,
+     "size": "MS",
+     "subject": "the garden lamp's glow where the balloon was; the professor reading the terms beside it"
+    },
+    {
+     "t": 5.458,
+     "hold": 1.482,
+     "pos": [
+      -299.65,
+      0.85,
+      304.98
+     ],
+     "look": [
+      -300.0,
+      1.2,
+      300.0
+     ],
+     "fov": 38,
+     "size": "MS",
+     "subject": "professor reading the bet terms",
+     "look_end": [
+      -299.85,
+      1.2,
+      300.0
+     ],
+     "word": "B02:ten"
+    },
+    {
+     "t": 7.921,
+     "hold": 1.239,
+     "pos": [
+      -299.79,
+      0.99,
+      302.99
+     ],
+     "look": [
+      -300.0,
+      1.2,
+      300.0
+     ],
+     "fov": 42,
+     "size": "MCU",
+     "subject": "professor's sly smile",
+     "word": "B02:gusty"
+    },
+    {
+     "t": 9.968,
+     "hold": 2.565,
+     "pos": [
+      -298.96,
+      0.85,
+      304.88
+     ],
+     "look": [
+      -300.0,
+      1.2,
+      300.0
+     ],
+     "fov": 38,
+     "size": "MS",
+     "subject": "professor nods, pockets the terms: common sense agrees",
+     "look_end": [
+      -300.15,
+      1.2,
+      300.0
+     ],
+     "word": "B03:agrees"
+    },
+    {
+     "t": 13.429,
+     "hold": 0.894,
+     "pos": [
+      -299.9,
+      1.9,
+      304.94
+     ],
+     "look": [
+      -300.25,
+      1.2,
+      300.0
+     ],
+     "fov": 42,
+     "size": "MS",
+     "subject": "professor explaining; the lamp's still glow behind him",
+     "look_end": [
+      -300.05,
+      1.2,
+      300.0
+     ],
+     "word": "B03:match"
+    },
+    {
+     "t": 15.34,
+     "hold": 1.393,
+     "pos": [
+      -300.35,
+      0.85,
+      304.98
+     ],
+     "look": [
+      -300.0,
+      1.2,
+      300.0
+     ],
+     "fov": 38,
+     "size": "MS",
+     "subject": "professor's smug two-handed shrug: nothing left to push",
+     "look_end": [
+      -299.85,
+      1.2,
+      300.0
+     ],
+     "word": "B03:nothing"
+    }
+   ]
+  },
+  {
+   "id": "S3",
+   "name": "El Mirage dry lake, golden afternoon, 2010: the record run from the start line",
+   "t0": 17.055,
+   "t1": 33.543,
+   "beats": [
+    "B04",
+    "B05",
+    "B06"
+   ],
+   "line_of_action": {
+    "axis": "x",
+    "camera_side": "north",
+    "rule": "camera z > 0"
+   },
+   "transition_in": {
+    "type": "cut_on_action",
+    "note": "cut on the professor's shrug to the cart at the start line; desert wind J-cuts in under the cut"
+   },
+   "time_changes": [
+    {
+     "type": "cut_on_action",
+     "t0": 17.054,
+     "t1": 17.055,
+     "from": "night",
+     "to": "golden",
+     "note": "a new place and time across the cut"
+    }
+   ],
+   "camera": [
+    {
+     "t": 17.055,
+     "hold": 2.16,
+     "pos": [
+      9.51,
+      2.925,
+      16.678
+     ],
+     "look": [
+      1.5,
+      1.6,
+      -0.5
+     ],
+     "fov": 44,
+     "size": "WS",
+     "subject": "the cart at the start line; the blue balloon drifts in from the left on the wind",
+     "look_end": [
+      3.1,
+      1.6,
+      -0.5
+     ],
+     "word": "B04:record"
+    },
+    {
+     "t": 20.699,
+     "hold": 1.454,
+     "pos": [
+      9.482,
+      2.746,
+      11.959
+     ],
+     "look": [
+      2.0,
+      1.7,
+      -1.0
+     ],
+     "drift": [
+      0.133,
+      0,
+      0
+     ],
+     "look_end": [
+      2.827,
+      1.7,
+      -1.0
+     ],
+     "fov": 44,
+     "size": "WS",
+     "subject": "the cart starts to roll; the balloon floats ahead",
+     "word": "B05:first"
+    },
+    {
+     "t": 22.958,
+     "hold": 1.741,
+     "pos": [
+      7.202,
+      1.694,
+      4.075
+     ],
+     "look": [
+      4.018,
+      1.15,
+      0.0
+     ],
+     "drift": [
+      1.16,
+      0,
+      0
+     ],
+     "look_end": [
+      5.437,
+      1.15,
+      0.0
+     ],
+     "fov": 40,
+     "size": "CU",
+     "subject": "the nose cone and the ribbon on its mast, streaming forward",
+     "word": "B05:ribbon"
+    },
+    {
+     "t": 26.516,
+     "hold": 0.904,
+     "pos": [
+      8.691,
+      3.589,
+      30.359
+     ],
+     "look": [
+      7.578,
+      0.8,
+      -1.5
+     ],
+     "drift": [
+      1.298,
+      0,
+      0
+     ],
+     "look_end": [
+      9.705,
+      0.8,
+      -1.5
+     ],
+     "fov": 40,
+     "size": "WS",
+     "subject": "broadside: the whole cart at wind speed, the balloon (the wind) the same distance ahead",
+     "word": "B06:reaches"
+    },
+    {
+     "t": 29.696,
+     "hold": 3.457,
+     "pos": [
+      13.7,
+      1.311,
+      4.441
+     ],
+     "look": [
+      12.51,
+      1.15,
+      0.0
+     ],
+     "drift": [
+      5.531,
+      0,
+      0
+     ],
+     "look_end": [
+      18.411,
+      1.15,
+      0.0
+     ],
+     "fov": 38,
+     "size": "CU",
+     "subject": "the ribbon hanging limp from its mast on the nose; the camera holds still through 'right here'",
+     "word": "B06:limp"
+    }
+   ]
+  },
+  {
+   "id": "S4",
+   "name": "El Mirage, the twist: the wheels drive the propeller",
+   "t0": 33.543,
+   "t1": 41.234,
+   "beats": [
+    "B07"
+   ],
+   "line_of_action": {
+    "axis": "x",
+    "camera_side": "north",
+    "rule": "camera z > 0"
+   },
+   "transition_in": {
+    "type": "cut_on_action",
+    "note": "cut on 'But' from the limp ribbon to the rear wheel still rolling over the clay"
+   },
+   "time_changes": [],
+   "camera": [
+    {
+     "t": 33.543,
+     "hold": 1.372,
+     "pos": [
+      15.648,
+      0.59,
+      3.624
+     ],
+     "look": [
+      13.866,
+      0.2,
+      1.5
+     ],
+     "drift": [
+      2.195,
+      0,
+      0
+     ],
+     "look_end": [
+      16.177,
+      0.2,
+      1.5
+     ],
+     "fov": 42,
+     "size": "CU",
+     "subject": "cut on 'But': low at the rear wheel, the clay streaming past",
+     "word": "B07:ground"
+    },
+    {
+     "t": 35.825,
+     "pass": true,
+     "pos": [
+      20.053,
+      1.3,
+      3.98
+     ],
+     "look": [
+      17.467,
+      1.3,
+      0.42
+     ],
+     "fov": 40,
+     "size": "MS",
+     "subject": "craning up the chain"
+    },
+    {
+     "t": 36.416,
+     "hold": 0.546,
+     "pos": [
+      20.295,
+      1.457,
+      3.765
+     ],
+     "look": [
+      18.364,
+      2.0,
+      0.42
+     ],
+     "drift": [
+      0.874,
+      0,
+      0
+     ],
+     "look_end": [
+      19.299,
+      2.0,
+      0.42
+     ],
+     "fov": 40,
+     "size": "CU",
+     "subject": "the chain climbing to the propeller",
+     "word": "B07:wheels"
+    },
+    {
+     "t": 38.288,
+     "hold": 2.807,
+     "pos": [
+      28.657,
+      3.476,
+      6.301
+     ],
+     "look": [
+      19.659,
+      2.9,
+      0.0
+     ],
+     "drift": [
+      4.749,
+      0,
+      0
+     ],
+     "look_end": [
+      25.44,
+      2.9,
+      0.0
+     ],
+     "fov": 46,
+     "size": "MS",
+     "subject": "front three-quarter: the spinning disc faces us, the plume streams back off the blades, backlit by the low sun",
+     "word": "B07:shoves"
+    }
+   ]
+  },
+  {
+   "id": "S5",
+   "name": "El Mirage: the ribbon cracks back",
+   "t0": 41.234,
+   "t1": 43.218,
+   "beats": [
+    "B08"
+   ],
+   "line_of_action": {
+    "axis": "x",
+    "camera_side": "north",
+    "rule": "camera z > 0"
+   },
+   "transition_in": {
+    "type": "cut_on_action",
+    "note": "cut on 'It's low gear' from the propeller to the nose, the ribbon about to crack back"
+   },
+   "time_changes": [],
+   "camera": [
+    {
+     "t": 41.234,
+     "hold": 1.916,
+     "pos": [
+      33.409,
+      1.614,
+      4.068
+     ],
+     "look": [
+      31.512,
+      1.3,
+      0.0
+     ],
+     "drift": [
+      3.743,
+      0,
+      0
+     ],
+     "look_end": [
+      35.502,
+      1.3,
+      0.0
+     ],
+     "fov": 40,
+     "size": "MS",
+     "subject": "cut on 'It's low gear': the nose and its ribbon, limp, then it cracks straight back",
+     "word": "B08:gear"
+    }
+   ]
+  },
+  {
+   "id": "S6",
+   "name": "El Mirage, faster than the wind: the gearing, the pass and the payoff",
+   "t0": 43.218,
+   "t1": 59.95,
+   "beats": [
+    "B08",
+    "B09",
+    "B10"
+   ],
+   "line_of_action": {
+    "axis": "x",
+    "camera_side": "north",
+    "rule": "camera z > 0"
+   },
+   "transition_in": {
+    "type": "cut_on_action",
+    "note": "cut on 'The ground rushes past fast' from the nose to the wheels low and wide"
+   },
+   "time_changes": [],
+   "camera": [
+    {
+     "t": 43.218,
+     "hold": 1.073,
+     "pos": [
+      34.714,
+      1.129,
+      7.723
+     ],
+     "look": [
+      32.645,
+      0.85,
+      0.0
+     ],
+     "drift": [
+      2.307,
+      0,
+      0
+     ],
+     "look_end": [
+      35.225,
+      0.85,
+      0.0
+     ],
+     "fov": 44,
+     "size": "MS",
+     "subject": "cut on 'The ground rushes': low and wide, the ground rushing under the wheels",
+     "word": "B08:rushes"
+    },
+    {
+     "t": 45.812,
+     "hold": 0.505,
+     "pos": [
+      37.287,
+      0.59,
+      4.106
+     ],
+     "look": [
+      36.339,
+      0.2,
+      1.5
+     ],
+     "drift": [
+      1.337,
+      0,
+      0
+     ],
+     "look_end": [
+      37.717,
+      0.2,
+      1.5
+     ],
+     "fov": 40,
+     "size": "CU",
+     "subject": "the rear wheel's light drag on the clay: a small scuff of dust",
+     "word": "B08:drag"
+    },
+    {
+     "t": 47.296,
+     "pass": true,
+     "pos": [
+      43.538,
+      2.278,
+      6.002
+     ],
+     "look": [
+      39.624,
+      2.4,
+      0.2
+     ],
+     "fov": 44,
+     "size": "MS",
+     "subject": "craning up from the wheel to the blades"
+    },
+    {
+     "t": 47.844,
+     "hold": 0.633,
+     "pos": [
+      47.904,
+      3.423,
+      6.419
+     ],
+     "look": [
+      40.254,
+      2.9,
+      0.0
+     ],
+     "drift": [
+      1.963,
+      0,
+      0
+     ],
+     "look_end": [
+      42.429,
+      2.9,
+      0.0
+     ],
+     "fov": 46,
+     "size": "MS",
+     "subject": "front three-quarter: a long blast of air and dust thrown back off the spinning disc",
+     "word": "B08:strong"
+    },
+    {
+     "t": 50.693,
+     "hold": 3.194,
+     "pos": [
+      62.986,
+      4.334,
+      10.462
+     ],
+     "look": [
+      51.435,
+      0.8,
+      -1.5
+     ],
+     "drift": [
+      13.072,
+      0,
+      0
+     ],
+     "look_end": [
+      65.867,
+      0.8,
+      -1.5
+     ],
+     "fov": 48,
+     "size": "WS",
+     "subject": "riding with the cart as it passes the balloon; the balloon (the wind) slides back across the frame",
+     "word": "B09:speeding"
+    },
+    {
+     "t": 55.018,
+     "hold": 1.657,
+     "pos": [
+      83.855,
+      2.72,
+      6.973
+     ],
+     "look": [
+      71.777,
+      1.5,
+      0.0
+     ],
+     "drift": [
+      7.422,
+      0,
+      0
+     ],
+     "look_end": [
+      79.937,
+      1.5,
+      0.0
+     ],
+     "fov": 44,
+     "size": "MS",
+     "subject": "riding alongside the cart",
+     "word": "B10:paid"
+    },
+    {
+     "t": 57.868,
+     "hold": 2.082,
+     "pos": [
+      97.653,
+      1.789,
+      4.324
+     ],
+     "look": [
+      84.346,
+      1.3,
+      0.0
+     ],
+     "drift": [
+      9.325,
+      0,
+      0
+     ],
+     "look_end": [
+      94.599,
+      1.3,
+      0.0
+     ],
+     "fov": 44,
+     "size": "MS",
+     "subject": "the loop pose: ahead of the cart looking back, dust behind, the balloon falling back on the left",
+     "word": "B10:dollars",
+     "exact": true
+    }
+   ]
+  }
+ ],
+ "blocking": {
+  "professor": [
+   {
+    "t0": 3.191,
+    "t1": 17.055,
+    "at": [
+     -300.0,
+     300.0
+    ],
+    "face": "camera",
+    "enter": "the scene opens on him",
+    "exit": "the scene ends on the cut, at the shrug"
+   }
+  ]
+ },
+ "acting": {
+  "professor": {
+   "expr": [
+    [
+     3.191,
+     "thinking"
+    ],
+    [
+     "B02:YouTuber",
+     "sly"
+    ],
+    [
+     "B03:Common",
+     "proud"
+    ],
+    [
+     14.827,
+     "sly"
+    ]
+   ],
+   "clips": [
+    {
+     "t": 3.286,
+     "preset": "read",
+     "opts": {
+      "dur": 2.6
+     }
+    },
+    {
+     "t": "B02:fluke",
+     "lead": 0.3,
+     "preset": "read",
+     "opts": {
+      "dur": 2.4
+     }
+    },
+    {
+     "t": "B03:agrees",
+     "lead": 0.25,
+     "preset": "nod_yes"
+    },
+    {
+     "t": 11.411,
+     "preset": "hands_on_hips",
+     "opts": {
+      "dur": 0.7
+     }
+    },
+    {
+     "t": "B03:push",
+     "lead": 0.3,
+     "preset": "explain",
+     "opts": {
+      "dur": 1.8
+     }
+    },
+    {
+     "t": "B03:Then",
+     "lead": 0.2,
+     "preset": "nod_yes"
+    },
+    {
+     "t": 16.212,
+     "preset": "shrug",
+     "opts": {
+      "dur": 1.6,
+      "face": false
+     }
+    }
+   ],
+   "props": [
+    {
+     "id": "terms",
+     "kind": "paper",
+     "hand": "R",
+     "show": [
+      3.191,
+      11.741
+     ],
+     "note": "the bet terms, read at chest height, then pocketed as the hand reaches the hip"
+    }
+   ]
+  }
+ },
+ "lines": [],
+ "world": {
+  "tod": [
+   {
+    "t": 0.0,
+    "state": "golden"
+   },
+   {
+    "t": 3.19,
+    "state": "golden"
+   },
+   {
+    "t": 3.191,
+    "state": "night"
+   },
+   {
+    "t": 17.054,
+    "state": "night"
+   },
+   {
+    "t": 17.055,
+    "state": "golden"
+   },
+   {
+    "t": 59.95,
+    "state": "golden"
+   }
+  ],
+  "ost": [
+   {
+    "beat": "B02",
+    "t0": 6.08,
+    "t1": 9.361,
+    "text": "$10,000"
+   },
+   {
+    "beat": "B04",
+    "t0": 19.875,
+    "t1": 21.509,
+    "text": "2010"
+   },
+   {
+    "beat": "B09",
+    "t0": 52.047,
+    "t1": 54.452,
+    "text": "2.8× WIND SPEED"
+   },
+   {
+    "beat": "B10",
+    "t0": 57.033,
+    "t1": 59.532,
+    "text": "$10,000 · PAID"
+   }
+  ],
+  "tags": [
+   {
+    "id": "tag-wind",
+    "text": "WIND SPEED",
+    "follow": "balloon",
+    "at": [
+     0,
+     3.55,
+     0
+    ],
+    "t0": 21.008,
+    "t1": 22.475
+   },
+   {
+    "id": "tag-wind-2",
+    "text": "WIND SPEED",
+    "follow": "balloon",
+    "at": [
+     0,
+     3.55,
+     0
+    ],
+    "t0": 27.121,
+    "t1": 28.53
+   }
+  ]
+ },
+ "vfx": [
+  {
+   "type": "dust_motes",
+   "box": [
+    [
+     -6,
+     16
+    ],
+    [
+     0.3,
+     3.2
+    ],
+    [
+     -5,
+     5
+    ]
+   ],
+   "t0": 17.055,
+   "t1": 28.974,
+   "color": "#ffe2b8",
+   "note": "dust in the low sun at the start line"
+  }
+ ],
+ "sound": {
+  "bed": "one light, curious pulse under the whole film, ducked under the voice; thins at B06, swells only at B08",
+  "ambience": [
+   {
+    "t0": 0.0,
+    "t1": 3.191,
+    "kind": "desert wind"
+   },
+   {
+    "t0": 2.674,
+    "t1": 17.055,
+    "kind": "night crickets"
+   },
+   {
+    "t0": 16.688,
+    "t1": 59.95,
+    "kind": "desert wind"
+   }
+  ],
+  "events": [
+   {
+    "t": 3.485,
+    "what": "paper rustle as he reads",
+    "kind": "pop"
+   },
+   {
+    "t": 21.214,
+    "what": "the brake comes off; tyres begin to crunch",
+    "kind": "thud"
+   },
+   {
+    "t": 38.7,
+    "what": "the propeller bites; the blast of air",
+    "kind": "swell"
+   },
+   {
+    "t": 46.278,
+    "what": "the wheel scuffs the clay",
+    "kind": "thud"
+   },
+   {
+    "t": 47.883,
+    "what": "the blast off the blades",
+    "kind": "swell"
+   },
+   {
+    "t": 50.042,
+    "what": "the cart passes the balloon",
+    "kind": "pop"
+   },
+   {
+    "t": 41.697,
+    "what": "the ribbon cracks taut",
+    "kind": "pop"
+   }
+  ],
+  "dips": [
+   {
+    "t0": 30.3,
+    "t1": 30.8,
+    "db": 12,
+    "why": "the written pause before 'and a sailboat'"
+   },
+   {
+    "t0": 33.2,
+    "t1": 33.62,
+    "db": 12,
+    "why": "the B06 tail: near silence before B07"
+   }
+  ]
+ },
+ "light_states": {
+  "golden": {
+   "base": "golden",
+   "kd": [
+    -55,
+    26,
+    34
+   ]
+  }
+ },
+ "retime": {
+  "from": "04b_animatic/standin/words_aligned.json",
+  "to": "05_audio/voice/words.json",
+  "anchors": [
+   [
+    0.0,
+    0.0
+   ],
+   [
+    1.62,
+    1.75
+   ],
+   [
+    2.88,
+    3.463
+   ],
+   [
+    4.66,
+    5.408
+   ],
+   [
+    5.24,
+    6.13
+   ],
+   [
+    6.76,
+    7.995
+   ],
+   [
+    7.18,
+    8.637
+   ],
+   [
+    8.48,
+    9.945
+   ],
+   [
+    9.12,
+    10.667
+   ],
+   [
+    10.82,
+    12.674
+   ],
+   [
+    11.76,
+    13.718
+   ],
+   [
+    13.62,
+    15.058
+   ],
+   [
+    14.22,
+    15.663
+   ],
+   [
+    14.96,
+    16.429
+   ],
+   [
+    16.02,
+    17.377
+   ],
+   [
+    16.52,
+    18.144
+   ],
+   [
+    19.5,
+    21.214
+   ],
+   [
+    19.66,
+    21.396
+   ],
+   [
+    22.68,
+    23.828
+   ],
+   [
+    25.46,
+    27.194
+   ],
+   [
+    25.56,
+    27.376
+   ],
+   [
+    27.9,
+    29.973
+   ],
+   [
+    31.24,
+    33.699
+   ],
+   [
+    31.54,
+    34.041
+   ],
+   [
+    34.4,
+    36.644
+   ],
+   [
+    36.56,
+    38.864
+   ],
+   [
+    38.72,
+    41.349
+   ],
+   [
+    39.06,
+    41.913
+   ],
+   [
+    41.46,
+    43.947
+   ],
+   [
+    43.76,
+    46.278
+   ],
+   [
+    45.58,
+    48.059
+   ],
+   [
+    47.58,
+    50.668
+   ],
+   [
+    48.2,
+    51.434
+   ],
+   [
+    52.5,
+    55.49
+   ],
+   [
+    53.0,
+    56.317
+   ],
+   [
+    54.613,
+    58.242
+   ],
+   [
+    56.45,
+    59.95
+   ]
+  ],
+  "note": "stage 5b: every time warped piecewise-linearly from the stand-in voice to the real voice through beat starts and cue words"
+ }
+}

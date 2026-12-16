@@ -1,0 +1,177 @@
+{
+  "judge": "frame-reviewer",
+  "artefact": "draft",
+  "video": "episodes/2026-12-13-ep003-next-short/render/draft.mp4",
+  "round": 1,
+  "verdict": "revise",
+  "issues": [
+    {
+      "id": "F01",
+      "t": 0.0,
+      "scene": "S1-S3",
+      "area": "framing",
+      "severity": "major",
+      "what": "A debug scene stamp ('· S1', '· S2', '· S3', about 30 px, top-left at x≈35-85, y≈60) is burned into every frame of the draft. It is not part of the world, and it would ship as an unexplained overlay.",
+      "fix": "Turn off the scene-label overlay in the draft/delivery render path (keep it for animatics only), then re-render.",
+      "status": "open"
+    },
+    {
+      "id": "F02",
+      "t": 38.9,
+      "scene": "S3",
+      "area": "story",
+      "severity": "major",
+      "what": "Twist B07 (36.4-40.2): the picture can't carry 'The wheels turn the propeller, and it shoves that still air backwards.' On 'propeller' (37.55) and 'shoves' (38.86), the broadside key shows the propeller exactly edge-on, so it reads as a thin pole that grows and shrinks. You can't see any blades, any bite, or any air or dust thrown backwards (39.2 shows only a faint haze). The chain in the crane-up (35.3-37.5) reads as a column of floating separate cubes rather than a chain that drives anything. This is the signature move, and a cold viewer sees a wheel, a dotted line and a stick.",
+      "fix": "Re-key 'B07:shoves' to a three-quarter rear or front angle (like the payoff angle at 51-53, where the disc reads) so the propeller disc is visible. Spin it visibly faster with a blurred disc. Run a continuous dust and air stream off the blades backwards from 38.9 to 40.2. Make the chain read as a moving loop: connect the links, animate them travelling upward, and make the sprockets turn.",
+      "status": "open"
+    },
+    {
+      "id": "F03",
+      "t": 41.6,
+      "scene": "S3",
+      "area": "story",
+      "severity": "major",
+      "what": "The ribbon flip from limp to blown-back happens off-screen. The camera is on the edge-on propeller, then pans across empty clay (39.8-40.4), and by the time the nose enters frame (≈40.6) the ribbon is already trailing back. The flip is the cart's 'face' turning and the visual proof it beats the wind, and nobody sees it. The 'ribbon cracks taut' SFX at 41.65 also plays over a ribbon that is already still, so the sound has no visible cause.",
+      "fix": "Land on the nose (an MS of the mast and ribbon) by about 41.2 with the ribbon still limp, then flip it on 41.6, synced to the crack SFX. Or move the ribbon's state change to the moment the nose is framed. Hold the ribbon in frame for at least 0.8 s after the snap.",
+      "status": "open"
+    },
+    {
+      "id": "F04",
+      "t": 32.6,
+      "scene": "S3",
+      "area": "camera",
+      "severity": "major",
+      "what": "B06 stall beat: during '...a sailboat would stall right here' (31.1-33.0), the camera leaves the limp ribbon at ≈32.3 and slides along the fuselage toward the rear wheel. On 'right here' the frame is a wall of black fuselage. Direction asks for a still camera on this line, and the moment loses its weight.",
+      "fix": "Hold on the limp ribbon CU, with a creep only, until after 'here' (32.94). Then make the move to the rear wheel between beats, landing about 0.2 s before 'ground' (34.04). If that move is too fast, land the wheel key on 'still' or 'racing' instead.",
+      "status": "open"
+    },
+    {
+      "id": "F05",
+      "t": 48.5,
+      "scene": "S3",
+      "area": "vfx",
+      "severity": "major",
+      "what": "The one big VFX moment (B08-B09, the blast off the blades) reads as scattered brown specks across the upper-left sky (47.8-52). They are detached from the propeller, they don't stream from the blades, and nothing lights them against the low sun. In the broadside at 48.5-49.2 the propeller is edge-on again, so the cause is invisible too.",
+      "fix": "Emit the plume from the propeller disc as a dense cone that grows backwards along -x. Backlight it warm, so it glows in the low sun from camera-left. Frame it so the blades and plume are both in shot (three-quarter angle). Drop the free-floating specks high in the sky.",
+      "status": "open"
+    },
+    {
+      "id": "F06",
+      "t": 46.2,
+      "scene": "S3",
+      "area": "story",
+      "severity": "major",
+      "what": "B08 trade picture ('a light drag on the wheels'): the rear-wheel CU (45.8-46.7) shows no scuff of dust at all, so the 'thud' SFX at 46.2 has no visible cause. The tyre-ground contact also sits under the caption (y≈0.70). Without the small-scuff vs long-blast contrast, the 'low gear on a bike' idea is only spoken, never shown.",
+      "fix": "Raise the wheel CU so the tyre-ground contact sits above y=0.62. Kick a small, short puff of clay dust at the contact on 'drag' (46.28), synced to the thud. Then crane up to the big plume from F05, so the two effects contrast in scale.",
+      "status": "open"
+    },
+    {
+      "id": "F07",
+      "t": 1.0,
+      "scene": "S1",
+      "area": "story",
+      "severity": "major",
+      "what": "The hook doesn't look fast. The propeller turns at roughly 1 rev/s with crisp, unblurred blades. There is no dust trail behind the cart. The camera rides locked to the cart, so the blue balloon stays parked at the left edge (x≈0.03-0.13 over 3 s). 'Outrunning the wind' isn't visible in the first 2 s. The same lazy propeller plays under the 'roar' and the payoff (50-60).",
+      "fix": "In S1 and the B09-B10 run, spin the propeller several times faster with a motion-blurred disc. Add a dust rooster-tail behind the wheels and propeller. Let the balloon visibly slide back across the left third (loosen the camera's lock or widen slightly), and add low wind streaks or ground blur so the speed reads at a glance. Keep the S1 and last-frame compositions matched for the loop.",
+      "status": "open"
+    },
+    {
+      "id": "F08",
+      "t": 30.5,
+      "scene": "S1/S3",
+      "area": "light",
+      "severity": "major",
+      "what": "A hard, straight horizontal seam crosses the sky in many golden shots, where a cloud or haze layer ends abruptly. Examples: y≈610 at 30.5 (full width), y≈435 at 25.0, y≈700 at 0.0 and 58.0 (left half). It reads as a broken sky.",
+      "fix": "Feather the edge of the sky/cloud layer (soft alpha gradient), or extend it past the horizon so no edge is ever in frame. Re-check 0.0, 25.0, 30.5 and 58.0.",
+      "status": "open"
+    },
+    {
+      "id": "F09",
+      "t": 3.19,
+      "scene": "S1->S2",
+      "area": "continuity",
+      "severity": "minor",
+      "what": "The match cut is loose. The balloon's last S1 position is (80, 845), radius ≈37 px. The lamp glow's first S2 position is (232, 840), radius ≈35 px. It is offset by about 150 px (14% of the width), so the shapes don't line up across the cut.",
+      "fix": "Shift S2's first camera key (or the end of S1's pan) so the lamp glow lands within about 30 px of the balloon's last position.",
+      "status": "open"
+    },
+    {
+      "id": "F10",
+      "t": 16.3,
+      "scene": "S2",
+      "area": "acting",
+      "severity": "minor",
+      "what": "The professor's gestures are stiff. The 'shrug' (16.2-17.0) is both arms straight out at shoulder height, with the screen-left hand a closed fist rather than an open palm, so it reads as a T-pose more than a shrug. The 'explain' pose is held frozen for about 1.2 s (13.2-14.4). The bet terms vanish as his hand reaches his hip (11.7), with no pocketing motion. There is no tap on the paper in B02.",
+      "fix": "Shrug: elbows bent near the body, palms up and open, shoulders lifted, a small head tilt, and a settle. Add a breathing or weight shift to the explain hold. Show the hand sliding the paper into the jacket pocket before it hides. Add a one-finger tap on the paper around 'fluke' (8.0).",
+      "status": "open"
+    },
+    {
+      "id": "F11",
+      "t": 5.5,
+      "scene": "S2",
+      "area": "light",
+      "severity": "minor",
+      "what": "The garden lamp lights the grass but adds no warm light to the professor standing next to it, and every house window is dark blue. The direction asks for him lit warmly and for a few lit windows.",
+      "fix": "Add a warm point-light contribution from the lamp onto the professor's lamp-side, and light two or three windows with a warm emissive.",
+      "status": "open"
+    },
+    {
+      "id": "F12",
+      "t": 30.5,
+      "scene": "S3",
+      "area": "light",
+      "severity": "minor",
+      "what": "Sound: the written pause before 'and a sailboat' (≈30.3-30.8) isn't a real silence. The mix holds at about -20 dB RMS, only a few dB under the speech, and the flutter-stops 'near silence' of B06 doesn't come through.",
+      "fix": "Dip the bed and wind about 12 dB or more through 30.2-30.8 and the B06 tail, then let the chain rattle bring it back at B07.",
+      "status": "open"
+    },
+    {
+      "id": "F13",
+      "t": 27.8,
+      "scene": "S3",
+      "area": "framing",
+      "severity": "minor",
+      "what": "In the 27.1-28.5 wide, the second 'WIND SPEED' tag floats between the cart and the balloon (tag x≈0.63, balloon x≈0.81), so it could be read as naming the cart.",
+      "fix": "Pin the tag directly above the balloon, as at 21.0 (at: [0, 3.55, 0]).",
+      "status": "open"
+    },
+    {
+      "id": "F14",
+      "t": 34.8,
+      "scene": "S3",
+      "area": "framing",
+      "severity": "minor",
+      "what": "In the rear-wheel CU on 'the ground is still racing past' (33.7-36.0), the tyre-ground contact and the streaming clay, which are the named subject, sit in the caption band (y≈0.64-0.75).",
+      "fix": "Tilt or raise the wheel CU so the contact patch sits at about y 0.55-0.60.",
+      "status": "open"
+    },
+    {
+      "id": "F15",
+      "t": 37.1,
+      "scene": "S3",
+      "area": "camera",
+      "severity": "minor",
+      "what": "The crane up the pylon runs inside the strut cage. At 37.0-37.2 a propeller blade sweeps past the lens as a black slab covering about a quarter of the frame, and the shot is a clutter of black struts.",
+      "fix": "Offset the crane path about 0.5-1 m outside the tripod, so the struts frame the chain instead of crossing the lens and the blade never passes the camera.",
+      "status": "open"
+    },
+    {
+      "id": "F16",
+      "t": 25.0,
+      "scene": "S3",
+      "area": "light",
+      "severity": "minor",
+      "what": "In CUs the cart body renders as a near-flat black silhouette (25.0, 30.5, 32.5), and the nose cone loses all form.",
+      "fix": "Raise the body material's albedo slightly or add a warm rim/fill from the sun side so the cylinder and cone read as shapes.",
+      "status": "open"
+    }
+  ],
+  "accepted": [
+    {"id": "A01", "why": "motion_check JERK flags at f0777 (25.9 s), f0834-0835 (27.8 s) and f1095-1096 (36.5 s): not visible in 10 fps strips; the moves read smooth."},
+    {"id": "A02", "why": "Only 2 hard cuts (3.19 match cut, 17.07 cut into S3), both scene changes. No hard cut inside a scene. Two light states (night, golden), and the change lands on the turn."},
+    {"id": "A03", "why": "On-screen numbers '$10,000', '2010', '2.8× WIND SPEED' and '$10,000 · PAID' render cleanly (no encoding damage), match the numbers table, sit on their spoken words, and are about 60 px tall."},
+    {"id": "A04", "why": "The loop seam is good: the frame at 59.9 matches frame 0 in camera, cart and balloon placement. The payoff pass (50.7-54) clearly slides the balloon back behind the cart."},
+    {"id": "A05", "why": "The ribbon-as-gauge reads in its first two states: blown forward at 21-26 and limp at 29.5-32. The 'WIND SPEED' tag on the balloon at 21.0 explains the balloon. The professor's sly/proud expressions read at phone size, and no narrator, logo or mascot appears."}
+  ],
+  "summary": "The arc and the gauges (balloon = wind, ribbon forward/limp/back, the pass) carry the story, and the loop, numbers and light change are solid. The twist and B08 are where it falls down: the propeller is shown edge-on, the ribbon flips off-screen, there's no scuff and the plume is weak, so the mechanism is never seen. The hook doesn't read as fast, and a debug scene stamp and a sky seam need removing."
+}
