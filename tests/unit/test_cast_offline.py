@@ -3,13 +3,26 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
+import struct
 import subprocess
 import sys
 import wave
+from pathlib import Path
 
-from tests.unit import _audio_helpers as standin
-from cogandcode.audio.dsp import write_wav
 from cogandcode.cli import elevenlabs as el
+
+
+def _write_test_wav(path: Path, dur_s: float, sr: int = 24000) -> None:
+    """Write a short 16-bit mono sine tone WAV using Python stdlib only."""
+    nframes = max(int(dur_s * sr), 1)
+    step = 2.0 * math.pi * 220.0 / sr
+    frames = b"".join(struct.pack("<h", int(8000 * math.sin(i * step))) for i in range(nframes))
+    with wave.open(str(path), "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(sr)
+        w.writeframes(frames)
 
 
 def test_cast_offline_workflow(root_dir, tmp_path) -> None:
@@ -62,7 +75,7 @@ def test_cast_offline_workflow(root_dir, tmp_path) -> None:
     for i, s in enumerate(segs):
         dur = 0.3 + len(s["text"].split()) * 0.33
         s["file"] = f"{s['id']}.wav"
-        write_wav(seg_dir / s["file"], standin.babble([(0.02, dur - 0.02)], seed=i, total=dur), bits=16)
+        _write_test_wav(seg_dir / s["file"], dur)
         words = s["text"].split()
         s["words"] = [
             {"word": w, "start": k * dur / len(words), "end": (k + 0.9) * dur / len(words)}

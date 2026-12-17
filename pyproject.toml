@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "cogandcode"
 version = "0.1.0"
-description = "Cog & Code automated YouTube Shorts production pipeline, procedural audio kit, and HyperFrames render orchestration"
+description = "Cog & Code YouTube Shorts utilities for YouTube Data/Analytics and ElevenLabs voiceovers"
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
@@ -13,39 +13,19 @@ dependencies = [
     "google-api-python-client>=2.150.0,<3.0.0",
     "google-auth-oauthlib>=1.2.1,<2.0.0",
     "google-auth-httplib2>=0.2.0,<1.0.0",
-    # PostgreSQL driver (the only DB write path goes through cog)
-    "psycopg[binary]>=3.2,<4",
-    # Procedural audio synthesis and QA signal analysis
-    "numpy>=2.0,<3",
-    "scipy>=1.13,<2",
-    "soundfile>=0.12,<1",
-    "faster-whisper>=1.1,<2",
 ]
 
 [project.optional-dependencies]
 dev = [
     "pytest>=8.0,<9",
-    "pillow>=10.0,<13",
 ]
 lint = [
     "ruff>=0.8",
 ]
 
 [project.scripts]
-cog = "cogandcode.cli.cog:main"
-cog-conductor = "cogandcode.cli.conductor:main"
-cog-agy = "cogandcode.cli.agy_run:main"
-cog-script = "cogandcode.cli.cogscript:main"
 cog-voice = "cogandcode.cli.elevenlabs:main"
-cog-align = "cogandcode.audio.align:main"
-cog-audio = "cogandcode.audio.build:main"
-cog-scene = "cogandcode.cli.scene:main"
 cog-yt = "cogandcode.cli.yt:main"
-cog-publish = "cogandcode.cli.publish:main"
-cog-qa = "cogandcode.qa.run_qa:main"
-cog-spec = "cogandcode.qa.check_spec:main"
-cog-finalize = "cogandcode.qa.finalize:main"
-cog-thumb = "cogandcode.cli.thumb:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -53,11 +33,6 @@ where = ["src"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra"
-markers = [
-    "db: requires local PostgreSQL (runs inside rolled-back transaction)",
-    "render: requires Node.js and HyperFrames CLI",
-    "slow: multi-minute render or QA integration test",
-]
 
 [tool.ruff]
 line-length = 120

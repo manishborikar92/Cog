@@ -1561,7 +1561,7 @@ def analytics_videos(args: argparse.Namespace) -> None:
     filters = [f for f in (_analytics_filter(args.content_type),) if f]
     video_ids = [v.strip() for chunk in (args.video_id or []) for v in chunk.split(",") if v.strip()]
     if video_ids:
-        # Restrict the report to specific videos (used by cogandcode.cli.cog metrics pull).
+        # Restrict the report to specific videos.
         filters.append("video==" + ",".join(video_ids))
     if filters:
         query_kwargs["filters"] = ";".join(filters)

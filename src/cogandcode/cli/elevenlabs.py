@@ -3,9 +3,8 @@
 Cog & Code (@cogandcode) — ElevenLabs Voiceover CLI.
 
 Zero-dependency Python 3 command-line interface for official ElevenLabs
-Text-to-Speech voiceover narration, aligned with Cog & Code's strict
-one-time generation and zero-waste credit policy
-(docs/standards/asset-policy.md).
+Text-to-Speech voiceover narration, with one-time generation guards
+and 0-credit preflight checks.
 
 Strictly scoped to spoken voiceover narration ONLY (no SFX, Music,
 Dubbing, Voice Changer, or Image/Video endpoints).
@@ -35,10 +34,10 @@ import sys
 import urllib.error
 import urllib.parse
 import urllib.request
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
-from cogandcode.cli import cogscript
 from cogandcode.core.env import load_env
 
 # ---------------------------------------------------------------------------
@@ -438,7 +437,7 @@ def alignment_to_words(alignment: Optional[Dict[str, Any]]) -> List[Dict[str, An
     """
     Convert ElevenLabs character-level alignment object:
       {characters: [...], character_start_times_seconds: [...], character_end_times_seconds: [...]}
-    into clean word-level timing entries for HyperFrames / SRT.
+    into clean word-level timing entries for SRT / timelines.
     """
     if not alignment:
         return []
@@ -820,9 +819,86 @@ def voices_list(args: argparse.Namespace) -> None:
 # Command Handlers: PREFLIGHT & GENERATE
 # ---------------------------------------------------------------------------
 
+_BEAT_RE = re.compile(r"^##\s+(B\d{2,3})\s*[·\-|]\s*([a-z ]+?)\s*[·\-|]\s*([\d.]+)\s*s\s*$", re.I)
+_SPEAKER_RE = re.compile(r"^(NARRATOR|NONE|CHARACTER:[A-Za-z][\w .'-]*?)\s*:\s*(.*)$")
+_DIRECTION_RE = re.compile(r"^(ON-SCREEN|VISUAL|SFX|CAMERA|NOTE|CLAIMS)\s*:\s*(.*)$", re.I)
+_PAUSE_RE = re.compile(r"\[pause\s+([\d.]+)\]", re.I)
+_TAG_RE = re.compile(r"\[[a-z][a-z \-]*\]", re.I)
+
+
+@dataclass
+class _ScriptLine:
+    speaker: str
+    raw: str
+    speech: str
+    pauses: List[float] = field(default_factory=list)
+
+
+@dataclass
+class _ScriptBeat:
+    id: str
+    arc: str
+    duration_s: float
+    lines: List[_ScriptLine] = field(default_factory=list)
+
+    @property
+    def words(self) -> int:
+        return sum(len(_TAG_RE.sub("", ln.speech).split()) for ln in self.lines)
+
+
+def _parse_cog_script(text: str) -> Dict[str, Any]:
+    beats: List[_ScriptBeat] = []
+    errors: List[str] = []
+    for n, raw in enumerate(text.splitlines(), 1):
+        line = raw.strip()
+        if not line or line.startswith("# "):
+            continue
+        if not beats and "·" in line and ":" in line and not line.startswith("##"):
+            continue
+        m = _BEAT_RE.match(line)
+        if m:
+            beats.append(_ScriptBeat(m.group(1).upper(), m.group(2).strip().lower(), float(m.group(3))))
+            continue
+        if line.startswith("##"):
+            errors.append(f"line {n}: beat heading not in '## B01 · hook · 2.0 s' form: {line}")
+            continue
+        if not beats:
+            continue
+        m = _SPEAKER_RE.match(line)
+        if m:
+            spk, body = m.group(1), m.group(2).strip()
+            if "<break" in body:
+                errors.append(f"{beats[-1].id}: SSML <break> is not allowed; use [pause N]")
+            pauses = [float(p) for p in _PAUSE_RE.findall(body)]
+            speech = re.sub(r"\s{2,}", " ", _PAUSE_RE.sub(" ", body)).strip()
+            beats[-1].lines.append(_ScriptLine(spk, body, "" if spk == "NONE" else speech, pauses))
+            continue
+        if _DIRECTION_RE.match(line):
+            continue
+        errors.append(f"line {n}: not a speaker, direction or beat line: {line[:60]}")
+    if not beats:
+        errors.append("no beats found")
+    words = sum(b.words for b in beats)
+    planned = sum(b.duration_s for b in beats)
+    pause_total = sum(p for b in beats for ln in b.lines for p in ln.pauses)
+    speech_s = words / 155.0 * 60.0 + pause_total
+    return {
+        "beats": beats,
+        "errors": errors,
+        "words": words,
+        "planned_s": round(planned, 2),
+        "speech_s": round(speech_s, 2),
+        "speakers": sorted({ln.speaker for b in beats for ln in b.lines if ln.speaker != "NONE"}),
+    }
+
+
+def _cog_script_speech_text(parsed: Dict[str, Any]) -> str:
+    return "\n".join(ln.speech for b in parsed["beats"] for ln in b.lines if ln.speech)
+
+
 def load_cog_script(script_path: str) -> Dict[str, Any]:
-    """Parse a Cog & Code script.md (beats with NARRATOR:/CHARACTER:<Name>: lines) via cogandcode.cli.cogscript."""
-    parsed = cogscript.parse(Path(script_path).expanduser().read_text(encoding="utf-8"))
+    """Parse a beat script.md (beats with NARRATOR:/CHARACTER:<Name>: lines)."""
+    parsed = _parse_cog_script(Path(script_path).expanduser().read_text(encoding="utf-8"))
     if parsed["errors"]:
         raise CLIError("script.md format errors:\n  - " + "\n  - ".join(parsed["errors"]))
     return parsed
@@ -834,7 +910,7 @@ def preflight(args: argparse.Namespace) -> None:
         if not args.script:
             raise CLIError("--cog-script needs --script <script.md>.")
         parsed = load_cog_script(args.script)
-        text = cogscript.speech_text(parsed)
+        text = _cog_script_speech_text(parsed)
     else:
         text = load_script_text(args.script, args.text, strip_markdown=args.strip_markdown)
     report = analyze_script_preflight(text, model_id=args.model, output_format=args.output_format)
@@ -904,14 +980,14 @@ def generate(args: argparse.Namespace) -> None:
         except Exception:
             existing_meta = {"raw_lock_exists": True}
 
-    # Strict One-Time Generation Guard (docs/standards/asset-policy.md Step 3)
+    # Strict One-Time Generation Guard
     if existing_meta is not None:
         if not args.allow_regenerate:
             raise CLIError(
                 f"One-time generation guard triggered: {metadata_path} already exists "
                 f"(generated at {existing_meta.get('generated_at_utc', 'unknown')}, "
                 f"request_id={existing_meta.get('request_id', 'unknown')}).\n"
-                "Per docs/standards/asset-policy.md, voiceover is generated once per episode.\n"
+                "Voiceover is guarded for one-time generation per episode.\n"
                 "If a genuine defect requires a single corrective regeneration, re-run with:\n"
                 "  --allow-regenerate --reason \"<root cause of defect>\""
             )
@@ -1408,9 +1484,7 @@ def voices_save_design(args: argparse.Namespace) -> None:
     resp, _ = api_post_json("/v1/text-to-voice", api_key, body=body)
     vid = resp.get("voice_id")
     _emit({"voice_id": vid, "name": resp.get("name")}, args.json, lambda d: print(
-        f"Saved voice '{d['name']}': voice_id={d['voice_id']}\nRegister it: .venv\\Scripts\\cog.exe "
-        f"voice add --role narrator --name \"{args.name}\" --voice-id {d['voice_id']} "
-        f"--model {DEFAULT_MODEL_ID}"))
+        f"Saved voice '{d['name']}': voice_id={d['voice_id']} (model={DEFAULT_MODEL_ID})"))
 
 
 # ---------------------------------------------------------------------------
@@ -1628,10 +1702,10 @@ def build_parser() -> argparse.ArgumentParser:
     p_voc_sv.set_defaults(func=voices_save_design)
 
     # --- cast ---
-    p_cast = subparsers.add_parser("cast", help="Voice a Cog & Code script.md per segment: voice.wav, voice_timeline.json, captions.srt, lock.")
-    p_cast.add_argument("--script", required=True, help="episodes/<id>/02_script/script.md (must be locked first).")
+    p_cast = subparsers.add_parser("cast", help="Voice a beat script.md per segment: voice.wav, voice_timeline.json, captions.srt, lock.")
+    p_cast.add_argument("--script", required=True, help="Path to beat-formatted script.md.")
     p_cast.add_argument("--cast", help='cast.json: {"NARRATOR": "<voice_id>" | {"voice_id", "settings", "model"}, "CHARACTER:Name": ...}')
-    p_cast.add_argument("--out-dir", required=True, help="episodes/<id>/03_audio/voice")
+    p_cast.add_argument("--out-dir", required=True, help="Output directory for generated voiceover and lock files.")
     p_cast.add_argument("--model", default=DEFAULT_MODEL_ID)
     p_cast.add_argument("--output-format", choices=VALID_OUTPUT_FORMATS, default=DEFAULT_OUTPUT_FORMAT)
     p_cast.add_argument("--language", help="ISO 639-1 code (e.g. en).")
@@ -1662,7 +1736,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_gen.add_argument("--text", help="Inline narration text.")
     p_gen.add_argument("--strip-markdown", action="store_true", help="Strip YAML frontmatter, # headings, and HTML comments.")
     p_gen.add_argument("--voice-id", required=True, help="ElevenLabs narrator voice ID (find via `voices list`).")
-    p_gen.add_argument("--out-dir", required=True, help="Episode audio directory (e.g., episodes/<id>/05_audio/voice).")
+    p_gen.add_argument("--out-dir", required=True, help="Output directory for voiceover files.")
     p_gen.add_argument("--basename", default="voiceover", help="Base filename for outputs (default: voiceover).")
     p_gen.add_argument("--model", default=DEFAULT_MODEL_ID, help=f"ElevenLabs model ID (default: {DEFAULT_MODEL_ID}).")
     p_gen.add_argument("--output-format", choices=VALID_OUTPUT_FORMATS, default=DEFAULT_OUTPUT_FORMAT, help=f"Audio output format (default: {DEFAULT_OUTPUT_FORMAT}).")

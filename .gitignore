@@ -20,38 +20,10 @@ venv/
 .ruff_cache/
 dist/
 
-# Node dependencies & local build/cache outputs
-node_modules/
-.build/
-**/.hyperframes/
-
 # OS metadata
 .DS_Store
 Thumbs.db
 
-# Episodes: renders and heavy intermediates (stems, timelines, scripts and scene code stay tracked)
+# Episodes: heavy renders and WAV masters remain local-only
 episodes/**/render/
-episodes/**/04_animation/scenes/kit/*
-!episodes/**/04_animation/scenes/kit/KIT.json
-episodes/**/04_animation/scenes/assets/audio/*.wav
-episodes/**/06_animation/animatic/*.mp4
-episodes/**/06_animation/scenes/kit/*
-!episodes/**/06_animation/scenes/kit/KIT.json
-# WAV masters and assembled stems are rebuildable; the MP3 voice lines stay tracked
 episodes/**/*.wav
-
-# Reference media clips (keep SHORTLIST.md tracked, ignore heavy binary clips)
-assets/reference/shortlist/**/*.mp4
-assets/reference/shortlist/**/*.jpg
-
-# Local database exports
-db/exports/
-
-# Claude Code: .claude/skills is a junction to .agents/skills (git cannot store junctions; docs/SETUP.md
-# and preflight recreate it), and per-user local settings
-.claude/skills/
-.claude/settings.local.json
-
-# Legacy pilot/animatic patterns
-episodes/**/04b_animatic/*.mp4
-episodes/**/04b_animatic/project/
