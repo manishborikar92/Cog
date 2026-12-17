@@ -8,7 +8,7 @@ token.json
 .env
 .env.local
 .env.*
-!.env.example
+!.env.local.example
 
 # Python caches, packaging metadata & virtual environments
 __pycache__/

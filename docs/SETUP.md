@@ -38,7 +38,7 @@ docker exec local-postgres psql -U postgres -c "CREATE ROLE cogandcode_app LOGIN
 docker exec local-postgres psql -U postgres -c "CREATE DATABASE cogandcode OWNER cogandcode_app;"
 docker exec local-postgres psql -U postgres -d cogandcode -c "CREATE EXTENSION IF NOT EXISTS pg_trgm; REVOKE ALL ON DATABASE cogandcode FROM PUBLIC; ALTER SCHEMA public OWNER TO cogandcode_app;"
 Get-Content db\schema.sql -Raw | docker exec -i local-postgres psql -U cogandcode_app -d cogandcode -v ON_ERROR_STOP=1
-Copy-Item .env.example .env.local
+Copy-Item .env.local.example .env.local
 (Get-Content .env.local) -replace "CHANGE_ME", $pw | Set-Content -Encoding ascii .env.local
 ```
 
@@ -51,7 +51,7 @@ docker exec local-postgres psql -U cogandcode_app -d cogandcode -c "SELECT episo
 
 ## 4. Secrets
 
-All project credentials live in gitignored [`.env.local`](../.env.local) in the repo root (created from [`.env.example`](../.env.example)), and must never be committed or pasted in chat:
+All project credentials live in gitignored [`.env.local`](../.env.local) in the repo root (created from [`.env.local.example`](../.env.local.example)), and must never be committed or pasted in chat:
 
 - `DATABASE_URL` — PostgreSQL connection string for `cogandcode_app`
 - `ELEVENLABS_API_KEY` — ElevenLabs API key (`cog-voice`)
