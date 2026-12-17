@@ -6,7 +6,8 @@
 .venv\Scripts\cog-yt.exe [--json] [--client-secrets PATH] [--token PATH] <group> <command> ...
 ```
 
-- Credentials live outside the repo under `%USERPROFILE%\.config\cog-and-code\` (`client_secret.json` and `token.json`), overridable via `YT_CLIENT_SECRETS` / `YT_TOKEN_PATH`.
+- Credentials are stored in gitignored `.env.local` as single-line JSON (`YT_CLIENT_SECRETS_JSON` and `YT_TOKEN_JSON`), with optional file-path overrides (`--client-secrets` / `YT_CLIENT_SECRETS` and `--token` / `YT_TOKEN_PATH`).
+- `auth login` writes the refreshed/acquired OAuth token directly back to `YT_TOKEN_JSON` in `.env.local`.
 - Use `--json` for machine-readable output. Mutating or destructive commands support `--dry-run`.
 - Privacy defaults to `unlisted` so an upload is never accidentally made public immediately.
 

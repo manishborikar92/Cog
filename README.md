@@ -32,4 +32,4 @@ python -m venv .venv
 .venv\Scripts\pytest.exe
 ```
 
-See [docs/SETUP.md](docs/SETUP.md) for PostgreSQL (`local-postgres`), `.env`, YouTube OAuth, and ElevenLabs key setup.
+See [docs/SETUP.md](docs/SETUP.md) for PostgreSQL (`local-postgres`), `.env.local`, YouTube OAuth, and ElevenLabs key setup.

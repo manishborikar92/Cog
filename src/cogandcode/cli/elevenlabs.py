@@ -12,10 +12,9 @@ Dubbing, Voice Changer, or Image/Video endpoints).
 Dependencies:
     Python 3.9+ standard library only (optional local `ffmpeg` for --normalize).
 
-Environment Variables (optional overrides):
+Environment Variables (.env.local / environment overrides):
     ELEVENLABS_API_KEY       ElevenLabs API key (xi-api-key)
-    ELEVENLABS_KEY_PATH      Path to stored API key file
-                             (default: ~/.config/cog-and-code/elevenlabs_api_key)
+    ELEVENLABS_KEY_PATH      Optional path override to an external key file
 """
 
 from __future__ import annotations
@@ -38,7 +37,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
-from cogandcode.core.env import load_env
+from cogandcode.core.env import env_local_path, load_env, upsert_env_var
 
 # ---------------------------------------------------------------------------
 # Constants & Defaults
@@ -179,17 +178,32 @@ def _confirm_action(prompt_text: str, force_yes: bool) -> None:
 # API Key Management & HTTP Client (Zero External Dependencies)
 # ---------------------------------------------------------------------------
 
+def _explicit_key_file(args: argparse.Namespace) -> Optional[Path]:
+    raw = getattr(args, "key_file", None) or os.environ.get("ELEVENLABS_KEY_PATH")
+    return Path(raw).expanduser() if raw else None
+
+
 def resolve_key_path(args: argparse.Namespace) -> Path:
     load_env()
-    raw = getattr(args, "key_file", None) or os.environ.get("ELEVENLABS_KEY_PATH")
-    return Path(raw).expanduser() if raw else DEFAULT_KEY_PATH
+    explicit = _explicit_key_file(args)
+    return explicit if explicit is not None else DEFAULT_KEY_PATH
 
 
 def load_api_key(args: argparse.Namespace) -> str:
     load_env()
+    explicit_arg = getattr(args, "key_file", None)
+    if explicit_arg:
+        key_path = Path(explicit_arg).expanduser()
+        if key_path.is_file():
+            file_key = key_path.read_text(encoding="utf-8").strip()
+            if file_key:
+                return file_key
+        raise CLIError(f"ElevenLabs API key file not found or empty: {key_path}")
+
     env_key = os.environ.get("ELEVENLABS_API_KEY", "").strip()
     if env_key:
         return env_key
+
     key_path = resolve_key_path(args)
     if key_path.is_file():
         file_key = key_path.read_text(encoding="utf-8").strip()
@@ -197,7 +211,7 @@ def load_api_key(args: argparse.Namespace) -> str:
             return file_key
     raise CLIError(
         "ElevenLabs API key not found.\n"
-        "Set ELEVENLABS_API_KEY in your environment, or run:\n"
+        "Set ELEVENLABS_API_KEY in .env.local, or run:\n"
         "  .venv\\Scripts\\cog-voice.exe auth set-key"
     )
 
@@ -641,7 +655,8 @@ def build_tts_request_body(
 # ---------------------------------------------------------------------------
 
 def auth_set_key(args: argparse.Namespace) -> None:
-    key_path = resolve_key_path(args)
+    load_env()
+    explicit = _explicit_key_file(args)
     if args.from_stdin:
         key_val = sys.stdin.read().strip()
     else:
@@ -649,24 +664,40 @@ def auth_set_key(args: argparse.Namespace) -> None:
             raise CLIError("Pass --from-stdin when setting an API key non-interactively.")
         import getpass
         key_val = getpass.getpass("Enter ElevenLabs API key (input hidden): ").strip()
-    save_api_key_secure(key_path, key_val)
+    if not key_val:
+        raise CLIError("API key cannot be empty.")
+
+    if explicit is not None:
+        save_api_key_secure(explicit, key_val)
+        dest = str(explicit)
+    else:
+        env_path = upsert_env_var("ELEVENLABS_API_KEY", key_val)
+        dest = f"{env_path} (ELEVENLABS_API_KEY)"
     _emit(
-        {"saved": True, "key_path": str(key_path)},
+        {"saved": True, "key_path": dest},
         args.json,
         lambda d: print(f"Saved ElevenLabs API key securely to {d['key_path']} (permissions 600)."),
     )
 
 
 def auth_status(args: argparse.Namespace) -> None:
-    key_path = resolve_key_path(args)
+    load_env()
+    explicit = _explicit_key_file(args)
+    env_file = env_local_path()
     env_set = bool(os.environ.get("ELEVENLABS_API_KEY", "").strip())
-    file_exists = key_path.is_file()
-    source = "ELEVENLABS_API_KEY env" if env_set else (str(key_path) if file_exists else None)
+    fallback_path = explicit or DEFAULT_KEY_PATH
+    file_exists = fallback_path.is_file()
+    if explicit is not None:
+        source = str(explicit) if file_exists else None
+    elif env_set:
+        source = f"{env_file} (ELEVENLABS_API_KEY)" if env_file.is_file() else "ELEVENLABS_API_KEY env"
+    else:
+        source = str(fallback_path) if file_exists else None
 
     result: Dict[str, Any] = {
         "configured": bool(source),
         "source": source,
-        "key_path": str(key_path),
+        "key_path": str(explicit or env_file),
         "verified": None,
         "tier": None,
         "credits_remaining": None,
@@ -690,14 +721,23 @@ def auth_status(args: argparse.Namespace) -> None:
 
 
 def auth_clear(args: argparse.Namespace) -> None:
-    key_path = resolve_key_path(args)
-    existed = key_path.is_file()
-    if existed:
-        key_path.unlink(missing_ok=True)
+    load_env()
+    explicit = _explicit_key_file(args)
+    if explicit is not None:
+        existed = explicit.is_file()
+        if existed:
+            explicit.unlink(missing_ok=True)
+        target = str(explicit)
+    else:
+        env_file = env_local_path()
+        existed = bool(os.environ.get("ELEVENLABS_API_KEY", "").strip())
+        if existed or env_file.is_file():
+            upsert_env_var("ELEVENLABS_API_KEY", None)
+        target = f"{env_file} (ELEVENLABS_API_KEY)"
     _emit(
-        {"removed": existed, "key_path": str(key_path)},
+        {"removed": existed, "key_path": target},
         args.json,
-        lambda d: print(f"Removed local API key file: {d['key_path']}" if d["removed"] else f"No key file found at {d['key_path']}."),
+        lambda d: print(f"Removed ElevenLabs API key from {d['key_path']}." if d["removed"] else f"No ElevenLabs API key found at {d['key_path']}."),
     )
 
 

@@ -11,7 +11,7 @@
    - Run `cog-voice preflight` (0 credits) first and get explicit approval before running `cog-voice generate`, `cast`, or `voices design`.
    - Run `cog-yt ... --dry-run` before uploads, updates, scheduling, or deletes, and never run `cog-yt videos upload` (or `delete`) without explicit owner approval. Never upload directly as `public`; schedule via `--privacy private --publish-at "<ISO8601>"` (IST `+05:30` default if unspecified).
 3. **Secrets & backups.**
-   - `.env` and `%USERPROFILE%\.config\cog-and-code\` stay strictly out of git and chat output.
+   - `.env.local` (and any backup files in `%USERPROFILE%\.config\cog-and-code\`) stay strictly out of git and chat output.
 4. **Git safety.**
    - Never run `git add`, `git commit`, or `git push` unless explicitly authorized in the current turn. Keep local renders/WAVs out of git.
 

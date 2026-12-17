@@ -9,11 +9,11 @@ playlist management, channel settings, and Shorts-aware analytics.
 Dependencies:
     pip install -e ".[dev]"
 
-Environment Variables (optional overrides):
-    YT_CLIENT_SECRETS  Path to Google OAuth Desktop client_secret.json
-                       (default: ~/.config/cog-and-code/client_secret.json)
-    YT_TOKEN_PATH      Path to stored OAuth token.json
-                       (default: ~/.config/cog-and-code/token.json)
+Environment Variables (.env.local / environment overrides):
+    YT_CLIENT_SECRETS_JSON  Inline JSON for Google OAuth Desktop client secrets
+    YT_TOKEN_JSON           Inline JSON for stored OAuth user credentials
+    YT_CLIENT_SECRETS       Optional file path override for client_secret.json
+    YT_TOKEN_PATH           Optional file path override for token.json
 """
 
 from __future__ import annotations
@@ -32,7 +32,7 @@ import urllib.request
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
-from cogandcode.core.env import load_env
+from cogandcode.core.env import env_local_path, load_env, upsert_env_var
 
 # ---------------------------------------------------------------------------
 # Constants & Defaults
@@ -268,6 +268,16 @@ def resolve_auth_paths(args: argparse.Namespace) -> Tuple[Path, Path]:
     return secrets_path, token_path
 
 
+def _explicit_secrets_file(args: argparse.Namespace) -> Optional[Path]:
+    raw = getattr(args, "client_secrets", None) or os.environ.get("YT_CLIENT_SECRETS")
+    return Path(raw).expanduser() if raw else None
+
+
+def _explicit_token_file(args: argparse.Namespace) -> Optional[Path]:
+    raw = getattr(args, "token", None) or os.environ.get("YT_TOKEN_PATH")
+    return Path(raw).expanduser() if raw else None
+
+
 def _save_token_secure(token_path: Path, token_json: str) -> None:
     token_path.parent.mkdir(parents=True, exist_ok=True)
     try:
@@ -281,27 +291,53 @@ def _save_token_secure(token_path: Path, token_json: str) -> None:
         pass
 
 
+def _persist_token_json(token_json: str, token_path: Optional[Path]) -> None:
+    if token_path is not None:
+        _save_token_secure(token_path, token_json)
+        return
+    compact = json.dumps(json.loads(token_json), separators=(",", ":"))
+    upsert_env_var("YT_TOKEN_JSON", compact)
+
+
 def load_credentials(
-    secrets_path: Path,
-    token_path: Path,
+    secrets_path: Optional[Path],
+    token_path: Optional[Path],
     interactive: bool = False,
     open_browser: bool = True,
     force_reauth: bool = False,
 ):
     """Load, refresh, or interactively acquire OAuth 2.0 user credentials."""
+    load_env()
     Request, Credentials, InstalledAppFlow, _, _, _ = _import_google_libs()
 
     creds = None
-    if not force_reauth and token_path.is_file():
-        try:
-            creds = Credentials.from_authorized_user_file(str(token_path), SCOPES)
-        except Exception as exc:
-            if not interactive:
-                raise CLIError(
-                    f"Stored token at {token_path} could not be read. "
-                    "Re-authenticate with: .venv\\Scripts\\cog-yt.exe auth login --force"
-                ) from exc
-            creds = None
+    env_token_raw = os.environ.get("YT_TOKEN_JSON", "").strip() if token_path is None else ""
+    if not force_reauth:
+        if token_path is not None and token_path.is_file():
+            try:
+                creds = Credentials.from_authorized_user_file(str(token_path), SCOPES)
+            except Exception as exc:
+                if not interactive:
+                    raise CLIError(
+                        f"Stored token at {token_path} could not be read. "
+                        "Re-authenticate with: .venv\\Scripts\\cog-yt.exe auth login --force"
+                    ) from exc
+                creds = None
+        elif env_token_raw:
+            try:
+                creds = Credentials.from_authorized_user_info(json.loads(env_token_raw), SCOPES)
+            except Exception as exc:
+                if not interactive:
+                    raise CLIError(
+                        "Stored YT_TOKEN_JSON in .env.local could not be parsed. "
+                        "Re-authenticate with: .venv\\Scripts\\cog-yt.exe auth login --force"
+                    ) from exc
+                creds = None
+        elif token_path is None and DEFAULT_TOKEN_PATH.is_file():
+            try:
+                creds = Credentials.from_authorized_user_file(str(DEFAULT_TOKEN_PATH), SCOPES)
+            except Exception:
+                creds = None
 
     if creds and creds.valid:
         return creds
@@ -309,7 +345,7 @@ def load_credentials(
     if creds and creds.expired and creds.refresh_token and not force_reauth:
         try:
             creds.refresh(Request())
-            _save_token_secure(token_path, creds.to_json())
+            _persist_token_json(creds.to_json(), token_path)
             return creds
         except Exception as exc:
             if not interactive:
@@ -320,34 +356,45 @@ def load_credentials(
 
     if not interactive:
         raise CLIError(
-            f"Not authenticated (token not found or expired at {token_path}).\n"
+            "Not authenticated (OAuth token not found or expired).\n"
             "Run: .venv\\Scripts\\cog-yt.exe auth login"
         )
 
-    if not secrets_path.is_file():
+    env_secrets_raw = os.environ.get("YT_CLIENT_SECRETS_JSON", "").strip() if secrets_path is None else ""
+    if secrets_path is not None:
+        if not secrets_path.is_file():
+            raise CLIError(
+                f"OAuth client secrets file not found at: {secrets_path}\n"
+                "Download your Desktop OAuth JSON from Google Cloud Console and save it there, "
+                "or set YT_CLIENT_SECRETS_JSON in .env.local."
+            )
+        flow = InstalledAppFlow.from_client_secrets_file(str(secrets_path), SCOPES)
+    elif env_secrets_raw:
+        flow = InstalledAppFlow.from_client_config(json.loads(env_secrets_raw), SCOPES)
+    elif DEFAULT_CLIENT_SECRETS.is_file():
+        flow = InstalledAppFlow.from_client_secrets_file(str(DEFAULT_CLIENT_SECRETS), SCOPES)
+    else:
         raise CLIError(
-            f"OAuth client secrets file not found at: {secrets_path}\n"
-            "Download your Desktop OAuth JSON from Google Cloud Console and save it there, "
-            "or set YT_CLIENT_SECRETS=/path/to/client_secret.json."
+            "OAuth client secrets not found (checked YT_CLIENT_SECRETS_JSON in .env.local).\n"
+            "Set YT_CLIENT_SECRETS_JSON in .env.local or pass --client-secrets /path/to/client_secret.json."
         )
 
-    flow = InstalledAppFlow.from_client_secrets_file(str(secrets_path), SCOPES)
     creds = flow.run_local_server(port=0, open_browser=open_browser)
-    _save_token_secure(token_path, creds.to_json())
+    _persist_token_json(creds.to_json(), token_path)
     return creds
 
 
 def build_youtube_client(args: argparse.Namespace):
     _, _, _, build, _, _ = _import_google_libs()
-    secrets_path, token_path = resolve_auth_paths(args)
-    creds = load_credentials(secrets_path, token_path, interactive=False)
+    load_env()
+    creds = load_credentials(_explicit_secrets_file(args), _explicit_token_file(args), interactive=False)
     return build("youtube", "v3", credentials=creds)
 
 
 def build_analytics_client(args: argparse.Namespace):
     _, _, _, build, _, _ = _import_google_libs()
-    secrets_path, token_path = resolve_auth_paths(args)
-    creds = load_credentials(secrets_path, token_path, interactive=False)
+    load_env()
+    creds = load_credentials(_explicit_secrets_file(args), _explicit_token_file(args), interactive=False)
     return build("youtubeAnalytics", "v2", credentials=creds)
 
 
@@ -523,10 +570,12 @@ def upload_caption_for_video(
 # ---------------------------------------------------------------------------
 
 def auth_login(args: argparse.Namespace) -> None:
-    secrets_path, token_path = resolve_auth_paths(args)
+    load_env()
+    secrets_file = _explicit_secrets_file(args)
+    token_file = _explicit_token_file(args)
     creds = load_credentials(
-        secrets_path,
-        token_path,
+        secrets_file,
+        token_file,
         interactive=True,
         open_browser=not args.no_browser,
         force_reauth=args.force,
@@ -537,9 +586,10 @@ def auth_login(args: argparse.Namespace) -> None:
     items = resp.get("items", [])
     channel = items[0]["snippet"] if items else {}
     channel_id = items[0]["id"] if items else None
+    token_dest = str(token_file) if token_file is not None else f"{env_local_path()} (YT_TOKEN_JSON)"
     result = {
         "authenticated": True,
-        "token_path": str(token_path),
+        "token_path": token_dest,
         "channel_id": channel_id,
         "channel_title": channel.get("title"),
         "channel_handle": channel.get("customUrl"),
@@ -556,20 +606,44 @@ def auth_login(args: argparse.Namespace) -> None:
 
 
 def auth_status(args: argparse.Namespace) -> None:
-    secrets_path, token_path = resolve_auth_paths(args)
+    load_env()
+    secrets_file = _explicit_secrets_file(args)
+    token_file = _explicit_token_file(args)
+    env_file = env_local_path()
+
+    if secrets_file is not None:
+        secrets_exists = secrets_file.is_file()
+        secrets_src = str(secrets_file)
+    elif os.environ.get("YT_CLIENT_SECRETS_JSON", "").strip():
+        secrets_exists = True
+        secrets_src = f"{env_file} (YT_CLIENT_SECRETS_JSON)" if env_file.is_file() else "YT_CLIENT_SECRETS_JSON env"
+    else:
+        secrets_exists = DEFAULT_CLIENT_SECRETS.is_file()
+        secrets_src = f"{env_file} (YT_CLIENT_SECRETS_JSON)"
+
+    if token_file is not None:
+        token_exists = token_file.is_file()
+        token_src = str(token_file)
+    elif os.environ.get("YT_TOKEN_JSON", "").strip():
+        token_exists = True
+        token_src = f"{env_file} (YT_TOKEN_JSON)" if env_file.is_file() else "YT_TOKEN_JSON env"
+    else:
+        token_exists = DEFAULT_TOKEN_PATH.is_file()
+        token_src = f"{env_file} (YT_TOKEN_JSON)"
+
     status: Dict[str, Any] = {
-        "client_secrets_exists": secrets_path.is_file(),
-        "client_secrets_path": str(secrets_path),
-        "token_exists": token_path.is_file(),
-        "token_path": str(token_path),
+        "client_secrets_exists": secrets_exists,
+        "client_secrets_path": secrets_src,
+        "token_exists": token_exists,
+        "token_path": token_src,
         "authenticated": False,
         "channel_title": None,
         "channel_handle": None,
         "channel_id": None,
     }
-    if token_path.is_file():
+    if token_exists:
         try:
-            creds = load_credentials(secrets_path, token_path, interactive=False)
+            creds = load_credentials(secrets_file, token_file, interactive=False)
             status["authenticated"] = bool(creds and creds.valid)
             status["expiry"] = creds.expiry.isoformat() if getattr(creds, "expiry", None) else None
             if args.verify and status["authenticated"]:
@@ -587,7 +661,7 @@ def auth_status(args: argparse.Namespace) -> None:
     def _fmt(d):
         print(f"Authenticated   : {'Yes' if d['authenticated'] else 'No'}")
         print(f"Client secrets  : {d['client_secrets_path']} ({'found' if d['client_secrets_exists'] else 'missing'})")
-        print(f"Token file      : {d['token_path']} ({'found' if d['token_exists'] else 'missing'})")
+        print(f"Token           : {d['token_path']} ({'found' if d['token_exists'] else 'missing'})")
         if d.get("expiry"):
             print(f"Token expiry    : {d['expiry']}")
         if d.get("channel_title"):
@@ -599,13 +673,25 @@ def auth_status(args: argparse.Namespace) -> None:
 
 
 def auth_revoke(args: argparse.Namespace) -> None:
-    _, token_path = resolve_auth_paths(args)
+    load_env()
+    token_file = _explicit_token_file(args)
+    env_file = env_local_path()
     revoked_remote = False
     removed_local = False
 
-    if token_path.is_file():
+    token_raw = None
+    if token_file is not None and token_file.is_file():
+        token_raw = token_file.read_text(encoding="utf-8")
+        target = str(token_file)
+    elif token_file is None and os.environ.get("YT_TOKEN_JSON", "").strip():
+        token_raw = os.environ.get("YT_TOKEN_JSON", "")
+        target = f"{env_file} (YT_TOKEN_JSON)"
+    else:
+        target = str(token_file or env_file)
+
+    if token_raw:
         try:
-            token_data = json.loads(token_path.read_text(encoding="utf-8"))
+            token_data = json.loads(token_raw)
             token_val = token_data.get("refresh_token") or token_data.get("token")
             if token_val:
                 data = urllib.parse.urlencode({"token": token_val}).encode("utf-8")
@@ -622,13 +708,16 @@ def auth_revoke(args: argparse.Namespace) -> None:
                     revoked_remote = False
         except Exception:
             pass
-        token_path.unlink(missing_ok=True)
+        if token_file is not None:
+            token_file.unlink(missing_ok=True)
+        else:
+            upsert_env_var("YT_TOKEN_JSON", None)
         removed_local = True
 
     result = {
         "revoked_remote": revoked_remote,
         "removed_local_token": removed_local,
-        "token_path": str(token_path),
+        "token_path": target,
     }
 
     def _fmt(d):

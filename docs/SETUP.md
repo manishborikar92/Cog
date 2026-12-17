@@ -38,8 +38,8 @@ docker exec local-postgres psql -U postgres -c "CREATE ROLE cogandcode_app LOGIN
 docker exec local-postgres psql -U postgres -c "CREATE DATABASE cogandcode OWNER cogandcode_app;"
 docker exec local-postgres psql -U postgres -d cogandcode -c "CREATE EXTENSION IF NOT EXISTS pg_trgm; REVOKE ALL ON DATABASE cogandcode FROM PUBLIC; ALTER SCHEMA public OWNER TO cogandcode_app;"
 Get-Content db\schema.sql -Raw | docker exec -i local-postgres psql -U cogandcode_app -d cogandcode -v ON_ERROR_STOP=1
-Copy-Item .env.example .env
-(Get-Content .env) -replace "CHANGE_ME", $pw | Set-Content -Encoding ascii .env
+Copy-Item .env.example .env.local
+(Get-Content .env.local) -replace "CHANGE_ME", $pw | Set-Content -Encoding ascii .env.local
 ```
 
 To back up or query `covered_topics`:
@@ -51,16 +51,16 @@ docker exec local-postgres psql -U cogandcode_app -d cogandcode -c "SELECT episo
 
 ## 4. Secrets
 
-| Secret | Location | Rule |
-| --- | --- | --- |
-| `.env` | Repo root (gitignored), copied from [`.env.example`](../.env.example) | Never commit or paste in chat |
-| YouTube OAuth client & token | `%USERPROFILE%\.config\cog-and-code\client_secret.json`, `token.json` | Outside repo |
-| ElevenLabs API key | `%USERPROFILE%\.config\cog-and-code\elevenlabs_api_key` or `$env:ELEVENLABS_API_KEY` | Outside repo |
+All project credentials live in gitignored [`.env.local`](../.env.local) in the repo root (created from [`.env.example`](../.env.example)), and must never be committed or pasted in chat:
+
+- `DATABASE_URL` — PostgreSQL connection string for `cogandcode_app`
+- `ELEVENLABS_API_KEY` — ElevenLabs API key (`cog-voice`)
+- `YT_CLIENT_SECRETS_JSON` & `YT_TOKEN_JSON` — Google OAuth Desktop client & user token JSON (`cog-yt`)
 
 ## 5. YouTube API (`cog-yt`)
 
-1. In Google Cloud Console, enable **YouTube Data API v3** and **YouTube Analytics API**, configure the OAuth consent screen (`youtube`, `youtube.force-ssl`, `yt-analytics.readonly`), and save the Desktop OAuth JSON as `%USERPROFILE%\.config\cog-and-code\client_secret.json`.
-2. Sign in and pick the **Cog & Code** Brand Account:
+1. In Google Cloud Console, enable **YouTube Data API v3** and **YouTube Analytics API**, configure the OAuth consent screen (`youtube`, `youtube.force-ssl`, `yt-analytics.readonly`), and set `YT_CLIENT_SECRETS_JSON` in `.env.local` (single-line JSON of the Desktop OAuth client).
+2. Sign in and pick the **Cog & Code** Brand Account (`cog-yt` stores `YT_TOKEN_JSON` in `.env.local`):
 
 ```powershell
 .venv\Scripts\cog-yt.exe auth login --force
@@ -71,7 +71,7 @@ docker exec local-postgres psql -U cogandcode_app -d cogandcode -c "SELECT episo
 
 ## 6. ElevenLabs (`cog-voice`)
 
-1. Store your ElevenLabs API key (Text to Speech, Voices, Voice Generation, Models, User, History, Pronunciation Dictionaries enabled):
+1. Store your ElevenLabs API key in `.env.local` (`ELEVENLABS_API_KEY`) via `auth set-key` (Text to Speech, Voices, Voice Generation, Models, User, History, Pronunciation Dictionaries enabled):
 
 ```powershell
 .venv\Scripts\cog-voice.exe auth set-key

@@ -6,7 +6,7 @@
 .venv\Scripts\cog-voice.exe [--json] [--key-file PATH] <group> <command> ...
 ```
 
-- API key lives in `%USERPROFILE%\.config\cog-and-code\elevenlabs_api_key` or `ELEVENLABS_API_KEY`. Never store keys inside the repo.
+- API key lives in gitignored `.env.local` (`ELEVENLABS_API_KEY`), populated automatically by `auth set-key` (or overridden via `ELEVENLABS_KEY_PATH` / `--key-file`). Never commit keys.
 - Active narrator reference: **Archel – Calm, Clear Narrator** (`voice_id`: `iLODXmmvhNvcXUUOnMgO`, default model `eleven_v4`).
 
 ## Zero-Credit Commands

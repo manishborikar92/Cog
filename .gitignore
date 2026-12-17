@@ -6,6 +6,7 @@ token.json
 *elevenlabs*key*
 *.key
 .env
+.env.local
 .env.*
 !.env.example
 

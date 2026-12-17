@@ -64,3 +64,23 @@ def test_search_helpers() -> None:
     assert [r["id"] for r in rows] == ["a", "b"]                # sorted by views/day; the 8-minute video dropped
     assert rows[0]["views_per_day"] == 100000 and rows[0]["url"].endswith("/shorts/a")
     assert len(yt.search_rows(items, now, None)) == 3           # --any-length keeps everything
+
+
+def test_env_local_load_and_upsert(tmp_path, monkeypatch) -> None:
+    import os
+    from cogandcode.core.env import load_env, upsert_env_var
+
+    monkeypatch.delenv("ELEVENLABS_API_KEY", raising=False)
+    monkeypatch.delenv("YT_TOKEN_JSON", raising=False)
+    upsert_env_var("ELEVENLABS_API_KEY", "test-key-1", root=tmp_path)
+    upsert_env_var("YT_TOKEN_JSON", '{"token":"abc","refresh_token":"xyz"}', root=tmp_path)
+    os.environ.pop("ELEVENLABS_API_KEY", None)
+    os.environ.pop("YT_TOKEN_JSON", None)
+
+    load_env(root=tmp_path)
+    assert os.environ["ELEVENLABS_API_KEY"] == "test-key-1"
+    assert os.environ["YT_TOKEN_JSON"] == '{"token":"abc","refresh_token":"xyz"}'
+
+    upsert_env_var("ELEVENLABS_API_KEY", None, root=tmp_path)
+    assert "ELEVENLABS_API_KEY" not in os.environ
+    assert "ELEVENLABS_API_KEY=" not in (tmp_path / ".env.local").read_text(encoding="utf-8")
