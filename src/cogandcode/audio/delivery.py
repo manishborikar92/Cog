@@ -12,11 +12,15 @@ from `cog-align`, and reports how the read moves:
   phrasing    how much phrase lengths vary (equal-length phrases sound metronomic)
   pace        syllables per second per sentence, and how much that pace changes across the read
   dynamics    loudness spread across phrases
+  pacing      with the script: words per minute over the whole read, and the pause at each change of beat and
+              each sentence end (measured the same way `cogandcode.audio.pacing` opens them)
 
 Each measure has a floor (or a ceiling) in THRESHOLDS. They are heuristics. phrase_pitch_spread_st is calibrated on
 ep004: the first take, which the owner judged robotic, measured 2.28 st; directed excerpts and the second take measured
 2.9 to 3.7 st. A failure is a prompt to re-direct the read (tags, punctuation, voice or stability), and a pass is not
 proof that it sounds human: the measures cannot hear timbre or acting, so the owner still listens at `audio_listen`.
+The pacing limits are calibrated on the same take: before pause shaping it read at 176 words a minute with about
+0.37 s between beats, which the owner heard as rushed.
 """
 from __future__ import annotations
 
@@ -50,6 +54,10 @@ THRESHOLDS = {
     "rate_syl_s_min": (">=", 3.0, "minor", "very slow overall: may drag"),
     "rate_cv": (">=", 0.10, "minor", "the same pace in every sentence: no acceleration or slowing for effect"),
     "phrase_db_std": (">=", 1.5, "minor", "every phrase at the same loudness: no dynamics"),
+    "wpm": ("<=", 170.0, "major", "rushed: too many words a minute for a story (open the pauses or cut words)"),
+    "wpm_floor": (">=", 130.0, "minor", "slow: the read may drag"),
+    "beat_pause_s": (">=", 0.55, "major", "beats run into each other: no breath between parts of the story"),
+    "sentence_pause_s": (">=", 0.33, "minor", "sentences run into each other"),
 }
 
 
@@ -249,6 +257,23 @@ def measure(x: np.ndarray, words: list[dict] | None = None) -> dict:
     return r
 
 
+def pacing_measures(x: np.ndarray, words: list[dict], parsed: dict) -> dict:
+    """Words per minute and the median pause at beat changes and sentence ends (needs the script)."""
+    from cogandcode.audio import pacing
+
+    rows = pacing.gap_table(x, SR, words, pacing.script_tokens(parsed))
+    beat = [r["gap_s"] for r in rows if r["kind"] in ("beat", "turn")]
+    sent = [r["gap_s"] for r in rows if r["kind"] in ("sentence", "question")]
+    wpm = pacing._wpm(words)
+    return {
+        "wpm": wpm,
+        "wpm_floor": wpm,
+        "beat_pause_s": round(float(np.median(beat)), 3) if beat else None,
+        "sentence_pause_s": round(float(np.median(sent)), 3) if sent else None,
+        "pause_points_matched": len(rows),
+    }
+
+
 def verdict(m: dict) -> dict:
     issues = []
     for key, (op, lim, level, what) in THRESHOLDS.items():
@@ -262,12 +287,19 @@ def verdict(m: dict) -> dict:
     return {"pass": majors == 0, "majors": majors, "minors": len(issues) - majors, "issues": issues}
 
 
-def check_file(wav: Path, words_path: Path | None = None) -> dict:
+def check_file(wav: Path, words_path: Path | None = None, script_path: Path | None = None) -> dict:
     words = None
     if words_path and words_path.exists():
         doc = json.loads(words_path.read_text(encoding="utf-8"))
         words = doc.get("words") or [w for s in doc.get("segments", []) for w in s.get("words", [])]
-    m = measure(read_audio(wav), words)
+    x = read_audio(wav)
+    m = measure(x, words)
+    if words and script_path and script_path.exists():
+        from cogandcode.cli.cogscript import parse as parse_script
+
+        parsed = parse_script(script_path.read_text(encoding="utf-8"))
+        if not parsed.get("wordless"):
+            m.update(pacing_measures(x, words, parsed))
     return {"file": str(wav), "measures": m, **verdict(m), "thresholds": {k: f"{o} {v}" for k, (o, v, _, _) in THRESHOLDS.items()}}
 
 
@@ -279,7 +311,7 @@ def check_episode(eid: str, root: Path | None = None) -> dict:
     if len(folders) != 1:
         raise SystemExit(f"delivery: episode '{eid}' matched {len(folders)} folders")
     vd = folders[0] / "audio" / "voice"
-    rep = check_file(vd / "voice.wav", vd / "words.json")
+    rep = check_file(vd / "voice.wav", vd / "words.json", folders[0] / "story" / "script.md")
     rep["file"] = "audio/voice/voice.wav"
     (vd / "delivery_report.json").write_text(json.dumps(rep, indent=1) + "\n", encoding="utf-8")
     return rep
@@ -289,7 +321,8 @@ def _print(rep: dict) -> None:
     m = rep["measures"]
     print(f"delivery: {'PASS' if rep['pass'] else 'FAIL'} ({rep['majors']} major, {rep['minors']} minor)")
     for k in ("pitch_range_st", "pitch_std_st", "phrase_pitch_spread_st", "pauses_per_min", "pause_cv", "long_pauses",
-              "phrase_len_cv", "sentence_breath_ratio", "rate_syl_s", "rate_cv", "phrase_db_std"):
+              "phrase_len_cv", "sentence_breath_ratio", "rate_syl_s", "rate_cv", "phrase_db_std", "wpm",
+              "beat_pause_s", "sentence_pause_s"):
         if k in m:
             print(f"  {k:<24} {m[k]}")
     for i in rep["issues"]:
@@ -302,9 +335,10 @@ def main(argv: list[str] | None = None) -> int:
     g.add_argument("--episode")
     g.add_argument("--file", type=Path)
     ap.add_argument("--words", type=Path, help="words.json / voice_timeline.json for --file")
+    ap.add_argument("--script", type=Path, help="story/script.md for --file (adds the pacing measures)")
     ap.add_argument("--json", action="store_true")
     a = ap.parse_args(argv)
-    rep = check_episode(a.episode) if a.episode else check_file(a.file, a.words)
+    rep = check_episode(a.episode) if a.episode else check_file(a.file, a.words, a.script)
     print(json.dumps(rep, indent=1)) if a.json else _print(rep)
     return 0 if rep["pass"] else 1
 

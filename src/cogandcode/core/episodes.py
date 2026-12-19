@@ -46,8 +46,8 @@ STAGE_CONTRACTS = {
        "pillar + topic in episode.json + >= 3 claims (>= 2 independent sources) in research/claims.json; topic_pick gate",
     2: "story/story.md, script.md, direction.md, storyboard.json (auto-generated), viewer_read.json (1 cold read); "
        "script_lock gate (SHA-256)",
-    3: "audio/voice/voice.wav, voice_timeline.json, words.json (ElevenLabs timing + base.en check), captions.srt "
-       "and passing delivery_report.json (unless wordless); audio/mix/mix.wav & passing mix_report.json; generations.json + audio assets in assets.json; "
+    3: "audio/voice/voice.wav, voice_timeline.json, words.json (ElevenLabs timing + base.en check), captions.srt, "
+       "pacing_report.json (pauses opened after the take) and passing delivery_report.json (unless wordless); audio/mix/mix.wav & passing mix_report.json; generations.json + audio assets in assets.json; "
        "audio_listen owner gate before animation",
     4: "animation/shot_plan.md, animation/scenes/index.html, scenes/data/timeline.js, render/final.mp4, "
        "visual fingerprint in episode.json; plus thumbnail/brief.md, designs/main/index.html, thumbnail.jpg & passing "

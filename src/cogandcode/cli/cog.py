@@ -1022,6 +1022,11 @@ def validate(ep: dict, stage: int) -> dict:
             if tc.get("ok") is False or tc.get("pass") is False:
                 e.append(f"{au_dir}/voice/words.json transcript_check failed; report audio mismatch to owner")
             _need_file(d, f"{au_dir}/voice/captions.srt", e)
+            pr = _need_json(d, f"{au_dir}/voice/pacing_report.json", e)
+            if isinstance(pr, dict) and (d / au_dir / "voice" / "voice.wav").exists():
+                if (pr.get("outputs") or {}).get("voice.wav") != sha256_file(d / au_dir / "voice" / "voice.wav"):
+                    e.append(f"{au_dir}/voice/voice.wav is not the paced take in pacing_report.json; run "
+                             "python -m cogandcode.audio.pacing --episode <id>, then cog-align, cues and the mix")
             dr = _need_json(d, f"{au_dir}/voice/delivery_report.json", e)
             if isinstance(dr, dict) and not dr.get("pass"):
                 bad = ", ".join(i["measure"] for i in dr.get("issues", []) if i.get("level") == "major")

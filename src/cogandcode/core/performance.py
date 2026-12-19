@@ -17,6 +17,8 @@ warnings (review before the lock):
   - the same tag more than twice, or more than two reaction sounds ([laughs], [sighs] ...), which sound canned
   - more than three CAPITALISED emphasis words, or none in a script over 30 s
   - a sentence over 26 words (no breath) or with three or more numbers (reads as a list)
+  - more than two ElevenLabs pause tags, or [slowly] more than once: pause lengths are set after the take by
+    cogandcode.audio.pacing (write [pause N] where a pause must be exact), and a slowed read drags
 
 The rules come from ElevenLabs' eleven_v4 guidance (docs/reference/voice-direction.md) and the ep004 tests.
 """
@@ -114,6 +116,12 @@ def check(parsed: dict) -> dict:
     for t in sorted(set(direction_tags)):
         if direction_tags.count(t) > 2:
             warnings.append(f"[{t}] is used {direction_tags.count(t)} times; vary the direction or let it carry")
+    pause_tags = [t for t in all_tags if t in PAUSE_TAGS]
+    if len(pause_tags) > 2:
+        warnings.append(f"{len(pause_tags)} ElevenLabs pause tags; the pipeline sets pause lengths after the take, "
+                        "so write [pause N] only where a pause must be exact")
+    if all_tags.count("slowly") > 1:
+        warnings.append(f"[slowly] is used {all_tags.count('slowly')} times; keep it for one line that must land")
     reactions = [t for t in all_tags if t in REACTIONS]
     if len(reactions) > 2:
         warnings.append(f"{len(reactions)} reaction sounds ({', '.join(reactions)}); more than two sound canned")

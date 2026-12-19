@@ -17,7 +17,8 @@ from dataclasses import asdict, dataclass, field
 from pathlib import Path
 
 WPM = 155                     # realistic conversational TTS speaking rate for duration estimates
-EXTREME_WPM = 205             # advisory upper ceiling so delivery doesn't blur together
+PACE_WPM = 165                # advisory ceiling: words per minute of planned time that still leaves room for the
+                              # pauses cogandcode.audio.pacing opens (ep004's take 2 at 176 wpm read as rushed)
 SHORTS_MAX_S = 180.0          # YouTube Shorts platform ceiling
 BEAT_RE = re.compile(r"^##\s+(B\d{2,3})\s*[·\-|]\s*([a-z ]+?)\s*[·\-|]\s*([\d.]+)\s*s\s*$", re.I)
 SPEAKER_RE = re.compile(r"^(NARRATOR|NONE)\s*:\s*(.*)$")
@@ -108,9 +109,10 @@ def parse(text: str) -> dict:
         errors.append(
             f"estimated duration ({max(speech_s, planned):.1f}s) exceeds YouTube Shorts 180s ceiling"
         )
-    if planned and words and words / planned * 60 > EXTREME_WPM:
+    if planned and words and words / planned * 60 > PACE_WPM:
         warnings.append(
-            f"{words} words in {planned:g} s ({words / planned * 60:.0f} wpm) may sound rushed; add breathing room if needed"
+            f"{words} words in {planned:g} s ({words / planned * 60:.0f} wpm) leaves little room for pauses "
+            f"(aim for <= {PACE_WPM} wpm): cut words or give the beats more time"
         )
 
     return {
@@ -128,10 +130,17 @@ def parse(text: str) -> dict:
 
 
 def speech_text(parsed: dict, speaker: str | None = None) -> str:
-    """Plain text TTS will receive, one line per spoken line."""
-    return "\n".join(
-        ln.speech for b in parsed["beats"] for ln in b.lines if ln.speech and (speaker is None or ln.speaker == speaker)
-    )
+    """Plain text TTS will receive: one line per spoken line, and a blank line between beats.
+
+    eleven_v4 takes its pacing from text structure, so each beat goes as its own paragraph. The exact pause lengths
+    are set after the take by cogandcode.audio.pacing, which also honours [pause N] (stripped from this text).
+    """
+    paras = []
+    for b in parsed["beats"]:
+        lines = [ln.speech for ln in b.lines if ln.speech and (speaker is None or ln.speaker == speaker)]
+        if lines:
+            paras.append("\n".join(lines))
+    return "\n\n".join(paras)
 
 
 def to_storyboard(parsed: dict, episode: str = "") -> dict:
