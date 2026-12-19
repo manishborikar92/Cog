@@ -199,6 +199,13 @@ def main() -> int:
     ap.add_argument("--check-storyboard")
     a = ap.parse_args()
     p = parse(Path(a.script).read_text(encoding="utf-8"))
+    if not p["wordless"]:
+        from cogandcode.core import performance
+
+        perf = performance.check(p)
+        p["performance"] = perf["stats"]
+        p["errors"] += [f"performance: {x}" for x in perf["errors"]]
+        p["warnings"] += [f"performance: {x}" for x in perf["warnings"]]
     if a.write_storyboard:
         sb_path = Path(a.write_storyboard)
         sb_path.parent.mkdir(parents=True, exist_ok=True)

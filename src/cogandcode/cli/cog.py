@@ -980,6 +980,12 @@ def validate(ep: dict, stage: int) -> dict:
                         if k not in b:
                             e.append(f"storyboard beat {i} is missing '{k}'")
                             break
+        if sp and sp.exists() and not opts.get("wordless"):
+            from cogandcode.cli import cogscript
+            from cogandcode.core import performance
+
+            perf = performance.check(cogscript.parse(sp.read_text(encoding="utf-8")))
+            e.extend(f"script performance: {x}" for x in perf["errors"])
         g = gates["script_lock"]
         owner = g["status"] == "passed" and g.get("decided_by") == "user"
         rev = _need_json(d, f"{st_dir}/viewer_read.json", e)
@@ -1016,6 +1022,11 @@ def validate(ep: dict, stage: int) -> dict:
             if tc.get("ok") is False or tc.get("pass") is False:
                 e.append(f"{au_dir}/voice/words.json transcript_check failed; report audio mismatch to owner")
             _need_file(d, f"{au_dir}/voice/captions.srt", e)
+            dr = _need_json(d, f"{au_dir}/voice/delivery_report.json", e)
+            if isinstance(dr, dict) and not dr.get("pass"):
+                bad = ", ".join(i["measure"] for i in dr.get("issues", []) if i.get("level") == "major")
+                e.append(f"{au_dir}/voice/delivery_report.json failed ({bad}): re-direct the read; ask the owner "
+                         "before a second paid take")
             if not _load_voice_generations(d):
                 e.append("no voice generation recorded (cog voice record-generation)")
         audio_assets = [a for a in _load_assets(d) if a.get("kind") in ("mix", "voice", "sfx", "bgm")]

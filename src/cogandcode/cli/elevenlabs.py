@@ -807,6 +807,14 @@ def preflight(args: argparse.Namespace) -> None:
     if parsed is not None:
         report["cog_script"] = {"beats": len(parsed["beats"]), "speakers": parsed["speakers"],
                                 "planned_s": parsed["planned_s"], "speech_estimate_s": parsed["speech_s"]}
+        if not parsed["wordless"]:
+            from cogandcode.core import performance
+
+            perf = performance.check(parsed)
+            report["performance"] = perf["stats"]
+            report["errors"] += [f"performance: {x}" for x in perf["errors"]]
+            report["warnings"] += [f"performance: {x}" for x in perf["warnings"]]
+            report["passed"] = not report["errors"]
         if parsed["planned_s"] and abs(parsed["speech_s"] - parsed["planned_s"]) > 0.15 * parsed["planned_s"]:
             report["warnings"].append(f"speech estimate {parsed['speech_s']}s is more than 15% off the planned "
                                       f"{parsed['planned_s']}s; adjust words or beat durations")
