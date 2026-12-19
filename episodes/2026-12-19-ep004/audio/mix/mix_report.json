@@ -11,36 +11,36 @@
  },
  "master": {
   "raw": {
-   "I": -18.14,
-   "TP": -3.25,
-   "LRA": 2.6
+   "I": -16.02,
+   "TP": -1.36,
+   "LRA": 2.4
   },
-  "makeup_db": 4.48,
-  "trim_db": 0.08,
+  "makeup_db": 2.02,
+  "trim_db": 0.13,
   "final": {
-   "I": -14.0,
-   "TP": -3.11,
-   "LRA": 2.6
+   "I": -14.01,
+   "TP": -3.05,
+   "LRA": 2.4
   },
   "pass": true
  },
  "stereo": {
   "master": {
-   "side_mid_db": -18.51,
-   "correlation": 0.972,
-   "mono_fold_db": -0.06
+   "side_mid_db": -21.12,
+   "correlation": 0.985,
+   "mono_fold_db": -0.03
   },
   "beds": {
    "bgm": {
     "before": {
-     "side_mid_db": -9.51,
-     "correlation": 0.799,
-     "mono_fold_db": -0.46
+     "side_mid_db": -9.47,
+     "correlation": 0.797,
+     "mono_fold_db": -0.47
     },
     "gain": 0.8,
     "after": {
-     "side_mid_db": -8.15,
-     "correlation": 0.735,
+     "side_mid_db": -8.11,
+     "correlation": 0.733,
      "mono_fold_db": -0.62
     }
    },
@@ -62,17 +62,17 @@
   "bgm_width_ducking": "gentle",
   "passes": 1,
   "probe_kbps_by_pass": [
-   360.5
+   358.7
   ],
-  "aac_probe_kbps": 360.5,
+  "aac_probe_kbps": 358.7,
   "aac_floor_kbps": 340,
   "aac_target_kbps": 352,
   "pass": true
  },
  "ducking": {
-  "during_voice_db": 9.3,
-  "between_lines_db": 1.77,
-  "voiced_fraction": 0.772
+  "during_voice_db": 10.16,
+  "between_lines_db": 2.93,
+  "voiced_fraction": 0.824
  },
  "out": "/home/claude/cog/episodes/2026-12-19-ep004/audio/mix/mix.wav",
  "bgm": {
@@ -100,46 +100,46 @@
    "reverb": 1.5
   },
   "seed": 4,
-  "motif_at": 59.18,
+  "motif_at": 61.42,
   "beat_s": 0.6122448979591837,
   "bar_s": 2.4489795918367347,
   "sections": [
    {
-    "start": 0.0,
+    "start": 0.16,
     "energy": 0.65
    },
    {
-    "start": 2.48,
+    "start": 2.88,
     "energy": 0.45
    },
    {
-    "start": 11.76,
+    "start": 13.84,
     "energy": 0.35
    },
    {
-    "start": 17.12,
+    "start": 20.48,
     "energy": 0.85
    },
    {
-    "start": 31.64,
+    "start": 35.04,
     "energy": 0.72
    },
    {
-    "start": 45.28,
+    "start": 47.12,
     "energy": 0.72
    },
    {
-    "start": 55.84,
+    "start": 57.98,
     "energy": 0.5
    }
   ]
  },
  "masking": {
-  "words": 170,
+  "words": 182,
   "words_with_sfx": 18,
   "masked": [],
   "crowded": [],
-  "min_speech_snr_db": 5.2,
+  "min_speech_snr_db": 6.0,
   "thresholds": {
    "masked_db": 0.0,
    "consonant_ok_db": 6.0,

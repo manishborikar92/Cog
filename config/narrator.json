@@ -1,10 +1,10 @@
 {
   "role": "narrator",
-  "name": "Jason - Warm American Storyteller",
-  "elevenlabs_voice_id": "FmtiHEcHpocK7YiZwa46",
+  "name": "Nathan - confident and engaging (A Top Narrator VO PRO)",
+  "elevenlabs_voice_id": "u4HtmbcjVZVpiJLQ2GZn",
   "model": "eleven_v4",
   "settings": {
-    "stability": 0.48,
+    "stability": 0.3,
     "similarity_boost": 0.8
   },
   "dictionary_id": null,

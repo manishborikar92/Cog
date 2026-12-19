@@ -4,30 +4,144 @@
   "key": "D",
   "mode": "mixolydian",
   "tempo": 98,
-  "progression": ["D", "C", "G", {"chord": "D", "bars": 2}, "Am", "C", "D"],
-  "instruments": {"pad": "saw", "bass": "bounce", "pulse": "pizz", "drums": "knock"},
-  "colour": {"brightness": 0.4, "reverb": 1.5},
+  "progression": [
+   "D",
+   "C",
+   "G",
+   {
+    "chord": "D",
+    "bars": 2
+   },
+   "Am",
+   "C",
+   "D"
+  ],
+  "instruments": {
+   "pad": "saw",
+   "bass": "bounce",
+   "pulse": "pizz",
+   "drums": "knock"
+  },
+  "colour": {
+   "brightness": 0.4,
+   "reverb": 1.5
+  },
   "sections": "auto",
   "motif_at": null,
   "seed": 4
  },
  "sfx": [
-  {"name": "rustle", "t": 0.05, "gain_db": -12, "note": "paper wrapper on the peeling brick"},
-  {"name": "wood_knock", "t": 1.5, "gain_db": -9, "note": "stamp thunk as the brick flips"},
-  {"name": "rustle", "t": 8.9, "gain_db": -14, "pan": -0.3, "seed": 3, "note": "plan unroll"},
-  {"name": "creak", "t": 12.2, "gain_db": -12, "pan": 0.3, "note": "freight wagon stalls at the ridge"},
-  {"name": "notify_chime", "t": 15.0, "gain_db": -14, "note": "price tag swells"},
-  {"name": "reveal_hit", "t": 24.0, "gain_db": -4, "note": "straight-line zone stamp"},
-  {"name": "latch_click", "t": 28.9, "gain_db": -10, "note": "crate latch"},
-  {"name": "rustle", "t": 30.5, "gain_db": -14, "seed": 7, "note": "bricks wrapped in paper"},
-  {"name": "piston_thunk", "t": 35.6, "gain_db": -14, "pan": -0.2, "note": "train under the route"},
-  {"name": "whoosh", "t": 38.9, "gain_db": -14, "pan": 0.3, "params": {"dur": 0.8}, "seed": 5, "note": "route traces the loop"},
-  {"name": "thud", "t": 42.3, "gain_db": -11, "note": "crate lands on the stack"},
-  {"name": "thud", "t": 45.25, "gain_db": -10, "seed": 11, "note": "last crate on the stack"},
-  {"name": "thud", "t": 47.95, "gain_db": -8, "seed": 12, "note": "rubber stamp on the 200 lb notice"},
-  {"name": "wood_knock", "t": 53.85, "gain_db": -12, "seed": 13, "note": "bricks clicking into rows"},
-  {"name": "wood_knock", "t": 55.82, "gain_db": -11, "seed": 14, "note": "last brick locks into the wall"},
-  {"name": "rustle", "t": 60.05, "gain_db": -14, "seed": 15, "note": "paper rustle that seams into the opening"}
+  {
+   "name": "rustle",
+   "t": 0.05,
+   "gain_db": -12,
+   "note": "paper wrapper on the peeling brick"
+  },
+  {
+   "name": "wood_knock",
+   "t": 1.6,
+   "gain_db": -9,
+   "note": "stamp thunk as the brick flips"
+  },
+  {
+   "name": "rustle",
+   "t": 8.4,
+   "gain_db": -14,
+   "pan": -0.3,
+   "seed": 3,
+   "note": "plan unroll"
+  },
+  {
+   "name": "creak",
+   "t": 14.3,
+   "gain_db": -12,
+   "pan": 0.3,
+   "note": "freight wagon stalls at the ridge"
+  },
+  {
+   "name": "notify_chime",
+   "t": 18.5,
+   "gain_db": -14,
+   "note": "price tag swells"
+  },
+  {
+   "name": "reveal_hit",
+   "t": 27.6,
+   "gain_db": -4,
+   "note": "straight-line zone stamp"
+  },
+  {
+   "name": "latch_click",
+   "t": 32.9,
+   "gain_db": -10,
+   "note": "crate latch"
+  },
+  {
+   "name": "rustle",
+   "t": 34.4,
+   "gain_db": -14,
+   "seed": 7,
+   "note": "bricks wrapped in paper"
+  },
+  {
+   "name": "piston_thunk",
+   "t": 37.7,
+   "gain_db": -14,
+   "pan": -0.2,
+   "note": "train under the route"
+  },
+  {
+   "name": "whoosh",
+   "t": 39.6,
+   "gain_db": -14,
+   "pan": 0.3,
+   "params": {
+    "dur": 0.8
+   },
+   "seed": 5,
+   "note": "route traces the loop"
+  },
+  {
+   "name": "thud",
+   "t": 43.95,
+   "gain_db": -11,
+   "note": "crate lands on the stack"
+  },
+  {
+   "name": "thud",
+   "t": 47.06,
+   "gain_db": -10,
+   "seed": 11,
+   "note": "last crate on the stack"
+  },
+  {
+   "name": "thud",
+   "t": 49.8,
+   "gain_db": -8,
+   "seed": 12,
+   "note": "rubber stamp on the 200 lb notice"
+  },
+  {
+   "name": "wood_knock",
+   "t": 56.5,
+   "gain_db": -12,
+   "seed": 13,
+   "note": "bricks clicking into rows"
+  },
+  {
+   "name": "wood_knock",
+   "t": 57.9,
+   "gain_db": -11,
+   "seed": 14,
+   "note": "last brick locks into the wall"
+  },
+  {
+   "name": "rustle",
+   "t": 62.35,
+   "gain_db": -14,
+   "seed": 15,
+   "note": "paper rustle that seams into the opening"
+  }
  ],
  "ambience": []
 }

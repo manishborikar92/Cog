@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-19T17:47:56Z",
+  "updated_at": "2026-12-19T18:13:20Z",
   "episodes": [
     {
       "id": "2026-12-09-ep001-next-short",
@@ -99,7 +99,7 @@
       "kind": "short",
       "folder": "episodes/2026-12-19-ep004",
       "pillar": "D",
-      "status": "awaiting_gate",
+      "status": "active",
       "topic": "The bank that was mailed brick by brick",
       "title": null,
       "summary": "In 1916 a Utah bank director shipped about 15,000 facing bricks for a new bank through the brand-new Parcel Post, because postage was less than half the freight rate; the Post Office then capped one sender at 200 lb a day.",

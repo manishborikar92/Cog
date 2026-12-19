@@ -1,28 +1,19 @@
 {
   "judge": "viewer",
   "verdict": "pass",
-  "retelling": "In 1916 a Utah banker found that shipping bricks over the mountains as freight cost too much, so he mailed about fifteen thousand of them in 50-pound parcels instead, it came out cheaper, and the Post Office changed its rules only after his bank's front was built.",
+  "retelling": "In 1916 a banker in Vernal, Utah, found that shipping bricks by freight over the mountains would cost four times the bricks themselves, so he mailed about 15,000 of them through the new parcel post, which charged by straight-line distance, and the bank was already built by the time the Post Office capped how much one sender could mail.",
   "lost": [
     {
       "beat": "B05",
-      "line": "About fifteen thousand bricks, roughly thirty-seven tons, ride trains, a narrow-gauge line, and the back roads... four hundred miles to cover a hundred and twenty-five. And the postage? Less than half the freight bill.",
-      "why": "Too many numbers in one breath (15,000, 37 tons, 400, 125, under half). On first listen I lose which figure matters, and it's not obvious why a 400-mile trip was still cheaper until I remember it was priced by straight-line distance from B04."
+      "line": "Four hundred miles... to cover a hundred and twenty-five.",
+      "why": "The link back to B04 is left for the viewer to make: the bricks took a 400-mile route but were charged for only the 125-mile straight line. Most viewers will get it, but a quicker viewer could read the long detour as bad news rather than the loophole paying off."
     }
   ],
-  "bored": [
-    {
-      "beat": "B02",
-      "why": "Mostly setup: a place, a year, a name and where bricks are made. It's clear but flat for 8 seconds, coming right after a strong hook."
-    }
-  ],
-  "jargon": [
-    {
-      "beat": "B05",
-      "word": "narrow-gauge line"
-    }
-  ],
-  "hook": "stay: 'Every brick here came by mail' is an odd, specific claim, and the brick peeling off the wall to show a stamp proves it on screen in under 2 seconds.",
-  "tone": "ok",
+  "bored": [],
+  "jargon": [],
+  "hook": "Stay. 'Every brick here came by mail' is a short, odd claim that's easy to picture, and the brick flipping over to show a stamp proves it in the same two seconds, so I want to know how and why.",
+  "tone": "ok. The script reads as natural, warm spoken English and never talks down. Most voice directions fit their lines: [dryly] on 'just one problem', [amused] then [chuckles] on 'Too late', and [warmly] on the closing loop. Small note: B05 changes direction three times in about 16 seconds ([excited], [curious], [satisfied]), which could sound jumpy if each is played hard. And [excited] on a line about a route sounds a little forced next to the steadier tags around it.",
   "recommended_fix": null,
-  "summary": "A clear, satisfying loophole story with a strong hook, a clean twist and a fun 'too late' ending that loops well. B05 piles up numbers and could drop one or two (for example the tonnage) and tie the 400-vs-125 contrast back to straight-line pricing so the payoff lands on first watch."
+  "summary": "A clear, satisfying story about a loophole, with a strong visual hook and a loop ending that lands well. The only soft spots are the implied link between straight-line pricing and the long route in B05, and a lot of tone changes packed into that one beat.",
+  "producer_followup": "B05 fixed after this read: '[excited]' removed and the route line now says 'Four hundred miles of track and road... priced like a hundred and twenty-five', tying the detour to straight-line pricing."
 }

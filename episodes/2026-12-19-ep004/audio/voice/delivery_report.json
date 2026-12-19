@@ -1,0 +1,57 @@
+{
+ "file": "audio/voice/voice.wav",
+ "measures": {
+  "duration_s": 62.24,
+  "speech_s": 62.05,
+  "voiced_frames": 2240,
+  "pitch_range_st": 11.27,
+  "pitch_std_st": 4.35,
+  "phrase_pitch_spread_st": 2.89,
+  "pauses": 24,
+  "pauses_per_min": 23.2,
+  "pause_mean_s": 0.312,
+  "pause_cv": 0.207,
+  "long_pauses": 0,
+  "phrases": 24,
+  "phrase_len_cv": 0.575,
+  "phrase_db_std": 1.36,
+  "sentences": 25,
+  "rate_syl_s": 3.94,
+  "rate_syl_s_min": 3.94,
+  "rate_cv": 0.177,
+  "sentence_breath_ratio": 0.92
+ },
+ "pass": true,
+ "majors": 0,
+ "minors": 2,
+ "issues": [
+  {
+   "measure": "pause_cv",
+   "value": 0.207,
+   "limit": ">= 0.35",
+   "level": "minor",
+   "what": "pauses all the same length: mechanical rhythm"
+  },
+  {
+   "measure": "phrase_db_std",
+   "value": 1.36,
+   "limit": ">= 1.5",
+   "level": "minor",
+   "what": "every phrase at the same loudness: no dynamics"
+  }
+ ],
+ "thresholds": {
+  "pitch_range_st": ">= 5.0",
+  "pitch_std_st": ">= 2.0",
+  "phrase_pitch_spread_st": ">= 2.5",
+  "pauses_per_min": ">= 14.0",
+  "pause_cv": ">= 0.35",
+  "long_pauses": "<= 1",
+  "phrase_len_cv": ">= 0.35",
+  "sentence_breath_ratio": ">= 0.6",
+  "rate_syl_s": "<= 5.4",
+  "rate_syl_s_min": ">= 3.0",
+  "rate_cv": ">= 0.1",
+  "phrase_db_std": ">= 1.5"
+ }
+}

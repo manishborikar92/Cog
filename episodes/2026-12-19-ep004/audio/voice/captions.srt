@@ -1,143 +1,163 @@
 1
-00:00:00,000 --> 00:00:02,160
+00:00:00,160 --> 00:00:02,560
 Every brick here came by mail.
 
 2
-00:00:02,480 --> 00:00:05,040
-Vernal, Utah, nineteen sixteen.
+00:00:02,880 --> 00:00:03,960
+Vernal, Utah.
 
 3
-00:00:05,120 --> 00:00:07,040
-Bank director William Coltharp wants
+00:00:04,160 --> 00:00:05,400
+Nineteen sixteen.
 
 4
-00:00:07,120 --> 00:00:08,560
-a handsome brick front for his
+00:00:05,680 --> 00:00:07,520
+Bank director William Coltharp wants
 
 5
-00:00:08,640 --> 00:00:09,520
-new bank.
+00:00:07,600 --> 00:00:09,040
+a handsome brick front for his
 
 6
-00:00:09,600 --> 00:00:10,640
-The bricks are made in Salt
+00:00:09,120 --> 00:00:10,000
+new bank.
 
 7
-00:00:10,720 --> 00:00:11,680
-Lake City.
+00:00:10,080 --> 00:00:11,800
+There's just one problem...
 
 8
-00:00:11,760 --> 00:00:13,840
-But Vernal sits behind the mountains,
+00:00:11,840 --> 00:00:12,800
+the bricks are made in Salt
 
 9
-00:00:13,920 --> 00:00:15,600
-and freight would cost four times
+00:00:12,880 --> 00:00:13,760
+Lake City.
 
 10
-00:00:15,680 --> 00:00:17,040
-the price of the bricks.
+00:00:13,840 --> 00:00:15,120
+And Vernal sits on the far
 
 11
-00:00:17,120 --> 00:00:18,400
-Then he reads the rules for
+00:00:15,280 --> 00:00:16,507
+side of the mountains.
 
 12
-00:00:18,440 --> 00:00:20,960
-the post office's new parcel service.
+00:00:16,533 --> 00:00:17,680
+Haul them by freight, and the
 
 13
-00:00:21,240 --> 00:00:23,280
-Packages up to fifty pounds...
+00:00:17,760 --> 00:00:19,520
+shipping costs FOUR times what the
 
 14
-00:00:23,360 --> 00:00:25,120
-priced by straight-line distance,
+00:00:19,560 --> 00:00:20,400
+bricks do.
 
 15
-00:00:25,240 --> 00:00:26,240
-not by how hard the trip
+00:00:20,480 --> 00:00:22,080
+So Coltharp reads the fine print
 
 16
-00:00:26,320 --> 00:00:27,040
-is.
+00:00:22,160 --> 00:00:24,080
+on the post office's brand-new parcel
 
 17
-00:00:27,160 --> 00:00:28,560
-So he mails them.
+00:00:24,160 --> 00:00:24,960
+service.
 
 18
-00:00:28,680 --> 00:00:30,240
-Ten bricks a crate, each one
+00:00:25,200 --> 00:00:26,880
+Packages up to fifty pounds...
 
 19
-00:00:30,320 --> 00:00:31,440
-wrapped in paper.
+00:00:26,920 --> 00:00:28,720
+priced by straight-line distance,
 
 20
-00:00:31,640 --> 00:00:34,080
-About fifteen thousand bricks, roughly
+00:00:28,840 --> 00:00:29,840
+not by how rough the road
 
 21
-00:00:34,120 --> 00:00:36,560
-thirty-seven tons, ride trains, a
+00:00:29,920 --> 00:00:30,480
+is.
 
 22
-00:00:36,600 --> 00:00:38,880
-narrow-gauge line, and the back roads...
+00:00:30,640 --> 00:00:32,000
+So he mails them.
 
 23
-00:00:39,000 --> 00:00:40,640
-four hundred miles to cover a
+00:00:32,080 --> 00:00:33,360
+Ten bricks a crate.
 
 24
-00:00:40,680 --> 00:00:42,160
-hundred and twenty-five.
+00:00:33,480 --> 00:00:34,960
+Each one wrapped in paper.
 
 25
-00:00:42,200 --> 00:00:43,280
-And the postage?
+00:00:35,040 --> 00:00:37,280
+About fifteen thousand bricks ride
 
 26
-00:00:43,360 --> 00:00:45,200
-Less than half the freight bill.
+00:00:37,360 --> 00:00:39,440
+two railways and the back roads.
 
 27
-00:00:45,280 --> 00:00:47,120
-That November, the Post Office drew
+00:00:39,560 --> 00:00:41,200
+Four hundred miles of track and
 
 28
-00:00:47,160 --> 00:00:48,960
-a line: over two hundred pounds
+00:00:41,280 --> 00:00:41,893
+road...
 
 29
-00:00:49,040 --> 00:00:50,560
-a day, from one sender to
+00:00:41,947 --> 00:00:43,920
+priced like a hundred and twenty-five.
 
 30
-00:00:50,640 --> 00:00:52,960
-one address, now needed permission.
+00:00:44,000 --> 00:00:45,040
+And the postage?
 
 31
-00:00:53,040 --> 00:00:53,840
-Too late.
+00:00:45,120 --> 00:00:47,040
+Less than HALF the freight bill.
 
 32
-00:00:53,920 --> 00:00:55,120
-The bricks were already in the
+00:00:47,120 --> 00:00:48,960
+That November, the Post Office drew
 
 33
-00:00:55,440 --> 00:00:55,800
-wall.
+00:00:49,040 --> 00:00:50,640
+a line: no more than two
 
 34
-00:00:55,840 --> 00:00:57,560
-It still stands on Main Street...
+00:00:50,720 --> 00:00:52,160
+hundred pounds a day, from one
 
 35
-00:00:57,600 --> 00:00:59,040
-and every brick on its front
+00:00:52,320 --> 00:00:54,903
+sender to one address, without permission.
 
 36
-00:00:59,120 --> 00:01:00,080
+00:00:55,040 --> 00:00:55,933
+Too late.
+
+37
+00:00:56,000 --> 00:00:57,120
+The bricks were already in the
+
+38
+00:00:57,480 --> 00:00:57,860
+wall.
+
+39
+00:00:57,980 --> 00:00:59,680
+It still stands on Main Street.
+
+40
+00:00:59,760 --> 00:01:01,360
+And every brick on its front...
+
+41
+00:01:01,480 --> 00:01:02,320
 came by mail.

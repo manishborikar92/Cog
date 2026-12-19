@@ -16,10 +16,10 @@
   },
   "duration_target_s": null,
   "pillar": "D",
-  "status": "awaiting_gate",
+  "status": "active",
   "current_stage": 4,
   "created_at": "2026-12-19T17:34:37Z",
-  "updated_at": "2026-12-19T17:47:56Z",
+  "updated_at": "2026-12-19T18:13:20Z",
   "gates": {
     "topic_pick": {
       "gate": "topic_pick",
@@ -35,9 +35,9 @@
       "mode": "pause",
       "status": "passed",
       "decided_by": "user",
-      "decided_at": "2026-12-19T17:44:06Z",
-      "note": "Owner approved by picking the narrator (Jason) on 2026-12-19",
-      "script_hash": "0390fb94b71efc4e6a2147a1e7d159c324787c8c60b3a3ec5dfc47c68b914216"
+      "decided_at": "2026-12-19T18:05:17Z",
+      "note": "Re-locked 2026-12-19 after the owner asked to improve the script and regenerate the voiceover (performance pass)",
+      "script_hash": "7f87e70d09a0354655bb3312277854720ea82165565dbdae99fec22e7715595b"
     },
     "audio_listen": {
       "gate": "audio_listen",
@@ -105,6 +105,24 @@
       "finished_at": "2026-12-19T17:47:56Z",
       "agy_conversation_id": null,
       "notes": "Jason, 60.1 s, 497 credits via ElevenLabs connector; timings and transcript check from ElevenLabs Scribe (base.en unavailable here); mix -14.0 LUFS, -3.1 dBTP, masking pass",
+      "validation": {
+        "ok": true,
+        "stage": 3,
+        "errors": []
+      },
+      "tokens": null,
+      "cost_usd": null
+    },
+    {
+      "id": 4,
+      "stage": 3,
+      "runner": "claude",
+      "status": "validated",
+      "attempt": 2,
+      "started_at": "2026-12-19T18:05:17Z",
+      "finished_at": "2026-12-19T18:13:20Z",
+      "agy_conversation_id": null,
+      "notes": "Take 2: Nathan, directed script, stability 0.3, 62.2 s, 580 credits; delivery pass; mix -14.0 LUFS",
       "validation": {
         "ok": true,
         "stage": 3,
