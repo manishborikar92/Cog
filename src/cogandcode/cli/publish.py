@@ -16,9 +16,9 @@ import subprocess
 import sys
 from pathlib import Path
 
-from cogandcode.core.db import connect
 from cogandcode.core.episodes import STAGES, THUMBNAIL_DIR, cog_cmd
 from cogandcode.core.paths import repo_root
+from cogandcode.core.store import load_catalog
 
 ROOT = repo_root()
 PY = sys.executable
@@ -56,9 +56,18 @@ def cog_json(*args: str) -> dict | list:
 
 
 def next_free_slot(now: dt.datetime | None = None) -> str:
-    with connect() as conn, conn.cursor() as cur:
-        cur.execute("SELECT publish_at FROM videos WHERE publish_at IS NOT NULL")
-        taken = {r["publish_at"].astimezone(IST).date() for r in cur.fetchall()}
+    taken: set[dt.date] = set()
+    for e in load_catalog(ROOT)["episodes"]:
+        raw = e.get("publish_at")
+        if not raw:
+            continue
+        try:
+            ts = dt.datetime.fromisoformat(str(raw).replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        if ts.tzinfo is None:
+            ts = ts.replace(tzinfo=dt.timezone.utc)
+        taken.add(ts.astimezone(IST).date())
     day = (now or dt.datetime.now(IST)).astimezone(IST).date() + dt.timedelta(days=1)
     while day in taken:
         day += dt.timedelta(days=1)

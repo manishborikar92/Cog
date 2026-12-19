@@ -17,13 +17,13 @@ Start with [AGENTS.md](AGENTS.md) for hard rules and roles, and [docs/specs/cano
 
 ## Requirements & Setup
 
-Windows 11, PowerShell, Python 3.10+, Node.js 22+, Docker Desktop, FFmpeg 7 with `libx264`, Chrome/Chromium, Claude Code, and Antigravity (`agy`).
+Windows 11, PowerShell, Python 3.10+, Node.js 22+, FFmpeg 7 with `libx264`, Chrome/Chromium, Claude Code, and Antigravity (`agy`). No database server or Docker required.
 
 ```powershell
 python -m venv .venv
 .venv\Scripts\python.exe -m pip install -e ".[dev]"
 cmd /c mklink /J .claude\skills .agents\skills
-.venv\Scripts\cog.exe db migrate
+.venv\Scripts\cog.exe index check
 .venv\Scripts\cog-agy.exe install-permissions
 .venv\Scripts\cog-conductor.exe preflight
 .venv\Scripts\pytest.exe -m "not slow"
@@ -31,7 +31,7 @@ cmd /c mklink /J .claude\skills .agents\skills
 
 *(GSAP, Three.js, and OFL fonts are already vendored under `render/vendor/` and `render/brand/fonts/`; `npm ci` is only needed when changing vendored versions.)*
 
-See [docs/SETUP.md](docs/SETUP.md) for PostgreSQL, `.env.local` (from `.env.local.example`), YouTube OAuth, ElevenLabs, and Antigravity setup.
+See [docs/SETUP.md](docs/SETUP.md) for `.env.local` (from `.env.local.example`), YouTube OAuth, ElevenLabs, and Antigravity setup.
 
 ## Episode Layout
 
@@ -55,4 +55,4 @@ retro.md        consolidated +7d post-publish retrospective
 - Fast tests: `.venv\Scripts\pytest.exe -m "not slow"`
 - Lint: `.venv\Scripts\ruff.exe check src tests`
 - Machine preflight: `.venv\Scripts\cog-conductor.exe preflight`
-- DB status / backup / restore test: `.venv\Scripts\cog.exe db status` · `db backup` · `db restore-test`
+- Catalog rebuild / check: `.venv\Scripts\cog.exe index rebuild` · `index check`

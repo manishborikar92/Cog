@@ -7,7 +7,7 @@ VISUAL: <Concrete action on screen, lighting, hero subject inside y: 220-1080.>
 ON-SCREEN: <Optional short label/callout or none>
 SFX: <Sharp onset or ambience cue>
 CAMERA: <Push/pan/cut note>
-CLAIMS: <Integer DB claim IDs, e.g. 1, 2>
+CLAIMS: <Integer claim IDs from research/claims.json, e.g. 1, 2>
 
 ## B02 · stakes · 5.0 s
 NARRATOR: <Why this everyday thing matters. Use [curious] sparingly only when earned; never <break>.>

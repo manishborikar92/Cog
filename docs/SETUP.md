@@ -6,7 +6,7 @@ This guide covers everything a fresh machine, or a new collaborator, needs to ru
 
 1. [Prerequisites](#1-prerequisites)
 2. [Repository](#2-repository)
-3. [PostgreSQL](#3-postgresql)
+3. [Episode Storage (JSON Catalog)](#3-episode-storage-json-catalog)
 4. [Secrets](#4-secrets)
 5. [YouTube API](#youtube-api)
 6. [ElevenLabs](#elevenlabs)
@@ -24,7 +24,6 @@ This guide covers everything a fresh machine, or a new collaborator, needs to ru
 | Git | any recent | `git --version` |
 | Python | 3.10+ | `python --version` |
 | Node.js | 22.19+ | `node --version` |
-| Docker Desktop | running | `docker ps` |
 | FFmpeg | 7.x with libx264 | `ffmpeg -hide_banner -encoders \| Select-String libx264` |
 | Chrome or Chromium | for HyperFrames rendering | |
 | MiKTeX `[you]` | before the first maths episode only | `winget install MiKTeX.MiKTeX`, then allow on-the-fly package installs |
@@ -45,44 +44,30 @@ cmd /c mklink /J .claude\skills .agents\skills
 - **Skills junction:** `.claude\skills` must be a junction to `.agents\skills`, so Claude Code and Antigravity share one copy. Check it with `Get-Item .claude\skills | Select-Object LinkType,Target`. Recreate it if needed: `cmd /c mklink /J .claude\skills .agents\skills`.
 - **HyperFrames CLI:** `node $env:USERPROFILE\.claude\skills\hyperframes\scripts\plugin-cli.mjs --version`
 
-## 3. PostgreSQL
+## 3. Episode Storage (JSON Catalog)
 
-The database runs in the shared `local-postgres` Docker container (image `pgvector/pgvector:0.8.6-pg18`, port `127.0.0.1:5432`).
+Cog & Code requires **no database server or Docker**. Channel state is stored in Git-tracked UTF-8 JSON managed atomically (temp file + `fsync` + `os.replace` + lockfile) by `cog` via `src/cogandcode/core/store.py`:
 
-**One-time bootstrap (already done on this machine, 2026-12-08):**
+- **`episodes/catalog.json`** — slim channel-wide index (seeded with verified archive entries for `ep001`–`ep003`) used for pillar balance and duplicate-topic detection. Rebuild anytime from per-episode manifests with `.venv\Scripts\cog.exe index rebuild`.
+- **`episodes/<id>/episode.json`**, `research/claims.json`, `research/topics.json`, `assets.json`, `audio/voice/generations.json`, `qa/history.json`, `metrics.json` — per-episode state next to the creative files.
+- **`config/narrator.json`** and **`config/learnings.json`** — single active English narrator settings and durable learnings.
 
-- the `cogandcode` database;
-- the `cogandcode_app` role (LOGIN, not a superuser, owns the database);
-- the extensions `pg_trgm`, `pgcrypto` and `citext`;
-- PUBLIC privileges revoked.
+If a shared `local-postgres` Docker container exists on this machine for other projects, leave it untouched — Cog & Code does not connect to or depend on it.
 
-To repeat it on a new machine:
+Copy the environment template before configuring API keys:
 
 ```powershell
-$pw = python -c "import secrets; print(secrets.token_urlsafe(24))"
-docker exec local-postgres psql -U postgres -c "CREATE ROLE cogandcode_app LOGIN PASSWORD '$pw' NOSUPERUSER NOCREATEDB NOCREATEROLE;"
-docker exec local-postgres psql -U postgres -c "CREATE DATABASE cogandcode OWNER cogandcode_app;"
-docker exec local-postgres psql -U postgres -d cogandcode -c "CREATE EXTENSION IF NOT EXISTS pg_trgm; CREATE EXTENSION IF NOT EXISTS pgcrypto; CREATE EXTENSION IF NOT EXISTS citext; REVOKE ALL ON DATABASE cogandcode FROM PUBLIC; ALTER SCHEMA public OWNER TO cogandcode_app;"
 Copy-Item .env.local.example .env.local
-(Get-Content .env.local) -replace "CHANGE_ME", $pw | Set-Content -Encoding ascii .env.local
-.venv\Scripts\cog.exe db migrate
+.venv\Scripts\cog.exe index check
 ```
 
-`.env.local` starts from [`.env.local.example`](../.env.local.example), which lists every setting read across the pipeline (`DATABASE_URL`, `ELEVENLABS_API_KEY`, `YT_CLIENT_SECRETS_JSON`, `YT_TOKEN_JSON`, plus optional overrides) with placeholders only. Nothing project-related is stored in or read from `%USERPROFILE%\.config\cog-and-code\`. Note: `cog db backup` runs `pg_dump` as `cogandcode_app`, while `cog db restore-test` uses `docker exec ... psql -U postgres` strictly for the temporary scratch database.
-
-**Backups:**
-
-- Run `cog db backup` before risky changes. `cog db migrate` takes one automatically.
-- Run `cog db restore-test` weekly.
-- Dumps go to `%USERPROFILE%\Backups\cogandcode\`.
-
-**If the container is down:** start Docker Desktop, then run `docker start local-postgres`, then `cog db status`.
+`.env.local` lists every secret and override read across the pipeline (`ELEVENLABS_API_KEY`, `YT_CLIENT_SECRETS_JSON`, `YT_TOKEN_JSON`, optional `AGY_MODEL` and `HYPERFRAMES_CLI`) with placeholders only. Nothing project-related is stored in or read from `%USERPROFILE%\.config\cog-and-code\`.
 
 ## 4. Secrets
 
 | Secret | Where it lives | Never |
 | --- | --- | --- |
-| Database URL & optional `cog` settings | `.env.local` in the repo root (gitignored), from `.env.local.example` | committed, pasted in chat |
+| Project config & secrets | `.env.local` in the repo root (gitignored), from `.env.local.example` | committed, pasted in chat |
 | YouTube OAuth client & token | `YT_CLIENT_SECRETS_JSON` & `YT_TOKEN_JSON` in `.env.local` (single-line JSON) | in `%USERPROFILE%\.config\cog-and-code\` or committed |
 | ElevenLabs API key | `ELEVENLABS_API_KEY` in `.env.local` (set via `cog-voice auth set-key`) | in `%USERPROFILE%\.config\cog-and-code\` or committed |
 | Antigravity sign-in | managed by `agy` itself (`%USERPROFILE%\.gemini\`) | |
@@ -90,8 +75,6 @@ Copy-Item .env.local.example .env.local
 `.gitignore` blocks `.env` and `.env.*` (except the placeholder-only `.env.local.example`), `client_secret*.json`, `token.json`, `*.key`, and `credentials/`.
 
 **Environment variables:** [`.env.local.example`](../.env.local.example) documents all of them. `cogandcode.core.env` loads `.env.local` for all CLIs (and real environment variables win). Zero profile-directory secret fallbacks exist in code.
-
-**To rotate the database password:** run `ALTER ROLE cogandcode_app PASSWORD '…'` through `docker exec … -U postgres`, then update `.env.local`.
 
 ## YouTube API
 
@@ -174,15 +157,14 @@ Antigravity runs `research/`, parallel `thumbnail/`, `publish/metadata.json` dra
 
 ```powershell
 .venv\Scripts\cog-conductor.exe preflight
-.venv\Scripts\cog.exe db status
-.venv\Scripts\cog.exe db restore-test
+.venv\Scripts\cog.exe index check
 .venv\Scripts\cog-yt.exe auth status --verify
 .venv\Scripts\cog-voice.exe account status
 .venv\Scripts\cog-agy.exe smoke
 .venv\Scripts\pytest.exe
 ```
 
-`cog-conductor preflight` runs every machine check from `cog preflight` (Docker, PostgreSQL, the schema, FFmpeg, Node, agy, the YouTube token), plus the project checks: the blocked skills are absent, the HyperFrames CLI and vendored kit are present, and the ElevenLabs key is present (its value is never shown). Use `.venv\Scripts\pytest.exe -m "not slow"` for fast checks, or omit `-m` for the full suite.
+`cog-conductor preflight` runs every machine check from `cog preflight` (catalog JSON, config files, FFmpeg, Node, agy, the YouTube token, skills junction), plus the project checks: `cog index check`, blocked skills absent, HyperFrames CLI and vendored kit present, and the ElevenLabs key/narrator check (no secret value is ever shown). Use `.venv\Scripts\pytest.exe -m "not slow"` for fast checks, or omit `-m` for the full suite.
 
 For a full dry run, give the Producer the prompt: *"Make a Short about <topic>. Stop before audio."*
 
@@ -190,8 +172,8 @@ For a full dry run, give the Producer the prompt: *"Make a Short about <topic>. 
 
 | Symptom | Cause and fix |
 | --- | --- |
-| `cog`: connection refused | Docker or the container is down. Run `docker start local-postgres`. |
-| `cog`: password authentication failed | `.env.local` is out of sync with the role. Rotate the password (see [Secrets](#4-secrets)). |
+| `cog`: catalog drift or invalid JSON | Run `.venv\Scripts\cog.exe index rebuild` (rebuilds `episodes/catalog.json` while preserving archived `ep001`–`ep003`). |
+| `cog`: timed out waiting for `.lock` | Check no other `cog` process is running; stale locks (> 60 s) auto-recover. |
 | `cog stage finish` exits 2 | The contract failed. Fix the reported defect only after reviewing cause with owner (one-pass halt rule). |
 | `agy_run` exits 2 with files missing | Antigravity failed or hit a soft-denied permission cleanly in one pass. Check permissions or proceed in Claude with owner go-ahead. |
 | `agy`: model error | The slug is wrong. Re-run `agy models` and update `default_model`. |

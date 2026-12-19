@@ -25,10 +25,10 @@ from pathlib import Path
 
 import numpy as np
 
-from cogandcode.core.db import connect
 from cogandcode.core.episodes import STAGES, episode_status
 from cogandcode.core.hyperframes import cli_cmd, find_cli
 from cogandcode.core.paths import repo_root
+from cogandcode.core.store import assets_manifest_path, config_dir, read_json
 from cogandcode.qa.check_spec import FPS as SPEC_FPS, check as spec_check, probe
 
 SYNC_TOL_S = 0.04
@@ -294,11 +294,21 @@ def scene_files(scenes: Path):
             yield p
 
 
-def registered_hashes(paths: list[Path]) -> set[str]:
-    digests = [hashlib.sha256(p.read_bytes()).hexdigest() for p in paths]
-    with connect() as conn, conn.cursor() as cur:
-        cur.execute("SELECT sha256 FROM assets WHERE sha256 = ANY(%s)", (digests,))
-        return {r["sha256"] for r in cur.fetchall()}
+def registered_hashes(paths: list[Path], ep_dir: Path | None = None) -> set[str]:
+    digests = {hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
+    known: set[str] = set()
+    root = repo_root()
+    candidates = [config_dir(root) / "assets.json"]
+    if ep_dir is not None:
+        candidates.insert(0, assets_manifest_path(ep_dir))
+    for mp in candidates:
+        items = read_json(mp, default=[])
+        if isinstance(items, list):
+            for row in items:
+                sha = row.get("sha256") if isinstance(row, dict) else None
+                if sha in digests:
+                    known.add(sha)
+    return known
 
 
 def hf_report(scenes: Path) -> dict | None:
@@ -466,7 +476,8 @@ def run(
                 media.append(p)
         add("remote_urls", "provenance", "blocker", not remote, remote or "none", "no remote URLs or fetches")
         if media and check_registry:
-            known = registered_hashes(media)
+            ep_dir = scenes.parent.parent if scenes.parent.name == STAGES[4] else None
+            known = registered_hashes(media, ep_dir=ep_dir)
             missing = [
                 p.relative_to(scenes).as_posix()
                 for p in media
@@ -619,7 +630,7 @@ def main() -> int:
     ap.add_argument("--exempt-duration", action="store_true")
     ap.add_argument("--out", type=Path)
     ap.add_argument("--skip-hf", action="store_true", help="skip hyperframes check (it is slow)")
-    ap.add_argument("--no-registry", action="store_true", help="do not look media up in the database")
+    ap.add_argument("--no-registry", action="store_true", help="do not look media up in assets.json")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
     if args.episode:

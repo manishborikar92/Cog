@@ -1,10 +1,10 @@
 # Research Dossier: `<episode_id>`
 
-- **Topic:** `<title>` (DB topic ID: `<id>`, Pillar: `<A|B|C|D>`)
+- **Topic:** `<title>` (Topic ID: `<id>`, Pillar: `<A|B|C|D>`)
 - **One-sentence mechanism:** `<plain-English explanation>`
 - **Why it surprises a curious adult:** `<hook angle>`
 
-## Verified Claims (Database IDs)
+## Verified Claims (`research/claims.json` IDs)
 
 | Claim ID | Claim (concise, testable) | Source 1 (URL + publisher + date) | Source 2 (URL + publisher + date) | Confidence |
 | ---: | --- | --- | --- | --- |

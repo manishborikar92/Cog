@@ -12,5 +12,5 @@ Run once at `+7 days` after publish to turn real audience data into concise, dur
 2. Read `episodes/<id>/story/script.md`, `story/direction.md`, `animation/shot_plan.md`, `qa/video_review.json`, and `docs/templates/retro.md`.
 3. Map retention drops, swipe-away point, replays, and comments directly to exact beat IDs and animation/audio choices.
 4. Write `episodes/<id>/retro.md` (single consolidated retrospective at episode root).
-5. Record durable hypotheses/findings through `cog learning add` (`n` tracked in DB; promote only when `n >= 5`). If a visual or thumbnail lesson is verified, note it for `visual-researcher`.
+5. Record durable hypotheses/findings through `cog learning add` (`n` tracked in `config/learnings.json`; promote only when `n >= 5`). If a visual or thumbnail lesson is verified, note it for `visual-researcher`.
 6. Finish cleanly via `cog stage finish <id> 7`. Report in 10 lines or fewer.

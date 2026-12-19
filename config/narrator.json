@@ -1,0 +1,12 @@
+{
+  "role": "narrator",
+  "name": "",
+  "elevenlabs_voice_id": "",
+  "model": "eleven_v4",
+  "settings": {
+    "stability": 0.48,
+    "similarity_boost": 0.8
+  },
+  "dictionary_id": null,
+  "active": false
+}

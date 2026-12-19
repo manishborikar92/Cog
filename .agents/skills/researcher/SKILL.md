@@ -5,7 +5,7 @@ description: Evidence-backed topic discovery and multi-source research dossier f
 
 # Researcher (Antigravity — `research/`)
 
-Discover compelling, visually explainable English science/engineering/technology stories and verify every fact in PostgreSQL through `cog`.
+Discover compelling, visually explainable English science/engineering/technology stories and record every verified fact in `research/claims.json` through `cog`.
 
 ## Pass A — Topic Candidates (Before `topic_pick`)
 Inputs: `episodes/<id>/research/channel_brief.md`, `pillar_decision.md`, `docs/strategy/channel.md`, `docs/strategy/decision-rules.md`.
@@ -19,5 +19,5 @@ Inputs: `episodes/<id>/research/channel_brief.md`, `pillar_decision.md`, `docs/s
 ## Pass B — Research Dossier & Claims (After `topic_pick`)
 1. Copy `docs/templates/research_dossier.md` into `episodes/<id>/research/research_dossier.md`.
 2. Separate **Verified Facts** from **Analogy / Simplifications / Disagreements** (hedge dates/ranges where credible sources disagree).
-3. Record `>= 3` claims with `>= 2` independent sources each via `cog claim add` (capture exact DB integer claim IDs in the dossier table so `story/script.md` references them in `CLAIMS:`).
+3. Record `>= 3` claims with `>= 2` independent sources each via `cog claim add` (capture exact integer claim IDs in the dossier table so `story/script.md` references them in `CLAIMS:`).
 4. Never fabricate a URL, quote, or number. Report done/blocked in 10 lines or fewer with exact claim IDs.

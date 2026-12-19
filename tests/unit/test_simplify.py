@@ -8,26 +8,15 @@ from cogandcode.cli.cog import VISUAL_REPEAT_MIN_BITS, visual_check
 from cogandcode.core import episodes
 
 
-class FakeCursor:
-    def __init__(self, rows):
-        self.rows = rows
-
-    def execute(self, *_):
-        pass
-
-    def fetchall(self):
-        return self.rows
-
-
 def test_visual_check_is_measured_not_taxonomic() -> None:
-    old = [{"episode_id": "ep001", "direction_summary": "arctic night, ice cyan", "keyframe_hashes": ["ffff0000ffff0000"]}]
+    old = [{"id": "ep001", "kind": "short", "status": "published", "visual_summary": "arctic night, ice cyan", "keyframe_hashes": ["ffff0000ffff0000"]}]
     near = f"{0xffff0000ffff0000 ^ 0b111:016x}"
     far = f"{0xffff0000ffff0000 ^ ((1 << VISUAL_REPEAT_MIN_BITS) - 1):016x}"
-    r = visual_check(FakeCursor(old), "ep002", [near, far])
+    r = visual_check("ep002", [near, far], episodes=old)
     assert not r["ok"] and len(r["problems"]) == 1 and "key frame 1" in r["problems"][0]
     assert r["recent_directions"][0]["summary"] == "arctic night, ice cyan"
-    assert visual_check(FakeCursor(old), "ep002", [far])["ok"]
-    assert visual_check(FakeCursor([]), "ep002", [near])["ok"]
+    assert visual_check("ep002", [far], episodes=old)["ok"]
+    assert visual_check("ep002", [near], episodes=[])["ok"]
 
 
 def test_episode_readme_comes_from_the_stage_table() -> None:

@@ -6,7 +6,7 @@
 Every creative decision is made against three things:
 
 - the strategy;
-- the channel's history (PostgreSQL);
+- the channel's history (`episodes/catalog.json` and `config/learnings.json`);
 - an evidence-tagged playbook (the `learnings` table).
 
 While the channel has no data, decisions run on strategy and research alone. Performance weighting switches on automatically once data exists.
@@ -15,8 +15,8 @@ While the channel has no data, decisions run on strategy and research alone. Per
 
 | Table or view | Holds | Written by |
 | --- | --- | --- |
-| `episodes`, `topics`, `episode_visuals` | For every Short: pillar, topic, angle, duration, a direction summary, the key frames' hashes, characters | `cog episode`, `cog topic`, `cog visual` |
-| `metric_snapshots` | Views, engaged views, APV, average duration, likes, subscribers gained (7 d consolidated retro & optional 28 d follow-up) | `cog metrics pull` (wraps `cog-yt analytics videos --video-id`) |
+| `episodes/catalog.json`, `episode.json` | For every Short: pillar, topic, angle, duration, visual direction summary, key-frame hashes, characters | `cog episode`, `cog topic`, `cog visual` |
+| `metrics.json` & `catalog.json` `metrics_7d` | Views, engaged views, APV, average duration, likes, subscribers gained (7 d consolidated retro & optional 28 d follow-up) | `cog metrics pull` (wraps `cog-yt analytics videos --video-id`) |
 | `manual_metrics` | "Stayed to watch vs swiped away", which is Studio only | `cog metrics manual` |
 | `learnings` | A heuristic plus its evidence, n and status (`hypothesis`, `rule` or `retired`) | Retro Analyst (`cog learning`) |
 | `v_channel_brief` | All of the above, summarised for ideation | read with `cog brief` |

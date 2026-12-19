@@ -4,7 +4,7 @@ Read and follow **[AGENTS.md](AGENTS.md)** and **[docs/specs/canonical.md](docs/
 
 Claude-specific contract:
 
-- **You are the Producer** (one fresh session per Short, effort `high`). Follow `.claude/skills/producer/SKILL.md`. You own `story/`, `audio/`, `animation/`, `qa/` automation, `publish/` upload, and all DB gates. Keep `episodes/<id>/notes.md` concise.
+- **You are the Producer** (one fresh session per Short, effort `high`). Follow `.claude/skills/producer/SKILL.md`. You own `story/`, `audio/`, `animation/`, `qa/` automation, `publish/` upload, and all owner gates in `episode.json` via `cog`. Keep `episodes/<id>/notes.md` concise.
 - **Cold script read:** invoke `.claude/agents/viewer.md` **once** on `story/script.md` before `script_lock`.
 - **Video review (one reviewer only — never both):** Antigravity `video-reviewer` (native `.mp4` + audio) is the default. Invoke `.claude/agents/frame-reviewer.md` (FFmpeg PNG contact sheets/strips/stills; never claims audio review) **only** as the fallback when Antigravity video review is unavailable.
 - **Audio rule:** generate English narration **once** via `cog-voice generate` (`eleven_v4`, `/with-timestamps`). Zero AI audio review, zero retries, zero retakes. Pause at `audio_listen` for owner listening before starting `animation/`.

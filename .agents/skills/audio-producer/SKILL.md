@@ -21,7 +21,7 @@ Produce the master English audio track **once** with zero automatic retries, zer
      .venv\Scripts\cog-voice.exe generate --script .build\<id>_narration.txt --voice-id <id> --out-dir episodes/<id>/audio/voice --basename voice --model eleven_v4 --language en --stability 0.48 --similarity 0.80 --seed <int> --with-timestamps --yes
      ```
      Convert `voice.mp3` → `voice.wav` (48 kHz mono `pcm_s24le`) via `ffmpeg -y -i episodes/<id>/audio/voice/voice.mp3 -ar 48000 -ac 1 -c:a pcm_s24le episodes/<id>/audio/voice/voice.wav`, then record via:
-     `.venv\Scripts\cog.exe voice record-generation --episode <id> --voice-db-id <n> --characters <c> --credits <c> --lock-hash <script_lock_hash> --reason initial`
+     `.venv\Scripts\cog.exe voice record-generation --episode <id> --characters <c> --credits <c> --lock-hash <script_lock_hash> --reason initial`
      and register `voice.wav` via `cog asset add`.
 2. **Primary timing + English `base.en` transcript check:**
    - `.venv\Scripts\cog-align.exe <id>` (uses ElevenLabs native `with-timestamps` as primary timing and local `faster-whisper` `base.en` to verify English transcript; fails on empty normalization or unexpected non-English scripts).

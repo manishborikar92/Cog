@@ -33,10 +33,6 @@ def build_dir(root: Path | None = None) -> Path:
     return (root or repo_root()) / ".build"
 
 
-def migrations_dir(root: Path | None = None) -> Path:
-    return (root or repo_root()) / "db" / "migrations"
-
-
 def assets_dir(root: Path | None = None) -> Path:
     return (root or repo_root()) / "assets"
 

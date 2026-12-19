@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-19T16:11:08Z",
+  "episodes": [
+    {
+      "id": "2026-12-09-ep001-next-short",
+      "created_at": "2026-12-09",
+      "kind": "short",
+      "folder": "episodes/2026-12-09-ep001-next-short",
+      "pillar": "A",
+      "status": "published",
+      "topic": "Project Habakkuk pykrete ice aircraft carrier",
+      "title": "WWII Britain Tried to Build a Warship Out of Ice",
+      "summary": "In 1943 Britain planned a 600-metre aircraft carrier made of ice reinforced with wood pulp (pykrete) to stop cracks from shattering it.",
+      "keywords": [
+        "pykrete",
+        "project habakkuk",
+        "ice aircraft carrier",
+        "wood pulp ice",
+        "ww2 engineering",
+        "materials science",
+        "biopykrete"
+      ],
+      "concepts": [
+        "composite materials",
+        "brittle fracture",
+        "crack propagation"
+      ],
+      "youtube_video_id": "CXWieqcIYZE",
+      "youtube_url": "https://youtube.com/shorts/CXWieqcIYZE",
+      "publish_at": "2026-12-09T16:00:00Z",
+      "metrics_7d": null,
+      "archived": true
+    },
+    {
+      "id": "2026-12-10-ep002-next-short",
+      "created_at": "2026-12-10",
+      "kind": "short",
+      "folder": "episodes/2026-12-10-ep002-next-short",
+      "pillar": "B",
+      "status": "published",
+      "topic": "Pac-Man Pinky ghost Z80 overflow bug",
+      "title": "Why Pac-Man's pink ghost misses when you turn up",
+      "summary": "An overflow bug in Pac-Man's 1980 Z80 assembly code threw Pinky's ambush target four tiles off course whenever Pac-Man faced up.",
+      "keywords": [
+        "pac-man",
+        "pinky",
+        "z80",
+        "assembly",
+        "arcade bug",
+        "overflow bug",
+        "16-bit register",
+        "retro gaming"
+      ],
+      "concepts": [
+        "integer overflow",
+        "game AI targeting",
+        "register bug"
+      ],
+      "youtube_video_id": "u5ipoBivTZQ",
+      "youtube_url": "https://youtube.com/shorts/u5ipoBivTZQ",
+      "publish_at": "2026-12-11T16:00:00Z",
+      "metrics_7d": null,
+      "archived": true
+    },
+    {
+      "id": "2026-12-13-ep003-next-short",
+      "created_at": "2026-12-13",
+      "kind": "short",
+      "folder": "episodes/2026-12-13-ep003-next-short",
+      "pillar": "C",
+      "status": "published",
+      "topic": "Blackbird wind-powered cart faster than the wind",
+      "title": "The $10,000 bet on a cart faster than the wind",
+      "summary": "On July 2, 2010 at El Mirage Dry Lake, the motorless Blackbird propeller cart outran a tailwind directly downwind (DDWFTTW).",
+      "keywords": [
+        "blackbird",
+        "faster than the wind",
+        "ddwfttw",
+        "wind powered cart",
+        "el mirage",
+        "propeller cart",
+        "mechanics"
+      ],
+      "concepts": [
+        "downwind faster than the wind",
+        "relative wind",
+        "mechanical gearing"
+      ],
+      "youtube_video_id": "cjfU9Z68uoU",
+      "youtube_url": "https://youtube.com/shorts/cjfU9Z68uoU",
+      "publish_at": "2026-12-14T16:00:00Z",
+      "metrics_7d": null,
+      "archived": true
+    }
+  ]
+}

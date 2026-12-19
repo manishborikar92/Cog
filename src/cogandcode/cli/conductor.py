@@ -17,6 +17,7 @@ from cogandcode.core.env import load_env
 from cogandcode.core.episodes import AGY_RUN_STAGES, CLAUDE_ONLY, PUBLISH_STAGE, STAGE_NAMES, STAGES, cog_cmd
 from cogandcode.core.hyperframes import find_cli
 from cogandcode.core.paths import repo_root
+from cogandcode.core.store import load_narrator
 
 ROOT = repo_root()
 COG = cog_cmd()
@@ -234,12 +235,12 @@ def narrator_problems(voices: list[dict], get_json) -> list[str]:
 def _narrator_check() -> tuple[bool, str]:
     from cogandcode.cli import elevenlabs as el
 
-    p = subprocess.run([*COG, "--json", "voice", "list"], capture_output=True, text=True, cwd=ROOT, encoding="utf-8", errors="replace")
     try:
-        voices = json.loads(p.stdout)
+        narrator = load_narrator(ROOT)
+        voices = [dict(narrator, id=1)] if narrator and (narrator.get("elevenlabs_voice_id") or narrator.get("name")) else []
         key = el.load_api_key(argparse.Namespace(key_file=None))
     except (ValueError, el.CLIError) as exc:
-        return False, str(exc).splitlines()[0][:160] if str(exc) else "voice list unreadable"
+        return False, str(exc).splitlines()[0][:160] if str(exc) else "narrator config unreadable"
     problems = narrator_problems(voices, lambda path: el.api_get_json(path, key))
     name = next((v["name"] for v in voices if v.get("role") == "narrator" and v.get("active")), "?")
     return not problems, "; ".join(problems) or f"'{name}' found on the account"
@@ -256,11 +257,11 @@ def preflight(stages: set[int], antigravity: bool = False) -> list[dict]:
     try:
         machine = json.loads(p.stdout)["checks"]
     except (ValueError, KeyError):
-        machine = {"postgres": {"ok": False, "detail": (p.stderr or p.stdout).strip()[:120]}}
+        machine = {"catalog": {"ok": False, "detail": (p.stderr or p.stdout).strip()[:120]}}
     need = {
-        "docker": True,
-        "postgres": True,
-        "schema": True,
+        "catalog": True,
+        "config_narrator": False,
+        "config_learnings": False,
         "ffmpeg": bool(stages & {3, 4, 5}),
         "node": bool(stages & {4, 5}),
         "agy": antigravity,
@@ -270,8 +271,8 @@ def preflight(stages: set[int], antigravity: bool = False) -> list[dict]:
     }
     for name, c in machine.items():
         add(name, c.get("ok"), c.get("detail", ""), need.get(name, False))
-    ok, d = _ok([*COG, "--json", "episode", "list"])
-    add("database (cog)", ok, "reachable" if ok else d)
+    ok, d = _ok([*COG, "--json", "index", "check"])
+    add("episode catalog (cog index check)", ok, "valid" if ok else d)
     add(
         "blocked skills absent",
         not any((ROOT / base / "media-use").exists() for base in (".claude/skills", ".agents/skills")),
@@ -352,7 +353,7 @@ def pillar_md(eid: str, sug: dict, chosen: str, override: bool) -> str:
 
 
 def prepare_research_context(eid: str, folder: Path, plan: dict) -> str:
-    """Populate research/channel_brief.md, pillar_decision.md, and DB pillar automatically at startup."""
+    """Populate research/channel_brief.md, pillar_decision.md, and episode.json pillar automatically at startup."""
     res_dir = folder / STAGES[1]
     res_dir.mkdir(parents=True, exist_ok=True)
     (res_dir / "channel_brief.md").write_text(channel_brief_md(eid, _cog("brief"), plan), encoding="utf-8", newline="\n")

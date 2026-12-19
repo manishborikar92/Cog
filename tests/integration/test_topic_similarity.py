@@ -1,7 +1,5 @@
-"""Anti-repetition test: `cog topic similar` flags near-duplicates and clears distinct topics."""
+"""Anti-repetition test: pure-Python `similar_topics` flags near-duplicates and clears distinct topics."""
 from __future__ import annotations
-
-import pytest
 
 from cogandcode.cli import cog
 
@@ -39,35 +37,41 @@ DISTINCT = (
 )
 
 
-@pytest.mark.db
-def test_topic_similarity_thresholds_and_dry_run_isolation(db_conn) -> None:
-    with db_conn.cursor() as cur:
-        for i, (title, summary) in enumerate(HISTORY):
-            eid = f"1999-01-0{i + 1}-ep90{i}-similarity-fixture"
-            cur.execute(
-                "INSERT INTO episodes (id, slug, kind, status, folder_path) VALUES (%s,'fixture','short','published',%s)",
-                (eid, f"episodes/{eid}"),
-            )
-            cur.execute(
-                "INSERT INTO topics (title, mechanism_summary, status, episode_id) VALUES (%s,%s,'used',%s)",
-                (title, summary, eid),
-            )
-        cur.execute(
-            "INSERT INTO episodes (id, slug, kind, folder_path) VALUES "
-            "('1999-01-09-dry900-fixture','fixture','dry_run','episodes/x')"
-        )
-        cur.execute(
-            "INSERT INTO topics (title, mechanism_summary, status, episode_id) "
-            "VALUES (%s,%s,'selected','1999-01-09-dry900-fixture')",
-            DISTINCT,
-        )
+def test_topic_similarity_thresholds_and_dry_run_isolation() -> None:
+    episodes = [
+        {
+            "id": f"1999-01-0{i + 1}-ep90{i}-similarity-fixture",
+            "created_at": f"1999-01-0{i + 1}",
+            "kind": "short",
+            "status": "published",
+            "topic": title,
+            "title": title,
+            "summary": summary,
+            "keywords": [],
+            "concepts": [],
+        }
+        for i, (title, summary) in enumerate(HISTORY)
+    ]
+    episodes.append(
+        {
+            "id": "1999-01-09-dry900-fixture",
+            "created_at": "1999-01-09",
+            "kind": "dry_run",
+            "status": "active",
+            "topic": DISTINCT[0],
+            "title": DISTINCT[0],
+            "summary": DISTINCT[1],
+            "keywords": [],
+            "concepts": [],
+        }
+    )
 
-        near = cog.similar_topics(cur, NEAR_DUPLICATE[0] + ". " + NEAR_DUPLICATE[1])
-        para = cog.similar_topics(cur, PARAPHRASE[0] + ". " + PARAPHRASE[1])
-        dist = cog.similar_topics(cur, DISTINCT[0] + ". " + DISTINCT[1])
+    near = cog.similar_topics(NEAR_DUPLICATE[0] + ". " + NEAR_DUPLICATE[1], episodes=episodes)
+    para = cog.similar_topics(PARAPHRASE[0] + ". " + PARAPHRASE[1], episodes=episodes)
+    dist = cog.similar_topics(DISTINCT[0] + ". " + DISTINCT[1], episodes=episodes)
 
-        top = near[0] if near else None
-        assert top and top["title"] == HISTORY[1][0] and top["flag"] == "too_close"
-        assert para and para[0]["title"] == HISTORY[1][0] and para[0]["flag"] != "ok"
-        assert not any(r["flag"] != "ok" for r in dist)
-        assert not any("noise" in r["title"].lower() for r in dist)
+    top = near[0] if near else None
+    assert top and top["title"] == HISTORY[1][0] and top["flag"] == "too_close"
+    assert para and para[0]["title"] == HISTORY[1][0] and para[0]["flag"] != "ok"
+    assert not any(r["flag"] != "ok" for r in dist)
+    assert not any("noise" in r["title"].lower() for r in dist)

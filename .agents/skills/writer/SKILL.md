@@ -17,7 +17,7 @@ Turn `research/research_dossier.md` into a vivid, tight, plain-English **single-
 2. **`script.md`** — exact syntax parsed by `cog-script`:
    - Beat heading: `## B01 · hook · 2.0 s` (arcs: `hook | stakes | obstacle | twist | payoff | loop`; `B01 <= 2.0 s`; total story-driven `<= 180 s`).
    - Speaker line: **`NARRATOR:`** or **`NONE:`** only (no `CHARACTER:` dialogue voices).
-   - Directions: `VISUAL:` (required per beat; describe concrete action, lighting, non-speaking character poses/gaze if used), `ON-SCREEN:`, `SFX:`, `CAMERA:`, `CLAIMS:` (integer DB claim IDs, e.g., `CLAIMS: 1, 2`).
+   - Directions: `VISUAL:` (required per beat; describe concrete action, lighting, non-speaking character poses/gaze if used), `ON-SCREEN:`, `SFX:`, `CAMERA:`, `CLAIMS:` (integer claim IDs from `research/claims.json`, e.g., `CLAIMS: 1, 2`).
    - **Natural English + `eleven_v4` pacing:** short active sentences, concrete verbs, contractions, punctuation pauses (`—`, `...`, `,`), sparse natural-language `[audio tags]` (`[curious]`, `[quietly]`, `[amazed]`) only on earned turns, **zero SSML `<break>` tags**. Spell out ambiguous abbreviations/symbols/numbers for speech where needed.
 3. **`direction.md`**: visual mood, single `--accent` hex, lighting shift at `twist`, typography rhythm, non-speaking character staging notes (if any), and procedural/CC0 BGM mood brief.
 4. **`storyboard.json`**: `.venv\Scripts\cog-script.exe episodes/<id>/story/script.md --write-storyboard episodes/<id>/story/storyboard.json --episode <id>`.

@@ -98,17 +98,6 @@ def test_retention_drops_finds_the_steepest_falls() -> None:
     assert retention_drops([]) == []
 
 
-class _Cur:
-    def __init__(self, rows):
-        self.rows = rows
-
-    def execute(self, *_):
-        pass
-
-    def fetchall(self):
-        return self.rows
-
-
 def test_colour_half_of_the_visual_check(tmp_path) -> None:
     from PIL import Image, ImageDraw
 
@@ -125,8 +114,8 @@ def test_colour_half_of_the_visual_check(tmp_path) -> None:
     same_palette = frame_hashes([frame(f"s{i}.png", navy, cyan, (100, 200 + 20 * i, 260, 395 + 20 * i)) for i in range(3)])
     new_palette = frame_hashes([frame(f"n{i}.png", cream, orange, (100, 200 + 20 * i, 260, 395 + 20 * i)) for i in range(3)])
     assert colour_overlap(old[0].split(":")[1], same_palette[0].split(":")[1]) > 0.85
-    rows = [{"episode_id": "ep001", "direction_summary": "arctic night", "keyframe_hashes": old}]
-    assert any("palette" in p for p in visual_check(_Cur(rows), "ep002", same_palette)["problems"])
-    assert not any("palette" in p for p in visual_check(_Cur(rows), "ep002", new_palette)["problems"])
-    shape_only = [{"episode_id": "ep001", "direction_summary": "x", "keyframe_hashes": [h.split(":")[0] for h in old]}]
-    assert not any("palette" in p for p in visual_check(_Cur(shape_only), "ep002", same_palette)["problems"])
+    rows = [{"id": "ep001", "kind": "short", "status": "published", "visual_summary": "arctic night", "keyframe_hashes": old}]
+    assert any("palette" in p for p in visual_check("ep002", same_palette, episodes=rows)["problems"])
+    assert not any("palette" in p for p in visual_check("ep002", new_palette, episodes=rows)["problems"])
+    shape_only = [{"id": "ep001", "kind": "short", "status": "published", "visual_summary": "x", "keyframe_hashes": [h.split(":")[0] for h in old]}]
+    assert not any("palette" in p for p in visual_check("ep002", same_palette, episodes=shape_only)["problems"])

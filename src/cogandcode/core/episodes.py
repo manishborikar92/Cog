@@ -8,7 +8,7 @@ from pathlib import Path
 
 from .paths import repo_root
 
-# Functional directory names; integer keys preserve sequential DB ordering in stage_runs/episodes.
+# Functional directory names; integer keys preserve sequential ordering in episode.json stage_runs.
 STAGES = {
     1: "research",
     2: "story",
@@ -43,18 +43,18 @@ GATES = ("topic_pick", "script_lock", "audio_listen", "final_approval")
 
 STAGE_CONTRACTS = {
     1: "research/channel_brief.md, pillar_decision.md, topic_candidates.md, research_dossier.md; "
-       "pillar + topic + >= 3 claims (>= 2 independent sources) in DB; topic_pick gate",
+       "pillar + topic in episode.json + >= 3 claims (>= 2 independent sources) in research/claims.json; topic_pick gate",
     2: "story/story.md, script.md, direction.md, storyboard.json (auto-generated), viewer_read.json (1 cold read); "
        "script_lock gate (SHA-256)",
     3: "audio/voice/voice.wav, voice_timeline.json, words.json (ElevenLabs timing + base.en check), captions.srt "
-       "(unless wordless); audio/mix/mix.wav & passing mix_report.json; voice_generations + audio assets in DB; "
+       "(unless wordless); audio/mix/mix.wav & passing mix_report.json; generations.json + audio assets in assets.json; "
        "audio_listen owner gate before animation",
     4: "animation/shot_plan.md, animation/scenes/index.html, scenes/data/timeline.js, render/final.mp4, "
-       "episode_visuals in DB; plus thumbnail/brief.md, designs/main/index.html, thumbnail.jpg & passing "
-       "non-deferred thumbnail_report.json + asset in DB",
+       "visual fingerprint in episode.json; plus thumbnail/brief.md, designs/main/index.html, thumbnail.jpg & passing "
+       "non-deferred thumbnail_report.json + asset in assets.json",
     5: "qa/qa_report.md, checks.json, auto_findings.json, video_review.json (1 AI reviewer: antigravity OR claude, never both); "
-       "passing qa_run in DB; publish/metadata.json, upload_plan.json & approval_packet.md ready for final_approval",
-    6: "final_approval gate; single scheduled private upload verified + videos row in DB (unless publish=none); "
+       "passing entry in qa/history.json; publish/metadata.json, upload_plan.json & approval_packet.md ready for final_approval",
+    6: "final_approval gate; single scheduled private upload verified + video recorded in episode.json (unless publish=none); "
        "retro.md at episode root completes +7d post-publish retro",
 }
 
@@ -63,7 +63,8 @@ def episode_readme(eid: str) -> str:
     rows = "\n".join(f"| {STAGES[n]}/ | {STAGE_NAMES[n]} | {STAGE_CONTRACTS[n]} |" for n in STAGES)
     return (
         f"# {eid}\n\n"
-        f"Episode folder (creative files only). State lives in PostgreSQL: `cog episode status {eid}`.\n"
+        f"Episode folder (creative files and local manifests). Summary synced in `episodes/catalog.json`.\n"
+        f"Check state with `cog episode status {eid}`.\n"
         "Pipeline rules and numeric specs live in `AGENTS.md` and `docs/specs/canonical.md`.\n\n"
         f"| Folder | Role | Contract (checked by `cog validate {eid} <index>`) |\n"
         f"| --- | --- | --- |\n"

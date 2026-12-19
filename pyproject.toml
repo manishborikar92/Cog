@@ -13,8 +13,6 @@ dependencies = [
     "google-api-python-client>=2.150.0,<3.0.0",
     "google-auth-oauthlib>=1.2.1,<2.0.0",
     "google-auth-httplib2>=0.2.0,<1.0.0",
-    # PostgreSQL driver (the only DB write path goes through cog)
-    "psycopg[binary]>=3.2,<4",
     # Procedural audio synthesis and QA signal analysis
     "numpy>=2.0,<3",
     "scipy>=1.13,<2",
@@ -54,7 +52,6 @@ where = ["src"]
 testpaths = ["tests"]
 addopts = "-ra"
 markers = [
-    "db: requires local PostgreSQL (runs inside rolled-back transaction)",
     "render: requires Node.js and HyperFrames CLI",
     "slow: multi-minute render or QA integration test",
 ]

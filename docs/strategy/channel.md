@@ -43,7 +43,7 @@ How the next pillar is chosen (deficit score, performance multiplier, run limits
 
 - Every visual, VFX, SFX and music element is made in code or is a vetted CC0 stem. ElevenLabs is used for voice only. See [asset policy](../standards/asset-policy.md).
 - **Originality architecture:** one shared house style and studio library (creative bible, section 4), with an original story, subject drawings, set pieces, signature shot and score for each Short, all made in code. Thumbnails are checked against earlier ones (`cog-thumb check`). Original stories and code-made visuals are the defence against YouTube's inauthentic-content policy.
-- **Audit trail:** each episode folder (script, story, scene code, stems, captions) plus the PostgreSQL history is the record of human creative direction.
+- **Audit trail:** each episode folder (script, story, scene code, stems, captions, local JSON manifests) plus `episodes/catalog.json` is the record of human creative direction.
 
 ## Duration and cadence
 

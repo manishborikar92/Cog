@@ -9,7 +9,7 @@ How **Cog & Code (`@cogandcode`)** turns a one-line prompt into a verified, Engl
 3. **Strict one-pass discipline.** Narration generation (`eleven_v4` `/with-timestamps`, zero retries/retakes, no AI audio reviewer), script cold read (`viewer`), video review (**one** reviewer: Antigravity native `video-reviewer` **OR** Claude `frame-reviewer`, never both), delivery render, and scheduled private upload each run **once**.
 4. **English-only, single narrator, zero AI media.** Narrator is heard, never seen. Optional non-speaking story characters use `render/brand/characters.js` (2.5D layered SVG/Canvas rigs + GSAP, no lip-sync).
 5. **Four owner checkpoints:** `topic_pick`, `script_lock` (SHA-256), `audio_listen` (owner listens to `audio/mix/mix.wav` before animation; skipped if `wordless`), and `final_approval` (always waits before upload).
-6. **Database-backed state.** PostgreSQL (`cogandcode`) accessed exclusively via `cog` CLI; creative assets live under `episodes/<id>/`.
+6. **Git-tracked JSON catalog + per-episode manifests.** Channel history lives in `episodes/catalog.json` (plus `config/narrator.json` and `config/learnings.json`), and full episode state lives under `episodes/<id>/` (`episode.json`, `research/claims.json`, `assets.json`, `metrics.json`), managed atomically through `cog` (`core/store.py`). No database server or Docker required.
 
 ## Components
 
@@ -18,7 +18,7 @@ How **Cog & Code (`@cogandcode`)** turns a one-line prompt into a verified, Engl
 | Entry & rules | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` | Lean root instructions with minimal tool deltas |
 | Canonical specs & templates | `docs/specs/canonical.md`, `docs/templates/` | Single source for safe zones, metadata, thumbnail, audio, QA, rubric |
 | Skills & subagents | `.agents/skills/` (junctioned at `.claude/skills/`), `.claude/agents/` | Role playbooks + `viewer` + fallback `frame-reviewer` |
-| State & contracts | `src/cogandcode/cli/cog.py`, `core/episodes.py`, `db/migrations/` | Episodes, gates (`topic_pick`, `script_lock`, `audio_listen`, `final_approval`), claims, assets, QA, videos, learnings |
+| State & contracts | `src/cogandcode/cli/cog.py`, `core/store.py`, `core/episodes.py` | Atomic locked JSON store (`episodes/catalog.json`, `episode.json`, `config/`), gates, claims, assets, QA, videos, learnings |
 | Bootstrap & bridge | `cli/conductor.py`, `cli/agy_run.py` | Preflight, run-plan validation, research prep, hardened single-pass Antigravity bridge |
 | Script & voice | `cli/cogscript.py`, `cli/elevenlabs.py`, `audio/align.py` | Single-narrator parser, `eleven_v4` `/with-timestamps`, `faster-whisper` `base.en` verifier |
 | Audio engine | `src/cogandcode/audio/` (`bgm`, `sfx`, `library`, `mixer`, `masking`, `build`) | Procedural + licensed CC0/royalty-free sound, tempo-stretched bar cuts, J-cut ambience, `-14 LUFS` master |

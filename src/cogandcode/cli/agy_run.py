@@ -35,13 +35,13 @@ TASK_MD = """# Task for Antigravity: {name} ({episode})
 **Skill:** follow `.agents/skills/{skill}/SKILL.md`. Read `AGENTS.md` and `docs/specs/canonical.md` first,
 and read `story/direction.md` when it exists.
 
-**Inputs:** episode folder `{folder}/`, DB via `cog` CLI only
+**Inputs:** episode folder `{folder}/`, episode state & catalog via `cog` CLI only
 (`.venv/Scripts/python.exe -m cogandcode.cli.cog --json episode resume {episode}`, `cog brief`, `cog claim list ...`).
 
 **Direction:** {direction}
 
 **Definition of done:** {done}
-Execute cleanly in one pass. Write files only in your deliverable directory. Write to PostgreSQL only
+Execute cleanly in one pass. Write files only in your deliverable directory. Update episode manifests and `episodes/catalog.json` only
 through `cog`. Never invoke voice synthesis, audio mixing, HyperFrames animation, automated QA, YouTube uploads/deletes, or git writes.
 Zero-AI media: never generate images or video with AI tools; everything visual is code-drawn or licensed CC0/royalty-free.
 """

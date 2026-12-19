@@ -513,7 +513,7 @@ def main(argv: list[str] | None = None) -> int:
         if name == "scaffold":
             p.add_argument("--three", action="store_true", help="Include vendored Three.js in scenes/kit/vendor/.")
             p.add_argument("--force", action="store_true", help="Overwrite existing index.html, look.css, scenes and shot_plan.md.")
-            p.add_argument("--register", action="store_true", help="Record starter episode_visuals entry in DB via cog.")
+            p.add_argument("--register", action="store_true", help="Record starter visual fingerprint in episode.json via cog.")
 
     ns = ap.parse_args(argv)
     eid, ep = _resolve_ep(ns.episode, ns.episode_dir)

@@ -14,7 +14,7 @@ Every doc, skill, prompt, and check references these values. Never copy conflict
 
 | Folder | Function | Primary Owner | Gate Before Entry |
 | --- | --- | --- | --- |
-| `research/` | Topic discovery, scoring, multi-source dossier & DB claims | Antigravity (`researcher`) | — |
+| `research/` | Topic discovery, scoring, multi-source dossier & `claims.json` | Antigravity (`researcher`) | — |
 | `story/` | Narrative (`story.md`), timed `script.md`, `direction.md`, `storyboard.json`, cold `viewer_read.json` | Producer (Claude) + `viewer` | `topic_pick` (Owner) |
 | `audio/` | Single `eleven_v4` TTS run, `base.en` transcript verify, procedural/CC0 SFX & BGM, `-14 LUFS` mix | Producer (Claude) | `script_lock` (Owner, SHA-256) |
 | `animation/` | Bespoke HyperFrames scenes + 2.5D character kit + 1 delivery render + `cog-finalize` | Producer (Claude) | `audio_listen` (Owner; skipped if `wordless`) |
@@ -85,7 +85,7 @@ Every doc, skill, prompt, and check references these values. Never copy conflict
 
 ## Topic Rubric (100 points)
 
-`story: 20`, `clarity: 20`, `curiosity: 15`, `spectacle: 10`, `demand: 10`, `visual: 10`, `evidence: 5`, `originality: 5`, `feasibility: 3`, `policy: 2`. Every score requires `{"score": 0-10, "evidence": "..."}`. Drop if `clarity < 7` or total `< 60`. Require `>= 3` claims and `>= 2` independent sources per episode in PostgreSQL.
+`story: 20`, `clarity: 20`, `curiosity: 15`, `spectacle: 10`, `demand: 10`, `visual: 10`, `evidence: 5`, `originality: 5`, `feasibility: 3`, `policy: 2`. Every score requires `{"score": 0-10, "evidence": "..."}`. Drop if `clarity < 7` or total `< 60`. Require `>= 3` claims and `>= 2` independent sources per episode in `research/claims.json` (via `cog claim add`).
 
 ## Single AI Video Review Schema (`qa/video_review.json`)
 
