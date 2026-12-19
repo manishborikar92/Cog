@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-19T16:11:08Z",
+  "updated_at": "2026-12-19T17:39:01Z",
   "episodes": [
     {
       "id": "2026-12-09-ep001-next-short",
@@ -92,6 +92,35 @@
       "publish_at": "2026-12-14T16:00:00Z",
       "metrics_7d": null,
       "archived": true
+    },
+    {
+      "id": "2026-12-19-ep004",
+      "created_at": "2026-12-19",
+      "kind": "short",
+      "folder": "episodes/2026-12-19-ep004",
+      "pillar": "D",
+      "status": "active",
+      "topic": "The bank that was mailed brick by brick",
+      "title": null,
+      "summary": "In 1916 a Utah bank director shipped about 15,000 facing bricks for a new bank through the brand-new Parcel Post, because postage was less than half the freight rate; the Post Office then capped one sender at 200 lb a day.",
+      "keywords": [
+        "bank of vernal",
+        "parcel post",
+        "bricks by mail",
+        "postal loophole",
+        "1916",
+        "utah",
+        "coltharp"
+      ],
+      "concepts": [
+        "postal rate loophole",
+        "zone pricing",
+        "system hack"
+      ],
+      "youtube_video_id": null,
+      "youtube_url": null,
+      "publish_at": null,
+      "metrics_7d": null
     }
   ]
 }

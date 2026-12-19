@@ -1,0 +1,179 @@
+[
+  {
+    "id": 1,
+    "text": "In 1916 Bank of Vernal director William Horace Coltharp shipped the pressed facing bricks for the bank's new building from Salt Lake City to Vernal, Utah, by Parcel Post.",
+    "confidence": "high",
+    "beat_id": null,
+    "sources": [
+      {
+        "url": "https://about.usps.com/who/profile/history/pdf/bank-of-vernal.pdf",
+        "publisher": "USPS Historian; KSL; Utah Humanities",
+        "title": null
+      },
+      {
+        "url": "https://www.ksl.com/article/32424611/vernal-bank-built-by-bricks-sent-through-the-mail-mdash-partly-true",
+        "publisher": "USPS Historian; KSL; Utah Humanities",
+        "title": null
+      },
+      {
+        "url": "https://stories.utahhumanities.org/item/1303",
+        "publisher": "USPS Historian; KSL; Utah Humanities",
+        "title": null
+      }
+    ],
+    "created_at": "2026-12-19T17:36:38Z"
+  },
+  {
+    "id": 2,
+    "text": "The bricks were wrapped one by one and packed ten to a crate of about 50 pounds, the Parcel Post weight limit then; the USPS Historian, citing the brick supplier, puts it at about 15,000 bricks in 1,500 crates, roughly 37 tons (popular retellings say 80,000 bricks).",
+    "confidence": "medium",
+    "beat_id": null,
+    "sources": [
+      {
+        "url": "https://about.usps.com/who/profile/history/pdf/bank-of-vernal.pdf",
+        "publisher": "USPS Historian; KSL; Almanac",
+        "title": null
+      },
+      {
+        "url": "https://www.ksl.com/article/32424611/vernal-bank-built-by-bricks-sent-through-the-mail-mdash-partly-true",
+        "publisher": "USPS Historian; KSL; Almanac",
+        "title": null
+      },
+      {
+        "url": "https://www.almanac.com/bank-mailed-its-bricks-true-postal-history-story",
+        "publisher": "USPS Historian; KSL; Almanac",
+        "title": null
+      }
+    ],
+    "created_at": "2026-12-19T17:36:38Z"
+  },
+  {
+    "id": 3,
+    "text": "Mailing the bricks cost less than half the private freight rate; a 50-pound parcel from Salt Lake City to Vernal cost 54 cents in 1916.",
+    "confidence": "high",
+    "beat_id": null,
+    "sources": [
+      {
+        "url": "https://about.usps.com/who/profile/history/pdf/bank-of-vernal.pdf",
+        "publisher": "USPS Historian; KSL; Almanac",
+        "title": null
+      },
+      {
+        "url": "https://www.ksl.com/article/32424611/vernal-bank-built-by-bricks-sent-through-the-mail-mdash-partly-true",
+        "publisher": "USPS Historian; KSL; Almanac",
+        "title": null
+      },
+      {
+        "url": "https://www.almanac.com/bank-mailed-its-bricks-true-postal-history-story",
+        "publisher": "USPS Historian; KSL; Almanac",
+        "title": null
+      }
+    ],
+    "created_at": "2026-12-19T17:36:38Z"
+  },
+  {
+    "id": 4,
+    "text": "Vernal is about 125 miles from Salt Lake City as the crow flies, but the parcels travelled roughly 400 miles: by rail through Mack, Colorado, by narrow-gauge rail to Watson, Utah, then the last stretch by wagon or truck.",
+    "confidence": "high",
+    "beat_id": null,
+    "sources": [
+      {
+        "url": "https://about.usps.com/who/profile/history/pdf/bank-of-vernal.pdf",
+        "publisher": "USPS Historian; Utah Humanities; Almanac",
+        "title": null
+      },
+      {
+        "url": "https://stories.utahhumanities.org/item/1303",
+        "publisher": "USPS Historian; Utah Humanities; Almanac",
+        "title": null
+      },
+      {
+        "url": "https://www.almanac.com/bank-mailed-its-bricks-true-postal-history-story",
+        "publisher": "USPS Historian; Utah Humanities; Almanac",
+        "title": null
+      }
+    ],
+    "created_at": "2026-12-19T17:36:38Z"
+  },
+  {
+    "id": 5,
+    "text": "After the shipments, the Post Office ruled in November 1916 that more than 200 pounds a day from one sender to one addressee was a 'large or unusual shipment' needing approval, which effectively ended such shipments; the bank had already been built.",
+    "confidence": "high",
+    "beat_id": null,
+    "sources": [
+      {
+        "url": "https://about.usps.com/who/profile/history/pdf/bank-of-vernal.pdf",
+        "publisher": "USPS Historian; KSL; Almanac",
+        "title": null
+      },
+      {
+        "url": "https://www.ksl.com/article/32424611/vernal-bank-built-by-bricks-sent-through-the-mail-mdash-partly-true",
+        "publisher": "USPS Historian; KSL; Almanac",
+        "title": null
+      },
+      {
+        "url": "https://www.almanac.com/bank-mailed-its-bricks-true-postal-history-story",
+        "publisher": "USPS Historian; KSL; Almanac",
+        "title": null
+      }
+    ],
+    "created_at": "2026-12-19T17:36:38Z"
+  },
+  {
+    "id": 6,
+    "text": "The building still stands at 3 West Main Street in Vernal, now a Zions Bank branch.",
+    "confidence": "high",
+    "beat_id": null,
+    "sources": [
+      {
+        "url": "https://about.usps.com/who/profile/history/pdf/bank-of-vernal.pdf",
+        "publisher": "USPS Historian; KSL",
+        "title": null
+      },
+      {
+        "url": "https://www.ksl.com/article/32424611/vernal-bank-built-by-bricks-sent-through-the-mail-mdash-partly-true",
+        "publisher": "USPS Historian; KSL",
+        "title": null
+      }
+    ],
+    "created_at": "2026-12-19T17:36:39Z"
+  },
+  {
+    "id": 7,
+    "text": "Shipping the bricks by conventional freight would have cost about four times what the bricks themselves cost.",
+    "confidence": "medium",
+    "beat_id": null,
+    "sources": [
+      {
+        "url": "https://www.ksl.com/article/32424611/vernal-bank-built-by-bricks-sent-through-the-mail-mdash-partly-true",
+        "publisher": "KSL; Utah Humanities",
+        "title": null
+      },
+      {
+        "url": "https://stories.utahhumanities.org/item/1303",
+        "publisher": "KSL; Utah Humanities",
+        "title": null
+      }
+    ],
+    "created_at": "2026-12-19T17:37:31Z"
+  },
+  {
+    "id": 8,
+    "text": "Parcel Post rates were set by distance zones measured in a straight line, so Vernal, about 125 miles from Salt Lake City as the crow flies, paid a near zone's rate even though the parcels travelled about 400 miles.",
+    "confidence": "high",
+    "beat_id": null,
+    "sources": [
+      {
+        "url": "https://about.usps.com/who/profile/history/pdf/bank-of-vernal.pdf",
+        "publisher": "USPS Historian; Almanac",
+        "title": null
+      },
+      {
+        "url": "https://www.almanac.com/bank-mailed-its-bricks-true-postal-history-story",
+        "publisher": "USPS Historian; Almanac",
+        "title": null
+      }
+    ],
+    "created_at": "2026-12-19T17:37:31Z"
+  }
+]

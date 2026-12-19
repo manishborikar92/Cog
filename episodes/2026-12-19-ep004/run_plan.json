@@ -1,0 +1,47 @@
+{
+ "prompt": "Work on Cog repositary on GitHub, on new branch created from main, do not directly work on main branch. Prepare one new Cog & Code Short up to the audio stage ONLY (`stop_after: 3`, `publish.mode: \"none\"`), then save state and stop. Do not start animation, thumbnail, QA, or rendering.",
+ "kind": "short",
+ "topic_hint": null,
+ "pillar": null,
+ "duration_s": null,
+ "stop_after": 3,
+ "wordless": false,
+ "gates": {
+  "topic_pick": "auto",
+  "script_lock": "pause",
+  "audio_listen": "pause",
+  "final_approval": "pause"
+ },
+ "publish": {
+  "mode": "none",
+  "at_ist": null
+ },
+ "stages": [
+  1,
+  2,
+  3
+ ],
+ "runners": {
+  "1": "claude",
+  "2": "claude",
+  "3": "claude"
+ },
+ "paid_or_public": [
+  "ElevenLabs single narrator generation (audio, once, zero retries/retakes, after script_lock)"
+ ],
+ "notes": [
+  "Owner asked to stop after stage 3 (audio); no animation, thumbnail, QA, render or upload."
+ ],
+ "summary": "stages 1-3 (1 research auto-prep); Claude runs all production stages; gates: topic_pick auto, script_lock pause, audio_listen pause, final_approval pause; stops after stage 3 (audio); no upload | Owner asked to stop after stage 3 (audio); no animation, thumbnail, QA, render or upload.",
+ "episode": {
+  "id": "2026-12-19-ep004",
+  "folder": "episodes/2026-12-19-ep004",
+  "gates": {
+   "topic_pick": "auto",
+   "script_lock": "pause",
+   "audio_listen": "pause",
+   "final_approval": "pause"
+  }
+ },
+ "pillar_chosen": "D"
+}

@@ -1,0 +1,163 @@
+{
+  "schema_version": 1,
+  "id": "2026-12-19-ep004",
+  "kind": "short",
+  "folder_path": "episodes/2026-12-19-ep004",
+  "prompt": "Work on Cog repositary on GitHub, on new branch created from main, do not directly work on main branch. Prepare one new Cog & Code Short up to the audio stage ONLY (`stop_after: 3`, `publish.mode: \"none\"`), then save state and stop. Do not start animation, thumbnail, QA, or rendering.",
+  "options": {
+    "gates": {
+      "topic_pick": "auto",
+      "script_lock": "pause",
+      "audio_listen": "pause",
+      "final_approval": "pause"
+    },
+    "publish": "none",
+    "stop_after": 3
+  },
+  "duration_target_s": null,
+  "pillar": "D",
+  "status": "active",
+  "current_stage": 2,
+  "created_at": "2026-12-19T17:34:37Z",
+  "updated_at": "2026-12-19T17:39:01Z",
+  "gates": {
+    "topic_pick": {
+      "gate": "topic_pick",
+      "mode": "auto",
+      "status": "passed",
+      "decided_by": "auto",
+      "decided_at": "2026-12-19T17:36:29Z",
+      "note": "researcher pick",
+      "script_hash": null
+    },
+    "script_lock": {
+      "gate": "script_lock",
+      "mode": "pause",
+      "status": "pending",
+      "decided_by": null,
+      "decided_at": null,
+      "note": null,
+      "script_hash": null
+    },
+    "audio_listen": {
+      "gate": "audio_listen",
+      "mode": "pause",
+      "status": "pending",
+      "decided_by": null,
+      "decided_at": null,
+      "note": null,
+      "script_hash": null
+    },
+    "final_approval": {
+      "gate": "final_approval",
+      "mode": "pause",
+      "status": "pending",
+      "decided_by": null,
+      "decided_at": null,
+      "note": null,
+      "script_hash": null
+    }
+  },
+  "stage_runs": [
+    {
+      "id": 1,
+      "stage": 1,
+      "runner": "claude",
+      "status": "validated",
+      "attempt": 1,
+      "started_at": "2026-12-19T17:36:29Z",
+      "finished_at": "2026-12-19T17:36:56Z",
+      "agy_conversation_id": null,
+      "notes": "Topic 1 Bank of Vernal; 6 claims",
+      "validation": {
+        "ok": true,
+        "stage": 1,
+        "errors": []
+      },
+      "tokens": null,
+      "cost_usd": null
+    },
+    {
+      "id": 2,
+      "stage": 2,
+      "runner": "claude",
+      "status": "running",
+      "attempt": 1,
+      "started_at": "2026-12-19T17:39:01Z",
+      "finished_at": null,
+      "agy_conversation_id": null,
+      "notes": null,
+      "validation": null,
+      "tokens": null,
+      "cost_usd": null
+    }
+  ],
+  "topic": {
+    "id": 1,
+    "title": "The bank that was mailed brick by brick",
+    "pillar": "D",
+    "mechanism_summary": "In 1916 a Utah bank director shipped about 15,000 facing bricks for a new bank through the brand-new Parcel Post, because postage was less than half the freight rate; the Post Office then capped one sender at 200 lb a day.",
+    "keywords": [
+      "bank of vernal",
+      "parcel post",
+      "bricks by mail",
+      "postal loophole",
+      "1916",
+      "utah",
+      "coltharp"
+    ],
+    "concepts": [
+      "postal rate loophole",
+      "zone pricing",
+      "system hack"
+    ],
+    "scores": {
+      "story": {
+        "score": 9,
+        "evidence": "A bank director wants a brick bank in a town 400 rail miles from the brickworks; he turns the Post Office into his freight line."
+      },
+      "clarity": {
+        "score": 9,
+        "evidence": "'A man in 1916 mailed an entire bank's bricks, 50 pounds at a time, because stamps were cheaper than trucks.'"
+      },
+      "curiosity": {
+        "score": 9,
+        "evidence": "'Wait, you can mail a building?'"
+      },
+      "spectacle": {
+        "score": 8,
+        "evidence": "A mountain of brick parcels piling up outside a tiny post office."
+      },
+      "demand": {
+        "score": 6,
+        "evidence": "Widely retold: USPS historian paper, KSL 2014, Utah Humanities, Almanac 2026, Ripley's; no competitor view counts gathered."
+      },
+      "visual": {
+        "score": 9,
+        "evidence": "Map route that loops 400 miles to cover 125, parcels stacking into a facade, rate-table comparison."
+      },
+      "evidence": {
+        "score": 9,
+        "evidence": "USPS Historian PDF (2014), KSL Nov 2014, Utah Humanities 2010, Almanac 2026."
+      },
+      "originality": {
+        "score": 9,
+        "evidence": "cog topic similar: clear; no past postal or loophole Short."
+      },
+      "feasibility": {
+        "score": 8,
+        "evidence": "Hardest shot: bricks assembling into the facade; all flat SVG/GSAP."
+      },
+      "policy": {
+        "score": 10,
+        "evidence": "Historical, no living person, no advice."
+      }
+    },
+    "total_score": 85.9,
+    "status": "selected"
+  },
+  "visual": null,
+  "video": null,
+  "retro_due": {},
+  "metrics_7d": null
+}

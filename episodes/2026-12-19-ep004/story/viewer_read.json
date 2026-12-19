@@ -1,0 +1,28 @@
+{
+  "judge": "viewer",
+  "verdict": "pass",
+  "retelling": "In 1916 a Utah banker found that shipping bricks over the mountains as freight cost too much, so he mailed about fifteen thousand of them in 50-pound parcels instead, it came out cheaper, and the Post Office changed its rules only after his bank's front was built.",
+  "lost": [
+    {
+      "beat": "B05",
+      "line": "About fifteen thousand bricks, roughly thirty-seven tons, ride trains, a narrow-gauge line, and the back roads... four hundred miles to cover a hundred and twenty-five. And the postage? Less than half the freight bill.",
+      "why": "Too many numbers in one breath (15,000, 37 tons, 400, 125, under half). On first listen I lose which figure matters, and it's not obvious why a 400-mile trip was still cheaper until I remember it was priced by straight-line distance from B04."
+    }
+  ],
+  "bored": [
+    {
+      "beat": "B02",
+      "why": "Mostly setup: a place, a year, a name and where bricks are made. It's clear but flat for 8 seconds, coming right after a strong hook."
+    }
+  ],
+  "jargon": [
+    {
+      "beat": "B05",
+      "word": "narrow-gauge line"
+    }
+  ],
+  "hook": "stay: 'Every brick here came by mail' is an odd, specific claim, and the brick peeling off the wall to show a stamp proves it on screen in under 2 seconds.",
+  "tone": "ok",
+  "recommended_fix": null,
+  "summary": "A clear, satisfying loophole story with a strong hook, a clean twist and a fun 'too late' ending that loops well. B05 piles up numbers and could drop one or two (for example the tonnage) and tie the 400-vs-125 contrast back to straight-line pricing so the payoff lands on first watch."
+}

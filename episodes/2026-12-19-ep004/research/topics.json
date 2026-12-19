@@ -1,0 +1,315 @@
+[
+  {
+    "id": 1,
+    "title": "The bank that was mailed brick by brick",
+    "pillar": "D",
+    "mechanism_summary": "In 1916 a Utah bank director shipped about 15,000 facing bricks for a new bank through the brand-new Parcel Post, because postage was less than half the freight rate; the Post Office then capped one sender at 200 lb a day.",
+    "keywords": [
+      "bank of vernal",
+      "parcel post",
+      "bricks by mail",
+      "postal loophole",
+      "1916",
+      "utah",
+      "coltharp"
+    ],
+    "concepts": [
+      "postal rate loophole",
+      "zone pricing",
+      "system hack"
+    ],
+    "scores": {
+      "story": {
+        "score": 9,
+        "evidence": "A bank director wants a brick bank in a town 400 rail miles from the brickworks; he turns the Post Office into his freight line."
+      },
+      "clarity": {
+        "score": 9,
+        "evidence": "'A man in 1916 mailed an entire bank's bricks, 50 pounds at a time, because stamps were cheaper than trucks.'"
+      },
+      "curiosity": {
+        "score": 9,
+        "evidence": "'Wait, you can mail a building?'"
+      },
+      "spectacle": {
+        "score": 8,
+        "evidence": "A mountain of brick parcels piling up outside a tiny post office."
+      },
+      "demand": {
+        "score": 6,
+        "evidence": "Widely retold: USPS historian paper, KSL 2014, Utah Humanities, Almanac 2026, Ripley's; no competitor view counts gathered."
+      },
+      "visual": {
+        "score": 9,
+        "evidence": "Map route that loops 400 miles to cover 125, parcels stacking into a facade, rate-table comparison."
+      },
+      "evidence": {
+        "score": 9,
+        "evidence": "USPS Historian PDF (2014), KSL Nov 2014, Utah Humanities 2010, Almanac 2026."
+      },
+      "originality": {
+        "score": 9,
+        "evidence": "cog topic similar: clear; no past postal or loophole Short."
+      },
+      "feasibility": {
+        "score": 8,
+        "evidence": "Hardest shot: bricks assembling into the facade; all flat SVG/GSAP."
+      },
+      "policy": {
+        "score": 10,
+        "evidence": "Historical, no living person, no advice."
+      }
+    },
+    "total_score": 85.9,
+    "status": "selected",
+    "episode_id": "2026-12-19-ep004",
+    "created_at": "2026-12-19T17:36:17Z"
+  },
+  {
+    "id": 2,
+    "title": "The pudding guy who bought a million miles",
+    "pillar": "D",
+    "mechanism_summary": "In 1999 civil engineer David Phillips bought 12,150 Healthy Choice pudding cups for about $3,000 to earn over a million frequent flyer miles, then donated the pudding.",
+    "keywords": [
+      "pudding guy",
+      "david phillips",
+      "healthy choice",
+      "frequent flyer miles",
+      "promotion loophole"
+    ],
+    "concepts": [
+      "promotion loophole",
+      "arbitrage"
+    ],
+    "scores": {
+      "story": {
+        "score": 8,
+        "evidence": "One engineer versus a barcode promotion; he wins and gives the pudding away."
+      },
+      "clarity": {
+        "score": 9,
+        "evidence": "'A man bought 12,000 pudding cups to fly free for life.'"
+      },
+      "curiosity": {
+        "score": 8,
+        "evidence": "'How do pudding cups become a million miles?'"
+      },
+      "spectacle": {
+        "score": 7,
+        "evidence": "A garage wall of pudding cups."
+      },
+      "demand": {
+        "score": 7,
+        "evidence": "Wikipedia article, NPR 2005, many retellings; heavily covered on Shorts already."
+      },
+      "visual": {
+        "score": 7,
+        "evidence": "Barcode-to-miles counter; less mechanical depth."
+      },
+      "evidence": {
+        "score": 8,
+        "evidence": "Wikipedia, NPR, Futility Closet."
+      },
+      "originality": {
+        "score": 5,
+        "evidence": "Clear on similarity, but a saturated retelling online."
+      },
+      "feasibility": {
+        "score": 9,
+        "evidence": "Simple sets."
+      },
+      "policy": {
+        "score": 9,
+        "evidence": "Living private person; describe without likeness."
+      }
+    },
+    "total_score": 78.0,
+    "status": "candidate",
+    "episode_id": "2026-12-19-ep004",
+    "created_at": "2026-12-19T17:36:17Z"
+  },
+  {
+    "id": 3,
+    "title": "Ford's back seats that were built to be shredded",
+    "pillar": "D",
+    "mechanism_summary": "Ford imported Transit Connect vans with rear seats so they counted as passenger vehicles, avoiding the 25 percent light-truck tariff, then removed the seats in the US; it paid $365 million in a 2024 settlement.",
+    "keywords": [
+      "ford transit connect",
+      "chicken tax",
+      "tariff",
+      "customs",
+      "rear seats"
+    ],
+    "concepts": [
+      "tariff classification loophole"
+    ],
+    "scores": {
+      "story": {
+        "score": 7,
+        "evidence": "A car maker versus customs rules, with a legal ending."
+      },
+      "clarity": {
+        "score": 7,
+        "evidence": "'Ford built vans with seats only so it could rip them out after customs.'"
+      },
+      "curiosity": {
+        "score": 8,
+        "evidence": "'Why would you install seats just to throw them away?'"
+      },
+      "spectacle": {
+        "score": 7,
+        "evidence": "Seats flying off a conveyor into a shredder."
+      },
+      "demand": {
+        "score": 6,
+        "evidence": "Autoblog 2013, DOJ 2024 release, Carscoops 2024."
+      },
+      "visual": {
+        "score": 7,
+        "evidence": "Van cutaway, tariff stamp."
+      },
+      "evidence": {
+        "score": 9,
+        "evidence": "US DOJ press release 2024, Court of International Trade ruling."
+      },
+      "originality": {
+        "score": 8,
+        "evidence": "cog topic similar: clear."
+      },
+      "feasibility": {
+        "score": 7,
+        "evidence": "Needs a clear tariff explainer."
+      },
+      "policy": {
+        "score": 6,
+        "evidence": "Live legal and trade matter about a named company; needs careful wording."
+      }
+    },
+    "total_score": 71.8,
+    "status": "candidate",
+    "episode_id": "2026-12-19-ep004",
+    "created_at": "2026-12-19T17:36:17Z"
+  },
+  {
+    "id": 4,
+    "title": "The dollar coins people bought for free",
+    "pillar": "D",
+    "mechanism_summary": "From 2007 people ordered US presidential dollar coins from the Mint at face value with free shipping on credit cards, deposited them at banks and kept the card rewards, until the Mint stopped credit card orders in 2011.",
+    "keywords": [
+      "presidential dollar coin",
+      "us mint",
+      "credit card rewards",
+      "manufactured spending"
+    ],
+    "concepts": [
+      "rewards arbitrage"
+    ],
+    "scores": {
+      "story": {
+        "score": 6,
+        "evidence": "Many people, no single protagonist."
+      },
+      "clarity": {
+        "score": 7,
+        "evidence": "'People bought dollar coins for a dollar to earn free flights.'"
+      },
+      "curiosity": {
+        "score": 7,
+        "evidence": "'How do you profit buying money at face value?'"
+      },
+      "spectacle": {
+        "score": 6,
+        "evidence": "Boxes of coins carried to a bank."
+      },
+      "demand": {
+        "score": 5,
+        "evidence": "Niche points-hobby story."
+      },
+      "visual": {
+        "score": 7,
+        "evidence": "Coin flow loop diagram."
+      },
+      "evidence": {
+        "score": 6,
+        "evidence": "Needs Mint and news sources; not yet gathered."
+      },
+      "originality": {
+        "score": 8,
+        "evidence": "Clear."
+      },
+      "feasibility": {
+        "score": 8,
+        "evidence": "Simple."
+      },
+      "policy": {
+        "score": 7,
+        "evidence": "Edges into financial tips; frame as history."
+      }
+    },
+    "total_score": 65.3,
+    "status": "candidate",
+    "episode_id": "2026-12-19-ep004",
+    "created_at": "2026-12-19T17:36:17Z"
+  },
+  {
+    "id": 5,
+    "title": "The Pepsi ad that promised a fighter jet",
+    "pillar": "D",
+    "mechanism_summary": "In 1996 a student raised money to claim a Harrier jet offered for 7 million Pepsi Points in a TV ad; the court ruled the ad was an obvious joke.",
+    "keywords": [
+      "pepsi harrier",
+      "leonard v pepsico",
+      "pepsi points",
+      "advertising contract"
+    ],
+    "concepts": [
+      "contract offer loophole"
+    ],
+    "scores": {
+      "story": {
+        "score": 8,
+        "evidence": "A student versus a soft drink giant."
+      },
+      "clarity": {
+        "score": 8,
+        "evidence": "'A student tried to buy a fighter jet with soda points.'"
+      },
+      "curiosity": {
+        "score": 8,
+        "evidence": "'Did he get the jet?'"
+      },
+      "spectacle": {
+        "score": 8,
+        "evidence": "A jet landing at a school."
+      },
+      "demand": {
+        "score": 7,
+        "evidence": "Netflix documentary 2022, many Shorts."
+      },
+      "visual": {
+        "score": 6,
+        "evidence": "Points counter; mostly a legal story."
+      },
+      "evidence": {
+        "score": 8,
+        "evidence": "Court ruling, documentary."
+      },
+      "originality": {
+        "score": 3,
+        "evidence": "Heavily saturated."
+      },
+      "feasibility": {
+        "score": 7,
+        "evidence": "Jet drawing is detailed."
+      },
+      "policy": {
+        "score": 6,
+        "evidence": "Living person and brand likeness risk."
+      }
+    },
+    "total_score": 73.8,
+    "status": "candidate",
+    "episode_id": "2026-12-19-ep004",
+    "created_at": "2026-12-19T17:36:17Z"
+  }
+]
