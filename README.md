@@ -54,7 +54,7 @@ cmd /c mklink /J .claude\skills .agents\skills
 .venv\Scripts\pytest.exe -m "not slow"
 ```
 
-See [docs/SETUP.md](docs/SETUP.md) for PostgreSQL, secrets (`.env` from `.env.example`, `%USERPROFILE%\.config\cog-and-code\`), YouTube OAuth, ElevenLabs, and Antigravity setup.
+See [docs/SETUP.md](docs/SETUP.md) for PostgreSQL, secrets (`.env.local` from `.env.local.example`, `%USERPROFILE%\.config\cog-and-code\`), YouTube OAuth, ElevenLabs, and Antigravity setup.
 
 ## Where files go
 

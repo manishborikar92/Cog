@@ -26,7 +26,7 @@ def connect(timeout: int = 5):
     load_env()
     url = os.environ.get("DATABASE_URL")
     if not url:
-        raise CogError("DATABASE_URL is not set. Create .env from .env.example (see docs/SETUP.md).")
+        raise CogError("DATABASE_URL is not set. Create .env.local from .env.local.example (see docs/SETUP.md).")
     try:
         import psycopg
         from psycopg.rows import dict_row

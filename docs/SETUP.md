@@ -62,12 +62,12 @@ $pw = python -c "import secrets; print(secrets.token_urlsafe(24))"
 docker exec local-postgres psql -U postgres -c "CREATE ROLE cogandcode_app LOGIN PASSWORD '$pw' NOSUPERUSER NOCREATEDB NOCREATEROLE;"
 docker exec local-postgres psql -U postgres -c "CREATE DATABASE cogandcode OWNER cogandcode_app;"
 docker exec local-postgres psql -U postgres -d cogandcode -c "CREATE EXTENSION IF NOT EXISTS pg_trgm; CREATE EXTENSION IF NOT EXISTS pgcrypto; CREATE EXTENSION IF NOT EXISTS citext; REVOKE ALL ON DATABASE cogandcode FROM PUBLIC; ALTER SCHEMA public OWNER TO cogandcode_app;"
-Copy-Item .env.example .env
-(Get-Content .env) -replace "CHANGE_ME", $pw | Set-Content -Encoding ascii .env
+Copy-Item .env.local.example .env.local
+(Get-Content .env.local) -replace "CHANGE_ME", $pw | Set-Content -Encoding ascii .env.local
 .venv\Scripts\cog.exe db migrate
 ```
 
-`.env` starts from [`.env.example`](../.env.example), which lists every setting `cog.py` reads (the connection string, plus the optional container name, backup folder and token path) with placeholders only. The app never uses the `postgres` superuser. `cog db backup` and `restore-test` reach the database through `docker exec` as the app role.
+`.env.local` starts from [`.env.local.example`](../.env.local.example), which lists every setting `cog.py` reads (the connection string, plus the optional container name, backup folder and token path) with placeholders only. The app never uses the `postgres` superuser. `cog db backup` and `restore-test` reach the database through `docker exec` as the app role.
 
 **Backups:**
 
@@ -81,16 +81,16 @@ Copy-Item .env.example .env
 
 | Secret | Where it lives | Never |
 | --- | --- | --- |
-| Database URL (and optional `cog` settings) | `.env` in the repo root (gitignored), made from `.env.example` | committed, pasted in chat |
+| Database URL (and optional `cog` settings) | `.env.local` in the repo root (gitignored), made from `.env.local.example` | committed, pasted in chat |
 | YouTube OAuth client and token | `%USERPROFILE%\.config\cog-and-code\client_secret.json`, `token.json` | in the repo |
 | ElevenLabs key | `%USERPROFILE%\.config\cog-and-code\elevenlabs_api_key`, or `$env:ELEVENLABS_API_KEY` | in the repo |
 | Antigravity sign-in | managed by agy (`%USERPROFILE%\.gemini\`) | |
 
-`.gitignore` blocks `.env` and `.env.*` (except the placeholder-only `.env.example`), `client_secret*.json`, `token.json`, `*.key` and `credentials/`.
+`.gitignore` blocks `.env` and `.env.*` (except the placeholder-only `.env.local.example`), `client_secret*.json`, `token.json`, `*.key` and `credentials/`.
 
-**Environment variables:** [`.env.example`](../.env.example) documents all of them (`cogandcode.core.env` loads `.env` for all CLIs, and real environment variables take precedence). Each tool also falls back to its file in `%USERPROFILE%\.config\cog-and-code\` or its config.
+**Environment variables:** [`.env.local.example`](../.env.local.example) documents all of them (`cogandcode.core.env` loads `.env.local` for all CLIs, and real environment variables take precedence). Each tool also falls back to its file in `%USERPROFILE%\.config\cog-and-code\` or its config.
 
-**To rotate the database password:** run `ALTER ROLE cogandcode_app PASSWORD '…'` through `docker exec … -U postgres`, then update `.env`.
+**To rotate the database password:** run `ALTER ROLE cogandcode_app PASSWORD '…'` through `docker exec … -U postgres`, then update `.env.local`.
 
 ## YouTube API
 
@@ -190,7 +190,7 @@ For a full dry run, give Claude the prompt: *"Make a Short about <topic>. Stop b
 | Symptom | Cause and fix |
 | --- | --- |
 | `cog`: connection refused | Docker or the container is down. Run `docker start local-postgres`. |
-| `cog`: password authentication failed | `.env` is out of sync with the role. Rotate the password (see [Secrets](#4-secrets)). |
+| `cog`: password authentication failed | `.env.local` is out of sync with the role. Rotate the password (see [Secrets](#4-secrets)). |
 | `cog stage finish` exits 2 | The contract failed. Fix the reported defect only after reviewing cause with owner (one-pass halt rule). |
 | `agy_run` exits 2 with files missing | Antigravity failed or hit a soft-denied permission cleanly in one pass. Check permissions or proceed in Claude with owner go-ahead. |
 | `agy`: model error | The slug is wrong. Re-run `agy models` and update `default_model`. |
