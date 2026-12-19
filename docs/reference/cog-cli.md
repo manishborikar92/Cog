@@ -27,8 +27,8 @@ Run it from the repo root (PowerShell):
 
 | Command | What it does |
 | --- | --- |
-| `episode new --slug S [--kind short\|trial\|dry_run] [--prompt P] [--options JSON] [--duration N] [--pillar A-D]` | Creates `episodes/<YYYY-MM-DD-epNNN-slug>/`, writes `episode.json` + README contract table, and syncs `episodes/catalog.json`. Numbering increments past existing entries of the same `kind` (so the next Short after `ep003` is `ep004`). |
-| `episode status <id>` / `episode list [--all]` | State, stage, gates, next action. Archived episodes are read-only (`--all` shows published/archived). |
+| `episode new [--kind short\|trial\|dry_run] [--prompt P] [--options JSON] [--duration N] [--pillar A-D]` | Creates `episodes/<YYYY-MM-DD-epNNN>/` (or `tNNN`/`dryNNN`), writes `episode.json` + README contract table, and syncs `episodes/catalog.json`. Numbering increments past existing entries of the same `kind` (so the next Short after archived `ep003-next-short` is `ep004`). No title/topic slug is embedded in the folder name. |
+| `episode status <id>` / `episode list [--all]` | State, stage, gates, next action, plus `topic`/`title` summary. Accepts full IDs (`2026-12-20-ep004`) or unique shorthand codes (`ep004`, `ep003`, `dry001`). Archived episodes are read-only (`--all` shows published/archived). |
 | `episode resume <id>` | Everything an agent needs to continue: folder, current stage, last runs, gates, options, present files. |
 | `episode set <id> [--pillar] [--duration] [--options JSON] [--status]` | Updates `episode.json` and syncs `catalog.json`. Options are merged, not replaced. |
 | `episode delete <id> [--yes]` | Removes an obsolete dry run, trial, or abandoned episode from `episodes/catalog.json` and deletes its `episode.json` (never deletes archived episodes or registered uploads). Creative files stay on disk. |

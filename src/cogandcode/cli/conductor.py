@@ -382,7 +382,7 @@ def main() -> int:
     p = sub.add_parser("preflight"); p.add_argument("--stages", default="1-6"); p.add_argument("--antigravity", action="store_true")
     p.add_argument("--json", action="store_true")
     p = sub.add_parser("start", help="create the episode from a valid plan and populate research context")
-    p.add_argument("--plan", required=True); p.add_argument("--slug", required=True); p.add_argument("--json", action="store_true")
+    p.add_argument("--plan", required=True); p.add_argument("--json", action="store_true")
     args = ap.parse_args()
 
     if args.cmd == "template":
@@ -412,8 +412,6 @@ def main() -> int:
         "--json",
         "episode",
         "new",
-        "--slug",
-        args.slug,
         "--kind",
         plan["kind"],
         "--prompt",

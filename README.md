@@ -35,7 +35,7 @@ See [docs/SETUP.md](docs/SETUP.md) for `.env.local` (from `.env.local.example`),
 
 ## Episode Layout
 
-New episodes live under `episodes/<YYYY-MM-DD-epNNN-slug>/` (`episodes/ep001..ep003` remain untouched as read-only historical archive):
+New episodes live under `episodes/<YYYY-MM-DD-epNNN>/` (e.g., `2026-12-20-ep004`, with no mutable title/topic slug; `ep001`–`ep003` remain untouched as read-only historical archive):
 
 ```text
 run_plan.json   validated execution plan

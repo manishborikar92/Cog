@@ -11,7 +11,7 @@ Orchestrate one **Cog & Code (`@cogandcode`)** English Short cleanly in a single
 
 1. **Preflight & Bootstrap**
    - `.venv\Scripts\cog-conductor.exe preflight`
-   - `.venv\Scripts\cog-conductor.exe start --plan <run_plan.json> --slug <slug>` (creates episode folder, `episode.json`, `research/channel_brief.md`, `research/pillar_decision.md`, and syncs `episodes/catalog.json`)
+   - `.venv\Scripts\cog-conductor.exe start --plan <run_plan.json>` (creates `episodes/<YYYY-MM-DD-epNNN>/`, `episode.json`, `research/channel_brief.md`, `research/pillar_decision.md`, and syncs `episodes/catalog.json`)
 2. **Research (`research/`, Antigravity `researcher`)**
    - `.venv\Scripts\cog-agy.exe run <id> 1 --no-finish` → `research/topic_candidates.md`
    - Present 3 crisp pitches to owner → **Gate: `topic_pick`** (`cog gate pass <id> topic_pick --by user`, plus `cog topic select <tid> <id>` & `cog episode set <id> --pillar <P>`)

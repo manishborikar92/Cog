@@ -462,14 +462,9 @@ def cmd_preflight(args):
 
 
 # ============================================================================ episodes
-def slugify(s: str) -> str:
-    s = re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
-    return s[:48] or "untitled"
-
-
 def _next_episode_number(kind: str) -> int:
     prefix = {"short": "ep", "trial": "t", "dry_run": "dry"}[kind]
-    rx = re.compile(rf"-{prefix}(\d+)-")
+    rx = re.compile(rf"-{prefix}(\d+)(?:-|$)")
     cat = load_catalog(ROOT)
     nums = [int(m.group(1)) for e in cat["episodes"] if e.get("kind") == kind and (m := rx.search(e["id"]))]
     count_same = sum(1 for e in cat["episodes"] if e.get("kind") == kind)
@@ -480,8 +475,7 @@ def cmd_episode_new(args):
     today = now_ist().date()
     prefix = {"short": "ep", "trial": "t", "dry_run": "dry"}[args.kind]
     n = _next_episode_number(args.kind)
-    slug = slugify(args.slug)
-    eid = f"{today.isoformat()}-{prefix}{n:03d}-{slug}"
+    eid = f"{today.isoformat()}-{prefix}{n:03d}"
     folder = Path("episodes") / eid
     d = ROOT / folder
     opts = json.loads(args.options) if args.options else {}
@@ -496,7 +490,6 @@ def cmd_episode_new(args):
     ep = {
         "schema_version": SCHEMA_VERSION,
         "id": eid,
-        "slug": slug,
         "kind": args.kind,
         "folder_path": folder.as_posix(),
         "prompt": args.prompt,
@@ -628,6 +621,8 @@ def cmd_episode_list(args):
                 "status": e.get("status", "active"),
                 "current_stage": cur_stage,
                 "pillar": e.get("pillar"),
+                "topic": e.get("topic") or e.get("title"),
+                "title": e.get("title"),
                 "created_at": e.get("created_at"),
                 "archived": bool(e.get("archived")),
             }
@@ -637,6 +632,7 @@ def cmd_episode_list(args):
         rows,
         "\n".join(
             f"{r['id']}  {r['kind']:<10} {r['status']:<13} stage {r['current_stage']}"
+            + (f"  {r['title'] or r['topic']}" if (r["title"] or r["topic"]) else "")
             + (" [archived]" if r["archived"] else "")
             for r in rows
         )
@@ -646,6 +642,7 @@ def cmd_episode_list(args):
 
 def cmd_episode_set(args):
     ep, d = _require_writable_episode(args.id)
+    eid = ep["id"]
     changed: list[str] = []
     if args.pillar:
         ep["pillar"] = args.pillar
@@ -663,29 +660,30 @@ def cmd_episode_set(args):
     if not changed:
         raise CogError("nothing to set")
     save_episode(ep, d, ROOT)
-    out(args, {"id": args.id, "set": changed}, f"updated {args.id}")
+    out(args, {"id": eid, "set": changed}, f"updated {eid}")
 
 
 def cmd_episode_delete(args):
     ep, d = load_episode(args.id, ROOT)
+    eid = ep["id"]
     if ep.get("archived"):
-        raise CogError(f"{args.id} is an archived published episode and is never deleted")
+        raise CogError(f"{eid} is an archived published episode and is never deleted")
     if ep.get("kind") == "short" and ep.get("status") != "abandoned":
-        raise CogError(f"{args.id} is a live Short ({ep['status']}); set --status abandoned first if it is really obsolete")
+        raise CogError(f"{eid} is a live Short ({ep['status']}); set --status abandoned first if it is really obsolete")
     if ep.get("video") or ep.get("youtube_video_id"):
-        raise CogError(f"{args.id} has a registered upload; it is part of the channel's history and is never deleted")
+        raise CogError(f"{eid} has a registered upload; it is part of the channel's history and is never deleted")
     tp = _topics_path(d)
     topics = len(_load_list(tp)) if tp.is_file() else 0
     if not args.yes:
-        raise CogError(f"would delete {args.id} ({ep['kind']}, {ep['status']}) from catalog ({topics} topic(s)); add --yes")
-    remove_catalog_entry(args.id, ROOT)
+        raise CogError(f"would delete {eid} ({ep['kind']}, {ep['status']}) from catalog ({topics} topic(s)); add --yes")
+    remove_catalog_entry(eid, ROOT)
     mp = episode_manifest_path(d)
     if mp.is_file():
         mp.unlink()
     out(
         args,
-        {"deleted": args.id, "topics": topics},
-        f"removed {args.id} from catalog ({topics} topic(s)); creative folder {ep.get('folder_path')} was left in place",
+        {"deleted": eid, "topics": topics},
+        f"removed {eid} from catalog ({topics} topic(s)); creative folder {ep.get('folder_path')} was left in place",
     )
 
 
@@ -1161,8 +1159,10 @@ def total_score(scores: dict) -> float:
 def cmd_topic_add(args):
     scores = json.loads(args.scores) if args.scores else {}
     tot = total_score(scores) if scores else None
+    ep_id = None
     if args.episode:
-        _, d = _require_writable_episode(args.episode)
+        ep, d = _require_writable_episode(args.episode)
+        ep_id = ep["id"]
         tp = _topics_path(d)
     else:
         tp = _backlog_topics_path()
@@ -1177,7 +1177,7 @@ def cmd_topic_add(args):
         "scores": scores,
         "total_score": tot,
         "status": "candidate",
-        "episode_id": args.episode,
+        "episode_id": ep_id,
         "created_at": utc_now_iso(),
     }
     _append_list(tp, entry)
@@ -1237,10 +1237,11 @@ def cmd_topic_score(args):
 
 def cmd_topic_select(args):
     ep, d = _require_writable_episode(args.episode)
-    tp, items, idx, src_ep = _find_topic(args.topic_id, episode=args.episode if _topics_path(d).is_file() else None)
+    eid = ep["id"]
+    tp, items, idx, src_ep = _find_topic(args.topic_id, episode=eid if _topics_path(d).is_file() else None)
     t = items[idx]
     query = f"{t.get('title', '')}. {t.get('mechanism_summary', '')} {' '.join(t.get('keywords') or [])}"
-    sim = similar_topics(query, exclude_episode=args.episode)
+    sim = similar_topics(query, exclude_episode=eid)
     close = [r for r in sim if r["flag"] == "too_close"]
     if close and not args.override:
         raise CogError(
@@ -1253,8 +1254,8 @@ def cmd_topic_select(args):
         for row in cur_items:
             if int(row.get("id") or -1) == args.topic_id:
                 row["status"] = "selected"
-                row["episode_id"] = args.episode
-            elif src_ep == args.episode and row.get("status") == "selected":
+                row["episode_id"] = eid
+            elif src_ep == eid and row.get("status") == "selected":
                 row["status"] = "rejected"
         write_json_atomic(tp, cur_items)
     ep["topic"] = {
@@ -1280,8 +1281,8 @@ def cmd_topic_select(args):
     save_episode(ep, d, ROOT)
     out(
         args,
-        {"topic_id": args.topic_id, "episode": args.episode, "gate_auto_passed": auto_passed},
-        f"topic {args.topic_id} selected for {args.episode}"
+        {"topic_id": args.topic_id, "episode": eid, "gate_auto_passed": auto_passed},
+        f"topic {args.topic_id} selected for {eid}"
         + ("; topic_pick passed (auto)" if auto_passed else "; topic_pick waits for user approval"),
     )
 
@@ -1506,13 +1507,14 @@ def frame_hashes(paths: list) -> list[str]:
 def cmd_visual_set(args):
     hashes = frame_hashes(args.frames or [])
     ep, d = _require_writable_episode(args.episode)
+    eid = ep["id"]
     ep["visual"] = {
         "direction_summary": args.summary,
         "keyframe_hashes": hashes,
         "on_screen_characters": list(args.characters or []),
     }
     save_episode(ep, d, ROOT)
-    out(args, {"episode": args.episode, "keyframes": len(hashes)}, f"visual fingerprint stored for {args.episode} ({len(hashes)} key frames)")
+    out(args, {"episode": eid, "keyframes": len(hashes)}, f"visual fingerprint stored for {eid} ({len(hashes)} key frames)")
 
 
 def visual_check(eid: str, hashes: list[str], episodes: list[dict] | None = None) -> dict:
@@ -1569,8 +1571,10 @@ def cmd_asset_add(args):
         raise CogError(f"no file {args.path}")
     rel = p.relative_to(ROOT).as_posix() if p.is_relative_to(ROOT) else str(p)
     digest = sha256_file(p)
+    ep_id = None
     if args.episode:
-        _, d = _require_writable_episode(args.episode)
+        ep, d = _require_writable_episode(args.episode)
+        ep_id = ep["id"]
         ap = assets_manifest_path(d)
     else:
         ap = _shared_assets_path()
@@ -1582,7 +1586,7 @@ def cmd_asset_add(args):
             assets.append(
                 {
                     "id": aid,
-                    "episode_id": args.episode,
+                    "episode_id": ep_id,
                     "path": rel,
                     "kind": args.kind,
                     "origin": args.origin,
@@ -1901,7 +1905,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("preflight", help="catalog, config, FFmpeg, Node, agy, YouTube token").set_defaults(fn=cmd_preflight)
 
     ep = sub.add_parser("episode", help="episodes").add_subparsers(dest="cmd", required=True)
-    p = ep.add_parser("new"); p.add_argument("--slug", required=True)
+    p = ep.add_parser("new", help="create an episode with clean ID YYYY-MM-DD-epNNN (tNNN/dryNNN)")
     p.add_argument("--kind", default="short", choices=["short", "trial", "dry_run"])
     p.add_argument("--prompt"); p.add_argument("--options", help='JSON, e.g. {"no_review":true,"publish":"schedule"}')
     p.add_argument("--duration", type=float); p.add_argument("--pillar", choices=list("ABCD")); p.set_defaults(fn=cmd_episode_new)

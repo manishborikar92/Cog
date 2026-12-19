@@ -57,7 +57,7 @@ def test_align_rejects_mismatched_transcript_in_one_pass(tmp_path) -> None:
 
 
 def test_scene_scaffold_wires_brand_kit_audio_and_timeline(tmp_path) -> None:
-    ep = tmp_path / "2026-12-14-ep004-valve"
+    ep = tmp_path / "2026-12-14-ep004"
     _seed_episode(ep)
     align.align_episode(
         ep,

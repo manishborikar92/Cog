@@ -307,9 +307,10 @@ def max_frame_corr(img, frames: np.ndarray, text_box=None) -> float:
 
 def other_thumbnails(eid: str) -> list[Path]:
     root = repo_root()
+    own_dir = episode_dir(eid).resolve()
     ep_root = root / "episodes"
     found = list(ep_root.glob(f"*/{THUMBNAIL_DIR}/thumbnail.jpg"))
-    return [p for p in found if p.parent.parent.name != eid]
+    return [p for p in found if p.parent.parent.resolve() != own_dir]
 
 
 def check(eid: str) -> dict:

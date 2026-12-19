@@ -140,7 +140,7 @@ def validate_episode_manifest(ep: dict) -> list[str]:
     errs: list[str] = []
     if not isinstance(ep, dict):
         return ["episode manifest must be a JSON object"]
-    for key in ("id", "slug", "kind", "status", "folder_path"):
+    for key in ("id", "kind", "status", "folder_path"):
         if not ep.get(key):
             errs.append(f"missing required field '{key}'")
     if ep.get("kind") and ep["kind"] not in VALID_KINDS:
@@ -220,9 +220,36 @@ def project_catalog_entry(ep: dict) -> dict:
     return entry
 
 
+_SHORT_ID_RE = re.compile(r"^(?:ep|t|dry)\d{3,}$")
+
+
+def resolve_episode_id(eid: str, root: Path | None = None) -> str:
+    """Resolve an exact episode ID or a unique shorthand code like 'ep003'/'ep004'/'dry001'."""
+    base = root or repo_root()
+    if episode_manifest_path(base / "episodes" / eid).is_file():
+        return eid
+    cat = load_catalog(base)
+    if any(e["id"] == eid for e in cat["episodes"]):
+        return eid
+    if _SHORT_ID_RE.fullmatch(eid):
+        rx = re.compile(rf"-{re.escape(eid)}(?:-|$)")
+        matches = {e["id"] for e in cat["episodes"] if rx.search(e["id"])}
+        ep_root = base / "episodes"
+        if ep_root.is_dir():
+            for child in ep_root.iterdir():
+                if child.is_dir() and rx.search(child.name) and episode_manifest_path(child).is_file():
+                    matches.add(child.name)
+        if len(matches) == 1:
+            return next(iter(matches))
+        if len(matches) > 1:
+            raise CogError(f"Ambiguous episode code '{eid}': {', '.join(sorted(matches))}")
+    return eid
+
+
 def load_episode(eid: str, root: Path | None = None) -> tuple[dict, Path]:
     base = root or repo_root()
-    ep_dir = base / "episodes" / eid
+    canonical = resolve_episode_id(eid, base)
+    ep_dir = base / "episodes" / canonical
     mp = episode_manifest_path(ep_dir)
     if mp.is_file():
         ep = read_json(mp)
@@ -231,7 +258,7 @@ def load_episode(eid: str, root: Path | None = None) -> tuple[dict, Path]:
             raise CogError(f"Invalid {mp}: " + "; ".join(errs))
         return ep, ep_dir
     cat = load_catalog(base)
-    row = next((e for e in cat["episodes"] if e["id"] == eid), None)
+    row = next((e for e in cat["episodes"] if e["id"] == canonical), None)
     if row is not None:
         return row, base / row["folder"]
     raise CogError(f"No episode '{eid}'. List them with: cog episode list")
