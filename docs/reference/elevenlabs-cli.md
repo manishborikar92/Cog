@@ -25,11 +25,12 @@ Key lookup: `ELEVENLABS_API_KEY` loaded from `.env.local` or the real environmen
 
 | Command | Use |
 | --- | --- |
-| `generate --script <narration.txt> --voice-id <id> --out-dir episodes\<id>\audio\voice --basename voice --model eleven_v4 --language en --stability 0.48 --similarity 0.80 --seed <int> --with-timestamps --yes` | Generates **single-narrator English voiceover once** with audit lockfile (`metadata.json`), native word timings (`voice_timings.json` + `voice_timeline.json`), and draft `voice.srt` (`cog-align` writes canonical `captions.srt`). Zero automatic retries/retakes; `--allow-regenerate --reason` requires explicit owner instruction. |
+| `generate --script <narration.txt> --voice-id <id> --out-dir episodes\<id>\audio\voice --basename voice --model eleven_v4 --language en --stability 0.3 --similarity 0.80 --seed <int> --with-timestamps --yes` | Generates **single-narrator English voiceover once** with audit lockfile (`metadata.json`), native word timings (`voice_timings.json` + `voice_timeline.json`), and draft `voice.srt` (`cog-align` writes canonical `captions.srt`). Zero automatic retries/retakes; `--allow-regenerate --reason` requires explicit owner instruction. |
 | `voices design` / `voices save-design` | Optional one-time narrator voice setup (owner-approved) |
 
 ## Model Notes (`eleven_v4`)
-- No SSML `<break>` tags; use punctuation (`—`, `...`, `,`) and sparse inline `[audio tags]` (`[curious]`, `[quietly]`).
+- No SSML `<break>` tags; use punctuation (`—`, `...`, `,`) and inline `[audio tags]` that change where the delivery changes (see [voice-direction.md](voice-direction.md)). `preflight --cog-script` runs the performance check.
+- `eleven_v4` takes `stability` (0.3 for narration; 0.5 and up flattens a story read) and `similarity_boost` only.
 - `style` and `speed` sliders are ignored on `eleven_v4`/`eleven_v3` and omitted automatically.
 - Register the chosen English narrator with `cog voice add --role narrator --name "<name>" --voice-id <id> --model eleven_v4`.
 - Record each episode run via `cog voice record-generation` and `cog asset add`.

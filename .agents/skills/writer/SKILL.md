@@ -18,12 +18,16 @@ Turn `research/research_dossier.md` into a vivid, tight, plain-English **single-
    - Beat heading: `## B01 · hook · 2.0 s` (arcs: `hook | stakes | obstacle | twist | payoff | loop`; `B01 <= 2.0 s`; total story-driven `<= 180 s`).
    - Speaker line: **`NARRATOR:`** or **`NONE:`** only (no `CHARACTER:` dialogue voices).
    - Directions: `VISUAL:` (required per beat; describe concrete action, lighting, non-speaking character poses/gaze if used), `ON-SCREEN:`, `SFX:`, `CAMERA:`, `CLAIMS:` (integer claim IDs from `research/claims.json`, e.g., `CLAIMS: 1, 2`).
-   - **Natural English + `eleven_v4` pacing:** short active sentences, concrete verbs, contractions, punctuation pauses (`—`, `...`, `,`), sparse natural-language `[audio tags]` (`[curious]`, `[quietly]`, `[amazed]`) only on earned turns, **zero SSML `<break>` tags**. Spell out ambiguous abbreviations/symbols/numbers for speech where needed.
+   - **Write the performance, not just the words** ([voice-direction.md](../../../docs/reference/voice-direction.md)): the NARRATOR lines are the `eleven_v4` prompt, and a tag colours every word after it until the next tag.
+     - Open each beat with the tone it is told in and change the tag where the delivery changes inside a beat (`[warmly]` setup, `[dryly]` aside). Twist and payoff beats always carry their own tag. About one tag per 10–20 spoken words.
+     - Tags describe how the line is spoken (`[curious]`, `[serious]`, `[mischievously]`, `[amused]`, `[softly]`, `[satisfied]`); no stage directions (`[grinning]`, `[music]`) and no hyphens. At most two reaction sounds (`[chuckles]`, `[sighs]`) per Short, and no tag more than twice.
+     - Emphasis: one to three CAPITALISED words per Short, on the word a punchline turns on. Pauses: an ellipsis before a reveal, an em dash for a beat. **Zero SSML `<break>` tags.**
+     - Write for the ear: short active sentences beside longer ones, contractions, concrete verbs, at most two numbers per sentence, no sentence over ~26 words. Spell out ambiguous abbreviations/symbols/numbers for speech where needed.
 3. **`direction.md`**: visual mood, single `--accent` hex, lighting shift at `twist`, typography rhythm, non-speaking character staging notes (if any), and procedural/CC0 BGM mood brief.
 4. **`storyboard.json`**: `.venv\Scripts\cog-script.exe episodes/<id>/story/script.md --write-storyboard episodes/<id>/story/storyboard.json --episode <id>`.
 
 ## Validation
-1. `.venv\Scripts\cog-voice.exe preflight --script episodes/<id>/story/script.md --cog-script` (0 credits).
+1. `.venv\Scripts\cog-voice.exe preflight --script episodes/<id>/story/script.md --cog-script` (0 credits). It runs the performance check (`cogandcode.core.performance`): fix every error (an untagged twist/payoff, too few or stage-direction tags) and weigh every warning before the read.
 2. `cog claim list <id>` — verify every factual line maps to an integer claim ID.
 3. Invoke `.claude/agents/viewer.md` **once** → `story/viewer_read.json`. Halt on `fail`.
 4. Wait for owner **`script_lock`** (`cog gate pass <id> script_lock --by user`).

@@ -24,7 +24,7 @@ Matches `cogscript.py` directly (`hook`, `stakes`, `obstacle`, `twist`, `payoff`
 ## Writing for `eleven_v4` (Single Narrator)
 - Write short, natural spoken English sentences with contractions and concrete verbs.
 - Punctuate for human breath and emphasis (`—`, `...`, `,`).
-- Use inline `[audio tags]` sparingly on earned turns (`[curious]`, `[quietly]`, `[amazed]`); **never** use SSML `<break>`.
+- Direct the read with inline `[audio tags]` that describe how each line is spoken, placed where the delivery changes (every beat opens in its tone; twist and payoff always carry their own tag); a tag holds until the next one. CAPITALISE the one word a punchline turns on. **Never** use SSML `<break>`. Full rules and the ep004 root cause: [voice-direction.md](../reference/voice-direction.md).
 - Spell out ambiguous abbreviations/symbols/numbers for reliable pronunciation, or register a pronunciation dictionary rule.
 
 ## Visual & Motion Craft

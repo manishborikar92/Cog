@@ -41,8 +41,8 @@ Run it from the repo root (PowerShell):
 | Index | Folder / Role | Must exist |
 | --- | --- | --- |
 | 1 | `research/` | `channel_brief.md`, `pillar_decision.md`, `topic_candidates.md`, `research_dossier.md`; pillar + topic in `episode.json`; >= 3 sourced claims (>= 2 distinct source URLs) in `research/claims.json`; `topic_pick` passed |
-| 2 | `story/` | `story.md`, `script.md`, `direction.md`, `storyboard.json`, `viewer_read.json` (1 cold read); `script_lock` passed with matching SHA-256 hash |
-| 3 | `audio/` | `script_lock` hash matches `script.md`; `audio/mix/mix.wav`, passing `mix_report.json`; >= 1 audio asset in `assets.json`; plus `voice/words.json`, `voice/voice_timeline.json`, `voice/captions.srt`, and entry in `audio/voice/generations.json` unless wordless |
+| 2 | `story/` | performance check passes on `script.md` ([voice-direction.md](voice-direction.md)); `story.md`, `script.md`, `direction.md`, `storyboard.json`, `viewer_read.json` (1 cold read); `script_lock` passed with matching SHA-256 hash |
+| 3 | `audio/` | `script_lock` hash matches `script.md`; `audio/mix/mix.wav`, passing `mix_report.json`; >= 1 audio asset in `assets.json`; plus `voice/words.json`, `voice/voice_timeline.json`, `voice/captions.srt`, a passing `voice/delivery_report.json`, and entry in `audio/voice/generations.json` unless wordless |
 | 4 | `animation/` & `thumbnail/` | `audio_listen` passed (unless wordless); `animation/shot_plan.md`, `animation/scenes/index.html`, `scenes/data/timeline.js`, `render/final.mp4`, `visual` fingerprint in `episode.json`; plus parallel `thumbnail/brief.md`, `designs/main/index.html`, `thumbnail.jpg`, passing non-deferred `thumbnail_report.json`, and thumbnail asset in `assets.json` |
 | 5 | `qa/` & packet | `qa/qa_report.md`, `checks.json`, `auto_findings.json`, `video_review.json` (1 reviewer: `antigravity` OR `claude`), passing entry in `qa/history.json`; plus `publish/metadata.json`, `upload_plan.json`, `approval_packet.md` ready for `final_approval` |
 | 6 | `publish/` | `final_approval` gate passed; `video` recorded in `episode.json` (unless `publish=none`) and scheduled private upload |

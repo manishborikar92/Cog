@@ -41,6 +41,9 @@ Every doc, skill, prompt, and check references these values. Never copy conflict
 | Word timing | ElevenLabs native `with-timestamps` primary; local English `faster-whisper` (`base.en`) independent transcript verifier (`min_match: 0.72`, rejects empty norm & unexpected non-English scripts) |
 | Mix mastering | `48 kHz` stereo `pcm_s24le`, `-14.0 LUFS (±1.0 QA, ±0.5 mixer)`, `<= -1.0 dBTP`, AAC-LC `384k` (`340–400 kbps` QA) |
 | Masking | No spoken word with speech SNR `< 0 dB` AND consonant SNR `< 6 dB` |
+| Performance script | `cogandcode.core.performance`: twist/payoff beats tagged, `>= 1` tag per 2 narrated beats, `>= 4` spoken words per tag, no stage-direction or hyphenated tags ([voice-direction.md](../reference/voice-direction.md)) |
+| Narrator settings | `eleven_v4` uses `stability` (narration `0.3`, range `0.3–0.5`) and `similarity_boost` (`0.8`) only; no `style`/`speed` |
+| Delivery (`audio/voice/delivery_report.json`) | Majors: pitch range `>= 5 st` (p10–p90), pitch std `>= 2 st`, phrase-to-phrase pitch spread `>= 2.5 st`, `>= 14` pauses/min, `<= 1` pause over 1.4 s, `>= 60%` sentence ends with a breath, pace `<= 5.4` syl/s. Minors: pause CV `>= 0.35`, phrase length CV `>= 0.35`, pace CV `>= 0.10`, phrase loudness std `>= 1.5 dB` |
 | SFX sync | Visual impact within `±80 ms` for `>= 80%` of sharp SFX hits |
 
 ## Motion & Export Spec

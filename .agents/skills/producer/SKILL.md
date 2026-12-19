@@ -25,10 +25,11 @@ Orchestrate one **Cog & Code (`@cogandcode`)** English Short cleanly in a single
    - Invoke `.claude/agents/viewer.md` **once** → `story/viewer_read.json`. Halt if `verdict == "fail"`.
    - **Gate: `script_lock`** (`cog gate pass <id> script_lock --by user` — locks SHA-256 hash)
    - `cog stage finish <id> 2`
-4. **Audio (`audio/`, Producer — single `eleven_v4` run, zero retakes, no AI audio reviewer)**
+4. **Audio (`audio/`, Producer — single `eleven_v4` run, measured delivery, no AI audio reviewer)**
    - `cog stage start <id> 3 --runner claude`
    - Follow `.claude/skills/audio-producer/SKILL.md`: run `cog-voice generate` **once** (unless `wordless`), `cog-align <id>`, `cog-audio scaffold <id>` → fill `cues.json` → `cog-audio render <id>`.
-   - Halt immediately on transcript/script/mastering failure.
+   - `python -m cogandcode.audio.delivery --episode <id>` → `audio/voice/delivery_report.json` (must pass; stage 3 validation requires it).
+   - Halt immediately on transcript/script/delivery/mastering failure; a retake needs the owner's yes.
    - `cog stage finish <id> 3`
    - **Gate: `audio_listen`** (Owner listens to `audio/mix/mix.wav` before animation begins; skipped if `wordless`).
 5. **Animation & Parallel Thumbnail (`animation/` & `thumbnail/`)**
