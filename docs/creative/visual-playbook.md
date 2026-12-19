@@ -53,9 +53,9 @@ Medians: 4.5 changes in the first 10 s and about 2.2 s per change. There was no 
 
 ## 4. The quality bar
 
-The targets moved to the [creative bible](creative-bible.md#7-what-the-checks-measure), section 7. The evidence on them stays here; the retros decide any change.
+The canonical targets live in [docs/specs/canonical.md](../specs/canonical.md). The observational evidence on them stays here; retros decide any change.
 
-**Note from the reference study** (2026-12-10, 10 Shorts, observational, section 3.1). No target has changed; the retros decide.
+**Note from the reference study** (2026-12-10, 10 Shorts, observational, section 3.1). Retired cut-rate quotas (`avg_shot_len`, `stake_by_5s`, `set_piece_every`, `hook_frame1`) are preserved here solely as historical context; active QA enforces `max_hold`, `motion_density`, and `sfx_visual_sync`.
 
 - **`avg_shot_len`:** the median was about 2.2 s per visual change (range 1.2 to about 15 s), and 5 of 10 Shorts were above 2.0 s. Those five included the 3rd and 4th fastest-growing (~306k and ~230k views/day). The long-take Shorts kept moving through running mechanisms, camera moves and on-screen readouts, but QA counts only cuts, so they would fail this check. The retros should decide whether `avg_shot_len` keeps counting cuts only or also counts state changes within a shot.
 - **`max_hold`:** supported. 7 of 10 had no static stretch of 1 s or more. The three exceptions were a 4.9 s stretch in which only a counter changed, a 1.1 s opening and an end card.
@@ -65,7 +65,7 @@ The targets moved to the [creative bible](creative-bible.md#7-what-the-checks-me
 
 ## 5. Patterns we have seen work
 
-*(Filled by the visual-researcher and the director worker: one line per pattern, with where it came from and which Short used it.)* Patterns 1–12 come from the 2026-12-10 reference study (M = 10 Shorts, section 3.1; views per day as of that date). They are observations from a small sample, not proven causes. No Short has used them yet.
+*(Filled by `visual-researcher`: one line per pattern, with where it came from and which Short used it.)* Patterns 1–12 come from the 2026-12-10 reference study (M = 10 Shorts, section 3.1; views per day as of that date). They are observations from a small sample, not proven causes. No Short has used them yet.
 
 1. **Frame 1 is an action already under way** — evidence: 8 of 10, e.g. Zack D. Films, ~674k/day (hands already mid-action at 0.0 s), and Engineer Explain in hindi, ~172k/day (the camera is already travelling, and the key part flashes red at 0.5 s); 3 of 10 also put the question as text over frame 1 — start our first shot in the middle of a move, with a change inside the first 0.5 s; any question text sits over the moving subject.
 2. **"You invented it": problem, naive fix, failure, better fix** — evidence: 3 of 10, e.g. Odd Tilt, ~386k/day, Logibu, ~121k/day, and Stumblework Studios, ~53k/day; a fourth, Engineer Explain in hindi, builds its machine part by part — the narrator speaks to "you", each rung is one 3–8 s stage, and the payoff is the finished, familiar machine. It suits invention-history and how-it-works stories.
@@ -77,7 +77,7 @@ The targets moved to the [creative bible](creative-bible.md#7-what-the-checks-me
 8. **One accent colour flags the part being named, on the word** — evidence: 5 of 10, e.g. Engineer Explain in hindi, ~172k/day (the columns go red, later the rails go orange), Stumblework (red on the active part), Zack D. Films (a yellow outline), Logibu (a red arrow) and The Universe Disagrees (a ring around one car) — apply the accent rule of 2.5, timed to the narration (signalling, 2.6).
 9. **The colour script follows the problem** — evidence: 3 of 10, e.g. The Universe Disagrees, ~306k/day (day turns to night as the jam peaks, mean luma from ~130 down to ~35, then dusk for the fix), OutwardAnimates (blue Earth, then dark with a plasma glow, then a white flash at impact) and Logibu (a daylight lawn, then dark earth underground) — darken for the crisis while keeping the subject emissive or rim-lit, then brighten or flash for the payoff.
 10. **The payoff is the familiar real thing, revealed as the sum of the steps** — evidence: 5 of 10, e.g. Logibu (the model gives way to a field of real pumpjacks), Zack D. Films (the toy as everyone knows it), Stumblework, Odd Tilt and Engineer Explain in hindi — end on the recognisable object. Ours stays code-drawn (hard rule 1: no footage), so the "real" moment has to be a pull-out to full scale or a shift in style.
-11. **Short, modest captions** — evidence: 7 of 10 burned in captions, every one showing 1–4 words at a time at a modest size, centred or lower-middle; none filled the screen, and Logibu tints one keyword — our brand captions (phrase pages and a highlight colour, [creative bible](creative-bible.md#captions-and-safe-zones)) already match. We don't need giant captions; tint the key noun in the shot's accent colour.
+11. **Short, modest captions** — evidence: 7 of 10 burned in captions, every one showing 1–4 words at a time at a modest size, centred or lower-middle; none filled the screen, and Logibu tints one keyword — our brand captions (phrase pages and a highlight colour, [canonical spec](../specs/canonical.md)) already match. We don't need giant captions; tint the key noun in the shot's accent colour.
 12. **Loop by matching the last frame to the first** — evidence: 3 of 10, e.g. Engineer Explain in hindi (it ends on the same wide view of the building it opened on), 8BitEngineering (it returns to the engine under its title) and OutwardAnimates (a black end card runs into the black opening card) — this is the loop rule of 2.7; the series-format Shorts skipped it.
 
 ## 6. Patterns to avoid
@@ -89,7 +89,7 @@ The targets moved to the [creative bible](creative-bible.md#7-what-the-checks-me
 
 ## 7. What our own data says
 
-*(Written by `retro-analyst` at Stage 7 (`+7 d`): retention drops mapped cleanly to beats and shots, viewed-vs-swiped-away %, and updates to section 4 with evidence.)*
+*(Written by `retro-analyst` at `+7d` retro: retention drops mapped cleanly to beats and shots, viewed-vs-swiped-away %, and updates to section 4 with evidence.)*
 
 | Short | Viewed vs swiped | APV | Drops (time → beat → likely cause) | Bar change |
 | --- | --- | --- | --- | --- |

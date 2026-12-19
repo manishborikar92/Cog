@@ -309,7 +309,7 @@ def other_thumbnails(eid: str) -> list[Path]:
     root = repo_root()
     ep_root = root / "episodes"
     found = list(ep_root.glob(f"*/{THUMBNAIL_DIR}/thumbnail.jpg"))
-    return [p for p in found if eid not in str(p)]
+    return [p for p in found if p.parent.parent.name != eid]
 
 
 def check(eid: str) -> dict:

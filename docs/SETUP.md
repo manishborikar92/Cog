@@ -34,9 +34,10 @@ This guide covers everything a fresh machine, or a new collaborator, needs to ru
 ```powershell
 python -m venv .venv
 .venv\Scripts\python.exe -m pip install -e ".[dev]"
-npm ci
 cmd /c mklink /J .claude\skills .agents\skills
 ```
+
+*(Note: `npm ci` is only needed if changing vendored GSAP/Three.js/font versions in `package.json`; `render/vendor/` and `render/brand/fonts/` are already vendored and tracked.)*
 
 - **Render kit:** GSAP, Three.js and the OFL fonts are vendored and tracked in `render/vendor/` and `render/brand/fonts/`, so a clone renders without `npm`. Run `npm install; npm run vendor` at the repo root only to change their versions (pinned in `package.json`).
 - **Kit copies:** every HyperFrames project gets its own copy of `render/brand/` and `render/vendor/` in `scenes/kit/` via `.venv\Scripts\cog-scene.exe scaffold <episode>`.
@@ -67,7 +68,7 @@ Copy-Item .env.local.example .env.local
 .venv\Scripts\cog.exe db migrate
 ```
 
-`.env.local` starts from [`.env.local.example`](../.env.local.example), which lists every setting `cog.py` reads (the connection string, plus the optional container name, backup folder and token path) with placeholders only. The app never uses the `postgres` superuser. `cog db backup` and `restore-test` reach the database through `docker exec` as the app role.
+`.env.local` starts from [`.env.local.example`](../.env.local.example), which lists every setting read across the pipeline (`DATABASE_URL`, `ELEVENLABS_API_KEY`, `YT_CLIENT_SECRETS_JSON`, `YT_TOKEN_JSON`, plus optional overrides) with placeholders only. Nothing project-related is stored in or read from `%USERPROFILE%\.config\cog-and-code\`. Note: `cog db backup` runs `pg_dump` as `cogandcode_app`, while `cog db restore-test` uses `docker exec ... psql -U postgres` strictly for the temporary scratch database.
 
 **Backups:**
 
@@ -81,14 +82,14 @@ Copy-Item .env.local.example .env.local
 
 | Secret | Where it lives | Never |
 | --- | --- | --- |
-| Database URL (and optional `cog` settings) | `.env.local` in the repo root (gitignored), made from `.env.local.example` | committed, pasted in chat |
-| YouTube OAuth client and token | `%USERPROFILE%\.config\cog-and-code\client_secret.json`, `token.json` | in the repo |
-| ElevenLabs key | `%USERPROFILE%\.config\cog-and-code\elevenlabs_api_key`, or `$env:ELEVENLABS_API_KEY` | in the repo |
-| Antigravity sign-in | managed by agy (`%USERPROFILE%\.gemini\`) | |
+| Database URL & optional `cog` settings | `.env.local` in the repo root (gitignored), from `.env.local.example` | committed, pasted in chat |
+| YouTube OAuth client & token | `YT_CLIENT_SECRETS_JSON` & `YT_TOKEN_JSON` in `.env.local` (single-line JSON) | in `%USERPROFILE%\.config\cog-and-code\` or committed |
+| ElevenLabs API key | `ELEVENLABS_API_KEY` in `.env.local` (set via `cog-voice auth set-key`) | in `%USERPROFILE%\.config\cog-and-code\` or committed |
+| Antigravity sign-in | managed by `agy` itself (`%USERPROFILE%\.gemini\`) | |
 
-`.gitignore` blocks `.env` and `.env.*` (except the placeholder-only `.env.local.example`), `client_secret*.json`, `token.json`, `*.key` and `credentials/`.
+`.gitignore` blocks `.env` and `.env.*` (except the placeholder-only `.env.local.example`), `client_secret*.json`, `token.json`, `*.key`, and `credentials/`.
 
-**Environment variables:** [`.env.local.example`](../.env.local.example) documents all of them (`cogandcode.core.env` loads `.env.local` for all CLIs, and real environment variables take precedence). Each tool also falls back to its file in `%USERPROFILE%\.config\cog-and-code\` or its config.
+**Environment variables:** [`.env.local.example`](../.env.local.example) documents all of them. `cogandcode.core.env` loads `.env.local` for all CLIs (and real environment variables win). Zero profile-directory secret fallbacks exist in code.
 
 **To rotate the database password:** run `ALTER ROLE cogandcode_app PASSWORD '…'` through `docker exec … -U postgres`, then update `.env.local`.
 
@@ -99,11 +100,11 @@ Copy-Item .env.local.example .env.local
    - user type External, publishing status Testing;
    - add the managing account under Test users;
    - scopes: `youtube`, `youtube.force-ssl`, `yt-analytics.readonly`.
-3. `[you]` Create an OAuth client ID of type **Desktop app**. Save the JSON as `%USERPROFILE%\.config\cog-and-code\client_secret.json`.
-4. Run `.venv\Scripts\cog-yt.exe auth login`. At the account picker, choose the **Cog & Code** Brand Account.
+3. `[you]` Create an OAuth client ID of type **Desktop app**. Paste its single-line JSON into `.env.local` as `YT_CLIENT_SECRETS_JSON={...}`.
+4. Run `.venv\Scripts\cog-yt.exe auth login` (saves `YT_TOKEN_JSON` into `.env.local`). At the account picker, choose the **Cog & Code** Brand Account.
 5. Check it with `.venv\Scripts\cog-yt.exe auth status --verify`.
 
-**Token expiry:** in Testing mode the refresh token expires every 7 days, so run `auth login --force` when it does. `cog preflight` warns once the token is 6 days old. To stop the weekly re-login, publish the OAuth app to "In production" (an unverified personal app is fine for your own channel).
+**Token expiry:** in Testing mode the refresh token expires every 7 days, so run `auth login --force` when it does. To stop the weekly re-login, publish the OAuth app to "In production" (an unverified personal app is fine for your own channel).
 
 ## ElevenLabs
 
@@ -183,7 +184,7 @@ Antigravity runs `research/`, parallel `thumbnail/`, `publish/metadata.json` dra
 
 `cog-conductor preflight` runs every machine check from `cog preflight` (Docker, PostgreSQL, the schema, FFmpeg, Node, agy, the YouTube token), plus the project checks: the blocked skills are absent, the HyperFrames CLI and vendored kit are present, and the ElevenLabs key is present (its value is never shown). Use `.venv\Scripts\pytest.exe -m "not slow"` for fast checks, or omit `-m` for the full suite.
 
-For a full dry run, give Claude the prompt: *"Make a Short about <topic>. Stop before audio."* (more examples in the [README](../README.md#prompts)).
+For a full dry run, give the Producer the prompt: *"Make a Short about <topic>. Stop before audio."*
 
 ## Troubleshooting
 

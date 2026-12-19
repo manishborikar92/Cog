@@ -241,17 +241,25 @@ def upload(eid: str) -> dict:
     gate = {g["gate"]: g["status"] for g in st.get("gates", [])}.get("final_approval")
     if gate != "passed":
         raise PublishError("final_approval has not passed; owner must approve packet first")
-    plan = build_plan(eid)
+    d = ROOT / st["episode"]["folder_path"]
+    existing_plan_p = d / PUB_DIR / "upload_plan.json"
+    preserved_slot = None
+    if existing_plan_p.exists():
+        try:
+            preserved_slot = json.loads(existing_plan_p.read_text(encoding="utf-8")).get("slot_ist")
+        except (OSError, json.JSONDecodeError):
+            preserved_slot = None
+    plan = build_plan(eid, at=preserved_slot)
     if plan["errors"]:
         raise PublishError("metadata problems: " + "; ".join(plan["errors"]))
     receipt = yt(plan["cog_yt"])
-    d = ROOT / st["episode"]["folder_path"]
     (d / PUB_DIR / "upload_receipt.json").write_text(json.dumps(receipt, indent=1, ensure_ascii=False), encoding="utf-8", newline="\n")
     vid = receipt.get("id") or receipt.get("video_id")
     got = yt(["videos", "get", vid])
     if got.get("privacy") != "private" or (got.get("publish_at") or "").replace(".000", "") != plan["publish_at_utc"]:
         raise PublishError(f"verification failed: {vid} shows privacy {got.get('privacy')} at {got.get('publish_at')}")
-    cog_json(
+    md = json.loads((d / PUB_DIR / "metadata.json").read_text(encoding="utf-8"))
+    add_args = [
         "video",
         "add",
         eid,
@@ -259,13 +267,18 @@ def upload(eid: str) -> dict:
         vid,
         "--title",
         plan["title"],
+        "--description",
+        full_description(md),
         "--privacy",
         "private",
         "--publish-at",
         plan["publish_at_utc"],
         "--receipt",
         str(d / PUB_DIR / "upload_receipt.json"),
-    )
+    ]
+    if md.get("tags"):
+        add_args += ["--tags", *md["tags"]]
+    cog_json(*add_args)
     try:
         yt(["videos", "thumbnail", vid, "--file", plan["thumbnail"], "--processing-timeout", "900"])
         thumb = {"thumbnail_set": True, "file": plan["thumbnail"]}

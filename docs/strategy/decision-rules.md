@@ -1,6 +1,6 @@
 # Decision rules: pillar, topic, anti-repetition, learning
 
-**Status:** current (plan rev 44). `cogandcode.cli.cog` implements these rules, and `tests/` checks them.
+**Status:** current. `cogandcode.cli.cog` implements these rules, and `tests/` checks them. All numeric specs live in [canonical.md](../specs/canonical.md).
 **Related:** [channel strategy](channel.md) · [creative bible](../creative/creative-bible.md)
 
 Every creative decision is made against three things:
@@ -21,9 +21,9 @@ While the channel has no data, decisions run on strategy and research alone. Per
 | `learnings` | A heuristic plus its evidence, n and status (`hypothesis`, `rule` or `retired`) | Retro Analyst (`cog learning`) |
 | `v_channel_brief` | All of the above, summarised for ideation | read with `cog brief` |
 
-## Stage 1: pillar & topic selection (`cog pillar suggest`, `cog topic score`)
+## Research: pillar & topic selection (`cog pillar suggest`, `cog topic score`)
 
-1. **History & Deficit:** same automated pillar logic inside `cog-conductor start` (`01_research/pillar_decision.md`), balancing 40/25/20/15 across the last 20 committed Shorts with performance weighting once `n >= 5`.
+1. **History & Deficit:** automated pillar logic inside `cog-conductor start` (`research/pillar_decision.md`), balancing 40/25/20/15 across the last 20 committed Shorts with performance weighting once `n >= 5`.
 2. **Candidate Scoring:** Antigravity's researcher gathers **5–6 candidates**, scores them 0–10 per evidence-backed criterion, and `cog topic score` computes the weighted total out of 100. Every score cites concrete evidence.
 
 | Criterion | Weight | Test | Evidence it cites |
@@ -62,7 +62,7 @@ Self-judged freshness is no longer a criterion; timeliness counts only inside `d
 
 ## Learning loop
 
-1. Stage 6 (`cog video add`) schedules the single consolidated Stage 7 retro due at `+7 d`.
-2. When due, Antigravity runs **once** (`cog-agy run <id> 7`), pulls analytics (`cog metrics pull`), writes `retro.md` at episode root, and logs `learnings`.
+1. Publishing (`cog video add`) schedules the single consolidated `+7d` retro due date.
+2. When due, Antigravity runs **once** (`cog-agy run <id> 7`), pulls analytics (`cog metrics pull --video <youtube_id> --window 7d`), writes `retro.md` at episode root, and logs `learnings`.
 3. A learning starts as a `hypothesis`. It becomes a `rule` only when n ≥ 5 (`cog` refuses otherwise). It is `retired` when later data contradicts it.
 4. Every ideation stage reads the current learnings through `cog brief`. Rules are applied by default. Hypotheses are tested on purpose, as exploration.

@@ -282,17 +282,10 @@ FINISH_HTML = """<!-- Finish overlay (fine luminance grain + vignette from kit/b
 </template>
 """
 
-LOOK_CSS = """/* Episode-specific colour palette, surface accents, and optional finish overrides.
-   Defaults come from ../kit/brand/tokens.css. */
+LOOK_CSS = """/* Episode-specific overrides; palette, type ramp, and safe zones live in ../kit/brand/tokens.css.
+   Set only --accent (the thing to watch) when an episode calls for a custom highlight hue. */
 :root {
-  --cc-bg: #090d16;
-  --cc-surface: #131c31;
-  --cc-grade: transparent;
-  --cc-grain: 0.03;
-  --cc-vignette: 0.14;
-  --cap-text: #f8fafc;
-  --cap-hi-a: #fbbf24;
-  --cap-hi-b: #38bdf8;
+  /* --accent: #ffb23f; */
 }
 """
 

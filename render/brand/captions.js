@@ -1,4 +1,4 @@
-/* render/brand/captions.js: the one kinetic caption component (docs/creative/creative-bible.md#captions-and-safe-zones).
+/* render/brand/captions.js: the one kinetic caption component (docs/specs/canonical.md).
    It is identity (legibility, safe zones), so its layout is fixed. Its look follows the episode: the backing
    plate (none | paper | glass) and the colours --cap-text, --cap-hi-a and --cap-hi-b (set them in the
    episode's stylesheet; they fall back to chalk, brass and cyan).
@@ -153,7 +153,7 @@
       const first = lines[0][0], lastLine = lines[lines.length - 1], last = lastLine[lastLine.length - 1];
       const next = cues[ci + 1] ? cues[ci + 1][0][0].start : Infinity;
       const tIn = Math.max(first.start - 0.08, 0) + off;
-      const tOut = Math.min(last.end + 0.35, next - 0.08 - 0.12) + off; // fully gone before the next cue starts
+      const tOut = Math.max(last.end + 0.08, Math.min(last.end + 0.35, next - 0.08 - 0.12)) + off; // never clip the last spoken word
       const el = document.createElement("div");
       el.className = "cc-cap cc-plate-" + (opts.plate || "none");
       Object.assign(el.style, { position: "absolute", left: "0", width: "100%", top: capY,

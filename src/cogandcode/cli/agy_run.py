@@ -221,7 +221,7 @@ def cmd_run(a) -> int:
     if res.get("ok"):
         print(f"agy_run: stage {a.stage} validated (single pass).")
         return 0
-    errors = res.get("errors", ["validation failed"])
+    errors = res.get("errors") or ([res["error"]] if res.get("error") else ["validation failed"])
     print(
         "agy_run: stage failed validation on single pass; halted (report errors + recommended fix to owner):\n  - "
         + "\n  - ".join(errors),
@@ -318,16 +318,17 @@ def cmd_install_permissions(a) -> int:
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
+    default_timeout = str(cfg().get("print_timeout") or "30m")
     p = sub.add_parser("run")
     p.add_argument("episode"); p.add_argument("stage", type=int)
     p.add_argument("--model"); p.add_argument("--direction")
-    p.add_argument("--timeout", default="30m"); p.add_argument("--dry-run", action="store_true")
+    p.add_argument("--timeout", default=default_timeout); p.add_argument("--dry-run", action="store_true")
     p.add_argument("--no-finish", action="store_true")
     p.set_defaults(fn=cmd_run)
     p = sub.add_parser("turn", help="one Antigravity turn for researcher, thumbnail-designer, publisher, video-reviewer, visual-researcher")
     p.add_argument("--skill", required=True); p.add_argument("--message", required=True)
     p.add_argument("--episode"); p.add_argument("--conversation"); p.add_argument("--model")
-    p.add_argument("--timeout", default="30m"); p.set_defaults(fn=cmd_turn)
+    p.add_argument("--timeout", default=default_timeout); p.set_defaults(fn=cmd_turn)
     p = sub.add_parser("smoke"); p.add_argument("--model"); p.set_defaults(fn=cmd_smoke)
     p = sub.add_parser("install-permissions"); p.add_argument("--dry-run", action="store_true"); p.set_defaults(fn=cmd_install_permissions)
     a = ap.parse_args()

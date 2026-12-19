@@ -6,9 +6,10 @@ import json
 import subprocess
 import sys
 
-from cogandcode.audio import align
+from cogandcode.audio import align, build
 from cogandcode.audio.dsp import write_wav
-from cogandcode.cli import cog, cogscript, elevenlabs as el
+from cogandcode.cli import cog, cogscript, conductor, elevenlabs as el
+from cogandcode.core import env, paths
 from tests.unit import _audio_helpers as standin
 
 
@@ -31,8 +32,6 @@ def test_single_narrator_generate_dry_run_and_history_null_fields(tmp_path, monk
             "-m",
             "cogandcode.cli.elevenlabs",
             "--json",
-            "--key-file",
-            str(tmp_path / "no-key"),
             "generate",
             "--script",
             str(script),
@@ -130,7 +129,55 @@ def test_permissions_template_and_character_kit(root_dir) -> None:
     assert "command(.venv\\Scripts\\cog-publish.exe upload)" in deny
     assert "command(.venv\\Scripts\\cog-yt.exe videos upload)" in deny
     assert "command(.venv\\Scripts\\cog-yt.exe videos delete)" in deny
+    assert "command(.venv\\Scripts\\python.exe -m cogandcode.cli.yt videos thumbnail)" in deny
 
     chars_js = (root_dir / "render" / "brand" / "characters.js").read_text(encoding="utf-8")
     assert "CC.character" in chars_js and "Math.random" not in chars_js
+    assert "posX += dx" in chars_js and "targetEye = eyeScaleY" in chars_js and "breath" in chars_js
     assert "viseme" not in chars_js.lower().replace("no lip-sync or visemes", "").replace("no mouth visemes", "")
+
+
+def test_env_local_only_and_audit_fixes(tmp_path, monkeypatch) -> None:
+    assert not hasattr(paths, "user_config_dir")
+    ef = tmp_path / ".env.local"
+    ef.write_text("# comment\nKEEP=abc\n", encoding="utf-8")
+    monkeypatch.delenv("TEST_TOKEN", raising=False)
+    env.set_env_var("TEST_TOKEN", '{"a":1}', root=tmp_path)
+    assert 'TEST_TOKEN={"a":1}' in ef.read_text(encoding="utf-8")
+    assert "KEEP=abc" in ef.read_text(encoding="utf-8")
+    assert env.unset_env_var("TEST_TOKEN", root=tmp_path) is True
+    assert "TEST_TOKEN=" not in ef.read_text(encoding="utf-8")
+
+    # conductor TEMPLATE must satisfy its own validator (once prompt placeholder is filled)
+    tpl = dict(conductor.TEMPLATE)
+    tpl["prompt"] = "Make a Short"
+    tpl["kind"] = "short"
+    tpl["topic_hint"] = None
+    tpl["pillar"] = None
+    tpl["duration_s"] = None
+    tpl["stop_after"] = None
+    tpl["wordless"] = False
+    tpl["gates"] = {"topic_pick": "auto", "script_lock": "pause", "audio_listen": "pause", "final_approval": "pause"}
+    tpl["publish"] = {"mode": "schedule", "at_ist": None}
+    assert conductor.normalise(tpl)["runners"][1] == "antigravity"
+
+    # build.check_cues rejects unknown SFX registry names
+    import pytest
+    with pytest.raises(SystemExit, match="unknown SFX name"):
+        build.check_cues({"bgm": {"key": "D", "mode": "minor", "tempo": 90, "progression": ["i", "VI"], "instruments": {"pad": "saw", "bass": "roots", "pulse": "arp", "drums": "none"}, "colour": {"brightness": 0.4, "reverb": 1.0}}, "sfx": [{"name": "not_a_real_sfx", "t": 0.5}]})
+
+
+def test_align_ignores_non_english_chars_in_visual_direction(tmp_path) -> None:
+    ep = tmp_path / "ep"
+    (ep / "story").mkdir(parents=True)
+    (ep / "audio" / "voice").mkdir(parents=True)
+    (ep / "story" / "script.md").write_text(
+        "# Script: Test\n\n## B01 · hook · 1.5 s\nNARRATOR: Hello world.\nVISUAL: Sign shows 日本語 label\n",
+        encoding="utf-8",
+    )
+    wav = standin.babble([(0.05, 1.2)], seed=4, total=1.4)
+    write_wav(ep / "audio" / "voice" / "voice.wav", wav)
+    doc = align.align_episode(
+        ep, transcriber=lambda _p: ([{"word": "Hello", "start": 0.1, "end": 0.5}, {"word": "world.", "start": 0.55, "end": 1.0}], "Hello world.")
+    )
+    assert doc["transcript_check"]["ok"] is True

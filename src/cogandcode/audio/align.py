@@ -259,8 +259,7 @@ def align_episode(
     rms = float(np.sqrt(np.mean(mono ** 2))) if len(mono) else 0.0
 
     expected_tokens, is_wordless = _extract_expected_words(ep_dir)
-    script_path = ep_dir / STAGES[2] / "script.md"
-    raw_expected = script_path.read_text(encoding="utf-8") if script_path.exists() else ""
+    raw_expected = " ".join(expected_tokens)
     if rms < MIN_VOICE_RMS and not is_wordless:
         raise SystemExit(f"cog-align: {wav_path.name} appears silent (rms={rms:.6f}); check voice output before proceeding")
 
@@ -316,7 +315,8 @@ def align_episode(
     }
     words_out = voice_dir / "words.json"
     words_out.write_text(json.dumps(out_doc, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    _write_srt(words, voice_dir / "captions.srt")
+    if check["ok"]:
+        _write_srt(words, voice_dir / "captions.srt")
     return out_doc
 
 

@@ -50,6 +50,8 @@
     "command(.venv/Scripts/python.exe -m cogandcode.cli.yt videos delete)",
     "command(.venv\\Scripts\\python.exe -m cogandcode.cli.yt videos update)",
     "command(.venv/Scripts/python.exe -m cogandcode.cli.yt videos update)",
+    "command(.venv\\Scripts\\python.exe -m cogandcode.cli.yt videos thumbnail)",
+    "command(.venv/Scripts/python.exe -m cogandcode.cli.yt videos thumbnail)",
     "command(npx hyperframes)",
     "command(npm run render)",
     "command(ffmpeg)",

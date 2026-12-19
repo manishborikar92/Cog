@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 
+from .env import load_env
 from .paths import repo_root
 
 
@@ -40,12 +41,13 @@ def _npx_cached_cli(version: str) -> Path | None:
 
 def find_cli(root: Path | None = None) -> Path | None:
     """Locate HyperFrames CLI: HYPERFRAMES_CLI -> local node_modules -> pinned npx cache -> plugin-cli."""
+    base = root or repo_root()
+    load_env(base)
     env = os.environ.get("HYPERFRAMES_CLI", "").strip()
     if env:
         p = Path(env).expanduser()
         if p.is_file():
             return p
-    base = root or repo_root()
     local_candidates = [
         base / "node_modules" / "hyperframes" / "bin" / "hyperframes.mjs",
         base / "node_modules" / "hyperframes" / "dist" / "cli.js",

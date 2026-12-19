@@ -8,7 +8,7 @@ description: Single +7d post-publish retrospective mapping YouTube retention and
 Run once at `+7 days` after publish to turn real audience data into concise, durable learnings.
 
 ## Steps
-1. Pull metrics (read-only): `.venv\Scripts\cog.exe metrics pull <id> --window 7d` and `.venv\Scripts\cog-yt.exe analytics retention <youtube_id>` (plus `cog episode status <id>`).
+1. Pull metrics (read-only): `.venv\Scripts\cog.exe metrics pull --video <youtube_id> --window 7d` and `.venv\Scripts\cog-yt.exe analytics retention --video-id <youtube_id>` (plus `cog episode status <id>`).
 2. Read `episodes/<id>/story/script.md`, `story/direction.md`, `animation/shot_plan.md`, `qa/video_review.json`, and `docs/templates/retro.md`.
 3. Map retention drops, swipe-away point, replays, and comments directly to exact beat IDs and animation/audio choices.
 4. Write `episodes/<id>/retro.md` (single consolidated retrospective at episode root).

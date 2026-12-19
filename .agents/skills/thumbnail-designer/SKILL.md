@@ -18,6 +18,6 @@ Create **one** bold, high-contrast coded 9:16 HTML/SVG thumbnail in parallel wit
 4. Author `episodes/<id>/thumbnail/designs/main/index.html` using `render/brand/` tokens & fonts.
 5. Build & validate **once**:
    - `.venv\Scripts\cog-thumb.exe build <id>`
-   - `.venv\Scripts\cog-thumb.exe check <id>` (produces `thumbnail/thumbnail_report.json`)
+   - `.venv\Scripts\cog-thumb.exe check <id>` (produces `thumbnail/thumbnail_report.json`; if `render/final.mp4` does not exist yet, `not_a_frame` is deferred until the Producer re-runs `cog-thumb check <id>` after `cog-finalize`).
 6. Register asset via `cog asset add episodes/<id>/thumbnail/thumbnail.jpg --episode <id> --kind thumbnail --origin code --licence "original code-drawn artwork"`.
 7. Halt and report on critical failure; reply in 10 lines or fewer.

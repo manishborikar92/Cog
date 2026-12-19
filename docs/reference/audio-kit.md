@@ -121,7 +121,7 @@ They show the levers: tempo and the pulse layer set the motion, the mode and pro
 - A cue is placed with `t` (absolute seconds) or `beat` + `offset` (seconds into that beat).
 - For `reveal_hit`, the time is the **impact**; the swell starts 0.35 s earlier.
 - `gain_db` defaults to −6, `pan` to 0 (−1 left … 1 right), `seed` to the cue's index.
-- `"sections": "auto"` sets BGM energy per beat from its arc (hook 0.6, stakes 0.45, obstacle 0.35, twist 0.85, payoff 0.7, loop 0.5). A list of `{"start", "energy"}` overrides it.
+- `"sections": "auto"` sets BGM energy per beat from its arc (`hook 0.65`, `stakes 0.45`, `obstacle 0.35`, `twist 0.85`, `payoff 0.72`, `loop 0.5`). A list of `{"start", "energy"}` overrides it.
 - `scaffold` writes a draft: a BGM score skeleton whose every creative field is `TODO`, a `reveal_hit` on the first twist, and one cue per storyboard SFX note. A note that is already a registry name (for example `latch_click`) keeps it; anything else becomes `TODO`. A beat's cues are spread evenly across it as a starting point, so tune the offsets to the picture. `scaffold` will not overwrite an existing `cues.json` without `--force`.
 - `render` refuses to run while any `TODO` is left in the SFX names or the score, when the score is invalid (it lists every problem), or when `"bgm"` still names a `"preset"`.
 
@@ -135,7 +135,7 @@ They show the levers: tempo and the pulse layer set the motion, the mode and pro
 | `audio/mix/stems/voice.wav`, `sfx.wav` | Pre-master voice and SFX stems at mix level for per-word masking checks |
 | `audio/mix/mix_report.json` | Master loudness/TP, ducking depth, `stereo` AAC probe, `masking` results, BGM metadata, and `library_assets` |
 
-Unless `--no-register` is given, `render` registers `sfx.wav`, `bgm.wav` and `mix.wav` with `cog asset add --origin code`.
+Unless `--no-register` is given, `render` registers `sfx.wav`, `bgm.wav`, and `mix.wav` with provenance matching actual sources (library origin/licence when library clips/tracks are used, else `code`).
 
 `render` exits non-zero when any of the three checks fails: the master targets, the stereo AAC probe (`stereo.pass`) or the masking check (`masking.pass`). It prints each masked word (`MASKED B03 13.24-13.90 s 'shatters.' …`) and each crowded one.
 
@@ -173,4 +173,4 @@ A near-mono master is cheap for the AAC encoder to code, so at 384k it can come 
 - `tests/unit/test_audio_width.py`: the width stage keeps the mono fold-down identical and is deterministic, leaves wide beds alone, and a mix of mono beds under dense narration still clears the 340 kbps AAC floor.
 - `tests/unit/test_audio_masking.py`: an SFX on a word is caught as masked, a quiet one is clear, words with no SFX are skipped, and the voice timeline is read.
 - `tests/unit/test_audio_bgm.py`: every example renders deterministically, numerals and chord names agree, each spec field changes the music, bad or `TODO` scores and preset names are refused, and `scaffold` writes a score skeleton.
-- `tests/unit/test_cast_offline.py`: `cast` segmenting, the dry run, voice assembly and beat windows, at 0 credits.
+- `tests/unit/test_redesign_contracts.py`: single-narrator `generate --dry-run`, `CHARACTER:` rejection, `wordless` detection, `align.py` empty-norm/non-English rejection, single-video-reviewer contract, hardened permissions, and `characters.js` checks.

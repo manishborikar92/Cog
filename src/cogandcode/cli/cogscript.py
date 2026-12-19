@@ -94,7 +94,7 @@ def parse(text: str) -> dict:
         if "VISUAL" not in b.directions:
             errors.append(f"{b.id}: missing VISUAL line (mute test needs it)")
         if "<break" in " ".join(ln.raw for ln in b.lines):
-            errors.append(f"{b.id}: SSML <break> is not allowed; use [pause N]")
+            errors.append(f"{b.id}: SSML <break> is not allowed; use punctuation (—, ..., ,) or inline [audio tags]")
     if not beats:
         errors.append("no beats found")
     elif beats[0].duration_s > 2.0:

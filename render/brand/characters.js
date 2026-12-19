@@ -49,9 +49,16 @@
     const rim = o.rim || "var(--rim, #93c6ff)";
     const ink = o.ink || "var(--ink-0, #06090f)";
 
-    const root = el("g", { id, transform: `translate(${o.x || 0}, ${o.y || 0}) scale(${scale})` }, parent);
-    const flip = el("g", { id: `${id}-flip`, transform: `scale(${facing}, 1)` }, root);
+    const root = el("g", { id }, parent);
+    const flip = el("g", { id: `${id}-flip` }, root);
     const body = el("g", { id: `${id}-body` }, flip);
+    const breath = el("g", { id: `${id}-breath` }, body);
+    let posX = Number(o.x || 0);
+    let eyeScaleY = 1.0;
+    if (window.gsap) {
+      window.gsap.set(root, { x: posX, y: Number(o.y || 0), scale });
+      window.gsap.set(flip, { scaleX: facing, scaleY: 1 });
+    }
 
     // Subtle ground contact shadow
     el("ellipse", { cx: 0, cy: 118, rx: 38, ry: 8, fill: ink, opacity: 0.42 }, body);
@@ -70,7 +77,7 @@
     el("rect", { x: 2, y: 108, width: 22, height: 9, rx: 4, fill: ink }, shinR);
 
     // Back arm
-    const torso = el("g", { id: `${id}-torso` }, body);
+    const torso = el("g", { id: `${id}-torso` }, breath);
     const uArmL = el("g", { id: `${id}-uArmL` }, torso);
     el("rect", { x: -29, y: -66, width: 13, height: 48, rx: 6, fill: coat, opacity: 0.86 }, uArmL);
     const fArmL = el("g", { id: `${id}-fArmL` }, uArmL);
@@ -159,6 +166,7 @@
       setExpression(tl, at, exprName, eOpts) {
         const ex = EXPRESSIONS[exprName] || EXPRESSIONS.neutral;
         const dur = (eOpts && eOpts.duration) ?? 0.22;
+        eyeScaleY = ex.eyeScaleY;
         tl.to(browL, { rotation: ex.browL, y: ex.browLY, duration: dur, ease: "power2.out" }, at);
         tl.to(browR, { rotation: ex.browR, y: ex.browRY, duration: dur, ease: "power2.out" }, at);
         tl.to(rig.eyes, { scaleY: ex.eyeScaleY, duration: dur, ease: "power2.out" }, at);
@@ -183,7 +191,7 @@
         let phase = 0;
         while (t < end - 0.1) {
           const half = Math.min(period / 2, end - t);
-          tl.to(torso, { y: phase ? 0 : -amp, scaleY: phase ? 1 : 1.012, duration: half, ease: "sine.inOut", svgOrigin: "0px 14px" }, t);
+          tl.to(breath, { y: phase ? 0 : -amp, scaleY: phase ? 1 : 1.012, duration: half, ease: "sine.inOut", svgOrigin: "0px 14px" }, t);
           t += half;
           phase = 1 - phase;
         }
@@ -193,8 +201,9 @@
         const r = CC.rand(seed ?? `${id}-blink`);
         let t = start + r.range(1.1, 2.6);
         while (t < end - 0.2) {
+          const targetEye = eyeScaleY;
           tl.to(rig.eyes, { scaleY: 0.08, duration: 0.05, ease: "power1.in" }, t);
-          tl.to(rig.eyes, { scaleY: 1, duration: 0.07, ease: "power1.out" }, t + 0.06);
+          tl.to(rig.eyes, { scaleY: targetEye, duration: 0.07, ease: "power1.out" }, t + 0.06);
           t += r.range(2.4, 4.6);
         }
         return rig;
@@ -202,8 +211,8 @@
       walk(tl, at, dx, steps, wOpts) {
         const count = Math.max(1, steps || 4);
         const stepDur = ((wOpts && wOpts.duration) ?? count * 0.34) / count;
-        const startX = Number(o.x || 0);
-        tl.to(root, { x: startX + dx, duration: stepDur * count, ease: "none" }, at);
+        posX += dx;
+        tl.to(root, { x: posX, duration: stepDur * count, ease: "none" }, at);
         for (let i = 0; i < count; i++) {
           rig.setPose(tl, at + i * stepDur, i % 2 === 0 ? "stepA" : "stepB", { duration: stepDur * 0.9, ease: "sine.inOut" });
         }

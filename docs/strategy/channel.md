@@ -52,11 +52,11 @@ How the next pillar is chosen (deficit score, performance multiplier, run limits
 | Duration | **Story-driven (`<= 180 s` platform ceiling)**—never padded or squeezed into an arbitrary 40–60 s band. Trim fluff while keeping clarity and narrative payoff complete. |
 | Cadence | The first Short is the system test. After it, **one Short per day**, with a buffer of 1–2 finished Shorts. |
 | Time zone | Times without a zone mean **IST (Asia/Kolkata, UTC+05:30)**. Uploads are scheduled in UTC. |
-| Publishing | Every Short stops for your approval before upload, unless your prompt says **"no review needed"**. QA always runs. |
+| Publishing | Every Short stops for owner approval at `final_approval` before upload. QA and one AI video review always run. |
 
 ## KPIs
 
-**Per Short, at +7 d Stage 7 retro** (from `cog metrics pull`, plus manual Studio entries):
+**Per Short, at `+7d` retro** (from `cog metrics pull`, plus manual Studio entries):
 
 | Metric | Target | If missed |
 | --- | --- | --- |
@@ -75,4 +75,4 @@ AdSense for YouTube is created and linked **only inside YouTube Studio → Earn*
 
 ## Learning loop
 
-Every published Short writes metric snapshots at Stage 7 (`+7 d` consolidated retro, plus optional 28 d tracking). The Retro Analyst turns them into `learnings` rows: a heuristic, its evidence, its sample size and its status. Every ideation stage reads those learnings through `cog brief`. A heuristic only becomes a rule once n ≥ 5. Details are in [decision rules](decision-rules.md).
+Every published Short writes metric snapshots at the `+7d` consolidated retro (plus optional `28d` tracking). The Retro Analyst turns them into `learnings` rows: a heuristic, its evidence, its sample size and its status. Every research brief reads those learnings through `cog brief`. A heuristic only becomes a rule once `n >= 5`. Details are in [decision rules](decision-rules.md).

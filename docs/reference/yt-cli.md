@@ -6,7 +6,7 @@
 .venv\Scripts\cog-yt.exe [--json] [--client-secrets PATH] [--token PATH] <group> <command> …
 ```
 
-- Credentials are kept outside the repo, in `%USERPROFILE%\.config\cog-and-code\`: `client_secret.json` and `token.json`. The environment variables `YT_CLIENT_SECRETS` and `YT_TOKEN_PATH` override these paths.
+- Credentials live directly in `.env.local` as inline single-line JSON env vars: `YT_CLIENT_SECRETS_JSON` and `YT_TOKEN_JSON` (no `%USERPROFILE%\.config\cog-and-code\` defaults or fallbacks). `auth login` and automatic token refresh update `YT_TOKEN_JSON` in `.env.local`.
 - `--json` gives machine-readable output. Every write or delete command accepts `--dry-run`.
 - **Privacy defaults to `unlisted`**, because the API makes an upload public when privacy is omitted. Scheduled uploads (`--publish-at`) use YouTube scheduled publishing: private until the publish time, then YouTube makes them public automatically.
 

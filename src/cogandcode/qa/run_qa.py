@@ -305,9 +305,20 @@ def hf_report(scenes: Path) -> dict | None:
     cli = find_cli()
     if cli is None or not cli.exists():
         return None
-    subprocess.run(cli_cmd(cli, "check", "--json", "."), cwd=scenes, capture_output=True, timeout=900)
-    files = sorted(glob.glob(str(scenes / ".hyperframes" / "artifacts" / "checks" / "*.json")), key=os.path.getmtime)
-    return json.loads(Path(files[-1]).read_text(encoding="utf-8")) if files else None
+    checks_dir = scenes / ".hyperframes" / "artifacts" / "checks"
+    before = set(glob.glob(str(checks_dir / "*.json")))
+    p = subprocess.run(cli_cmd(cli, "check", "--json", "."), cwd=scenes, capture_output=True, text=True, timeout=900)
+    after = sorted(set(glob.glob(str(checks_dir / "*.json"))) - before, key=os.path.getmtime)
+    if after:
+        return json.loads(Path(after[-1]).read_text(encoding="utf-8"))
+    if p.stdout.strip().startswith("{"):
+        try:
+            return json.loads(p.stdout)
+        except json.JSONDecodeError:
+            pass
+    if p.returncode != 0:
+        return {"ok": False, "errors": [(p.stderr or p.stdout).strip()[:400] or f"hyperframes check exited {p.returncode}"]}
+    return None
 
 
 def run(

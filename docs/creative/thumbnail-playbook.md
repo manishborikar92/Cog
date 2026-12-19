@@ -60,7 +60,7 @@ Each pattern only works when it carries *this* story's specific twist. A thumbna
 
 ## 7. What our own data teaches (retro-maintained)
 
-At each Stage 7 (`+7 d`) retro, record the thumbnail's concept pattern, emotion, headline form and click-through rate (Home and Suggested in the first 24 h, per [YouTube Help](https://support.google.com/youtube/answer/12340300)), then add a line here when a pattern clearly wins or loses.
+At each `+7d` retro (`retro.md`), record the thumbnail's concept pattern, emotion, headline form and click-through rate (Home and Suggested in the first 24 h, per [YouTube Help](https://support.google.com/youtube/answer/12340300)), then add a line here when a pattern clearly wins or loses.
 
 | Episode | Pattern | Emotion | Headline form | CTR (24 h) | Lesson |
 | --- | --- | --- | --- | --- | --- |

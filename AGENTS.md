@@ -12,7 +12,7 @@ All numeric constants, safe zones, schemas, rubric weights, and quality bars liv
 4. **Database writes only through `cog`.** Never run raw SQL or use the `postgres` superuser.
 5. **Strict one-pass discipline.** Voice synthesis (`cog-voice generate`), script cold read (`viewer`), video review (Antigravity `video-reviewer` **OR** Claude `frame-reviewer`, **never both**), delivery render, and YouTube upload run **once**. Never auto-retry or add AI audio review. On a critical failure, halt immediately, report root cause + fix plan, and wait for owner approval.
 6. **Verified facts.** Every factual claim maps to a PostgreSQL claim (`cog claim add`) with `>= 2` independent sources (`>= 3` claims per episode). Hedge where credible sources disagree. Never invent a source.
-7. **Secrets & git.** `.env.local` and `%USERPROFILE%\.config\cog-and-code\` stay out of git and chat. Never run `git add`, `git commit`, or `git push` unless asked in the current turn.
+7. **Secrets & git.** `.env.local` holds all project secrets and configuration (nothing in `%USERPROFILE%\.config\cog-and-code\`) and stays out of git and chat. Never run `git add`, `git commit`, or `git push` unless asked in the current turn.
 8. **Downloads & preserved renders.** Ask the owner by name/source/size before downloading any new library, kit, or model. Never overwrite an approved render or modify historical archive episodes (`episodes/2026-12-09-ep001-*`, `ep002-*`, `ep003-*`).
 
 ## Roles & Functional Workflow

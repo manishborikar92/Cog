@@ -52,7 +52,7 @@ STAGE_CONTRACTS = {
     4: "animation/shot_plan.md, animation/scenes/index.html, scenes/data/timeline.js, render/final.mp4, "
        "episode_visuals in DB; plus thumbnail/brief.md, designs/main/index.html, thumbnail.jpg & passing "
        "non-deferred thumbnail_report.json + asset in DB",
-    5: "qa/qa_report.md, checks.json, findings.json, video_review.json (1 AI reviewer: antigravity OR claude, never both); "
+    5: "qa/qa_report.md, checks.json, auto_findings.json, video_review.json (1 AI reviewer: antigravity OR claude, never both); "
        "passing qa_run in DB; publish/metadata.json, upload_plan.json & approval_packet.md ready for final_approval",
     6: "final_approval gate; single scheduled private upload verified + videos row in DB (unless publish=none); "
        "retro.md at episode root completes +7d post-publish retro",

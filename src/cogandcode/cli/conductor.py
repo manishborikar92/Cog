@@ -16,7 +16,7 @@ from zoneinfo import ZoneInfo
 from cogandcode.core.env import load_env
 from cogandcode.core.episodes import AGY_RUN_STAGES, CLAUDE_ONLY, PUBLISH_STAGE, STAGE_NAMES, STAGES, cog_cmd
 from cogandcode.core.hyperframes import find_cli
-from cogandcode.core.paths import repo_root, user_config_dir
+from cogandcode.core.paths import repo_root
 
 ROOT = repo_root()
 COG = cog_cmd()
@@ -45,7 +45,7 @@ TEMPLATE = {
         "mode": "schedule | none (none: metadata and approval packet only, no upload)",
         "at_ist": "YYYY-MM-DD HH:MM in IST, or null (null: next free day 18:00 IST)",
     },
-    "runners": {"1": "antigravity (allowed for full stage 1 & 7 retro; thumbnail/metadata use cog-agy turn)"},
+    "runners": {"1": "antigravity"},
     "notes": ["<one-line note for anything special the owner asked>"],
 }
 
@@ -286,10 +286,8 @@ def preflight(stages: set[int], antigravity: bool = False) -> list[dict]:
         )
         add("render kit vendored", (ROOT / "render" / "vendor" / "gsap.min.js").exists(), "render/vendor/gsap.min.js")
     if 3 in stages:
-        cfg = user_config_dir()
-        key_file = Path(os.environ.get("ELEVENLABS_KEY_PATH") or cfg / "elevenlabs_api_key")
-        has_key = bool(os.environ.get("ELEVENLABS_API_KEY", "").strip()) or key_file.is_file()
-        add("ElevenLabs key present (value not shown)", has_key, "ELEVENLABS_API_KEY or cog-voice auth set-key")
+        has_key = bool(os.environ.get("ELEVENLABS_API_KEY", "").strip())
+        add("ElevenLabs key present (value not shown)", has_key, "ELEVENLABS_API_KEY in .env.local or environment")
         if has_key:
             ok, detail = _narrator_check()
             add("narrator voice on this ElevenLabs account", ok, detail)
@@ -354,7 +352,7 @@ def pillar_md(eid: str, sug: dict, chosen: str, override: bool) -> str:
 
 
 def prepare_research_context(eid: str, folder: Path, plan: dict) -> str:
-    """Populate 01_research/channel_brief.md, pillar_decision.md, and DB pillar automatically at startup."""
+    """Populate research/channel_brief.md, pillar_decision.md, and DB pillar automatically at startup."""
     res_dir = folder / STAGES[1]
     res_dir.mkdir(parents=True, exist_ok=True)
     (res_dir / "channel_brief.md").write_text(channel_brief_md(eid, _cog("brief"), plan), encoding="utf-8", newline="\n")

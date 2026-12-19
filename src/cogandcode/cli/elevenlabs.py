@@ -11,12 +11,10 @@ Strictly scoped to spoken voiceover narration ONLY (no SFX, Music,
 Dubbing, Voice Changer, or Image/Video endpoints).
 
 Dependencies:
-    Python 3.9+ standard library only (optional local `ffmpeg` for --normalize).
+    Python 3.10+ standard library only (optional local `ffmpeg` for --normalize).
 
-Environment Variables (optional overrides):
+Environment Variables (loaded from .env.local):
     ELEVENLABS_API_KEY       ElevenLabs API key (xi-api-key)
-    ELEVENLABS_KEY_PATH      Path to stored API key file
-                             (default: ~/.config/cog-and-code/elevenlabs_api_key)
 """
 
 from __future__ import annotations
@@ -39,15 +37,14 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 from cogandcode.cli import cogscript
-from cogandcode.core.env import load_env
+from cogandcode.core.env import load_env, set_env_var, unset_env_var
 
 # ---------------------------------------------------------------------------
 # Constants & Defaults
 # ---------------------------------------------------------------------------
 
 API_BASE_URL = "https://api.elevenlabs.io"
-DEFAULT_CONFIG_DIR = Path.home() / ".config" / "cog-and-code"
-DEFAULT_KEY_PATH = DEFAULT_CONFIG_DIR / "elevenlabs_api_key"
+ELEVENLABS_KEY_ENV = "ELEVENLABS_API_KEY"
 
 # Verified Dec 2026 defaults
 DEFAULT_MODEL_ID = "eleven_v4"
@@ -180,43 +177,16 @@ def _confirm_action(prompt_text: str, force_yes: bool) -> None:
 # API Key Management & HTTP Client (Zero External Dependencies)
 # ---------------------------------------------------------------------------
 
-def resolve_key_path(args: argparse.Namespace) -> Path:
-    load_env()
-    raw = getattr(args, "key_file", None) or os.environ.get("ELEVENLABS_KEY_PATH")
-    return Path(raw).expanduser() if raw else DEFAULT_KEY_PATH
-
-
 def load_api_key(args: argparse.Namespace) -> str:
     load_env()
-    env_key = os.environ.get("ELEVENLABS_API_KEY", "").strip()
+    env_key = os.environ.get(ELEVENLABS_KEY_ENV, "").strip()
     if env_key:
         return env_key
-    key_path = resolve_key_path(args)
-    if key_path.is_file():
-        file_key = key_path.read_text(encoding="utf-8").strip()
-        if file_key:
-            return file_key
     raise CLIError(
-        "ElevenLabs API key not found.\n"
-        "Set ELEVENLABS_API_KEY in your environment, or run:\n"
+        f"{ELEVENLABS_KEY_ENV} not found in environment or .env.local.\n"
+        "Set it directly in .env.local, or run:\n"
         "  .venv\\Scripts\\cog-voice.exe auth set-key"
     )
-
-
-def save_api_key_secure(key_path: Path, api_key: str) -> None:
-    cleaned = api_key.strip()
-    if not cleaned:
-        raise CLIError("API key cannot be empty.")
-    key_path.parent.mkdir(parents=True, exist_ok=True)
-    try:
-        os.chmod(key_path.parent, 0o700)
-    except OSError:
-        pass
-    key_path.write_text(cleaned + "\n", encoding="utf-8")
-    try:
-        os.chmod(key_path, stat.S_IRUSR | stat.S_IWUSR)  # 0o600
-    except OSError:
-        pass
 
 
 def format_api_error(status: int, body_bytes: bytes) -> str:
@@ -642,7 +612,6 @@ def build_tts_request_body(
 # ---------------------------------------------------------------------------
 
 def auth_set_key(args: argparse.Namespace) -> None:
-    key_path = resolve_key_path(args)
     if args.from_stdin:
         key_val = sys.stdin.read().strip()
     else:
@@ -650,29 +619,29 @@ def auth_set_key(args: argparse.Namespace) -> None:
             raise CLIError("Pass --from-stdin when setting an API key non-interactively.")
         import getpass
         key_val = getpass.getpass("Enter ElevenLabs API key (input hidden): ").strip()
-    save_api_key_secure(key_path, key_val)
+    if not key_val:
+        raise CLIError("API key cannot be empty.")
+    env_path = set_env_var(ELEVENLABS_KEY_ENV, key_val)
     _emit(
-        {"saved": True, "key_path": str(key_path)},
+        {"saved": True, "env_var": ELEVENLABS_KEY_ENV, "env_file": str(env_path)},
         args.json,
-        lambda d: print(f"Saved ElevenLabs API key securely to {d['key_path']} (permissions 600)."),
+        lambda d: print(f"Saved {d['env_var']} to {d['env_file']}."),
     )
 
 
 def auth_status(args: argparse.Namespace) -> None:
-    key_path = resolve_key_path(args)
-    env_set = bool(os.environ.get("ELEVENLABS_API_KEY", "").strip())
-    file_exists = key_path.is_file()
-    source = "ELEVENLABS_API_KEY env" if env_set else (str(key_path) if file_exists else None)
+    load_env()
+    env_set = bool(os.environ.get(ELEVENLABS_KEY_ENV, "").strip())
+    source = f"{ELEVENLABS_KEY_ENV} (.env.local / env)" if env_set else None
 
     result: Dict[str, Any] = {
-        "configured": bool(source),
+        "configured": env_set,
         "source": source,
-        "key_path": str(key_path),
         "verified": None,
         "tier": None,
         "credits_remaining": None,
     }
-    if args.verify and source:
+    if args.verify and env_set:
         api_key = load_api_key(args)
         sub = api_get_json("/v1/user/subscription", api_key)
         used = int(sub.get("character_count", 0))
@@ -691,14 +660,11 @@ def auth_status(args: argparse.Namespace) -> None:
 
 
 def auth_clear(args: argparse.Namespace) -> None:
-    key_path = resolve_key_path(args)
-    existed = key_path.is_file()
-    if existed:
-        key_path.unlink(missing_ok=True)
+    removed = unset_env_var(ELEVENLABS_KEY_ENV)
     _emit(
-        {"removed": existed, "key_path": str(key_path)},
+        {"removed": removed, "env_var": ELEVENLABS_KEY_ENV},
         args.json,
-        lambda d: print(f"Removed local API key file: {d['key_path']}" if d["removed"] else f"No key file found at {d['key_path']}."),
+        lambda d: print(f"Removed {d['env_var']} from .env.local." if d["removed"] else f"{d['env_var']} was not set."),
     )
 
 
@@ -904,7 +870,7 @@ def generate(args: argparse.Namespace) -> None:
         except Exception:
             existing_meta = {"raw_lock_exists": True}
 
-    # Strict One-Time Generation Guard (docs/standards/asset-policy.md Step 3)
+    # Strict One-Time Generation Guard (docs/standards/asset-policy.md)
     if existing_meta is not None:
         if not args.allow_regenerate:
             raise CLIError(
@@ -1329,23 +1295,22 @@ def build_parser() -> argparse.ArgumentParser:
         description="Cog & Code (@cogandcode) — ElevenLabs Voiceover Narration CLI",
     )
     parser.add_argument("--json", action="store_true", help="Output machine-readable JSON.")
-    parser.add_argument("--key-file", help="Path to local API key file (overrides ELEVENLABS_KEY_PATH).")
 
     subparsers = parser.add_subparsers(dest="group", required=True)
 
     # --- auth ---
-    p_auth = subparsers.add_parser("auth", help="Configure or verify ElevenLabs API key.")
+    p_auth = subparsers.add_parser("auth", help="Configure or verify ELEVENLABS_API_KEY in .env.local.")
     sp_auth = p_auth.add_subparsers(dest="action", required=True)
 
-    p_auth_set = sp_auth.add_parser("set-key", help="Save your ElevenLabs API key securely (chmod 600).")
+    p_auth_set = sp_auth.add_parser("set-key", help="Save ELEVENLABS_API_KEY into .env.local.")
     p_auth_set.add_argument("--from-stdin", action="store_true", help="Read API key from stdin.")
     p_auth_set.set_defaults(func=auth_set_key)
 
-    p_auth_st = sp_auth.add_parser("status", help="Check local API key status (0 credits).")
+    p_auth_st = sp_auth.add_parser("status", help="Check ELEVENLABS_API_KEY status (0 credits).")
     p_auth_st.add_argument("--verify", action="store_true", help="Verify key against /v1/user/subscription (0 credits).")
     p_auth_st.set_defaults(func=auth_status)
 
-    p_auth_clr = sp_auth.add_parser("clear", help="Delete the locally stored API key file.")
+    p_auth_clr = sp_auth.add_parser("clear", help="Remove ELEVENLABS_API_KEY from .env.local.")
     p_auth_clr.set_defaults(func=auth_clear)
 
     # --- account ---

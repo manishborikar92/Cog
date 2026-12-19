@@ -68,7 +68,7 @@ def test_publish_dry_run_and_gate_enforcement(tmp_path, monkeypatch) -> None:
     monkeypatch.setattr(
         publish,
         "YT",
-        publish.YT + ["--token", str(tmp_path / "no-token.json"), "--client-secrets", str(tmp_path / "no-secrets.json")],
+        publish.YT + ["--token-json", "", "--client-secrets-json", ""],
     )
 
     day = (dt.datetime.now(publish.IST) + dt.timedelta(days=10)).date()

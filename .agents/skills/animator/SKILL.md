@@ -21,4 +21,4 @@ Author cinematic, story-driven HyperFrames scenes synced to `audio/voice/words.j
 4. Validate live HTML **once**:
    - `npx hyperframes check --json` (inside `animation/scenes/`).
    - One targeted `npx hyperframes snapshot --review` inspecting hook, twist, payoff, character poses, caption clearance, and loop seam.
-5. Render **once** at delivery quality (`npx hyperframes render --quality delivery` → `render/picture.mp4`), mux with master audio (`.venv\Scripts\cog-finalize.exe --episode <id>` → `render/final.mp4`), and record `.venv\Scripts\cog.exe visual set <id> --summary "..."`.
+5. Render **once** at delivery quality (`npx hyperframes render --quality delivery` → `render/picture.mp4`), mux with master audio (`.venv\Scripts\cog-finalize.exe --episode <id>` → `render/final.mp4`), re-run `.venv\Scripts\cog-thumb.exe check <id>` so `not_a_frame` clears `deferred`, and record `.venv\Scripts\cog.exe visual set <id> --summary "..."`.

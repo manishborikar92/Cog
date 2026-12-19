@@ -35,6 +35,7 @@ Orchestrate one **Cog & Code (`@cogandcode`)** English Short cleanly in a single
    - `cog stage start <id> 4 --runner claude`
    - Launch thumbnail in parallel: `.venv\Scripts\cog-agy.exe turn --skill thumbnail-designer --episode <id> --message "Build thumbnail/ for <id> per thumbnail-designer skill."`
    - Follow `.claude/skills/animator/SKILL.md`: `cog-scene scaffold <id> [--three]`, bespoke HTML/SVG/GSAP (+ `kit/brand/characters.js` for non-speaking characters), `hyperframes check --json`, 1 `snapshot --review`, 1 `--quality delivery` render, `cog-finalize --episode <id>`, `cog visual set <id> --summary "..."`.
+   - Re-run `.venv\Scripts\cog-thumb.exe check <id>` **after** `cog-finalize` so `not_a_frame` clears `deferred` before `cog stage finish <id> 4`.
    - `cog stage finish <id> 4`
 6. **QA, Single Video Review & Publish Packet (`qa/` & `publish/`)**
    - `cog stage start <id> 5 --runner claude`
@@ -42,7 +43,7 @@ Orchestrate one **Cog & Code (`@cogandcode`)** English Short cleanly in a single
    - Run **one** AI video reviewer (never both) → `qa/video_review.json`:
      - Default: `.venv\Scripts\cog-agy.exe turn --skill video-reviewer --episode <id> --message "Review render/final.mp4 natively and write qa/video_review.json."`
      - Fallback (only if Antigravity unavailable): `.claude/agents/frame-reviewer.md`.
-   - Record QA (`cog qa record <id> --verdict ... --checks qa/checks.json --findings qa/findings.json`), write `qa/qa_report.md`. Halt if any blocker/major fails.
+   - Record QA (`.venv\Scripts\cog.exe qa record <id> --verdict pass|fail --checks episodes/<id>/qa/checks.json --findings episodes/<id>/qa/auto_findings.json`), write `qa/qa_report.md`. Halt if any blocker/major fails.
    - `.venv\Scripts\cog-agy.exe turn --skill publisher --episode <id> --message "Draft publish/metadata.json for <id> (do not upload)."`
    - `.venv\Scripts\cog-publish.exe dry-run <id> [--at "YYYY-MM-DD HH:MM"]` (writes `upload_plan.json` & `approval_packet.md`).
    - `cog stage finish <id> 5`

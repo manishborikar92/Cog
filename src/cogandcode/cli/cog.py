@@ -287,12 +287,20 @@ def cmd_preflight(args):
         ok=lambda p: bool(p.stdout.strip()),
         show=lambda p: (p.stdout.strip().splitlines() or ["(no models listed — see SETUP.md, Antigravity)"])[0],
     )
-    tok = Path(os.environ.get("YT_TOKEN_PATH", Path.home() / ".config" / "cog-and-code" / "token.json"))
-    if tok.exists():
-        age = (dt.datetime.now() - dt.datetime.fromtimestamp(tok.stat().st_mtime)).days
-        checks["youtube_token"] = {"ok": age < 6, "detail": f"token age {age} d (Testing-mode tokens expire at 7 d)"}
+    raw_tok = os.environ.get("YT_TOKEN_JSON", "").strip()
+    if raw_tok:
+        try:
+            tok_data = json.loads(raw_tok)
+            exp = tok_data.get("expiry")
+            has_refresh = bool(tok_data.get("refresh_token"))
+            checks["youtube_token"] = {
+                "ok": bool(tok_data.get("token") or has_refresh),
+                "detail": f"YT_TOKEN_JSON configured in .env.local (expiry {exp or 'unknown'})",
+            }
+        except json.JSONDecodeError:
+            checks["youtube_token"] = {"ok": False, "detail": "YT_TOKEN_JSON in .env.local is invalid JSON"}
     else:
-        checks["youtube_token"] = {"ok": False, "detail": f"no token at {tok}"}
+        checks["youtube_token"] = {"ok": False, "detail": "YT_TOKEN_JSON not set in .env.local (run cog-yt auth login)"}
     sk = ROOT / ".claude" / "skills"
     checks["skills_junction"] = {
         "ok": sk.exists() and (sk / "producer" / "SKILL.md").is_file(),
@@ -391,7 +399,7 @@ def next_action(ep, gates, runs) -> str:
         )
     g = {x["gate"]: x for x in gates}
     need = GATE_BEFORE_STAGE.get(s)
-    if need and not (s == PUBLISH_STAGE and opts.get("publish") == "none"):
+    if need and not (s == PUBLISH_STAGE and opts.get("publish") == "none") and not (need == "audio_listen" and opts.get("wordless")):
         cur_gate = g.get(need)
         if not cur_gate or cur_gate["status"] != "passed":
             return f"gate '{need}' must pass before {STAGE_NAMES[s]}: cog gate pass {ep['id']} {need}"
@@ -688,9 +696,9 @@ def lock_problems(d: Path, owner: bool = False) -> list[str]:
     rev = _need_json(d, f"{story_dir}/viewer_read.json", errs)
     if rev is not None:
         verdict = str(rev.get("verdict", "")).lower() if isinstance(rev, dict) else ""
-        if verdict not in ("pass", "revise", "fail"):
-            errs.append(f"{story_dir}/viewer_read.json: verdict must be 'pass', 'revise', or 'fail'")
-        elif verdict in ("revise", "fail") and not owner:
+        if verdict not in ("pass", "fail"):
+            errs.append(f"{story_dir}/viewer_read.json: verdict must be 'pass' or 'fail'")
+        elif verdict == "fail" and not owner:
             errs.append(
                 f"{story_dir}/viewer_read.json flagged issues: halt and report viewer findings + fix plan to the owner "
                 "(owner may still pass lock with --by user)"
@@ -717,9 +725,9 @@ def _check_video_review(d: Path, e: list[str]) -> None:
     elif mode != expected_mode[reviewer]:
         e.append(f"{qa_dir}/video_review.json: reviewer '{reviewer}' must use inspection_mode '{expected_mode[reviewer]}'")
     fv = str(fr.get("verdict", "")).lower()
-    if fv not in ("pass", "revise", "fail"):
-        e.append(f"{qa_dir}/video_review.json verdict must be 'pass', 'revise', or 'fail'")
-    elif fv in ("revise", "fail"):
+    if fv not in ("pass", "fail"):
+        e.append(f"{qa_dir}/video_review.json verdict must be 'pass' or 'fail'")
+    elif fv == "fail":
         e.append(f"{qa_dir}/video_review.json flagged issues (halt and report findings to owner)")
 
 
@@ -781,9 +789,9 @@ def validate(cur, ep: dict, stage: int) -> dict:
         rev = _need_json(d, f"{st_dir}/viewer_read.json", e)
         if rev is not None:
             verdict = str(rev.get("verdict", "")).lower() if isinstance(rev, dict) else ""
-            if verdict not in ("pass", "revise", "fail"):
-                e.append(f"{st_dir}/viewer_read.json: verdict must be 'pass', 'revise', or 'fail'")
-            elif verdict in ("revise", "fail") and not owner:
+            if verdict not in ("pass", "fail"):
+                e.append(f"{st_dir}/viewer_read.json: verdict must be 'pass' or 'fail'")
+            elif verdict == "fail" and not owner:
                 e.append(f"{st_dir}/viewer_read.json flagged issues (present findings + fix plan to owner)")
         if g and g["status"] == "passed" and sp and g["script_hash"] != sha256_file(sp):
             e.append(f"script.md changed after script_lock; re-lock (cog gate pass ... script_lock) before {au_dir}")
@@ -805,6 +813,7 @@ def validate(cur, ep: dict, stage: int) -> dict:
             if not (mr.get("masking") or {}).get("pass", True):
                 e.append("mix_report.json masking check failed (SFX masks spoken word)")
         if not opts.get("wordless"):
+            _need_file(d, f"{au_dir}/voice/voice.wav", e)
             _need_json(d, f"{au_dir}/voice/voice_timeline.json", e)
             wd = _need_json(d, f"{au_dir}/voice/words.json", e)
             tc = (wd.get("transcript_check") or {}) if isinstance(wd, dict) else {}
@@ -1644,12 +1653,12 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--origin", required=True, choices=["code", "cc0_stem", "elevenlabs", "font_ofl", "cc0_library", "royalty_free_library"])
     p.add_argument("--licence", required=True); p.set_defaults(fn=cmd_asset_add)
 
-    p = sub.add_parser("voice", help="voice cast and paid generations")
-    p.add_argument("action", choices=["list", "add", "record-generation"]); p.add_argument("--role", choices=["narrator", "character"])
+    p = sub.add_parser("voice", help="single English narrator registry and paid generations")
+    p.add_argument("action", choices=["list", "add", "record-generation"]); p.add_argument("--role", choices=["narrator"])
     p.add_argument("--name"); p.add_argument("--voice-id"); p.add_argument("--model"); p.add_argument("--settings")
     p.add_argument("--dictionary"); p.add_argument("--episode"); p.add_argument("--voice-db-id", type=int)
     p.add_argument("--characters", type=int); p.add_argument("--credits", type=int); p.add_argument("--lock-hash")
-    p.add_argument("--reason"); p.set_defaults(fn=cmd_voice)
+    p.add_argument("--reason", default="initial"); p.set_defaults(fn=cmd_voice)
 
     qa = sub.add_parser("qa", help="QA results").add_subparsers(dest="cmd", required=True)
     p = qa.add_parser("record")

@@ -9,7 +9,7 @@ Run it from the repo root (PowerShell):
 ```
 
 - `--json` goes **before** the group, and gives machine-readable output.
-- It reads `DATABASE_URL` (and the optional `COG_PG_CONTAINER`, `COG_BACKUP_DIR` and `YT_TOKEN_PATH`) from the gitignored `.env.local`, made from [`.env.local.example`](../../.env.local.example). Real environment variables win.
+- It reads `DATABASE_URL` (and optional `COG_PG_CONTAINER`, `COG_BACKUP_DIR`, `YT_TOKEN_JSON`, `ELEVENLABS_API_KEY`) directly from the gitignored `.env.local`, copied from [`.env.local.example`](../../.env.local.example). Real environment variables win.
 - Exit codes:
   - `0`: OK.
   - `1`: usage, connection or refusal error.
@@ -48,7 +48,7 @@ Run it from the repo root (PowerShell):
 | 2 story | `story/`: `story.md`, `script.md`, `direction.md`, `storyboard.json`, `viewer_read.json` (1 cold read); `script_lock` passed with matching SHA-256 hash |
 | 3 audio | `script_lock` hash still matches `script.md`; `audio/mix/mix.wav`, passing `mix_report.json`; >= 1 audio asset in DB; plus `voice/words.json`, `voice/voice_timeline.json`, `voice/captions.srt`, `voice_generations` row unless wordless |
 | 4 animation & thumbnail | `audio_listen` passed (unless wordless); `animation/shot_plan.md`, `animation/scenes/index.html`, `scenes/data/timeline.js`, `render/final.mp4`, `episode_visuals` row; plus parallel `thumbnail/brief.md`, `designs/main/index.html`, `thumbnail.jpg`, passing `thumbnail_report.json` & thumbnail asset |
-| 5 qa & packet | `qa/qa_report.md`, `checks.json`, `findings.json`, `video_review.json` (1 reviewer: `antigravity` OR `claude`), passing `qa_runs` row; plus `publish/metadata.json`, `upload_plan.json`, `approval_packet.md` ready for `final_approval` |
+| 5 qa & packet | `qa/qa_report.md`, `checks.json`, `auto_findings.json`, `video_review.json` (1 reviewer: `antigravity` OR `claude`), passing `qa_runs` row; plus `publish/metadata.json`, `upload_plan.json`, `approval_packet.md` ready for `final_approval` |
 | 6 publish | `final_approval` gate passed; verified `videos` row (unless `publish=none`) and scheduled private upload |
 | 7 retro (+7 d) | `retro.md` at episode root |
 
@@ -75,9 +75,9 @@ Each tool runs cleanly in one pass (exit 0 on pass, 1 on fail):
 
 | Command | What it does |
 | --- | --- |
-| `brief` | The stage 1 context from `v_channel_brief`: pillar mix, last 10 Shorts, performance, learnings, recent topics and visuals. |
-| `pillar suggest [--episode <id>]` | The stage 2 pick: deficit against 40/25/20/15 over the last 20 committed Shorts (in production counts), a performance multiplier (0.7–1.3, only when n ≥ 5), and the run rules. `--episode` excludes the episode being planned. |
-| `topic add --title T --summary S [--pillar] [--scores JSON] [--episode]` | Adds a candidate. The scores are the 9 rubric criteria, each `{"score": 0–10, "evidence": "…"}`; a score without evidence is refused. |
+| `brief` | The research context from `v_channel_brief`: pillar mix, last 10 Shorts, performance, learnings, recent topics and visuals. |
+| `pillar suggest [--episode <id>]` | Picks the pillar deficit against 40/25/20/15 over the last 20 committed Shorts, a performance multiplier (0.7–1.3, only when n ≥ 5), and run rules. `--episode` excludes the episode being planned. |
+| `topic add --title T --summary S [--pillar] [--scores JSON] [--episode]` | Adds a candidate. Scores use the 10 rubric criteria (`docs/specs/canonical.md`), each `{"score": 0–10, "evidence": "…"}`; a score without evidence is refused. |
 | `topic list <episode>` | That episode's candidates with ids, status and totals. |
 | `topic score <topic_id> --scores JSON` | Stores the scores and the weighted total (0–100). |
 | `topic similar "<text>" [--episode] [--limit]` | Compares the text with the last 60 real Shorts' topics (dry runs, trials and abandoned episodes excluded) using trigram and OR full-text similarity. It marks matches `too_close` (trigram ≥ 0.40 or FTS ≥ 0.04) or `read_manually` (≥ 0.20 or ≥ 0.015). The thresholds are calibrated by `tests/integration/test_topic_similarity.py`. |
@@ -93,12 +93,12 @@ Each tool runs cleanly in one pass (exit 0 on pass, 1 on fail):
 
 | Command | What it does |
 | --- | --- |
-| `asset add <path> --kind K --origin code\|cc0_stem\|elevenlabs\|font_ofl --licence L [--episode]` | Registers the file's provenance (SHA-256). |
-| `voice list` / `voice add --role narrator\|character --name N --voice-id V [--model] [--settings JSON] [--dictionary]` | The voice cast. Only one narrator can be active. |
-| `voice record-generation --episode E --voice-db-id N --characters C --credits C --lock-hash H [--reason]` | Records a paid generation. |
-| `qa record <episode> --verdict pass\|fail\|escalated [--checks checks.json] [--findings findings.json]` | Stores a QA run and its findings. |
+| `asset add <path> --kind K --origin code\|cc0_stem\|elevenlabs\|font_ofl\|cc0_library\|royalty_free_library --licence L [--episode]` | Registers the file's provenance (SHA-256). |
+| `voice list` / `voice add --role narrator --name N --voice-id V [--model] [--settings JSON] [--dictionary]` | Single English narrator registry (`voices_one_active_narrator`). Character voice roles are prohibited. |
+| `voice record-generation --episode E --voice-db-id N --characters C --credits C --lock-hash H [--reason initial]` | Records a paid single-narrator generation (`--reason` defaults to `initial`). |
+| `qa record <episode> --verdict pass\|fail\|escalated [--checks checks.json] [--findings auto_findings.json]` | Stores a QA run and its findings. |
 | `qa resolve <episode> --round N --status fixed\|wontfix [--severity S]` | Administrative resolver when an owner explicitly authorizes fixing an earlier finding. |
-| `video add <episode> --youtube-id ID --title T [--publish-at UTC] [--privacy] [--receipt JSON]` | Registers an upload, schedules the `+7 d` Stage 7 retro due date, and advances the episode to stage 7. |
+| `video add <episode> --youtube-id ID --title T [--publish-at UTC] [--privacy] [--receipt JSON]` | Registers an upload and schedules the `+7d` retro due date. |
 | `metrics pull [--video ID] [--window 48h\|7d\|28d] [--force]` | Pulls YouTube Analytics through `cog-yt` for every due window. |
 | `metrics manual <video> --stayed PCT [--note]` | Stores the Studio-only "stayed to watch" figure. |
 

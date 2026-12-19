@@ -135,7 +135,7 @@ def main() -> int:
     ap.add_argument("--episode")
     ap.add_argument("--target", type=float)
     ap.add_argument("--exempt-duration", action="store_true", help="non-short trials and dry runs")
-    ap.add_argument("--fps", type=int, help=f"the delivery frame rate (default: the episode's; {FPS} without one)")
+    ap.add_argument("--fps", type=int, help=f"delivery frame rate (default: {FPS})")
     ap.add_argument("--json", action="store_true")
     args = ap.parse_args()
     if args.episode:

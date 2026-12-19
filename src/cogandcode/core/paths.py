@@ -47,7 +47,3 @@ def agents_dir(root: Path | None = None) -> Path:
 
 def tests_dir(root: Path | None = None) -> Path:
     return (root or repo_root()) / "tests"
-
-
-def user_config_dir() -> Path:
-    return Path.home() / ".config" / "cog-and-code"

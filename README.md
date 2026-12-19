@@ -31,7 +31,7 @@ cmd /c mklink /J .claude\skills .agents\skills
 
 *(GSAP, Three.js, and OFL fonts are already vendored under `render/vendor/` and `render/brand/fonts/`; `npm ci` is only needed when changing vendored versions.)*
 
-See [docs/SETUP.md](docs/SETUP.md) for PostgreSQL, `.env.local` (from `.env.example`), YouTube OAuth, ElevenLabs, and Antigravity setup.
+See [docs/SETUP.md](docs/SETUP.md) for PostgreSQL, `.env.local` (from `.env.local.example`), YouTube OAuth, ElevenLabs, and Antigravity setup.
 
 ## Episode Layout
 

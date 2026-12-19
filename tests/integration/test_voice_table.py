@@ -45,13 +45,14 @@ def test_only_one_narrator_stays_active(db_conn, monkeypatch) -> None:
     with contextlib.redirect_stdout(io.StringIO()):
         for name in ("Fixture Narrator A", "Fixture Narrator B"):
             cog.cmd_voice(argparse.Namespace(**base, action="add", role="narrator", name=name, voice_id=f"fixture-{name[-1]}"))
-        cog.cmd_voice(argparse.Namespace(**base, action="add", role="character", name="Fixture Strip", voice_id="fixture-S"))
+
+    import psycopg.errors
+    with pytest.raises(psycopg.errors.CheckViolation):
+        with db_conn.cursor() as cur, db_conn.transaction():
+            cur.execute("INSERT INTO voices (role, name, elevenlabs_voice_id) VALUES ('character', 'Fixture Strip', 'fixture-S')")
 
     with db_conn.cursor() as cur:
         cur.execute("SELECT name FROM voices WHERE role='narrator' AND active")
         active = [r["name"] for r in cur.fetchall()]
-        cur.execute("SELECT count(*) AS n FROM voices WHERE role='character' AND active")
-        chars = cur.fetchone()["n"]
 
     assert active == ["Fixture Narrator B"]
-    assert chars >= 1

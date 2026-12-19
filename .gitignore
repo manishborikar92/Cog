@@ -48,7 +48,7 @@ assets/reference/shortlist/**/*.mp4
 assets/reference/shortlist/**/*.jpg
 
 # Local database exports
-db/exports/
+.build/db_exports/
 
 # Claude Code: .claude/skills is a junction to .agents/skills (git cannot store junctions; docs/SETUP.md
 # and preflight recreate it), and per-user local settings

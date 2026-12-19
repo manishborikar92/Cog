@@ -155,6 +155,8 @@ def check_cues(cues: dict, audio_lib_index: dict | None = None) -> dict:
                 problems.append(f"sfx#{idx}: library file '{c['file']}' lacks a valid sidecar in assets/audio/index.json")
         elif c.get("name") == "TODO" or not c.get("name"):
             problems.append(f"sfx#{idx}: SFX cue still TODO")
+        elif c["name"] not in sfx.REGISTRY and c["name"] not in ("reveal_hit", "cog_motif"):
+            problems.append(f"sfx#{idx}: unknown SFX name '{c['name']}' (check cogandcode.audio.listening list)")
 
     for idx, a in enumerate(cues.get("ambience") or [], 1):
         if a.get("file") and audio_lib_index is not None and a["file"] not in lib_files:
@@ -288,14 +290,28 @@ def render(eid: str, register: bool = True) -> dict:
         seg = track[int(plan["track_in_s"] * SR):]
         stretch = float(plan.get("stretch", 1.0) or 1.0)
         if abs(stretch - 1.0) > 1e-3 and len(seg) > 1:
-            # Apply gentle tempo stretch (<= +-4%) so the library track hits reveal_t on a downbeat.
-            new_len = max(1, int(round(len(seg) / stretch)))
-            old_x = np.linspace(0.0, 1.0, len(seg))
-            new_x = np.linspace(0.0, 1.0, new_len)
-            if seg.ndim == 2:
-                seg = np.column_stack([np.interp(new_x, old_x, seg[:, ch]) for ch in range(seg.shape[1])]).astype(np.float32)
+            # Pitch-preserving tempo stretch via FFmpeg atempo (<= +-4%) so the track hits reveal_t on a downbeat.
+            import shutil as _shutil
+            import tempfile as _tempfile
+            ff = _shutil.which("ffmpeg")
+            if ff:
+                with _tempfile.TemporaryDirectory() as td:
+                    src_p, dst_p = Path(td) / "in.wav", Path(td) / "out.wav"
+                    write_wav(src_p, seg)
+                    subprocess.run(
+                        [ff, "-y", "-v", "error", "-i", str(src_p), "-filter:a", f"atempo={stretch:.5f}", str(dst_p)],
+                        check=True,
+                    )
+                    seg = read_wav(dst_p)
             else:
-                seg = np.interp(new_x, old_x, seg).astype(np.float32)
+                new_len = max(1, round(len(seg) / stretch))
+                old_x = np.linspace(0.0, 1.0, len(seg))
+                new_x = np.linspace(0.0, 1.0, new_len)
+                seg = (
+                    np.column_stack([np.interp(new_x, old_x, seg[:, ch]) for ch in range(seg.shape[1])]).astype(np.float32)
+                    if seg.ndim == 2
+                    else np.interp(new_x, old_x, seg).astype(np.float32)
+                )
         tiled = np.tile(seg, (plan["loops"], 1))[:max(1, int((plan["t_out"] - plan["t_in"]) * SR))]
         bgm_bus.add(fade(tiled, 0.08, 0.25), plan["t_in"], float(bc.get("gain_db", -16)))
         write_wav(audio_dir / "bgm" / "bgm.wav", bgm_bus.x)
@@ -332,12 +348,34 @@ def render(eid: str, register: bool = True) -> dict:
 
     if register:
         cog = cog_cmd()
-        for rel, kind in ((f"{STAGES[3]}/sfx/sfx.wav", "sfx"), (f"{STAGES[3]}/bgm/bgm.wav", "bgm"), (f"{STAGES[3]}/mix/mix.wav", "mix")):
+        bgm_entry = lib_by_path.get(bc["file"]) if "file" in bc else None
+        sfx_uses_lib = any(c.get("file") for c in cues.get("sfx", [])) or any(a.get("file") for a in (cues.get("ambience") or []))
+        asset_specs = [
+            (
+                f"{STAGES[3]}/sfx/sfx.wav",
+                "sfx",
+                "royalty_free_library" if (sfx_uses_lib and not any(not c.get("file") for c in cues.get("sfx", []))) else "code",
+                "mixed procedural + licensed library SFX (see library_assets)" if sfx_uses_lib else "original procedural audio (cogandcode.audio)",
+            ),
+            (
+                f"{STAGES[3]}/bgm/bgm.wav",
+                "bgm",
+                bgm_entry["origin"] if bgm_entry else "code",
+                bgm_entry["licence"] if bgm_entry else "original procedural audio (cogandcode.audio)",
+            ),
+            (
+                f"{STAGES[3]}/mix/mix.wav",
+                "mix",
+                "code",
+                "mastered mix (procedural + licensed library assets; see mix_report.json)" if used_library_files else "original procedural audio (cogandcode.audio)",
+            ),
+        ]
+        for rel, kind, origin, licence in asset_specs:
             subprocess.run(
                 [
                     *cog, "asset", "add", str((d / rel).relative_to(root)),
                     "--episode", eid, "--kind", kind,
-                    "--origin", "code", "--licence", "original procedural audio (cogandcode.audio)",
+                    "--origin", origin, "--licence", licence,
                 ],
                 cwd=root,
                 check=True,

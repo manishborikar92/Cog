@@ -6,7 +6,7 @@
 .venv\Scripts\cog-voice.exe [--json] [--key-file PATH] <command> ...
 ```
 
-Key lookup: `ELEVENLABS_API_KEY` env var (loaded from `.env.local`) or `%USERPROFILE%\.config\cog-and-code\elevenlabs_api_key`.
+Key lookup: `ELEVENLABS_API_KEY` loaded from `.env.local` or the real environment (no `%USERPROFILE%\.config\cog-and-code\` defaults or fallbacks).
 
 ## Zero-Credit Commands
 
@@ -25,7 +25,7 @@ Key lookup: `ELEVENLABS_API_KEY` env var (loaded from `.env.local`) or `%USERPRO
 
 | Command | Use |
 | --- | --- |
-| `generate --script <narration.txt> --voice-id <id> --out-dir episodes\<id>\audio\voice --basename voice --model eleven_v4 --language en --stability 0.48 --similarity 0.80 --seed <int> --with-timestamps --yes` | Generates **single-narrator English voiceover once** with audit lockfile (`metadata.json`), native word timings (`voice_timings.json` + `voice_timeline.json`), and `captions.srt`. Zero automatic retries/retakes; `--allow-regenerate --reason` requires explicit owner instruction. |
+| `generate --script <narration.txt> --voice-id <id> --out-dir episodes\<id>\audio\voice --basename voice --model eleven_v4 --language en --stability 0.48 --similarity 0.80 --seed <int> --with-timestamps --yes` | Generates **single-narrator English voiceover once** with audit lockfile (`metadata.json`), native word timings (`voice_timings.json` + `voice_timeline.json`), and draft `voice.srt` (`cog-align` writes canonical `captions.srt`). Zero automatic retries/retakes; `--allow-regenerate --reason` requires explicit owner instruction. |
 | `voices design` / `voices save-design` | Optional one-time narrator voice setup (owner-approved) |
 
 ## Model Notes (`eleven_v4`)
