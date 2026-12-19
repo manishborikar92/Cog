@@ -2,7 +2,7 @@
 
 **Status:** current. How Cog & Code directs its single narrator so the read sounds like a voice actor telling a story,
 not a voice reading a page. The checks named here run in `cog-script`, `cog-voice preflight --cog-script`,
-`cog validate <id> 2` and `cogandcode.audio.delivery`. Numeric targets live in [canonical.md](../specs/canonical.md).
+`cog validate <id> 2`, `cogandcode.audio.pacing` and `cogandcode.audio.delivery`. Numeric targets live in [canonical.md](../specs/canonical.md).
 
 ## Why ep004's first take sounded flat (root cause, 2026-12-19)
 
@@ -16,7 +16,7 @@ The first Bank of Vernal take (Jason, `eleven_v4`, 60 s) was judged robotic by t
    9 to 13 elsewhere.
 3. **The text was written for the eye.** Dense number runs ("fifteen thousand bricks, roughly thirty-seven tons, ...
    four hundred miles ... a hundred and twenty-five") read as a list.
-4. **The voice was picked from a description, not an audition.** Jason's own card says "understated emotion".
+4. **The voice was picked from its description alone.** Jason's own card says "understated emotion".
 5. **Nothing checked the delivery.** Stage 3 checked the transcript and the mix, never how the read moves.
 
 Excerpt tests on the same B05 to B07 lines (Jason vs Nathan vs Michael C. Vincent; original vs directed text; stability
@@ -39,7 +39,10 @@ stripped from captions.
 - **Emphasis by capitals.** One to three CAPITALISED words per Short, on the word a punchline turns on
   ("Less than HALF the freight bill").
 - **Pauses by punctuation.** An ellipsis before a reveal, an em dash for a short beat, a full stop to land a line.
-  `[pause]` or `[short pause]` only when punctuation cannot do it. No SSML `<break>`.
+  The pipeline sets the pause lengths after the take (see Pacing below), so do not stack ElevenLabs `[pause]` tags;
+  write `[pause N]` (seconds, stripped before ElevenLabs) only where a pause must be exact. No SSML `<break>`.
+- **Leave room to breathe.** Aim for 165 or fewer spoken words per planned minute; `cog-script` warns above it.
+  `[slowly]` on one line at most, where a closing line must land.
 - **Write for the ear.** Short sentences next to longer ones; contractions; at most two numbers in a sentence; no
   sentence over about 26 words. Keep the one technical word the story needs and ground it on screen.
 - **Do not repeat the same tag more than twice.** Repeated moods sound canned. A tag holds until the next one, so let a
@@ -51,38 +54,65 @@ errors (no tag on a twist/payoff, fewer tags than one per two narrated beats, st
 over-dense tags) block `script_lock`; warnings (an arc change with no tag, repeated tags, too many reactions, no or too
 many capitalised words, breathless or number-heavy sentences) are for the writer to weigh.
 
-## Casting the narrator
+## The narrator (fixed)
 
-One narrator voice serves the whole channel (`config/narrator.json`), so casting is a channel decision, made by audition:
+The channel has one narrator voice, registered once in `config/narrator.json` and used for every episode. Production
+makes exactly **one take per episode** with that voice and its settings; there is no audition, voice comparison or test
+take in the pipeline, and a failed delivery check never switches the voice. Changing the narrator is the owner's
+decision alone, recorded with `cog voice add --role narrator ...`.
 
-1. Shortlist 2 to 4 library voices whose own cards name storytelling, documentary or explainer narration, en-US.
-2. Render the same directed excerpt (the twist and payoff of the current script, about 300 characters) once per voice
-   at the same settings, with the ElevenLabs connector or `cog-voice generate`.
-3. Measure each take with `python -m cogandcode.audio.delivery --file <take.wav>` and listen. Prefer the voice whose
-   take moves most from phrase to phrase without sounding erratic, then the owner listens and picks.
-4. Record the pick with `cog voice add --role narrator ...` including its settings.
-
-Current narrator (2026-12-19): **Nathan, "A Top Narrator VO PRO"** (`u4HtmbcjVZVpiJLQ2GZn`), `eleven_v4`,
-stability 0.3, similarity 0.8. It measured as lively as Jason on the same directed lines and is cast for explainers.
-The owner can switch back to Jason with one `cog voice add`.
+Current narrator (chosen 2026-12-19): **Nathan, "A Top Narrator VO PRO"** (`u4HtmbcjVZVpiJLQ2GZn`), `eleven_v4`,
+stability 0.3, similarity 0.8. It was picked once, from short excerpt tests made while fixing ep004 (Jason, Nathan and
+Michael C. Vincent on the same directed lines); those tests were a one-off channel decision, not a pipeline step.
 
 ## Settings (`eleven_v4`)
 
-`eleven_v4` takes only `stability` and `similarity_boost`; `style` and `speed` are not used. Pace and mood come from
-tags and punctuation.
+`eleven_v4` takes only `stability` and `similarity_boost`; `style` and `speed` are not used (the ElevenLabs connector's
+`eleven_v4` guide: v4 and v3 have no speed, pace with `[slowly]` and `[pause]`; `cog-voice` drops `--speed` on v4).
+Mood comes from tags and punctuation; pause lengths come from the pacing step below.
 
 | Setting | Narration value | Why |
 | --- | --- | --- |
 | stability | 0.3 (0.3 to 0.5) | Lower gives more variation between phrases. 0.5 and up flattens a story read; ElevenLabs' own preset for expressive character reads is 0.3. In the ep004 excerpt test 0.3 gave the most varied pauses and widest dynamics. |
 | similarity_boost | 0.8 | Holds the voice; lower it only if a take has artefacts. |
 
+## Pacing (stage 3, after the take, 0 credits)
+
+Ep004's second take (Nathan) was judged acceptable but rushed: 176 words a minute, about 0.37 s between beats and
+0.36 s at sentence ends, with every pause about the same length, while each phrase itself was spoken at a normal
+3.9 syllables a second. The rush was in the gaps, not the words. `eleven_v4` gives no reliable way to set gap lengths
+(no speed, no `<break>`; ellipses gave about 0.15 to 0.3 s), so the pipeline sets them the way a narration editor does:
+
+`python -m cogandcode.audio.pacing --episode <id>` runs right after the take and before `cog-align`, cues and the mix.
+It reads the script to know what follows each word, measures each gap in the take, and inserts the take's own room
+tone into the silent part of a gap that is shorter than its target:
+
+| After | Target gap |
+| --- | --- |
+| the last word of a beat | 0.75 s |
+| the last word of a beat that turns into a twist, payoff or loop | 0.90 s |
+| a question | 0.50 s |
+| a sentence end | 0.45 s |
+| an ellipsis inside a line | 0.35 s |
+| `[pause N]` | N s |
+
+Gaps are only lengthened, never past 1.25 s, and all additions stay under 12 % of the take. The voice is never
+stretched or re-pitched, so phrasing, timbre and pace inside phrases stay ElevenLabs' own. Commas and dashes are left
+alone. Every timing file moves with it (`voice_timeline.json`, `words.json`, `captions.srt`, absolute SFX times in
+`cues.json`), the untouched files stay as `*.raw.*`, `voice.mp3` stays the ElevenLabs original, and
+`voice/pacing_report.json` lists each pause before and after. `cog validate <id> 3` requires the report to match
+`voice.wav`. A gap with no silence to open is reported, not forced: that line runs on, so re-direct it in the script.
+Global time-stretching is not used: it smears consonants and makes the voice sound more processed.
+
 ## Checking the take (stage 3)
 
 `python -m cogandcode.audio.delivery --episode <id>` measures the generated narration and writes
 `audio/voice/delivery_report.json`; `cog validate <id> 3` requires it to pass. It reports pitch range and spread,
 phrase-to-phrase pitch movement, pauses per minute and their variety, dead air over 1.4 s, phrase-length variety,
-breaths at sentence ends, pace and its variation, and phrase loudness spread. A failure means the read is
-measurably monotone, breathless, metronomic or flat: re-direct the script or adjust the voice or stability, and ask the
+breaths at sentence ends, pace and its variation, phrase loudness spread and, with the script, words per minute
+(170 at most) and the median pause at beat changes (0.55 s at least) and sentence ends. Take 2 before pacing fails
+the pacing measures; after pacing it passes them. A failure means the read is
+measurably monotone, breathless, metronomic or flat: re-direct the script (tags, punctuation, fewer words) or the stability, and ask the
 owner before a second paid take. The measures cannot hear timbre or acting, so the owner still listens at
 `audio_listen`.
 
@@ -91,5 +121,9 @@ owner before a second paid take. The measures cannot hear timbre or acting, so t
 - ElevenLabs, Text to speech best practices: https://elevenlabs.io/docs/overview/capabilities/text-to-speech/best-practices
 - ElevenLabs, Eleven v4: https://elevenlabs.io/v4
 - ElevenLabs skills, voice settings reference: https://github.com/elevenlabs/skills/blob/main/text-to-speech/references/voice-settings.md
-- ElevenLabs connector model guide for `eleven_v4` (tags hold until the next tag; describe how a line is spoken)
+- ElevenLabs connector model guide for `eleven_v4` (tags hold until the next tag; describe how a line is spoken; v4 and
+  v3 have no speed setting, pace with `[slowly]` and `[pause]`)
+- ElevenLabs, Pauses: https://elevenlabs.io/docs/product/prompting/pauses (no `<break>` on v4/v3; dashes and ellipses
+  "less consistent")
+- ElevenLabs, Eleven v4 prompting: https://elevenlabs.io/docs/best-practices/prompting/eleven-v4
 - Morphic, Eleven v4 prompt guide: https://morphic.com/resources/how-to/eleven-v4-guide

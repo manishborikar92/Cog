@@ -28,6 +28,7 @@ Orchestrate one **Cog & Code (`@cogandcode`)** English Short cleanly in a single
 4. **Audio (`audio/`, Producer — single `eleven_v4` run, measured delivery, no AI audio reviewer)**
    - `cog stage start <id> 3 --runner claude`
    - Follow `.claude/skills/audio-producer/SKILL.md`: run `cog-voice generate` **once** (unless `wordless`), `cog-align <id>`, `cog-audio scaffold <id>` → fill `cues.json` → `cog-audio render <id>`.
+   - `python -m cogandcode.audio.pacing --episode <id>` right after the take (opens the pauses, 0 credits; writes `voice/pacing_report.json`), then `cog-align`, cues and the mix.
    - `python -m cogandcode.audio.delivery --episode <id>` → `audio/voice/delivery_report.json` (must pass; stage 3 validation requires it).
    - Halt immediately on transcript/script/delivery/mastering failure; a retake needs the owner's yes.
    - `cog stage finish <id> 3`

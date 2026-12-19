@@ -21,6 +21,8 @@
 | Module | What it holds |
 | --- | --- |
 | `align.py` | `cog-align`: ElevenLabs primary timing + local `faster-whisper` `base.en` check vs `script.md`; rejects empty norm & non-English scripts; emits `audio/voice/words.json` + `captions.srt` |
+| `pacing.py` | Opens the narration's pauses after the take (beat, turn, sentence, ellipsis, `[pause N]` targets) with the take's own room tone, shifts every timing file, keeps `*.raw.*` originals, writes `voice/pacing_report.json`; never stretches the voice |
+| `delivery.py` | Measured delivery check: pitch movement, pauses, phrasing, dynamics and, with the script, words per minute and beat/sentence pauses; writes `voice/delivery_report.json` |
 | `dsp.py` | 48 kHz primitives: filters, envelopes, detuned saws, Karplus-Strong plucks, FM bells, seeded reverb, stereo `Bus`, WAV I/O |
 | `sfx.py` | `REGISTRY` of 38 generators across 6 families. Deterministic `render(name, seed, **params)` mono clips |
 | `library.py` | Indexed licensed CC0/royalty-free SFX & music packs (`assets/audio/index.json`), `ambience_cues` (J-cuts), `bar_cut_plan` |

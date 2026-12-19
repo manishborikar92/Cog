@@ -43,7 +43,8 @@ Every doc, skill, prompt, and check references these values. Never copy conflict
 | Masking | No spoken word with speech SNR `< 0 dB` AND consonant SNR `< 6 dB` |
 | Performance script | `cogandcode.core.performance`: twist/payoff beats tagged, `>= 1` tag per 2 narrated beats, `>= 4` spoken words per tag, no stage-direction or hyphenated tags ([voice-direction.md](../reference/voice-direction.md)) |
 | Narrator settings | `eleven_v4` uses `stability` (narration `0.3`, range `0.3–0.5`) and `similarity_boost` (`0.8`) only; no `style`/`speed` |
-| Delivery (`audio/voice/delivery_report.json`) | Majors: pitch range `>= 5 st` (p10–p90), pitch std `>= 2 st`, phrase-to-phrase pitch spread `>= 2.5 st`, `>= 14` pauses/min, `<= 1` pause over 1.4 s, `>= 60%` sentence ends with a breath, pace `<= 5.4` syl/s. Minors: pause CV `>= 0.35`, phrase length CV `>= 0.35`, pace CV `>= 0.10`, phrase loudness std `>= 1.5 dB` |
+| Pacing (`audio/voice/pacing_report.json`) | `cogandcode.audio.pacing` after the take: gaps opened to beat `0.75 s`, turn into twist/payoff/loop `0.90 s`, question `0.50 s`, sentence `0.45 s`, ellipsis `0.35 s`, `[pause N]` `N s`; only lengthened, never over `1.25 s`, all additions `<= 12%` of the take; voice never stretched. Script pace advisory `<= 165` words per planned minute |
+| Delivery (`audio/voice/delivery_report.json`) | Majors: pitch range `>= 5 st` (p10–p90), pitch std `>= 2 st`, phrase-to-phrase pitch spread `>= 2.5 st`, `>= 14` pauses/min, `<= 1` pause over 1.4 s, `>= 60%` sentence ends with a breath, pace `<= 5.4` syl/s; with the script, `<= 170` words/min and a median `>= 0.55 s` pause at beat changes. Minors: pause CV `>= 0.35`, phrase length CV `>= 0.35`, pace CV `>= 0.10`, phrase loudness std `>= 1.5 dB`, `>= 130` words/min, median `>= 0.33 s` pause at sentence ends |
 | SFX sync | Visual impact within `±80 ms` for `>= 80%` of sharp SFX hits |
 
 ## Motion & Export Spec
