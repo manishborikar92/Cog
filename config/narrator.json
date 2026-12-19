@@ -1,12 +1,12 @@
 {
   "role": "narrator",
-  "name": "",
-  "elevenlabs_voice_id": "",
+  "name": "Jason - Warm American Storyteller",
+  "elevenlabs_voice_id": "FmtiHEcHpocK7YiZwa46",
   "model": "eleven_v4",
   "settings": {
     "stability": 0.48,
     "similarity_boost": 0.8
   },
   "dictionary_id": null,
-  "active": false
+  "active": true
 }

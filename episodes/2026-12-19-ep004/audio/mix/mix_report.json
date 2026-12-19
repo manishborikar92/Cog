@@ -1,0 +1,155 @@
+{
+ "levels_db": {
+  "voice": 0.0,
+  "bgm": -9.0,
+  "sfx": -5.0
+ },
+ "inputs": {
+  "voice": "/home/claude/cog/episodes/2026-12-19-ep004/audio/voice/voice.wav",
+  "bgm": "/home/claude/cog/episodes/2026-12-19-ep004/audio/bgm/bgm.wav",
+  "sfx": "/home/claude/cog/episodes/2026-12-19-ep004/audio/sfx/sfx.wav"
+ },
+ "master": {
+  "raw": {
+   "I": -18.14,
+   "TP": -3.25,
+   "LRA": 2.6
+  },
+  "makeup_db": 4.48,
+  "trim_db": 0.08,
+  "final": {
+   "I": -14.0,
+   "TP": -3.11,
+   "LRA": 2.6
+  },
+  "pass": true
+ },
+ "stereo": {
+  "master": {
+   "side_mid_db": -18.51,
+   "correlation": 0.972,
+   "mono_fold_db": -0.06
+  },
+  "beds": {
+   "bgm": {
+    "before": {
+     "side_mid_db": -9.51,
+     "correlation": 0.799,
+     "mono_fold_db": -0.46
+    },
+    "gain": 0.8,
+    "after": {
+     "side_mid_db": -8.15,
+     "correlation": 0.735,
+     "mono_fold_db": -0.62
+    }
+   },
+   "sfx": {
+    "before": {
+     "side_mid_db": -6.94,
+     "correlation": 0.68,
+     "mono_fold_db": -0.8
+    },
+    "gain": 0.486,
+    "after": {
+     "side_mid_db": -6.13,
+     "correlation": 0.612,
+     "mono_fold_db": -0.95
+    }
+   }
+  },
+  "target_side_mid_db": -6.0,
+  "bgm_width_ducking": "gentle",
+  "passes": 1,
+  "probe_kbps_by_pass": [
+   360.5
+  ],
+  "aac_probe_kbps": 360.5,
+  "aac_floor_kbps": 340,
+  "aac_target_kbps": 352,
+  "pass": true
+ },
+ "ducking": {
+  "during_voice_db": 9.3,
+  "between_lines_db": 1.77,
+  "voiced_fraction": 0.772
+ },
+ "out": "/home/claude/cog/episodes/2026-12-19-ep004/audio/mix/mix.wav",
+ "bgm": {
+  "key": "D mixolydian",
+  "tempo": 98.0,
+  "root_midi": 50,
+  "chords": [
+   "D",
+   "C",
+   "G",
+   "D",
+   "D",
+   "Am",
+   "C",
+   "D"
+  ],
+  "instruments": {
+   "pad": "saw",
+   "bass": "bounce",
+   "pulse": "pizz",
+   "drums": "knock"
+  },
+  "colour": {
+   "brightness": 0.4,
+   "reverb": 1.5
+  },
+  "seed": 4,
+  "motif_at": 59.18,
+  "beat_s": 0.6122448979591837,
+  "bar_s": 2.4489795918367347,
+  "sections": [
+   {
+    "start": 0.0,
+    "energy": 0.65
+   },
+   {
+    "start": 2.48,
+    "energy": 0.45
+   },
+   {
+    "start": 11.76,
+    "energy": 0.35
+   },
+   {
+    "start": 17.12,
+    "energy": 0.85
+   },
+   {
+    "start": 31.64,
+    "energy": 0.72
+   },
+   {
+    "start": 45.28,
+    "energy": 0.72
+   },
+   {
+    "start": 55.84,
+    "energy": 0.5
+   }
+  ]
+ },
+ "masking": {
+  "words": 170,
+  "words_with_sfx": 18,
+  "masked": [],
+  "crowded": [],
+  "min_speech_snr_db": 5.2,
+  "thresholds": {
+   "masked_db": 0.0,
+   "consonant_ok_db": 6.0,
+   "crowded_db": 4.0,
+   "sfx_floor_dbfs": -50.0
+  },
+  "pass": true,
+  "voice": "/home/claude/cog/episodes/2026-12-19-ep004/audio/mix/stems/voice.wav",
+  "sfx": "/home/claude/cog/episodes/2026-12-19-ep004/audio/mix/stems/sfx.wav",
+  "sfx_gain_db": 0.0
+ },
+ "library_assets": []
+}

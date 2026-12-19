@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "generated_at_utc": "2026-12-19T17:44:58Z",
+  "model_id": "eleven_v4",
+  "voice_id": "FmtiHEcHpocK7YiZwa46",
+  "request_id": null,
+  "output_format": "mp3_44100 (connector default)",
+  "generated_via": "ElevenLabs connector creative_generate_speech, 1 take (flow 9zUmNKTXQ5nNGTK9VXiJ, generation 5onT59dsmlmK93RIAw9l)",
+  "character_count": 994,
+  "credits_charged": 497,
+  "word_count": 172,
+  "text_sha256": "7a101e4206d5a808eaf0f60ff4073bb35901592e744506f797cf8b099f6a6e59",
+  "voice_settings": "connector defaults (stability/similarity not settable through the connector)",
+  "files": {
+    "audio": "voice.mp3",
+    "timings_json": "voice_timeline.json"
+  },
+  "regeneration_history": []
+}

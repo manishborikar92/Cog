@@ -16,10 +16,10 @@
   },
   "duration_target_s": null,
   "pillar": "D",
-  "status": "active",
-  "current_stage": 2,
+  "status": "awaiting_gate",
+  "current_stage": 4,
   "created_at": "2026-12-19T17:34:37Z",
-  "updated_at": "2026-12-19T17:39:01Z",
+  "updated_at": "2026-12-19T17:47:56Z",
   "gates": {
     "topic_pick": {
       "gate": "topic_pick",
@@ -33,11 +33,11 @@
     "script_lock": {
       "gate": "script_lock",
       "mode": "pause",
-      "status": "pending",
-      "decided_by": null,
-      "decided_at": null,
-      "note": null,
-      "script_hash": null
+      "status": "passed",
+      "decided_by": "user",
+      "decided_at": "2026-12-19T17:44:06Z",
+      "note": "Owner approved by picking the narrator (Jason) on 2026-12-19",
+      "script_hash": "0390fb94b71efc4e6a2147a1e7d159c324787c8c60b3a3ec5dfc47c68b914216"
     },
     "audio_listen": {
       "gate": "audio_listen",
@@ -81,13 +81,35 @@
       "id": 2,
       "stage": 2,
       "runner": "claude",
-      "status": "running",
+      "status": "validated",
       "attempt": 1,
       "started_at": "2026-12-19T17:39:01Z",
-      "finished_at": null,
+      "finished_at": "2026-12-19T17:44:10Z",
       "agy_conversation_id": null,
-      "notes": null,
-      "validation": null,
+      "notes": "script_lock passed; narrator Jason",
+      "validation": {
+        "ok": true,
+        "stage": 2,
+        "errors": []
+      },
+      "tokens": null,
+      "cost_usd": null
+    },
+    {
+      "id": 3,
+      "stage": 3,
+      "runner": "claude",
+      "status": "validated",
+      "attempt": 1,
+      "started_at": "2026-12-19T17:44:10Z",
+      "finished_at": "2026-12-19T17:47:56Z",
+      "agy_conversation_id": null,
+      "notes": "Jason, 60.1 s, 497 credits via ElevenLabs connector; timings and transcript check from ElevenLabs Scribe (base.en unavailable here); mix -14.0 LUFS, -3.1 dBTP, masking pass",
+      "validation": {
+        "ok": true,
+        "stage": 3,
+        "errors": []
+      },
       "tokens": null,
       "cost_usd": null
     }

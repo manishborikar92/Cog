@@ -1,0 +1,11 @@
+[
+  {
+    "id": 1,
+    "voice_id": 1,
+    "characters": 994,
+    "credits": 497,
+    "lock_hash": "0390fb94b71efc4e6a2147a1e7d159c324787c8c60b3a3ec5dfc47c68b914216",
+    "reason": "initial",
+    "created_at": "2026-12-19T17:46:13Z"
+  }
+]

@@ -1,0 +1,46 @@
+[
+  {
+    "id": 1,
+    "episode_id": "2026-12-19-ep004",
+    "path": "episodes/2026-12-19-ep004/audio/voice/voice.wav",
+    "kind": "voice",
+    "origin": "elevenlabs",
+    "licence": "ElevenLabs paid plan (Starter), commercial use",
+    "sha256": "0cb349b43f34dbb4953935226196e1908605bec310a7265de01fe556f44e89ed",
+    "bytes": 8640102,
+    "created_at": "2026-12-19T17:46:13Z"
+  },
+  {
+    "id": 2,
+    "episode_id": "2026-12-19-ep004",
+    "path": "episodes/2026-12-19-ep004/audio/sfx/sfx.wav",
+    "kind": "sfx",
+    "origin": "code",
+    "licence": "original procedural audio (cogandcode.audio)",
+    "sha256": "08e56a35d3925f6a4847bf623128c2073110427b96734b192a73685d1c53ed2e",
+    "bytes": 23070764,
+    "created_at": "2026-12-19T17:47:43Z"
+  },
+  {
+    "id": 3,
+    "episode_id": "2026-12-19-ep004",
+    "path": "episodes/2026-12-19-ep004/audio/bgm/bgm.wav",
+    "kind": "bgm",
+    "origin": "code",
+    "licence": "original procedural audio (cogandcode.audio)",
+    "sha256": "9d5e29e90f2afc0036796266372d571416fa20a67cddb6bb31616aec987bb1b1",
+    "bytes": 23070764,
+    "created_at": "2026-12-19T17:47:43Z"
+  },
+  {
+    "id": 4,
+    "episode_id": "2026-12-19-ep004",
+    "path": "episodes/2026-12-19-ep004/audio/mix/mix.wav",
+    "kind": "mix",
+    "origin": "code",
+    "licence": "original procedural audio (cogandcode.audio)",
+    "sha256": "3cdf32560576e8bf2e4e39cea56d6b5e306d58d92eb4d801f07756c1f8e45c8d",
+    "bytes": 17303142,
+    "created_at": "2026-12-19T17:47:43Z"
+  }
+]
