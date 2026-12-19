@@ -1,12 +1,10 @@
 # GEMINI.md
 
-Read and follow **[AGENTS.md](AGENTS.md)**. It is the single entry point for this project, and its hard rules apply to you in full.
+Read and follow **[AGENTS.md](AGENTS.md)** and **[docs/specs/canonical.md](docs/specs/canonical.md)**.
 
-What applies to Antigravity in particular:
+Antigravity-specific contract:
 
-- You may run **only** Stage 1 (`researcher`), parallel `04_thumbnail/` (`thumbnail-designer`), Stage 5 metadata prep (`publisher`, never the YouTube upload), Stage 7 post-publish retro (`retro-analyst`), and `visual-researcher`. Never touch stages 2–6 animation/audio/script/QA/upload.
-- Run every assigned step in **one clean pass**—never loop retries automatically. Read `02_script/direction.md` first when it exists, and report back in 10 lines or fewer.
-- Follow `task.md` in the stage folder and `.agents/skills/<skill>/SKILL.md`.
-- Write to PostgreSQL only through `.venv\Scripts\cog.exe` (or `.venv\Scripts\python.exe -m cogandcode.cli.cog`). You are done when `task.md` criteria are met (`cog validate <episode> <stage>` when finishing full Stage 1 or 7).
-- Never invoke audio, animation, VFX, QA, FFmpeg, ElevenLabs, HyperFrames, `media-use`, or `style-sampling`.
-- Never run `git add`, `git commit`, or `git push`.
+- **Allowed roles only:** `researcher` (`research/`), `thumbnail-designer` (`thumbnail/`, parallel with `animation/`), `publisher` (`publish/metadata.json` draft **only** — never upload), `video-reviewer` (sole AI video reviewer reading `render/final.mp4` natively with video + audio, **only** when Claude `frame-reviewer` is not run), `retro-analyst` (`retro.md` +7d), and `visual-researcher` (`visual-playbook.md`).
+- **Denied:** `story/`, `audio/`, `animation/`, automated `qa/` execution, `cog-publish upload`, `cog-yt videos upload/delete/update/thumbnail`, `cog-voice`, `cog-audio`, `cog-align`, `cog-scene`, `cog-finalize`, `hyperframes`, `ffmpeg`, `media-use`, `style-sampling`, and `git add/commit/push`.
+- **Execution:** one clean pass per invocation, zero auto-retries. Write to PostgreSQL only via `.venv\Scripts\cog.exe`. Read `story/direction.md` first when it exists. Report in 10 lines or fewer.
+- **Honest media claims:** inspect `.mp4` with `read_file` in `video-reviewer` (`inspection_mode: "native_video"`); never act as an AI audio-only reviewer prior to animation (owner handles `audio_listen`).

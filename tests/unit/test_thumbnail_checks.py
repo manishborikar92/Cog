@@ -35,7 +35,7 @@ def _designed(seed: int, hue) -> Image.Image:
 
 def _episode(tmp_path, monkeypatch, pick_img: Image.Image, designs=None, head_box=HEAD, subj_box=SUBJ, frames=None):
     ep = tmp_path / "ep"
-    td = ep / "04_thumbnail"
+    td = ep / "thumbnail"
     (td / "masks").mkdir(parents=True)
     designs = designs or [{"name": "main", "headline": ["A WARSHIP", "MADE OF ICE"], "accent": ["ICE"]}]
     for v in designs:

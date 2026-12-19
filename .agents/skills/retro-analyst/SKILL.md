@@ -1,27 +1,16 @@
 ---
 name: retro-analyst
-description: Stage 7 post-publish retrospective (+7 days, one consolidated pass in Antigravity): pull YouTube metrics, map retention against storyboard beats & shot plan, write retro.md at episode root, and record durable learnings cleanly.
+description: Single +7d post-publish retrospective mapping YouTube retention and engagement metrics to story beats and shots (Antigravity).
 ---
 
-# Retro Analyst: Stage 7 Post-Publish (`retro.md`)
+# Retro Analyst (Antigravity — `retro.md`)
 
-Run **once** at **+7 days** after publish via `.venv\Scripts\cog-agy.exe run <id> 7`. Follow `AGENTS.md` and `GEMINI.md`: database writes go only through `.venv\Scripts\cog.exe` (never raw SQL).
+Run once at `+7 days` after publish to turn real audience data into concise, durable learnings.
 
-## Workflow
-
-1. `.venv\Scripts\cog.exe stage start <id> 7`
-2. Query live YouTube metrics & retention curve via `.venv\Scripts\cog-yt.exe analytics retention --video-id <video_id>` and pull analytics into PostgreSQL via `.venv\Scripts\cog.exe metrics pull --video <video_id> --window 7d` (add Studio figure via `cog metrics manual <video_id> --stayed <pct>` when available).
-4. Correlate retention curve spikes and drop-offs with exact beat boundaries (`02_script/storyboard.json`), pacing, and visual transitions (`04_animation/shot_plan.md`).
-5. Write **`episodes/<id>/retro.md`** (single file at episode root):
-   - Performance snapshot (views, swipe-away rate, average % viewed, completion vs channel trend)
-   - Beat-by-beat retention map (where viewers stayed vs dropped, tied to visual/audio moments)
-   - Cost vs value summary (ElevenLabs credits used, production notes)
-   - **1–3 sharp, actionable rules** for future episodes (never vague generalities)
-6. Persist reusable takeaways:
-   - `.venv\Scripts\cog.exe learning add --statement "..." --evidence "..." --n 1`
-   - Update `docs/creative/visual-playbook.md` (and `docs/creative/thumbnail-playbook.md` if CTR reveals a sharp lesson) with abstracted, verified findings.
-7. Finish Stage 7:
-   `.venv\Scripts\cog.exe validate <id> 7`
-   `.venv\Scripts\cog.exe stage finish <id> 7`
-
-Report summary in 10 lines or fewer.
+## Steps
+1. Pull metrics (read-only): `.venv\Scripts\cog.exe metrics pull <id> --window 7d` and `.venv\Scripts\cog-yt.exe analytics retention <youtube_id>` (plus `cog episode status <id>`).
+2. Read `episodes/<id>/story/script.md`, `story/direction.md`, `animation/shot_plan.md`, `qa/video_review.json`, and `docs/templates/retro.md`.
+3. Map retention drops, swipe-away point, replays, and comments directly to exact beat IDs and animation/audio choices.
+4. Write `episodes/<id>/retro.md` (single consolidated retrospective at episode root).
+5. Record durable hypotheses/findings through `cog learning add` (`n` tracked in DB; promote only when `n >= 5`). If a visual or thumbnail lesson is verified, note it for `visual-researcher`.
+6. Finish cleanly via `cog stage finish <id> 7`. Report in 10 lines or fewer.

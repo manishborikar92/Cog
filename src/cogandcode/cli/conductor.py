@@ -1,7 +1,6 @@
 """conductor.py: deterministic run-plan validator, machine preflight, and episode bootstrap.
 
-Stages 1-6 (1: research + auto brief/pillar, 2: script, 3: audio, 4: animation + thumbnail,
-5: QA + metadata packet, 6: publish; 7: post-publish retro).
+Functional flow: research, story, audio, animation/thumbnail, qa, publish, and +7d retro.
 """
 from __future__ import annotations
 
@@ -23,7 +22,7 @@ ROOT = repo_root()
 COG = cog_cmd()
 IST = ZoneInfo("Asia/Kolkata")
 RHYTHM_MIN = dt.timedelta(hours=24)
-GATE_NAMES = ("topic_pick", "script_lock", "final_approval")
+GATE_NAMES = ("topic_pick", "script_lock", "audio_listen", "final_approval")
 MAX_SHORT_DURATION_S = 180.0
 
 TEMPLATE = {
@@ -39,6 +38,7 @@ TEMPLATE = {
     "gates": {
         "topic_pick": "auto | pause (default auto)",
         "script_lock": "auto | pause (default pause; auto only if owner says no review needed)",
+        "audio_listen": "auto | pause (default pause; owner listens to narration before animation)",
         "final_approval": "auto | pause (default pause; upload gate)",
     },
     "publish": {
@@ -91,7 +91,7 @@ def normalise(raw: dict, now: dt.datetime | None = None) -> dict:
             errs.append(f"stop_after: {stop!r} is not a stage 1-{PUBLISH_STAGE} or null")
             stop = None
 
-    gates = {"topic_pick": "auto", "script_lock": "pause", "final_approval": "pause"}
+    gates = {"topic_pick": "auto", "script_lock": "pause", "audio_listen": "pause", "final_approval": "pause"}
     for g, m in (raw.get("gates") or {}).items():
         if g not in gates:
             errs.append(f"gates: unknown gate '{g}' (want {', '.join(GATE_NAMES)})")
@@ -144,13 +144,15 @@ def normalise(raw: dict, now: dt.datetime | None = None) -> dict:
         raise PlanError("; ".join(errs))
 
     stages = [s for s in range(1, PUBLISH_STAGE + 1) if not stop or s <= stop]
+    if wordless:
+        gates["audio_listen"] = "auto"
     paid_public = []
     if 3 in stages and not wordless:
-        paid_public.append("ElevenLabs voice generation (stage 3, once, after script_lock)")
+        paid_public.append("ElevenLabs single narrator generation (audio, once, zero retries/retakes, after script_lock)")
     if PUBLISH_STAGE in stages and mode != "none":
-        paid_public.append("YouTube scheduled upload (stage 6, once, after final_approval)")
+        paid_public.append("YouTube scheduled upload (publish, once, after final_approval)")
         if gates["final_approval"] == "auto":
-            notes.append("final_approval is auto: the Short uploads after a clean QA round without pausing.")
+            notes.append("final_approval is auto in plan, but owner upload approval always applies.")
     plan = {
         "prompt": prompt,
         "kind": kind,
@@ -380,7 +382,7 @@ def main() -> int:
     p.add_argument("--json", action="store_true")
     p = sub.add_parser("preflight"); p.add_argument("--stages", default="1-6"); p.add_argument("--antigravity", action="store_true")
     p.add_argument("--json", action="store_true")
-    p = sub.add_parser("start", help="create the episode from a valid plan and populate 01_research context")
+    p = sub.add_parser("start", help="create the episode from a valid plan and populate research context")
     p.add_argument("--plan", required=True); p.add_argument("--slug", required=True); p.add_argument("--json", action="store_true")
     args = ap.parse_args()
 
@@ -441,7 +443,7 @@ def main() -> int:
     print(
         json.dumps(plan, indent=1)
         if args.json
-        else f"{ep['id']}\n{plan['summary']}\n01_research context ready (pillar {plan['pillar_chosen']}); next: stage 1 research"
+        else f"{ep['id']}\n{plan['summary']}\nresearch context ready (pillar {plan['pillar_chosen']}); next: research"
     )
     return 0
 

@@ -1,8 +1,8 @@
-r"""cogandcode.qa.run_qa: the automated QA suite for Stage 5 (Claude only). Writes 05_qa/checks.json.
+"""cogandcode.qa.run_qa: automated QA suite (Claude only). Writes qa/checks.json.
 
     cog-qa --episode <id> [--skip-hf]
     cog-qa --file final.mp4 [--scenes DIR] [--words-ref words.json]
-           [--cues 03_audio/cues.json [--storyboard storyboard.json]]
+           [--cues audio/cues.json [--storyboard storyboard.json]]
            [--exempt-duration] [--out checks.json] [--skip-hf]
 
 Besides export spec, dead frames, silence gaps, caption sync, asset provenance and HyperFrames checks, it
@@ -26,7 +26,7 @@ from pathlib import Path
 import numpy as np
 
 from cogandcode.core.db import connect
-from cogandcode.core.episodes import episode_status
+from cogandcode.core.episodes import STAGES, episode_status
 from cogandcode.core.hyperframes import cli_cmd, find_cli
 from cogandcode.core.paths import repo_root
 from cogandcode.qa.check_spec import FPS as SPEC_FPS, check as spec_check, probe
@@ -65,7 +65,7 @@ BAR_SFX_SYNC_SHARE = 0.80     # ... for at least 80 % of the hits (the rest is d
 # How the metrics see the picture (measurement settings, not targets). Every frame is decoded to a 108x192 grey
 # proxy (one proxy pixel = a 10x10 block); the caption band is masked so caption pages don't count as motion.
 PROXY_W, PROXY_H = 108, 192
-CAPTION_BAND = (1060, 1440)   # rows of the 1920-px frame around --caption-center-y (1250; creative bible 1100-1400)
+CAPTION_BAND = (1100, 1400)   # rows of the 1920-px frame matching canonical.md & tokens.css (--caption-center-y: 1250px)
 MOTION_LAG_S = 0.1            # "visible motion" = change against the frame 0.1 s earlier (slow drifts count)
 MOTION_DELTA = 4              # ... in >= MOTION_AREA of the pixels by >= MOTION_DELTA grey levels (above codec noise)
 MOTION_AREA = 0.002
@@ -141,8 +141,8 @@ def frame_gray(path: Path, t: float) -> np.ndarray:
 def grey_frames(path: Path) -> tuple[np.ndarray, float]:
     """Every frame of the first video stream as a PROXY_W x PROXY_H grey array (n, pixels), caption band masked."""
     st = next(s for s in probe(path)["streams"] if s.get("codec_type") == "video")
-    num, den = (st.get("avg_frame_rate") or st.get("r_frame_rate") or "60/1").split("/")
-    fps = float(num) / float(den or 1) if float(num) else 60.0
+    num, den = (st.get("avg_frame_rate") or st.get("r_frame_rate") or "30/1").split("/")
+    fps = float(num) / float(den or 1) if float(num) else 30.0
     p = subprocess.run(
         ["ffmpeg", "-v", "error", "-i", str(path), "-map", "0:v:0", "-vf",
          f"scale={PROXY_W}:{PROXY_H}:flags=area,format=gray", "-f", "rawvideo", "-"],
@@ -233,7 +233,7 @@ def motion_metrics(path: Path, sfx_hits: list[tuple[float, str]] | None = None) 
 
 
 def sfx_hit_times(cues: Path, storyboard: Path | None = None, voice_timeline: Path | None = None) -> list[tuple[float, str]]:
-    """Picture times of the SFX hits in 05_audio/cues.json, resolved the way the audio build places them
+    """Picture times of the SFX hits in audio/cues.json, resolved the way the audio build places them
     (an absolute "t", or the beat start plus "offset"; beat starts from the voice timeline, else the storyboard).
     Hits closer together than BAR_SFX_SYNC_TOL_S (a layered hit) count once."""
     data = json.loads(cues.read_text(encoding="utf-8"))
@@ -472,7 +472,7 @@ def run(
         elif media:
             add("media_registered", "provenance", "blocker", True, f"{len(media)} files, registry not checked", "skipped")
 
-    a, b = frame_gray(file, 0), frame_gray(file, dur - 1 / 60 - 0.02)
+    a, b = frame_gray(file, 0), frame_gray(file, dur - 1 / 30 - 0.02)
     if a.size and a.size == b.size:
         seam = float(np.abs(a - b).mean() / 255)
         add("loop_seam", "loop_seam", "minor", seam <= 0.12, round(seam, 3), "<= 0.12 mean difference, last frame vs frame 0")
@@ -544,7 +544,7 @@ def merge_thumbnail(res: dict, eid: str) -> None:
         checks = rep["checks"]
     except ThumbError as exc:
         checks = [{"id": "thumbnail_spec", "category": "thumbnail", "severity": "blocker", "ok": False,
-                   "value": str(exc)[:120], "want": "04_thumbnail/thumbnail_report.json + thumbnail.jpg (Stage 4)", "detail": ""}]
+                   "value": str(exc)[:120], "want": "thumbnail/thumbnail_report.json + thumbnail.jpg", "detail": ""}]
     res["checks"].extend(checks)
     regrade(res)
 
@@ -582,17 +582,17 @@ def episode_args(eid: str) -> dict:
     root = repo_root()
     ep = episode_status(eid, root=root)["episode"]
     d = root / ep["folder_path"]
-    words = d / "03_audio" / "voice" / "words.json"
-    words_ref = words if words.exists() else d / "03_audio" / "voice" / "voice_timeline.json"
-    cues = d / "03_audio" / "cues.json"
+    words = d / STAGES[3] / "voice" / "words.json"
+    words_ref = words if words.exists() else d / STAGES[3] / "voice" / "voice_timeline.json"
+    cues = d / STAGES[3] / "cues.json"
     return {
         "file": d / "render" / "final.mp4",
-        "scenes": d / "04_animation" / "scenes",
+        "scenes": d / STAGES[4] / "scenes",
         "words_ref": None if (ep.get("options") or {}).get("wordless") else words_ref,
         "target_s": None,
-        "out": d / "05_qa" / "checks.json",
+        "out": d / STAGES[5] / "checks.json",
         "exempt": ep.get("kind") != "short",
-        "sfx_hits": sfx_hit_times(cues, d / "02_script" / "storyboard.json", words_ref) if cues.exists() else None,
+        "sfx_hits": sfx_hit_times(cues, d / STAGES[2] / "storyboard.json", words_ref) if cues.exists() else None,
     }
 
 
@@ -602,8 +602,8 @@ def main() -> int:
     ap.add_argument("--file", type=Path)
     ap.add_argument("--scenes", type=Path)
     ap.add_argument("--words-ref", type=Path)
-    ap.add_argument("--cues", type=Path, help="03_audio/cues.json: check each SFX hit for a visual impact")
-    ap.add_argument("--storyboard", type=Path, help="storyboard.json for beat-relative cues (default: ../02_script/storyboard.json)")
+    ap.add_argument("--cues", type=Path, help="audio/cues.json: check each SFX hit for a visual impact")
+    ap.add_argument("--storyboard", type=Path, help="storyboard.json for beat-relative cues (default: ../story/storyboard.json)")
     ap.add_argument("--target", type=float, help=argparse.SUPPRESS)
     ap.add_argument("--exempt-duration", action="store_true")
     ap.add_argument("--out", type=Path)
@@ -635,7 +635,7 @@ def main() -> int:
         )
         hits = None
         if args.cues:
-            sb = args.storyboard or args.cues.parent.parent / "02_script" / "storyboard.json"
+            sb = args.storyboard or args.cues.parent.parent / STAGES[2] / "storyboard.json"
             hits = sfx_hit_times(args.cues, sb, args.words_ref)
     else:
         ap.error("give --episode <id> or --file <video>")
@@ -649,8 +649,8 @@ def main() -> int:
         merge_masking(res, Path(file).parent.parent)
     if out:
         out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(json.dumps(res, indent=1), encoding="utf-8", newline="\n")
-        out.with_name("auto_findings.json").write_text(json.dumps(res["findings"], indent=1), encoding="utf-8", newline="\n")
+        out.write_text(json.dumps(res, indent=1, ensure_ascii=False), encoding="utf-8", newline="\n")
+        out.with_name("auto_findings.json").write_text(json.dumps(res["findings"], indent=1, ensure_ascii=False), encoding="utf-8", newline="\n")
     if args.json:
         print(json.dumps(res, indent=1))
     else:

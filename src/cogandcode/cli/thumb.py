@@ -1,6 +1,6 @@
 r"""thumb.py: stage 4 parallel track, 1-design custom coded 9:16 HTML/SVG thumbnail.
 
-    cog-thumb init  <episode_id>                 # scaffold 04_thumbnail/: brief.md, thumbnail.json, designs/main/index.html
+    cog-thumb init  <episode_id>                 # scaffold thumbnail/: brief.md, thumbnail.json, designs/main/index.html
     cog-thumb build <episode_id> [--design main] # render 1440x2560 thumbnail.jpg + headline/subject masks
     cog-thumb check <episode_id> [--json]        # automated perceptual + not_a_frame checks -> thumbnail_report.json
 """
@@ -71,7 +71,7 @@ def sha256(p: Path) -> str:
 
 BRIEF_MD = """# Thumbnail brief: {eid}
 
-Write 1 focused concept directly from `02_script/direction.md` and `script.md`:
+Write 1 focused concept directly from `story/direction.md` and `story/script.md`:
 - **Promise / Curiosity gap:** The visual question the video answers (never reveal the twist word-for-word).
 - **Focal Subject:** One bold visual subject covering >= 18% of frame, high figure-ground contrast.
 - **Title Pairing:** Working title (`thumbnail.json`) + complementary 1-5 word headline (never repeating the title).
@@ -308,7 +308,7 @@ def max_frame_corr(img, frames: np.ndarray, text_box=None) -> float:
 def other_thumbnails(eid: str) -> list[Path]:
     root = repo_root()
     ep_root = root / "episodes"
-    found = list(ep_root.glob(f"*/{THUMBNAIL_DIR}/thumbnail.jpg")) + list(ep_root.glob("*/07_thumbnail/thumbnail.jpg"))
+    found = list(ep_root.glob(f"*/{THUMBNAIL_DIR}/thumbnail.jpg"))
     return [p for p in found if eid not in str(p)]
 
 
@@ -426,7 +426,7 @@ def check(eid: str) -> dict:
         "deferred": deferred,
         "checks": checks,
     }
-    (td / "thumbnail_report.json").write_text(json.dumps(rep, indent=1), encoding="utf-8", newline="\n")
+    (td / "thumbnail_report.json").write_text(json.dumps(rep, indent=1, ensure_ascii=False), encoding="utf-8", newline="\n")
     return rep
 
 

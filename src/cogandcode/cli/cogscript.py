@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""cogscript: parse a Cog & Code script.md and auto-generate storyboard.json.
+"""cogscript: parse a Cog & Code English single-narrator script.md and auto-generate storyboard.json.
 
-    cog-script episodes/<id>/02_script/script.md
+    cog-script episodes/<id>/story/script.md
     cog-script ... --json
     cog-script ... --speech
-    cog-script ... --write-storyboard episodes/<id>/02_script/storyboard.json
-    cog-script ... --check-storyboard episodes/<id>/02_script/storyboard.json
+    cog-script ... --write-storyboard episodes/<id>/story/storyboard.json
+    cog-script ... --check-storyboard episodes/<id>/story/storyboard.json
 """
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ WPM = 155                     # realistic conversational TTS speaking rate for d
 EXTREME_WPM = 205             # advisory upper ceiling so delivery doesn't blur together
 SHORTS_MAX_S = 180.0          # YouTube Shorts platform ceiling
 BEAT_RE = re.compile(r"^##\s+(B\d{2,3})\s*[·\-|]\s*([a-z ]+?)\s*[·\-|]\s*([\d.]+)\s*s\s*$", re.I)
-SPEAKER_RE = re.compile(r"^(NARRATOR|NONE|CHARACTER:[A-Za-z][\w .'-]*?)\s*:\s*(.*)$")
+SPEAKER_RE = re.compile(r"^(NARRATOR|NONE)\s*:\s*(.*)$")
 DIRECTION_RE = re.compile(r"^(ON-SCREEN|VISUAL|SFX|CAMERA|NOTE|CLAIMS)\s*:\s*(.*)$", re.I)
 PAUSE_RE = re.compile(r"\[pause\s+([\d.]+)\]", re.I)
 TAG_RE = re.compile(r"\[[a-z][a-z \-]*\]", re.I)
@@ -119,6 +119,7 @@ def parse(text: str) -> dict:
         "errors": errors,
         "warnings": warnings,
         "words": words,
+        "wordless": words == 0,
         "planned_s": round(planned, 2),
         "speech_s": round(speech_s, 2),
         "wpm": round(words / planned * 60, 1) if planned and words else 0.0,
@@ -147,7 +148,6 @@ def to_storyboard(parsed: dict, episode: str = "") -> dict:
         sfx_list = [s.strip() for s in sfx_raw.split(",") if s.strip() and s.strip().lower() not in ("(none)", "none", "-")]
         claims_raw = b.directions.get("CLAIMS", "")
         claims = [int(c) for c in re.findall(r"\d+", claims_raw)]
-        chars = [spk.split(":", 1)[1].strip() for spk in sorted(set(spks)) if spk.startswith("CHARACTER:")]
         out_beats.append(
             {
                 "id": b.id,
@@ -157,7 +157,6 @@ def to_storyboard(parsed: dict, episode: str = "") -> dict:
                 "duration_s": b.duration_s,
                 "visual": b.directions.get("VISUAL", ""),
                 "on_screen_text": ost,
-                "characters": chars,
                 "sfx": sfx_list,
                 "claims": claims,
                 "start_s": None,
@@ -210,7 +209,7 @@ def main() -> int:
     if a.speech:
         print(speech_text(p))
     elif a.json:
-        print(json.dumps({**p, "beats": [asdict(b) | {"words": b.words} for b in p["beats"]]}, indent=1))
+        print(json.dumps({**p, "beats": [asdict(b) | {"words": b.words} for b in p["beats"]]}, indent=1, ensure_ascii=False))
     else:
         print(
             f"{p['header'].get('title', '?')}: {len(p['beats'])} beats, {p['words']} words ({p['wpm']} wpm), "

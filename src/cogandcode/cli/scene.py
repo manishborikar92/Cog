@@ -11,12 +11,12 @@ import wave
 from pathlib import Path
 
 from ..core.episodes import STAGES, episode_dir, run_cog_json
+from ..core.hyperframes import hyperframes_version
 from ..core.paths import render_dir, repo_root
 
 FPS = 30
 WIDTH = 1080
 HEIGHT = 1920
-HF_VERSION = "0.10.23"
 
 
 def _wav_duration(path: Path) -> float:
@@ -41,7 +41,7 @@ def _slug_id(raw: str, idx: int) -> str:
 
 
 def build_timeline_data(ep_dir: Path, episode_id: str) -> dict:
-    """Compute timeline beats and words from 02_script/storyboard.json and 03_audio/."""
+    """Compute timeline beats and words from story/storyboard.json and audio/."""
     sb_raw = _load_json(ep_dir / STAGES[2] / "storyboard.json")
     storyboard = sb_raw if isinstance(sb_raw, dict) else {}
     sb_beats = list(storyboard.get("beats") or [])
@@ -122,7 +122,7 @@ def build_timeline_data(ep_dir: Path, episode_id: str) -> dict:
 
     if not beats:
         raise SystemExit(
-            "cog-scene: neither 02_script/storyboard.json nor 03_audio/voice/words.json found; run Stage 2/3 first."
+            f"cog-scene: neither {STAGES[2]}/storyboard.json nor {STAGES[3]}/voice/words.json found; finish story/audio first."
         )
 
     last_beat_end = max((b["end"] for b in beats), default=0.0)
@@ -177,7 +177,7 @@ def _copy_kit(scenes_dir: Path, root: Path, *, include_three: bool) -> list[str]
 
     manifest = {
         "source": "render/",
-        "hyperframes": HF_VERSION,
+        "hyperframes": hyperframes_version(root),
         "three": include_three,
     }
     (kit / "KIT.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
@@ -329,6 +329,7 @@ def _render_index_html(data: dict, *, has_audio: bool, include_three: bool) -> s
     <link rel="stylesheet" href="ep/look.css" />
 {three_tag}    <script src="kit/vendor/gsap.min.js"></script>
     <script src="kit/brand/cc-runtime.js"></script>
+    <script src="kit/brand/characters.js"></script>
     <script src="kit/brand/captions.js"></script>
     <script src="data/timeline.js"></script>
     <style>
@@ -406,7 +407,7 @@ def scaffold_episode(
     include_three: bool = False,
     force: bool = False,
 ) -> dict:
-    """Create or refresh 04_animation/scenes/ + shot_plan.md without clobbering authored scenes unless --force."""
+    """Create or refresh animation/scenes/ + shot_plan.md without clobbering authored scenes unless --force."""
     base = root or repo_root()
     anim_dir = ep_dir / STAGES[4]
     scenes_dir = anim_dir / "scenes"
@@ -435,14 +436,15 @@ def scaffold_episode(
         "media": {"autoProxy": True},
         "authoringSkill": "hyperframes",
     }
+    hf_ver = hyperframes_version(base)
     pkg_json = {
         "name": f"{ep_dir.name}-scenes",
         "private": True,
         "type": "module",
         "scripts": {
-            "preview": f"npx --yes hyperframes@{HF_VERSION} preview",
-            "check": f"npx --yes hyperframes@{HF_VERSION} check",
-            "render": f"npx --yes hyperframes@{HF_VERSION} render",
+            "preview": f"npx --yes hyperframes@{hf_ver} preview",
+            "check": f"npx --yes hyperframes@{hf_ver} check",
+            "render": f"npx --yes hyperframes@{hf_ver} render",
         },
     }
     (scenes_dir / "hyperframes.json").write_text(json.dumps(hf_json, indent=2) + "\n", encoding="utf-8")
@@ -454,30 +456,30 @@ def scaffold_episode(
 
     written: list[str] = [
         str(timeline_js.relative_to(ep_dir)),
-        "04_animation/scenes/compositions/captions.html",
-        "04_animation/scenes/compositions/finish.html",
+        f"{STAGES[4]}/scenes/compositions/captions.html",
+        f"{STAGES[4]}/scenes/compositions/finish.html",
     ]
 
     look_file = ep_css_dir / "look.css"
     if force or not look_file.exists():
         look_file.write_text(LOOK_CSS, encoding="utf-8")
-        written.append("04_animation/scenes/ep/look.css")
+        written.append(f"{STAGES[4]}/scenes/ep/look.css")
 
     for idx, beat in enumerate(data["beats"], 1):
         comp_file = comp_dir / f"{beat['comp_id']}.html"
         if force or not comp_file.exists():
             comp_file.write_text(_render_scene_stub(beat, idx), encoding="utf-8")
-            written.append(f"04_animation/scenes/compositions/{beat['comp_id']}.html")
+            written.append(f"{STAGES[4]}/scenes/compositions/{beat['comp_id']}.html")
 
     index_file = scenes_dir / "index.html"
     if force or not index_file.exists():
         index_file.write_text(_render_index_html(data, has_audio=has_audio, include_three=include_three), encoding="utf-8")
-        written.append("04_animation/scenes/index.html")
+        written.append(f"{STAGES[4]}/scenes/index.html")
 
     shot_plan = anim_dir / "shot_plan.md"
     if force or not shot_plan.exists():
         shot_plan.write_text(_render_shot_plan(data), encoding="utf-8")
-        written.append("04_animation/shot_plan.md")
+        written.append(f"{STAGES[4]}/shot_plan.md")
 
     return {
         "episode_id": episode_id,
@@ -546,7 +548,7 @@ def main(argv: list[str] | None = None) -> int:
     else:
         print(f"cog-scene {ns.cmd} OK ({eid}, duration={res['duration']}s, beats={res['beats']}, words={res['words']})")
         if not res.get("audio_copied", True):
-            print("Note: 03_audio/mix/mix.wav not found yet; re-run `cog-scene scaffold` or `timeline` after Stage 3.",
+            print(f"Note: {STAGES[3]}/mix/mix.wav not found yet; re-run `cog-scene scaffold` or `timeline` after audio.",
                   file=sys.stderr)
     return 0
 

@@ -13,10 +13,10 @@ from tests.unit import _audio_helpers as ah
 
 
 def _seed_episode(ep_dir):
-    (ep_dir / "02_script").mkdir(parents=True)
-    (ep_dir / "03_audio" / "voice").mkdir(parents=True)
-    (ep_dir / "03_audio" / "mix").mkdir(parents=True)
-    (ep_dir / "02_script" / "script.md").write_text(
+    (ep_dir / "story").mkdir(parents=True)
+    (ep_dir / "audio" / "voice").mkdir(parents=True)
+    (ep_dir / "audio" / "mix").mkdir(parents=True)
+    (ep_dir / "story" / "script.md").write_text(
         "# Script: Valve trick\n\n## B01 · hook · 1.5 s\nNARRATOR: Fuel snaps shut cleanly.\nVISUAL: Nozzle tip\n",
         encoding="utf-8",
     )
@@ -25,10 +25,10 @@ def _seed_episode(ep_dir):
             {"id": "B01", "arc": "hook", "speaker": "NARRATOR", "text": "Fuel snaps shut cleanly.", "duration_s": 1.5, "visual": "Nozzle tip"}
         ]
     }
-    (ep_dir / "02_script" / "storyboard.json").write_text(json.dumps(sb), encoding="utf-8")
+    (ep_dir / "story" / "storyboard.json").write_text(json.dumps(sb), encoding="utf-8")
     wav = ah.babble([(0.05, 1.3)], seed=7, total=1.5)
-    write_wav(ep_dir / "03_audio" / "voice" / "voice.wav", wav)
-    write_wav(ep_dir / "03_audio" / "mix" / "mix.wav", wav)
+    write_wav(ep_dir / "audio" / "voice" / "voice.wav", wav)
+    write_wav(ep_dir / "audio" / "mix" / "mix.wav", wav)
 
 
 def test_align_verifies_transcript_and_writes_words_and_srt(tmp_path) -> None:
@@ -43,8 +43,8 @@ def test_align_verifies_transcript_and_writes_words_and_srt(tmp_path) -> None:
     doc = align.align_episode(ep, transcriber=lambda _p: (heard, "Fuel snaps shut cleanly."))
     assert doc["transcript_check"]["ok"] is True
     assert len(doc["words"]) == 4
-    assert (ep / "03_audio" / "voice" / "words.json").exists()
-    srt = (ep / "03_audio" / "voice" / "captions.srt").read_text(encoding="utf-8")
+    assert (ep / "audio" / "voice" / "words.json").exists()
+    srt = (ep / "audio" / "voice" / "captions.srt").read_text(encoding="utf-8")
     assert "Fuel snaps shut cleanly." in srt
 
 
@@ -67,7 +67,7 @@ def test_scene_scaffold_wires_brand_kit_audio_and_timeline(tmp_path) -> None:
         ),
     )
     res = scene.scaffold_episode(ep, "ep004", include_three=False)
-    scenes = ep / "04_animation" / "scenes"
+    scenes = ep / "animation" / "scenes"
     assert res["beats"] == 1 and res["words"] == 2 and res["audio_copied"] is True
     assert (scenes / "index.html").exists()
     assert (scenes / "compositions" / "captions.html").exists()
@@ -76,9 +76,10 @@ def test_scene_scaffold_wires_brand_kit_audio_and_timeline(tmp_path) -> None:
     assert (scenes / "kit" / "brand" / "captions.js").exists()
     assert (scenes / "kit" / "brand" / "finish.css").exists()
     assert (scenes / "kit" / "brand" / "cc-runtime.js").exists()
+    assert (scenes / "kit" / "brand" / "characters.js").exists()
     assert (scenes / "kit" / "vendor" / "gsap.min.js").exists()
     assert (scenes / "assets" / "audio" / "mix.wav").exists()
-    assert (ep / "04_animation" / "shot_plan.md").exists()
+    assert (ep / "animation" / "shot_plan.md").exists()
     cc_data = (scenes / "data" / "timeline.js").read_text(encoding="utf-8")
     assert '"fps": 30' in cc_data and '"Fuel"' in cc_data
 

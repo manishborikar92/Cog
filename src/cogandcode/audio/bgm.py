@@ -8,8 +8,8 @@ r"""cogandcode.audio.bgm: procedural background-music engine, driven by a per-ep
                    sections=[{"start": 0, "energy": 0.6}, {"start": 11.5, "energy": 0.8}, ...])
     stems["mix"]  # stereo float; also "pad", "bass", "pulse", "perc", "motif", and "meta"
 
-Every episode designs its own score from its creative direction (02_script/direction.md) and writes it to
-03_audio/cues.json as "bgm". There is no default: the engine only renders what the spec asks for.
+Every episode designs its own score from its creative direction (story/direction.md) and writes it to
+audio/cues.json as "bgm". There is no default: the engine only renders what the spec asks for.
 EXAMPLES holds five worked scores (the channel's first moods) to learn from and audition, never to pick
 as a house sound. Sections (from the storyboard beats) drive an energy curve 0..1 that opens filters and
 brings layers in and out, so music changes land on story beats. Everything is synthesized here: no
@@ -421,7 +421,7 @@ def main() -> int:
     e = sub.add_parser("example")
     e.add_argument("name", choices=list(EXAMPLES))
     c = sub.add_parser("check")
-    c.add_argument("cues", help="05_audio/cues.json (or a JSON file holding just the score)")
+    c.add_argument("cues", help="audio/cues.json (or a JSON file holding just the score)")
     a = ap.parse_args()
     if a.cmd == "options":
         print(_options())

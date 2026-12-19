@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""agy_run: strict single-pass bridge to Antigravity CLI for permitted support stages/turns.
+"""agy_run: strict single-pass bridge to Antigravity CLI for permitted roles.
 
-Antigravity may run stage 1 (research) and stage 7 (retro) via `run`, and bounded single turns
-for `researcher`, `thumbnail-designer`, `publisher` (metadata draft only), and `visual-researcher` via `turn`.
-Stages 2-6 (script, audio, animation, QA, upload) are refused for `run`.
-No auto-retry loop and no advisory cold `watch`.
+Antigravity handles research and retro via `run`, and bounded single turns for `researcher`,
+`thumbnail-designer`, `publisher` (metadata draft only), `video-reviewer` (native video+audio
+when selected as the sole AI video reviewer), and `visual-researcher` via `turn`.
+Story, audio, animation, automated QA, and YouTube uploads stay strictly in Claude Code.
 """
 from __future__ import annotations
 
@@ -30,10 +30,10 @@ PERMISSIONS_TEMPLATE = agents_dir(ROOT) / "antigravity" / "permissions.template.
 SKILLS = {1: "researcher", 7: "retro-analyst"}
 ALLOWED = {s: (STAGE_NAMES[s], SKILLS[s]) for s in AGY_RUN_STAGES}
 
-TASK_MD = """# Task for Antigravity: stage {stage} ({name}) of {episode}
+TASK_MD = """# Task for Antigravity: {name} ({episode})
 
-**Skill:** follow `.agents/skills/{skill}/SKILL.md`. Read `AGENTS.md` first, and read `02_script/direction.md`
-when it exists (creative north star).
+**Skill:** follow `.agents/skills/{skill}/SKILL.md`. Read `AGENTS.md` and `docs/specs/canonical.md` first,
+and read `story/direction.md` when it exists.
 
 **Inputs:** episode folder `{folder}/`, DB via `cog` CLI only
 (`.venv/Scripts/python.exe -m cogandcode.cli.cog --json episode resume {episode}`, `cog brief`, `cog claim list ...`).
@@ -41,9 +41,9 @@ when it exists (creative north star).
 **Direction:** {direction}
 
 **Definition of done:** {done}
-Execute cleanly in one pass. Write files only in your stage/deliverable directory. Write to PostgreSQL only
-through `cog`. Never touch audio synthesis, HyperFrames animation, QA checks, or public upload/git writes.
-Zero-AI media: never generate images or video with AI tools; everything visual is code-drawn.
+Execute cleanly in one pass. Write files only in your deliverable directory. Write to PostgreSQL only
+through `cog`. Never invoke voice synthesis, audio mixing, HyperFrames animation, automated QA, YouTube uploads/deletes, or git writes.
+Zero-AI media: never generate images or video with AI tools; everything visual is code-drawn or licensed CC0/royalty-free.
 """
 
 
@@ -145,12 +145,10 @@ def cmd_run(a) -> int:
         else f"`.venv/Scripts/python.exe -m cogandcode.cli.cog validate {a.episode} {a.stage}` passes."
     )
     task_text = TASK_MD.format(
-        stage=a.stage,
         name=name,
         episode=a.episode,
         skill=skill,
         folder=folder,
-        stage_dir=stage_dir or ".",
         direction=a.direction or "none",
         done=done,
     )
@@ -290,6 +288,18 @@ def cmd_install_permissions(a) -> int:
     f, d = target
     pg = d.setdefault("permissionGrants", {})
     grants = pg.setdefault("permissionGrants", {})
+    # Remove previously installed unscoped cog-yt / cog-publish allows before merging hardened grants.
+    stale_unscoped = {
+        "command(.venv\\Scripts\\cog-yt.exe)",
+        "command(.venv/Scripts/cog-yt.exe)",
+        "command(.venv\\Scripts\\python.exe -m cogandcode.cli.yt)",
+        "command(.venv/Scripts/python.exe -m cogandcode.cli.yt)",
+        "command(.venv\\Scripts\\cog-publish.exe)",
+        "command(.venv/Scripts/cog-publish.exe)",
+        "command(.venv\\Scripts\\python.exe -m cogandcode.cli.publish)",
+        "command(.venv/Scripts/python.exe -m cogandcode.cli.publish)",
+    }
+    grants["allow"] = [x for x in grants.get("allow", []) if x not in stale_unscoped]
     for key in ("allow", "deny"):
         cur = grants.get(key, [])
         grants[key] = cur + [x for x in want.get(key, []) if x not in cur]
@@ -314,7 +324,7 @@ def main() -> int:
     p.add_argument("--timeout", default="30m"); p.add_argument("--dry-run", action="store_true")
     p.add_argument("--no-finish", action="store_true")
     p.set_defaults(fn=cmd_run)
-    p = sub.add_parser("turn", help="one Antigravity turn for researcher, thumbnail-designer, publisher metadata, visual-researcher")
+    p = sub.add_parser("turn", help="one Antigravity turn for researcher, thumbnail-designer, publisher, video-reviewer, visual-researcher")
     p.add_argument("--skill", required=True); p.add_argument("--message", required=True)
     p.add_argument("--episode"); p.add_argument("--conversation"); p.add_argument("--model")
     p.add_argument("--timeout", default="30m"); p.set_defaults(fn=cmd_turn)

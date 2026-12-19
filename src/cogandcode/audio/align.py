@@ -1,15 +1,16 @@
-"""cog-align: transcribe/verify ElevenLabs voice audio with faster-whisper and emit canonical word/beat timings.
+"""cog-align: verify English ElevenLabs voice audio with faster-whisper base.en and emit canonical timings.
 
     cog-align <episode_id> [--episode-dir DIR] [--language en] [--min-match 0.72] [--json]
 
 Reads:
-  03_audio/voice/voice.wav
-  03_audio/voice/voice_timeline.json   (optional; ElevenLabs alignment words + beat segments)
-  02_script/script.md                  (optional; expected spoken lines)
-  02_script/storyboard.json            (optional; fallback beat boundaries)
+  audio/voice/voice.wav               (or single-narrator voiceover.mp3/wav)
+  audio/voice/voice_timeline.json     (optional; ElevenLabs native with-timestamps words + beat segments)
+  audio/voice/voice_timings.json      (optional; ElevenLabs generate --with-timestamps output)
+  story/script.md                     (expected English spoken lines)
+  story/storyboard.json               (fallback beat boundaries)
 Writes:
-  03_audio/voice/words.json            canonical words, aligned beat windows, and transcript check
-  03_audio/voice/captions.srt          clean SRT subtitles matched to word timings
+  audio/voice/words.json              canonical words, aligned beat windows, and transcript check
+  audio/voice/captions.srt            clean SRT subtitles matched to word timings
 """
 from __future__ import annotations
 
@@ -30,6 +31,10 @@ from ..core.paths import repo_root
 
 DEFAULT_MIN_MATCH = 0.72
 MIN_VOICE_RMS = 1e-4
+# Unexpected non-English script blocks (allows ASCII + common typography/currency/science symbols).
+NON_ENGLISH_SCRIPT_RE = re.compile(
+    r"[\u0400-\u04FF\u0590-\u05FF\u0600-\u06FF\u0900-\u0D7F\u0E00-\u0E7F\u3040-\u30FF\u4E00-\u9FFF\uAC00-\uD7AF]"
+)
 
 
 def _norm_tokens(text: str) -> list[str]:
@@ -114,25 +119,52 @@ def transcribe_whisper(wav_path: Path, language: str = "en", model_size: str = "
     return heard_words, " ".join(texts).strip()
 
 
-def _compare_transcript(expected: list[str], heard: list[str], min_match: float) -> dict:
-    if not expected:
+def _unexpected_scripts(text: str) -> list[str]:
+    return sorted(set(NON_ENGLISH_SCRIPT_RE.findall(text or "")))
+
+
+def _compare_transcript(expected: list[str], heard: list[str], min_match: float, *, raw_expected: str = "", raw_heard: str = "", is_wordless: bool = False) -> dict:
+    if is_wordless:
         return {
             "ok": True,
             "matched_ratio": 1.0,
             "expected_count": 0,
             "heard_count": len(heard),
             "missing_sample": [],
+            "unexpected_script_chars": [],
+        }
+    bad_script = _unexpected_scripts(raw_expected) + _unexpected_scripts(raw_heard)
+    if bad_script:
+        return {
+            "ok": False,
+            "reason": "unexpected_non_english_script",
+            "matched_ratio": 0.0,
+            "expected_count": len(expected),
+            "heard_count": len(heard),
+            "missing_sample": expected[:12],
+            "unexpected_script_chars": sorted(set(bad_script))[:12],
+        }
+    if not expected:
+        return {
+            "ok": False,
+            "reason": "empty_normalized_expected_script",
+            "matched_ratio": 0.0,
+            "expected_count": 0,
+            "heard_count": len(heard),
+            "missing_sample": [],
+            "unexpected_script_chars": [],
         }
     if not heard:
         return {
             "ok": False,
+            "reason": "empty_normalized_transcript",
             "matched_ratio": 0.0,
             "expected_count": len(expected),
             "heard_count": 0,
             "missing_sample": expected[:12],
+            "unexpected_script_chars": [],
         }
     sm = difflib.SequenceMatcher(None, expected, heard, autojunk=False)
-    # Give partial credit for numeric vs word conversions if same token appears with slight Whisper variation
     ratio = round(sm.ratio(), 3)
     heard_set = set(heard)
     missing = [tok for tok in expected if tok not in heard_set and not tok.isdigit()]
@@ -146,6 +178,7 @@ def _compare_transcript(expected: list[str], heard: list[str], min_match: float)
         "expected_count": len(expected),
         "heard_count": len(heard),
         "missing_sample": missing[:12],
+        "unexpected_script_chars": [],
     }
 
 
@@ -218,7 +251,7 @@ def align_episode(
     voice_dir = ep_dir / STAGES[3] / "voice"
     wav_path = voice_dir / "voice.wav"
     if not wav_path.exists():
-        raise SystemExit(f"cog-align: missing {wav_path} (run cog-voice cast first)")
+        raise SystemExit(f"cog-align: missing {wav_path} (run cog-voice generate first)")
 
     samples, sr = sf.read(str(wav_path), dtype="float32")
     wav_dur = round(len(samples) / max(sr, 1), 3)
@@ -226,10 +259,15 @@ def align_episode(
     rms = float(np.sqrt(np.mean(mono ** 2))) if len(mono) else 0.0
 
     expected_tokens, is_wordless = _extract_expected_words(ep_dir)
+    script_path = ep_dir / STAGES[2] / "script.md"
+    raw_expected = script_path.read_text(encoding="utf-8") if script_path.exists() else ""
     if rms < MIN_VOICE_RMS and not is_wordless:
         raise SystemExit(f"cog-align: {wav_path.name} appears silent (rms={rms:.6f}); check voice output before proceeding")
 
     vt_path = voice_dir / "voice_timeline.json"
+    if not vt_path.exists():
+        alt = voice_dir / "voice_timings.json"
+        vt_path = alt if alt.exists() else vt_path
     vt = json.loads(vt_path.read_text(encoding="utf-8")) if vt_path.exists() else {}
     vt_words: list[dict] = []
     if isinstance(vt.get("words"), list):
@@ -246,15 +284,25 @@ def align_episode(
             if str(w.get("word", "")).strip()
         ]
 
-    fn = transcriber or (lambda p: transcribe_whisper(p, language=language))
-    heard_words, heard_text = fn(wav_path)
-    heard_tokens = _norm_tokens(" ".join(w["word"] for w in heard_words) if heard_words else heard_text)
-    check = _compare_transcript(expected_tokens, heard_tokens, min_match)
+    if is_wordless:
+        heard_words, heard_text, heard_tokens = [], "", []
+    else:
+        fn = transcriber or (lambda p: transcribe_whisper(p, language=language, model_size="base.en"))
+        heard_words, heard_text = fn(wav_path)
+        heard_tokens = _norm_tokens(" ".join(w["word"] for w in heard_words) if heard_words else heard_text)
+    check = _compare_transcript(
+        expected_tokens,
+        heard_tokens,
+        min_match,
+        raw_expected=raw_expected,
+        raw_heard=heard_text,
+        is_wordless=is_wordless,
+    )
     check["heard_text"] = heard_text
 
-    # Prefer ElevenLabs exact word timing when present; otherwise use faster-whisper word timestamps.
+    # Prefer ElevenLabs native with-timestamps timing when present; otherwise use faster-whisper base.en timings.
     words = vt_words if vt_words else heard_words
-    engine = "elevenlabs+faster-whisper" if vt_words else "faster-whisper"
+    engine = "wordless" if is_wordless else ("elevenlabs+faster-whisper-base.en" if vt_words else "faster-whisper-base.en")
     beats = _recompute_beats(ep_dir, vt, words, wav_dur)
 
     out_doc = {
@@ -296,7 +344,7 @@ def main(argv: list[str] | None = None) -> int:
 
     ep = _resolve_ep(ns.episode, ns.episode_dir)
     doc = align_episode(ep, language=ns.language, min_match=ns.min_match)
-    ok = bool(doc["transcript_check"]["ok"]) and bool(doc["words"])
+    ok = bool(doc["transcript_check"]["ok"]) and (bool(doc["words"]) or doc.get("engine") == "wordless")
     if ns.json:
         print(json.dumps(doc, indent=2, ensure_ascii=False))
     else:

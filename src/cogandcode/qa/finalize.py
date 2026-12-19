@@ -2,7 +2,7 @@ r"""cogandcode.qa.finalize: make the delivery file from the rendered picture and
 
     cog-finalize --episode <id>
         picture  episodes/<id>/render/picture.mp4
-        mix      episodes/<id>/03_audio/mix/mix.wav
+        mix      episodes/<id>/audio/mix/mix.wav
         out      episodes/<id>/render/final.mp4
     cog-finalize <picture.mp4> <mix.wav> <out.mp4>
 """
@@ -125,7 +125,8 @@ def episode_paths(eid: str) -> tuple[Path, Path, Path, float | None, int]:
     ep = ep.get("episode", ep)
     d = root / ep["folder_path"]
     pic = d / "render" / "picture.mp4"
-    return (pic, d / "03_audio" / "mix" / "mix.wav", d / "render" / "final.mp4", None, FPS)
+    from cogandcode.core.episodes import STAGES
+    return (pic, d / STAGES[3] / "mix" / "mix.wav", d / "render" / "final.mp4", None, FPS)
 
 
 def main() -> int:

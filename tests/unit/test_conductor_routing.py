@@ -25,7 +25,12 @@ def _plan(**kw):
 def test_run_plan_rules() -> None:
     # defaults: topic pick auto, script lock and final approval pause; 6-stage pipeline defaults to claude
     r = _plan()
-    assert r["gates"] == {"topic_pick": "auto", "script_lock": "pause", "final_approval": "pause"}
+    assert r["gates"] == {
+        "topic_pick": "auto",
+        "script_lock": "pause",
+        "audio_listen": "pause",
+        "final_approval": "pause",
+    }
     assert r["stages"] == [1, 2, 3, 4, 5, 6]
     assert all(r["runners"][s] == "claude" for s in (1, 2, 3, 4, 5, 6))
     assert len(r["paid_or_public"]) == 2
@@ -49,8 +54,8 @@ def test_run_plan_rules() -> None:
     r = _plan(publish={"mode": "none"}, wordless=True)
     assert not r["paid_or_public"] and "no upload" in r["summary"]
 
-    # held for approval: an auto final approval is announced, a paused one is the default
-    assert any("uploads after a clean QA" in n for n in _plan(gates={"final_approval": "auto"})["notes"])
+    # held for approval: auto final approval is noted clearly
+    assert any("final_approval is auto" in n for n in _plan(gates={"final_approval": "auto"})["notes"])
 
     # every problem is reported at once
     with pytest.raises(PlanError) as e:

@@ -424,7 +424,7 @@ def analyze_script_preflight(
         "character_count": char_count,
         "estimated_credits": est_credits,
         "word_count": word_count,
-        "estimated_duration_seconds": {"fast_165wpm": est_sec_fast, "slow_150wpm": est_sec_slow},
+        "estimated_duration_seconds": {"fast_165wpm": est_sec_fast, "slow_140wpm": est_sec_slow},
         "audio_tags_found": audio_tags,
         "ipa_markers_found": ipa_markers,
         "ssml_breaks_found": ssml_breaks,
@@ -821,7 +821,7 @@ def voices_list(args: argparse.Namespace) -> None:
 # ---------------------------------------------------------------------------
 
 def load_cog_script(script_path: str) -> Dict[str, Any]:
-    """Parse a Cog & Code script.md (beats with NARRATOR:/CHARACTER:<Name>: lines) via cogandcode.cli.cogscript."""
+    """Parse a Cog & Code English single-narrator script.md (NARRATOR:/NONE: lines) via cogandcode.cli.cogscript."""
     parsed = cogscript.parse(Path(script_path).expanduser().read_text(encoding="utf-8"))
     if parsed["errors"]:
         raise CLIError("script.md format errors:\n  - " + "\n  - ".join(parsed["errors"]))
@@ -865,7 +865,7 @@ def preflight(args: argparse.Namespace) -> None:
         print(f"Pre-Flight Check ({'PASS' if r['passed'] else 'FAIL'}) — 0 credits used")
         print(f"  Model / Format     : {r['model_id']} / {r['output_format']}")
         print(f"  Characters / Words : {r['character_count']:,} chars (~{r['estimated_credits']:,} credits) | {r['word_count']} words")
-        print(f"  Estimated Runtime  : {dur['fast_165wpm']:.1f}s – {dur['slow_150wpm']:.1f}s (at 165–150 WPM)")
+        print(f"  Estimated Runtime  : {dur['fast_165wpm']:.1f}s – {dur['slow_140wpm']:.1f}s (at 165–140 WPM)")
         if r["audio_tags_found"]:
             print(f"  Audio Tags         : {', '.join(f'[{t}]' for t in r['audio_tags_found'])}")
         if r["ipa_markers_found"]:
@@ -1018,6 +1018,22 @@ def generate(args: argparse.Namespace) -> None:
             "raw_alignment": alignment,
         }
         timings_path.write_text(json.dumps(timings_payload, indent=2, ensure_ascii=False), encoding="utf-8")
+        # Canonical single-narrator voice_timeline.json + voice.wav when generating episode audio.
+        (out_dir / "voice_timeline.json").write_text(
+            json.dumps(
+                {
+                    "version": 1,
+                    "kind": "narrator",
+                    "model_id": args.model,
+                    "voice_id": args.voice_id,
+                    "request_id": request_id,
+                    "words": words,
+                },
+                indent=2,
+                ensure_ascii=False,
+            ),
+            encoding="utf-8",
+        )
         srt_text = words_to_srt(words)
         srt_path.write_text(srt_text, encoding="utf-8")
     else:
@@ -1093,253 +1109,6 @@ def generate(args: argparse.Namespace) -> None:
         print(f"  Audit Lock : {d['metadata_path']}")
 
     _emit(result, args.json, _fmt)
-
-
-# ---------------------------------------------------------------------------
-# Command Handlers: CAST (multi-speaker script.md -> voice.wav + timeline)
-# ---------------------------------------------------------------------------
-
-CAST_SR = 48_000
-CAST_LEAD_S = 0.15        # silence before the first line
-CAST_GAP_LINE_S = 0.25    # between lines inside a beat
-CAST_GAP_BEAT_S = 0.35    # between beats
-PAUSE_SPLIT_RE = re.compile(r"\[pause\s+([\d.]+)\]", re.I)
-
-
-def cast_segments(parsed: Dict[str, Any]) -> List[Dict[str, Any]]:
-    """Every TTS request cast will make: spoken lines split at [pause N] (same credits, exact pauses)."""
-    segs: List[Dict[str, Any]] = []
-    n = 0
-    wordless: List[Tuple[str, float]] = []      # wordless beats waiting in front of the next spoken segment
-    for b in parsed["beats"]:
-        if not any(ln.speaker != "NONE" and ln.speech for ln in b.lines):
-            wordless.append((b.id, b.duration_s))
-            continue
-        for li, ln in enumerate(b.lines):
-            if ln.speaker == "NONE" or not ln.speech:
-                continue
-            parts = PAUSE_SPLIT_RE.split(ln.raw)
-            texts, pauses = parts[0::2], [float(p) for p in parts[1::2]]
-            for k, t in enumerate(texts):
-                t = re.sub(r"\s{2,}", " ", t).strip()
-                if not t:
-                    continue
-                n += 1
-                segs.append({"id": f"S{n:03d}", "beat": b.id, "line": li, "speaker": ln.speaker, "text": t,
-                             "pause_after": pauses[k] if k < len(pauses) else 0.0, "wordless_before": wordless})
-                wordless = []
-    if segs and wordless:
-        segs[-1]["wordless_after"] = wordless
-    return segs
-
-
-def load_cast_file(path: str) -> Dict[str, Dict[str, Any]]:
-    raw = json.loads(Path(path).expanduser().read_text(encoding="utf-8"))
-    cast: Dict[str, Dict[str, Any]] = {}
-    for spk, v in raw.items():
-        if spk.startswith("_"):
-            continue
-        cast[spk] = {"voice_id": v} if isinstance(v, str) else dict(v)
-        if not cast[spk].get("voice_id"):
-            raise CLIError(f"cast.json: '{spk}' has no voice_id")
-    return cast
-
-
-def _ffmpeg_decode_s24(path: Path) -> bytes:
-    ffmpeg_bin = shutil.which("ffmpeg")
-    if not ffmpeg_bin:
-        raise CLIError("ffmpeg not found in PATH; it is needed to assemble voice.wav.")
-    p = subprocess.run([ffmpeg_bin, "-hide_banner", "-loglevel", "error", "-i", str(path), "-f", "s24le",
-                        "-ac", "1", "-ar", str(CAST_SR), "-"], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-    if p.returncode:
-        raise CLIError(f"ffmpeg could not decode {path}: {p.stderr.decode(errors='replace')[-300:]}")
-    return p.stdout
-
-
-def assemble_voice(segs: List[Dict[str, Any]], seg_dir: Path, out_wav: Path) -> Dict[str, Any]:
-    """Place segments back to back with script pauses and beat gaps; return the voice timeline."""
-    import wave
-    pcm = bytearray(b"\x00\x00\x00" * int(CAST_LEAD_S * CAST_SR))
-    timeline: List[Dict[str, Any]] = []
-    prev_beat = None
-    beat_starts: Dict[str, float] = {}
-
-    def now() -> float:
-        return len(pcm) / 3 / CAST_SR
-
-    for s in segs:
-        if prev_beat is not None and timeline:
-            gap = timeline[-1]["pause_after"] or (CAST_GAP_BEAT_S if s["beat"] != prev_beat else CAST_GAP_LINE_S)
-            pcm += b"\x00\x00\x00" * int(gap * CAST_SR)
-        for wb, wdur in s.get("wordless_before", []):    # a wordless beat keeps its planned length as silence
-            beat_starts[wb] = 0.0 if not beat_starts else round(now(), 3)
-            pcm += b"\x00\x00\x00" * int(wdur * CAST_SR)
-        start = now()
-        if s["beat"] not in beat_starts:
-            beat_starts[s["beat"]] = 0.0 if not beat_starts else round(start, 3)
-        pcm += _ffmpeg_decode_s24(seg_dir / s["file"])
-        end = len(pcm) / 3 / CAST_SR
-        words = [{"word": w["word"], "start": round(start + w["start"], 3), "end": round(start + w["end"], 3)}
-                 for w in s.get("words", [])]
-        timeline.append({**{k: s[k] for k in ("id", "beat", "speaker", "text", "pause_after")},
-                         "start": round(start, 3), "end": round(end, 3), "words": words})
-        prev_beat = s["beat"]
-    for wb, wdur in (segs[-1].get("wordless_after", []) if segs else []):
-        pcm += b"\x00\x00\x00" * int(CAST_GAP_BEAT_S * CAST_SR)
-        beat_starts[wb] = round(now(), 3)
-        pcm += b"\x00\x00\x00" * int(wdur * CAST_SR)
-    pcm += b"\x00\x00\x00" * int(0.3 * CAST_SR)
-    out_wav.parent.mkdir(parents=True, exist_ok=True)
-    with wave.open(str(out_wav), "wb") as w:
-        w.setnchannels(1)
-        w.setsampwidth(3)
-        w.setframerate(CAST_SR)
-        w.writeframes(bytes(pcm))
-    return {"segments": timeline, "beat_starts": beat_starts, "duration_s": round(now(), 3)}
-
-
-def beat_windows(parsed: Dict[str, Any], timeline: Dict[str, Any]) -> Dict[str, Dict[str, float]]:
-    """Beat start/end on the real voice clock: a spoken beat starts at its first segment (the first beat
-    at 0), a wordless beat where its silence starts; each beat ends where the next one starts."""
-    ids = [b.id for b in parsed["beats"]]
-    starts = timeline["beat_starts"]
-    out: Dict[str, Dict[str, float]] = {}
-    for i, bid in enumerate(ids):
-        end = starts[ids[i + 1]] if i + 1 < len(ids) else timeline["duration_s"]
-        out[bid] = {"start": starts[bid], "end": round(end, 3), "duration_s": round(end - starts[bid], 3)}
-    return out
-
-
-def cast(args: argparse.Namespace) -> None:
-    parsed = load_cog_script(args.script)
-    segs = cast_segments(parsed)
-    if not segs:
-        raise CLIError("script.md has no spoken lines (a wordless piece needs no cast).")
-    cast_map = load_cast_file(args.cast) if args.cast else {}
-    speakers = sorted({s["speaker"] for s in segs})
-    missing = [s for s in speakers if s not in cast_map]
-    out_dir = Path(args.out_dir).expanduser()
-    seg_dir = out_dir / "segments"
-    meta_path = out_dir / "metadata.json"
-    existing = json.loads(meta_path.read_text(encoding="utf-8")) if meta_path.is_file() else None
-    only = {x.strip().upper() for x in args.only_lines.split(",")} if args.only_lines else None
-    if only:
-        unknown = only - {s["id"] for s in segs}
-        if unknown:
-            raise CLIError(f"--only-lines: unknown segment id(s) {', '.join(sorted(unknown))}")
-    todo = [s for s in segs if not only or s["id"] in only]
-    chars = sum(len(s["text"]) for s in todo)
-    full_text = "\n".join(s["text"] for s in segs)
-    plan = {
-        "dry_run": bool(args.dry_run), "model": args.model, "speakers": speakers, "missing_voices": missing,
-        "segments": [{k: s[k] for k in ("id", "beat", "speaker", "text", "pause_after")} for s in todo],
-        "segments_total": len(segs), "characters": chars, "estimated_credits": chars,
-        "planned_s": parsed["planned_s"], "speech_estimate_s": parsed["speech_s"],
-        "outputs": {k: str(out_dir / v) for k, v in (("voice", "voice.wav"), ("timeline", "voice_timeline.json"),
-                                                      ("captions", "captions.srt"), ("lock", "metadata.json"))},
-        "lock_exists": existing is not None,
-    }
-    if args.dry_run:
-        def _fmt(d):
-            print(f"[DRY RUN] 0 credits spent. {len(d['segments'])} of {d['segments_total']} segments, "
-                  f"{d['characters']:,} chars (~{d['estimated_credits']:,} credits) with {d['model']}")
-            print(f"  speakers: {', '.join(d['speakers'])}" + (f"  MISSING voices: {', '.join(d['missing_voices'])}"
-                                                               if d['missing_voices'] else ""))
-            for s in d["segments"]:
-                pa = f"  [pause {s['pause_after']}]" if s["pause_after"] else ""
-                print(f"  {s['id']} {s['beat']} {s['speaker']:<18} {_truncate(s['text'], 60)}{pa}")
-            if d["lock_exists"]:
-                print("  NOTE: metadata.json exists; a real run needs --allow-regenerate --reason")
-        _emit(plan, args.json, _fmt)
-        return
-    if missing:
-        raise CLIError(f"cast.json has no voice for: {', '.join(missing)}")
-    if existing is not None:
-        if not args.allow_regenerate:
-            raise CLIError(f"One-time generation guard: {meta_path} exists (generated "
-                           f"{existing.get('generated_at_utc')}). Voice is generated once per episode; for a genuine "
-                           "defect re-run with --allow-regenerate --reason \"...\" (and --only-lines S003,... to "
-                           "redo only the faulty segments).")
-        if not args.reason or len(args.reason.strip()) < 5:
-            raise CLIError("--allow-regenerate requires a clear --reason (at least 5 characters).")
-    elif only:
-        raise CLIError("--only-lines needs an existing cast (metadata.json); run the full cast first.")
-    old = {s["id"]: s for s in (existing or {}).get("segments", [])}
-    if only:
-        for s in segs:
-            if s["id"] not in only:
-                o = old.get(s["id"])
-                if not o or o.get("text") != s["text"] or not (seg_dir / o["file"]).is_file():
-                    raise CLIError(f"{s['id']} changed or its audio is missing; include it in --only-lines")
-    api_key = load_api_key(args)
-    if not args.skip_quota_check:
-        sub = api_get_json("/v1/user/subscription", api_key)
-        remaining = max(int(sub.get("character_limit", 0)) - int(sub.get("character_count", 0)), 0)
-        if remaining < chars:
-            raise CLIError(f"Insufficient credits: need ~{chars:,}, have {remaining:,} (0 spent).")
-    _confirm_action(f"Cast {len(todo)} segment(s), {chars:,} chars (~{chars:,} credits) with {args.model} "
-                    f"into {out_dir}?", args.yes)
-    seg_dir.mkdir(parents=True, exist_ok=True)
-    ext = _file_extension_for_format(args.output_format)
-    for i, s in enumerate(segs):
-        if only and s["id"] not in only:
-            s.update({k: old[s["id"]][k] for k in ("file", "words", "request_id")})
-            continue
-        v = cast_map[s["speaker"]]
-        st = v.get("settings", {})
-        body, warns = build_tts_request_body(
-            text=s["text"], model_id=v.get("model", args.model), language_code=args.language,
-            stability=st.get("stability"), similarity_boost=st.get("similarity_boost"), style=st.get("style"),
-            speed=st.get("speed"), seed=(args.seed + i) if args.seed is not None else None,
-            pronunciation_dicts=args.pronunciation_dict or v.get("pronunciation_dicts"))
-        for w in warns:
-            _eprint(w)
-        if i > 0:
-            body["previous_text"] = segs[i - 1]["text"]
-        if i + 1 < len(segs):
-            body["next_text"] = segs[i + 1]["text"]
-        resp, headers = api_post_json(f"/v1/text-to-speech/{v['voice_id']}/with-timestamps", api_key, body=body,
-                                      query={"output_format": args.output_format})
-        audio = resp.get("audio_base64")
-        if not audio:
-            raise CLIError(f"{s['id']}: response had no audio_base64")
-        s["file"] = f"{s['id']}_{s['beat']}{ext}"
-        (seg_dir / s["file"]).write_bytes(base64.b64decode(audio))
-        s["words"] = alignment_to_words(resp.get("alignment") or resp.get("normalized_alignment"))
-        s["request_id"] = headers.get("request-id")
-        _eprint(f"  {s['id']} {s['speaker']}: {len(s['words'])} words")
-    timeline = assemble_voice(segs, seg_dir, out_dir / "voice.wav")
-    timeline["beats"] = beat_windows(parsed, timeline)
-    timeline["speakers"] = {spk: cast_map[spk]["voice_id"] for spk in speakers}
-    (out_dir / "voice_timeline.json").write_text(json.dumps(timeline, indent=1, ensure_ascii=False),
-                                                 encoding="utf-8", newline="\n")
-    all_words = [w for s in timeline["segments"] for w in s["words"]]
-    (out_dir / "captions.srt").write_text(words_to_srt(all_words), encoding="utf-8", newline="\n")
-    history = list((existing or {}).get("regeneration_history", []))
-    if existing is not None:
-        history.append({"segments": sorted(only) if only else "all", "reason": args.reason.strip(),
-                        "previous_generated_at_utc": existing.get("generated_at_utc"),
-                        "regenerated_at_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")})
-    meta = {
-        "schema_version": 2, "kind": "cast",
-        "generated_at_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-        "model_id": args.model, "output_format": args.output_format, "cast": cast_map,
-        "text_sha256": hashlib.sha256(full_text.encode("utf-8")).hexdigest(),
-        "character_count": sum(len(s["text"]) for s in segs), "credits_this_run": chars,
-        "segments": [{k: s[k] for k in ("id", "beat", "speaker", "text", "file", "request_id", "words")} for s in segs],
-        "duration_s": timeline["duration_s"], "regeneration_history": history,
-    }
-    meta_path.write_text(json.dumps(meta, indent=1, ensure_ascii=False), encoding="utf-8", newline="\n")
-    drift = abs(timeline["duration_s"] - parsed["planned_s"]) / max(parsed["planned_s"], 1)
-    result = {"generated": True, "segments": len(todo), "credits": chars, "duration_s": timeline["duration_s"],
-              "planned_s": parsed["planned_s"], "drift_pct": round(drift * 100, 1), **plan["outputs"]}
-    _emit(result, args.json, lambda d: print(
-        f"Cast done: {d['segments']} segment(s), ~{d['credits']:,} credits, voice {d['duration_s']}s "
-        f"(planned {d['planned_s']}s, {d['drift_pct']}% off).\n  {d['voice']}\n  {d['timeline']}\n  "
-        f"{d['captions']}\n  {d['lock']}"))
-    if drift > 0.15:
-        _eprint("WARNING: voice length is more than 15% off the plan; the storyboard timings follow "
-                "voice_timeline.json, but check the beat pacing.")
 
 
 # ---------------------------------------------------------------------------
@@ -1627,24 +1396,6 @@ def build_parser() -> argparse.ArgumentParser:
     p_voc_sv.add_argument("--dry-run", action="store_true")
     p_voc_sv.set_defaults(func=voices_save_design)
 
-    # --- cast ---
-    p_cast = subparsers.add_parser("cast", help="Voice a Cog & Code script.md per segment: voice.wav, voice_timeline.json, captions.srt, lock.")
-    p_cast.add_argument("--script", required=True, help="episodes/<id>/02_script/script.md (must be locked first).")
-    p_cast.add_argument("--cast", help='cast.json: {"NARRATOR": "<voice_id>" | {"voice_id", "settings", "model"}, "CHARACTER:Name": ...}')
-    p_cast.add_argument("--out-dir", required=True, help="episodes/<id>/03_audio/voice")
-    p_cast.add_argument("--model", default=DEFAULT_MODEL_ID)
-    p_cast.add_argument("--output-format", choices=VALID_OUTPUT_FORMATS, default=DEFAULT_OUTPUT_FORMAT)
-    p_cast.add_argument("--language", help="ISO 639-1 code (e.g. en).")
-    p_cast.add_argument("--seed", type=int, help="Base seed; segment i uses seed+i.")
-    p_cast.add_argument("--pronunciation-dict", action="append", help="'<id>:<version_id>' (repeatable, max 3).")
-    p_cast.add_argument("--only-lines", help="Regenerate only these segment ids (e.g. S003,S007); needs --allow-regenerate.")
-    p_cast.add_argument("--allow-regenerate", action="store_true")
-    p_cast.add_argument("--reason")
-    p_cast.add_argument("--skip-quota-check", action="store_true")
-    p_cast.add_argument("--yes", action="store_true")
-    p_cast.add_argument("--dry-run", action="store_true", help="Parse, check the cast and estimate credits; 0 credits.")
-    p_cast.set_defaults(func=cast)
-
     # --- preflight ---
     p_pre = subparsers.add_parser("preflight", help="Run 0-credit script, duration, and model-compatibility audit.")
     p_pre.add_argument("--script", help="Path to finalized script file (.txt or .md).")
@@ -1653,17 +1404,17 @@ def build_parser() -> argparse.ArgumentParser:
     p_pre.add_argument("--model", default=DEFAULT_MODEL_ID, help=f"Target ElevenLabs model ID (default: {DEFAULT_MODEL_ID}).")
     p_pre.add_argument("--output-format", choices=VALID_OUTPUT_FORMATS, default=DEFAULT_OUTPUT_FORMAT, help=f"Target output format (default: {DEFAULT_OUTPUT_FORMAT}).")
     p_pre.add_argument("--check-quota", action="store_true", help="Also verify remaining ElevenLabs credits via API (0 credits).")
-    p_pre.add_argument("--cog-script", action="store_true", help="Treat --script as a Cog & Code script.md: send only NARRATOR/CHARACTER lines, check beat format.")
+    p_pre.add_argument("--cog-script", action="store_true", help="Treat --script as a Cog & Code script.md: send only NARRATOR lines, check beat format.")
     p_pre.set_defaults(func=preflight)
 
     # --- generate ---
-    p_gen = subparsers.add_parser("generate", help="Generate episode voiceover once with audit lock, timestamps, and .srt.")
+    p_gen = subparsers.add_parser("generate", help="Generate single-narrator voiceover once with audit lock, timestamps, and .srt.")
     p_gen.add_argument("--script", help="Path to finalized script file (.txt or .md).")
     p_gen.add_argument("--text", help="Inline narration text.")
     p_gen.add_argument("--strip-markdown", action="store_true", help="Strip YAML frontmatter, # headings, and HTML comments.")
     p_gen.add_argument("--voice-id", required=True, help="ElevenLabs narrator voice ID (find via `voices list`).")
-    p_gen.add_argument("--out-dir", required=True, help="Episode audio directory (e.g., episodes/<id>/05_audio/voice).")
-    p_gen.add_argument("--basename", default="voiceover", help="Base filename for outputs (default: voiceover).")
+    p_gen.add_argument("--out-dir", required=True, help="Episode audio directory (e.g., episodes/<id>/audio/voice).")
+    p_gen.add_argument("--basename", default="voice", help="Base filename for outputs (default: voice).")
     p_gen.add_argument("--model", default=DEFAULT_MODEL_ID, help=f"ElevenLabs model ID (default: {DEFAULT_MODEL_ID}).")
     p_gen.add_argument("--output-format", choices=VALID_OUTPUT_FORMATS, default=DEFAULT_OUTPUT_FORMAT, help=f"Audio output format (default: {DEFAULT_OUTPUT_FORMAT}).")
     p_gen.add_argument("--language", help="Optional ISO 639-1 language code (e.g., en).")

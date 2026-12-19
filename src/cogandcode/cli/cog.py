@@ -44,8 +44,8 @@ load_env(ROOT)
 CONTAINER = pg_container()
 BACKUP_DIR = backup_dir()
 
-# Gate required before stage N starts (final_approval is also checked before upload in stage 6)
-GATE_BEFORE_STAGE = {2: "topic_pick", 3: "script_lock", 6: "final_approval"}
+# Gate required before internal step N starts (final_approval is also checked before upload)
+GATE_BEFORE_STAGE = {2: "topic_pick", 3: "script_lock", 4: "audio_listen", 6: "final_approval"}
 RUBRIC = {
     "story": 20,
     "clarity": 20,
@@ -342,6 +342,7 @@ def cmd_episode_new(args):
         modes = {
             "topic_pick": "pause" if opts.get("pick_topic") else "auto",
             "script_lock": "auto" if opts.get("no_review") else "pause",
+            "audio_listen": "auto" if (opts.get("no_review") or opts.get("wordless")) else "pause",
             "final_approval": "auto" if opts.get("no_review") else "pause",
         }
         modes.update({g: m for g, m in (opts.get("gates") or {}).items() if g in modes and m in ("auto", "pause")})
@@ -390,12 +391,14 @@ def next_action(ep, gates, runs) -> str:
         )
     g = {x["gate"]: x for x in gates}
     need = GATE_BEFORE_STAGE.get(s)
-    if need and not (s == PUBLISH_STAGE and opts.get("publish") == "none") and g[need]["status"] != "passed":
-        return f"gate '{need}' must pass before stage {s} ({STAGE_NAMES[s]}): cog gate pass {ep['id']} {need}"
+    if need and not (s == PUBLISH_STAGE and opts.get("publish") == "none"):
+        cur_gate = g.get(need)
+        if not cur_gate or cur_gate["status"] != "passed":
+            return f"gate '{need}' must pass before {STAGE_NAMES[s]}: cog gate pass {ep['id']} {need}"
     running = [r for r in runs if r["stage"] == s and r["status"] == "running"]
     if running:
-        return f"stage {s} ({STAGE_NAMES[s]}) is running"
-    return f"start stage {s} ({STAGE_NAMES[s]}): cog stage start {ep['id']} {s} --runner claude|antigravity"
+        return f"{STAGE_NAMES[s]} is running"
+    return f"start {STAGE_NAMES[s]}: cog stage start {ep['id']} {s} --runner claude|antigravity"
 
 
 def cmd_episode_status(args):
@@ -503,8 +506,8 @@ def cmd_stage_start(args):
     stage = args.stage
     if args.runner == "antigravity" and stage in CLAUDE_ONLY:
         raise CogError(
-            f"stage {stage} ({STAGE_NAMES[stage]} — {CLAUDE_ONLY[stage]}) is Claude Code only; "
-            "Antigravity may run stage 1 (research), stage 7 (retro), or turn-based tasks (thumbnail-designer, publisher metadata)."
+            f"{STAGE_NAMES[stage]} ({CLAUDE_ONLY[stage]}) is Claude Code only; "
+            "Antigravity runs research, retro, thumbnail-designer, publisher metadata, or video-reviewer."
         )
     with connect() as conn, conn.cursor() as cur:
         ep = get_episode(cur, args.id)
@@ -516,10 +519,11 @@ def cmd_stage_start(args):
                     "Validate earlier stages first (cog stage finish ...)."
                 )
             need = GATE_BEFORE_STAGE.get(stage)
-            if need and not (stage == PUBLISH_STAGE and opts.get("publish") == "none"):
+            if need and not (stage == PUBLISH_STAGE and opts.get("publish") == "none") and not (need == "audio_listen" and opts.get("wordless")):
                 cur.execute("SELECT status FROM gates WHERE episode_id=%s AND gate=%s", (args.id, need))
-                if cur.fetchone()["status"] != "passed":
-                    raise CogError(f"gate '{need}' has not passed; stage {stage} can't start.")
+                row = cur.fetchone()
+                if not row or row["status"] != "passed":
+                    raise CogError(f"gate '{need}' has not passed; {STAGE_NAMES[stage]} can't start.")
         cur.execute(
             "UPDATE stage_runs SET status='superseded', finished_at=now() "
             "WHERE episode_id=%s AND stage=%s AND status='running'",
@@ -571,10 +575,10 @@ def cmd_stage_finish(args):
             nxt = args.stage + 1
             cur.execute("UPDATE episodes SET current_stage=%s, updated_at=now() WHERE id=%s", (nxt, args.id))
             gate = GATE_BEFORE_STAGE.get(nxt)
-            if gate and not (nxt == PUBLISH_STAGE and opts.get("publish") == "none"):
+            if gate and not (nxt == PUBLISH_STAGE and opts.get("publish") == "none") and not (gate == "audio_listen" and opts.get("wordless")):
                 cur.execute("SELECT mode, status FROM gates WHERE episode_id=%s AND gate=%s", (args.id, gate))
                 g = cur.fetchone()
-                if g["status"] != "passed" and g["mode"] == "pause":
+                if g and g["status"] != "passed" and g["mode"] == "pause":
                     cur.execute("UPDATE episodes SET status='awaiting_gate' WHERE id=%s", (args.id,))
         elif status == "validated" and args.stage == RETRO_STAGE:
             cur.execute(
@@ -674,22 +678,49 @@ def _gate(cur, eid, gate):
 
 
 def lock_problems(d: Path, owner: bool = False) -> list[str]:
-    """Stage 2 gate check: script, direction, auto-generated storyboard, and 1x cold viewer_read."""
+    """Story gate check: narrative, script, direction, auto-generated storyboard, and 1x cold viewer_read."""
     errs: list[str] = []
-    _need_file(d, "02_script/script.md", errs)
-    _need_file(d, "02_script/direction.md", errs)
-    _need_json(d, "02_script/storyboard.json", errs)
-    rev = _need_json(d, "02_script/viewer_read.json", errs)
+    story_dir = STAGES[2]
+    _need_file(d, f"{story_dir}/story.md", errs)
+    _need_file(d, f"{story_dir}/script.md", errs)
+    _need_file(d, f"{story_dir}/direction.md", errs)
+    _need_json(d, f"{story_dir}/storyboard.json", errs)
+    rev = _need_json(d, f"{story_dir}/viewer_read.json", errs)
     if rev is not None:
         verdict = str(rev.get("verdict", "")).lower() if isinstance(rev, dict) else ""
         if verdict not in ("pass", "revise", "fail"):
-            errs.append("02_script/viewer_read.json: verdict must be 'pass', 'revise', or 'fail'")
+            errs.append(f"{story_dir}/viewer_read.json: verdict must be 'pass', 'revise', or 'fail'")
         elif verdict in ("revise", "fail") and not owner:
             errs.append(
-                "02_script/viewer_read.json flagged issues: halt and report viewer findings + fix plan to the owner "
+                f"{story_dir}/viewer_read.json flagged issues: halt and report viewer findings + fix plan to the owner "
                 "(owner may still pass lock with --by user)"
             )
     return errs
+
+
+def _check_video_review(d: Path, e: list[str]) -> None:
+    """Enforce exactly one AI video reviewer per review run (antigravity native_video OR claude sampled_frames)."""
+    qa_dir = STAGES[5]
+    vr_path = d / qa_dir / "video_review.json"
+    legacy_path = d / qa_dir / "frame_review.json"
+    if vr_path.exists() and legacy_path.exists():
+        e.append(f"both {qa_dir}/video_review.json and {qa_dir}/frame_review.json exist; only one AI video reviewer is allowed per run")
+        return
+    fr = _need_json(d, f"{qa_dir}/video_review.json", e)
+    if not isinstance(fr, dict):
+        return
+    reviewer = str(fr.get("reviewer", "")).lower()
+    mode = str(fr.get("inspection_mode", "")).lower()
+    expected_mode = {"antigravity": "native_video", "claude": "sampled_frames"}
+    if reviewer not in expected_mode:
+        e.append(f"{qa_dir}/video_review.json: reviewer must be 'antigravity' or 'claude'")
+    elif mode != expected_mode[reviewer]:
+        e.append(f"{qa_dir}/video_review.json: reviewer '{reviewer}' must use inspection_mode '{expected_mode[reviewer]}'")
+    fv = str(fr.get("verdict", "")).lower()
+    if fv not in ("pass", "revise", "fail"):
+        e.append(f"{qa_dir}/video_review.json verdict must be 'pass', 'revise', or 'fail'")
+    elif fv in ("revise", "fail"):
+        e.append(f"{qa_dir}/video_review.json flagged issues (halt and report findings to owner)")
 
 
 def validate(cur, ep: dict, stage: int) -> dict:
@@ -697,18 +728,19 @@ def validate(cur, ep: dict, stage: int) -> dict:
     eid = ep["id"]
     e: list[str] = []
     opts = ep["options"] or {}
+    r_dir, st_dir, au_dir, an_dir, qa_dir, pu_dir = (STAGES[i] for i in range(1, 7))
 
     if stage == 1:
-        _need_file(d, "01_research/channel_brief.md", e)
-        _need_file(d, "01_research/pillar_decision.md", e)
+        _need_file(d, f"{r_dir}/channel_brief.md", e)
+        _need_file(d, f"{r_dir}/pillar_decision.md", e)
         if not ep["pillar"]:
             e.append("episode pillar is not set in the database (cog episode set <id> --pillar X)")
-        _need_file(d, "01_research/topic_candidates.md", e)
-        _need_file(d, "01_research/research_dossier.md", e)
+        _need_file(d, f"{r_dir}/topic_candidates.md", e)
+        _need_file(d, f"{r_dir}/research_dossier.md", e)
         if not ep["topic_id"]:
             e.append("no topic selected in the database (cog topic select <topic_id> <episode>)")
         g = _gate(cur, eid, "topic_pick")
-        if g and g["status"] != "passed":
+        if not g or g["status"] != "passed":
             e.append("topic_pick gate has not passed")
         cur.execute(
             "SELECT c.id, count(cs.source_id) AS n FROM claims c LEFT JOIN claim_sources cs ON cs.claim_id=c.id "
@@ -730,9 +762,10 @@ def validate(cur, ep: dict, stage: int) -> dict:
             e.append("fewer than 2 independent sources (two-source rule)")
 
     elif stage == 2:
-        sp = _need_file(d, "02_script/script.md", e)
-        _need_file(d, "02_script/direction.md", e)
-        sb = _need_json(d, "02_script/storyboard.json", e)
+        _need_file(d, f"{st_dir}/story.md", e)
+        sp = _need_file(d, f"{st_dir}/script.md", e)
+        _need_file(d, f"{st_dir}/direction.md", e)
+        sb = _need_json(d, f"{st_dir}/storyboard.json", e)
         if sb is not None:
             beats = sb.get("beats") if isinstance(sb, dict) else None
             if not beats:
@@ -745,25 +778,25 @@ def validate(cur, ep: dict, stage: int) -> dict:
                             break
         g = _gate(cur, eid, "script_lock")
         owner = bool(g and g["status"] == "passed" and g["decided_by"] == "user")
-        rev = _need_json(d, "02_script/viewer_read.json", e)
+        rev = _need_json(d, f"{st_dir}/viewer_read.json", e)
         if rev is not None:
             verdict = str(rev.get("verdict", "")).lower() if isinstance(rev, dict) else ""
             if verdict not in ("pass", "revise", "fail"):
-                e.append("02_script/viewer_read.json: verdict must be 'pass', 'revise', or 'fail'")
+                e.append(f"{st_dir}/viewer_read.json: verdict must be 'pass', 'revise', or 'fail'")
             elif verdict in ("revise", "fail") and not owner:
-                e.append("02_script/viewer_read.json flagged issues (present findings + fix plan to owner)")
+                e.append(f"{st_dir}/viewer_read.json flagged issues (present findings + fix plan to owner)")
         if g and g["status"] == "passed" and sp and g["script_hash"] != sha256_file(sp):
-            e.append("script.md changed after script_lock; re-lock (cog gate pass ... script_lock) before stage 3")
+            e.append(f"script.md changed after script_lock; re-lock (cog gate pass ... script_lock) before {au_dir}")
 
     elif stage == 3:
         g = _gate(cur, eid, "script_lock")
-        sp = d / "02_script" / "script.md"
+        sp = d / st_dir / "script.md"
         if not g or g["status"] != "passed":
             e.append("script_lock gate has not passed")
         elif sp.exists() and g["script_hash"] != sha256_file(sp):
-            e.append("script.md changed after the lock; re-lock before audio")
-        _need_file(d, "03_audio/mix/mix.wav", e)
-        mr = _need_json(d, "03_audio/mix/mix_report.json", e)
+            e.append(f"script.md changed after the lock; re-lock before {au_dir}")
+        _need_file(d, f"{au_dir}/mix/mix.wav", e)
+        mr = _need_json(d, f"{au_dir}/mix/mix_report.json", e)
         if isinstance(mr, dict):
             if not (mr.get("master") or {}).get("pass"):
                 e.append("mix_report.json master loudness/true-peak failed (-14 LUFS / <= -1 dBTP)")
@@ -772,12 +805,12 @@ def validate(cur, ep: dict, stage: int) -> dict:
             if not (mr.get("masking") or {}).get("pass", True):
                 e.append("mix_report.json masking check failed (SFX masks spoken word)")
         if not opts.get("wordless"):
-            _need_json(d, "03_audio/voice/voice_timeline.json", e)
-            wd = _need_json(d, "03_audio/voice/words.json", e)
+            _need_json(d, f"{au_dir}/voice/voice_timeline.json", e)
+            wd = _need_json(d, f"{au_dir}/voice/words.json", e)
             tc = (wd.get("transcript_check") or {}) if isinstance(wd, dict) else {}
             if tc.get("ok") is False or tc.get("pass") is False:
-                e.append("03_audio/voice/words.json transcript_check failed; report audio mismatch to owner")
-            _need_file(d, "03_audio/voice/captions.srt", e)
+                e.append(f"{au_dir}/voice/words.json transcript_check failed; report audio mismatch to owner")
+            _need_file(d, f"{au_dir}/voice/captions.srt", e)
             cur.execute("SELECT count(*) AS n FROM voice_generations WHERE episode_id=%s", (eid,))
             if cur.fetchone()["n"] == 0:
                 e.append("no voice_generations row (paid generation must be recorded)")
@@ -786,9 +819,9 @@ def validate(cur, ep: dict, stage: int) -> dict:
             e.append("no audio assets registered (cog asset add)")
 
     elif stage == 4:
-        _need_file(d, "04_animation/shot_plan.md", e)
-        _need_file(d, "04_animation/scenes/index.html", e)
-        _need_file(d, "04_animation/scenes/data/timeline.js", e)
+        _need_file(d, f"{an_dir}/shot_plan.md", e)
+        _need_file(d, f"{an_dir}/scenes/index.html", e)
+        _need_file(d, f"{an_dir}/scenes/data/timeline.js", e)
         _need_file(d, "render/final.mp4", e)
         cur.execute("SELECT count(*) AS n FROM episode_visuals WHERE episode_id=%s", (eid,))
         if cur.fetchone()["n"] == 0:
@@ -802,15 +835,9 @@ def validate(cur, ep: dict, stage: int) -> dict:
             e.append("thumbnail.jpg is not registered (cog asset add ... --kind thumbnail --origin code)")
 
     elif stage == 5:
-        _need_file(d, "05_qa/qa_report.md", e)
-        _need_json(d, "05_qa/checks.json", e)
-        fr = _need_json(d, "05_qa/frame_review.json", e)
-        if isinstance(fr, dict):
-            fv = str(fr.get("verdict", "")).lower()
-            if fv not in ("pass", "revise", "fail"):
-                e.append("05_qa/frame_review.json verdict must be 'pass', 'revise', or 'fail'")
-            elif fv in ("revise", "fail"):
-                e.append("05_qa/frame_review.json flagged issues (halt and report findings to owner)")
+        _need_file(d, f"{qa_dir}/qa_report.md", e)
+        _need_json(d, f"{qa_dir}/checks.json", e)
+        _check_video_review(d, e)
         cur.execute("SELECT verdict FROM qa_runs WHERE episode_id=%s ORDER BY id DESC LIMIT 1", (eid,))
         r = cur.fetchone()
         if not r or r["verdict"] != "pass":
@@ -824,21 +851,21 @@ def validate(cur, ep: dict, stage: int) -> dict:
             e.append("open blocker/major QA findings remain")
         _need_file(d, "render/final.mp4", e)
         _need_thumbnail(d, e, final=True)
-        md = _need_json(d, "06_publish/metadata.json", e)
+        md = _need_json(d, f"{pu_dir}/metadata.json", e)
         if md:
             _check_metadata(d, md, e)
         if opts.get("publish", "schedule") != "none":
-            _need_file(d, "06_publish/upload_plan.json", e)
-            _need_file(d, "06_publish/approval_packet.md", e)
+            _need_file(d, f"{pu_dir}/upload_plan.json", e)
+            _need_file(d, f"{pu_dir}/approval_packet.md", e)
 
     elif stage == 6:
-        md = _need_json(d, "06_publish/metadata.json", e)
+        md = _need_json(d, f"{pu_dir}/metadata.json", e)
         if md:
             _check_metadata(d, md, e)
         _need_thumbnail(d, e, final=True)
         if opts.get("publish", "schedule") != "none":
             g = _gate(cur, eid, "final_approval")
-            if g["status"] != "passed":
+            if not g or g["status"] != "passed":
                 e.append("final_approval gate has not passed")
             cur.execute("SELECT count(*) AS n FROM videos WHERE episode_id=%s", (eid,))
             if cur.fetchone()["n"] == 0:
@@ -894,7 +921,7 @@ def cmd_gate(args):
             problems = lock_problems(episode_dir(ep), owner=args.by == "user")
             if problems:
                 raise CogError("script_lock is not ready:\n  " + "\n  ".join(problems))
-            sp = episode_dir(ep) / "02_script" / "script.md"
+            sp = episode_dir(ep) / STAGES[2] / "script.md"
             script_hash = sha256_file(sp)
         status = "passed" if args.action == "pass" else "rejected"
         cur.execute(

@@ -1,31 +1,23 @@
 ---
 name: researcher
-description: Stage 1 research executed once per step in Antigravity: (1) surface 5-6 strong true story candidates passing topic filters; (2) after owner topic_pick, build 01_research/research_dossier.md with verified multi-source claims recorded in PostgreSQL.
+description: Evidence-backed topic discovery and multi-source research dossier for English science, engineering, and technology Cog & Code Shorts (Antigravity).
 ---
 
-# Researcher: Stage 1 (`01_research/`)
+# Researcher (Antigravity — `research/`)
 
-Follow `AGENTS.md`, `GEMINI.md`, and `docs/strategy/decision-rules.md`. Execute each pass **once**—thorough, cited, and honest.
+Discover compelling, visually explainable English science/engineering/technology stories and verify every fact in PostgreSQL through `cog`.
 
-## Pass A — Topic Discovery (`cog-agy run <id> 1`)
+## Pass A — Topic Candidates (Before `topic_pick`)
+Inputs: `episodes/<id>/research/channel_brief.md`, `pillar_decision.md`, `docs/strategy/channel.md`, `docs/strategy/decision-rules.md`.
 
-Read `01_research/channel_brief.md` and `01_research/pillar_decision.md` first, plus query recent episodes/retros (`cog episode list`, `cog claim list`).
-Produce **`episodes/<id>/01_research/topic_candidates.md`** with **5–6 distinct true stories** that clear the channel rubric:
-- Every candidate passes the channel filters (genuinely surprising hidden mechanism or counter-intuitive everyday fact, verifiable primary sources, visually explainable in motion without relying on stock clips).
-- Include **Visual Hook & Core Diagram** for each candidate (what makes this story unmistakably visual).
-- Provide an estimated **story-driven pacing fit** (no artificial duration target—brief, medium, or deep as the mechanism earns).
-- Do not fabricate URLs, dates, or statistics.
+1. Propose **5–6 distinct true stories** matching the chosen pillar (or clearly flagging a justified override).
+2. Prefer **primary/reliable sources**: peer-reviewed papers, patents, technical standards (ISO/IEEE/RFC), museum/institutional archives, official manufacturer engineering docs, textbooks — over blogs or listicles.
+3. Score each candidate on the 100-pt rubric in `docs/specs/canonical.md` via `cog topic add` with evidence per criterion. Drop any candidate with `clarity < 7` or total `< 60`.
+4. Check anti-repetition (`cog topic similar` / `channel_brief.md`). Note visual explainability and single-sentence hook.
+5. Write `episodes/<id>/research/topic_candidates.md`. Stop and report in 10 lines or fewer (producer presents 3 pitches to owner).
 
-## Pass B — Fact Dossier (`cog-agy turn <id> researcher`, after `topic_pick`)
-
-Read the owner's chosen topic via `cog episode status <id>` and read `01_research/topic_candidates.md`.
-Write **`episodes/<id>/01_research/research_dossier.md`**:
-1. **Verified Timeline / Mechanism Breakdown:** Step-by-step truth behind the story, explicitly marking where independent sources disagree (requiring a hedge in narration).
-2. **Exact Numbers & Display Facts Table:** Every number, year, ratio, size, or distance that may appear on screen—with exact formatting and citations.
-3. **Key Visual References (Descriptive Notes Only):** Authentic physical appearances, proportions, historical colors/materials, UI layouts—so Stage 4 animators draw grounded details accurately without AI image generation.
-4. **PostgreSQL Claim Registration (Mandatory):**
-   - Register **>= 3 core claims** through `.venv\Scripts\cog.exe claim add <id> ...` (never raw SQL).
-   - Attach **>= 2 independent sources per claim** via multiple `--source` flags on `.venv\Scripts\cog.exe claim add <id> --text ... --source <url1> --source <url2>`.
-   - Run `.venv\Scripts\cog.exe validate <id> 1` to confirm Stage 1 claim/source checks pass. If reliable independent sources cannot substantiate a claim, flag it explicitly as unverified so the producer halts rather than guessing.
-
-Report completion in 10 lines or fewer.
+## Pass B — Research Dossier & Claims (After `topic_pick`)
+1. Copy `docs/templates/research_dossier.md` into `episodes/<id>/research/research_dossier.md`.
+2. Separate **Verified Facts** from **Analogy / Simplifications / Disagreements** (hedge dates/ranges where credible sources disagree).
+3. Record `>= 3` claims with `>= 2` independent sources each via `cog claim add` (capture exact DB integer claim IDs in the dossier table so `story/script.md` references them in `CLAIMS:`).
+4. Never fabricate a URL, quote, or number. Report done/blocked in 10 lines or fewer with exact claim IDs.

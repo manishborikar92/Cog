@@ -1,47 +1,27 @@
 # Architecture
 
-How Cog & Code produces a Short cleanly in one pass with bespoke code-driven animation, synced voice alignment, and minimal friction. [AGENTS.md](../AGENTS.md) holds hard rules; stage skills live under `.agents/skills/`.
+How **Cog & Code (`@cogandcode`)** turns a one-line prompt into a verified, English-only science/engineering/technology Short. Hard rules live in [AGENTS.md](../AGENTS.md); all numeric specs and schemas live in [docs/specs/canonical.md](specs/canonical.md).
 
-## 1. Visual & Audio Design
+## Design Principles
 
-Each Short is authored directly in HTML/CSS/SVG/Canvas/GSAP (and Three.js via `cog-scene scaffold --three` when 3D space genuinely clarifies the story) inside HyperFrames `0.10.23` at **1080×1920 @ 30 fps**:
+1. **One source of truth per concern.** `AGENTS.md` holds policy, `docs/specs/canonical.md` holds numeric constants/schemas, `docs/templates/` holds document layouts, and `.agents/skills/` holds procedural runbooks.
+2. **Functional workflow naming.** Active folders and contracts are named for what they do: `research/`, `story/`, `audio/`, `animation/`, `thumbnail/`, `qa/`, `publish/`, and `retro.md`.
+3. **Strict one-pass discipline.** Narration generation (`eleven_v4` `/with-timestamps`, zero retries/retakes, no AI audio reviewer), script cold read (`viewer`), video review (**one** reviewer: Antigravity native `video-reviewer` **OR** Claude `frame-reviewer`, never both), delivery render, and scheduled private upload each run **once**.
+4. **English-only, single narrator, zero AI media.** Narrator is heard, never seen. Optional non-speaking story characters use `render/brand/characters.js` (2.5D layered SVG/Canvas rigs + GSAP, no lip-sync).
+5. **Four owner checkpoints:** `topic_pick`, `script_lock` (SHA-256), `audio_listen` (owner listens to `audio/mix/mix.wav` before animation; skipped if `wordless`), and `final_approval` (always waits before upload).
+6. **Database-backed state.** PostgreSQL (`cogandcode`) accessed exclusively via `cog` CLI; creative assets live under `episodes/<id>/`.
 
-| Layer | Approach |
-| --- | --- |
-| **Visual scenes (`04_animation/scenes/compositions/*.html`)** | Bespoke art direction per episode driven by `02_script/direction.md`: custom diagrams, layered depth, typography hierarchy, lighting shifts across the reveal, and purposeful camera motion cleanly synced to `data/timeline.js`. Zero rigid template lock-in. |
-| **Captions & Brand Kit (`render/brand/`)** | Locked phone-safe caption renderer (`captions.js` fed by `CC_DATA.words`), channel typography tokens (`tokens.css`), seeded helpers (`cc-runtime.js`), and luminance grain/vignette (`finish.css`). |
-| **Voice (`03_audio/voice/`)** | Paid ElevenLabs narrator generated **once** after `script_lock` (`cog-voice cast`), immediately verified locally against `script.md` via `faster-whisper` (`cog-align`) to produce canonical `words.json` + `captions.srt`. |
-| **Sound (`03_audio/`)** | Episode-designed procedural score (`cogandcode.audio.bgm`) or licensed CC0 library music (`bar_cut_plan`), procedural/CC0 SFX placed cleanly around words, J-cut ambience, and `-14.0 LUFS` ducked stereo master (`cog-audio render`). |
-| **Thumbnail (`04_thumbnail/`)** | One focused code-drawn 9:16 HTML/SVG composition (`designs/main/index.html`) rendered to `thumbnail.jpg` via `cog-thumb build` — never a frame grab, checked for contrast, safe margins, and anti-repeat (`cog-thumb check`). |
+## Components
 
-## 2. Core Decisions
-
-1. **One producer, one clean pass.** Claude orchestrates every stage sequentially; reviews (`viewer`, `frame-reviewer`), voice TTS, delivery video render, and YouTube upload execute **once**. Critical failures halt immediately and surface concrete fix recommendations to the owner.
-2. **Three owner touchpoints:** pick a topic (`topic_pick`), lock the script (`script_lock`, which authorises single voice synthesis), and approve final video + thumbnail (`final_approval`).
-3. **Story-driven duration:** Let narrative pace dictate runtime up to YouTube Shorts' **180 s** limit. No `40–60 s` band, no WPM A/B quotas, no `avg_shot_len` cut quotas.
-4. **No animatic or draft MP4 cycles:** `cog-script --write-storyboard` builds scene timings; `cog-align` measures exact real-voice timing; `hf check` + one `hf snapshot --review` inspects layout & visual polish directly on live HTML frames before a single `--quality delivery` render.
-5. **Zero AI-generated media:** Only code, bundled vendored libraries (`render/vendor/`), and verified licensed CC0/royalty-free assets (`cog asset add`). Narrator never appears on screen.
-6. **Verified facts:** Every factual claim carries >= 2 independent sources in PostgreSQL (`cog verify`).
-
-## 3. Quality Bars (Automated + Human Judgment)
-
-| Area | Standard | Checked by |
+| Layer | Location | Role |
 | --- | --- | --- |
-| Story & Clarity | Plain-English cold comprehension, crisp `<= 2.0 s` hook, unexplained jargon = 0 | `cog-script`, `viewer` (1 pass) |
-| Pacing & Motion | Continuous visual life (`motion_density >= 0.95`), no static dead holds `> 1.0 s` (`max_hold`), SFX hits synced within `±80 ms` | `cog-qa` |
-| Sound & Masking | `-14 LUFS ± 1`, `<= -1 dBTP`, healthy stereo width, zero masked speech words, clean transcript match | `cog-align`, `cog-audio render`, `cog-qa` |
-| Export & Framing | `1080×1920`, `30 fps`, H.264 High `yuv420p` BT.709, `384k` AAC, zero black/frozen frames, captions inside safe zone, zero remote URLs | `hf check`, `cog-finalize`, `cog-qa` |
-| Thumbnail | `1080×1920`, `<= 2 MB`, clean anti-repeat against recent thumbnails | `cog-thumb check` |
-| Final Craft | Story clarity, lighting contrast, typography hierarchy, factual accuracy against `research_dossier.md` | `frame-reviewer` (1 pass) |
-
-## 4. The 6 Stages + Post-Publish Retro
-
-Defined canonically in `src/cogandcode/core/episodes.py` and enforced by `cog validate <id> <stage>`:
-
-1. **`01_research`** — `cog-conductor start` + Antigravity topic discovery -> `topic_pick` -> Antigravity sourced dossier.
-2. **`02_script`** — `story.md`, `script.md`, `direction.md`, `storyboard.json`, `cog-script`, `cog-voice preflight`, 1 cold `viewer` read -> `script_lock`.
-3. **`03_audio`** — Paid `cog-voice cast` (once), `cog-align` (`words.json`, `captions.srt`), `cog-audio` SFX/BGM/mix (`mix.wav`, `mix_report.json`).
-4. **`04_animation` & `04_thumbnail`** — `cog-scene scaffold`, bespoke HTML/SVG/GSAP/Three.js scenes, `hf check` + 1 `hf snapshot --review`, 1 `--quality delivery` render + `cog-finalize`; parallel 1-design `04_thumbnail/` (`cog-thumb build/check`).
-5. **`05_qa` & `06_publish` prep** — `cog-qa --episode`, 1 cold `frame-reviewer`, `cog qa add`, `qa_report.md`; Antigravity `metadata.json`/`upload_plan.json`, `cog-publish --dry-run` (`approval_packet.md`) -> `final_approval`.
-6. **`06_publish`** — Single scheduled private upload (`cog-publish --slot`), verified with `cog-yt status` & `cog video add`.
-7. **`retro.md` (+7 d)** — Antigravity pulls YouTube retention/metrics, writes consolidated `retro.md`, records learnings once.
+| Entry & rules | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md` | Lean root instructions with minimal tool deltas |
+| Canonical specs & templates | `docs/specs/canonical.md`, `docs/templates/` | Single source for safe zones, metadata, thumbnail, audio, QA, rubric |
+| Skills & subagents | `.agents/skills/` (junctioned at `.claude/skills/`), `.claude/agents/` | Role playbooks + `viewer` + fallback `frame-reviewer` |
+| State & contracts | `src/cogandcode/cli/cog.py`, `core/episodes.py`, `db/migrations/` | Episodes, gates (`topic_pick`, `script_lock`, `audio_listen`, `final_approval`), claims, assets, QA, videos, learnings |
+| Bootstrap & bridge | `cli/conductor.py`, `cli/agy_run.py` | Preflight, run-plan validation, research prep, hardened single-pass Antigravity bridge |
+| Script & voice | `cli/cogscript.py`, `cli/elevenlabs.py`, `audio/align.py` | Single-narrator parser, `eleven_v4` `/with-timestamps`, `faster-whisper` `base.en` verifier |
+| Audio engine | `src/cogandcode/audio/` (`bgm`, `sfx`, `library`, `mixer`, `masking`, `build`) | Procedural + licensed CC0/royalty-free sound, tempo-stretched bar cuts, J-cut ambience, `-14 LUFS` master |
+| Render & character kit | `render/brand/` (`tokens.css`, `captions.js`, `finish.css`, `cc-runtime.js`, `characters.js`), `cli/scene.py` | Brand tokens, captions, parallax camera, deterministic 2.5D non-speaking character rigs, vendored GSAP/Three.js |
+| Thumbnail | `cli/thumb.py` | One bespoke 9:16 HTML/SVG thumbnail, rendered and checked against anti-repeat rules |
+| QA & publishing | `qa/` (`run_qa`, `check_spec`, `finalize`), `cli/publish.py`, `cli/yt.py` | Automated checks, single-reviewer enforcement, approval packet, scheduled private upload |

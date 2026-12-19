@@ -127,7 +127,7 @@ Copy-Item .env.local.example .env.local
 
 ## Antigravity CLI
 
-Antigravity is optional for text/research stages (`1` research, parallel `04_thumbnail`, Stage 5 `publisher` metadata, and Stage 7 `+7d` retro), and runs in one strict pass without automatic retries.
+Antigravity runs `research/`, parallel `thumbnail/`, `publish/metadata.json` draft, default native `video-reviewer`, and `+7d` `retro.md` in one strict pass without automatic retries.
 
 1. `[you]` Run `agy update`, then `agy --version`. The target is 1.5.x or newer; 1.0.7 lacks headless JSON output.
 2. `[you]` Run `agy` once in the repo folder. Confirm the signed-in account is the one you want, then exit.

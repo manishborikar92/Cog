@@ -1,6 +1,6 @@
 # Channel strategy: Cog & Code (`@cogandcode`)
 
-**Status:** current. Updated 2026-12-08 from the approved system plan (rev 44), which wins over any older document.
+**Status:** current. Numeric specs live in [docs/specs/canonical.md](../specs/canonical.md); hard rules live in [AGENTS.md](../../AGENTS.md).
 **Related:** [decision rules](decision-rules.md) · [creative bible](../creative/creative-bible.md) · [export spec](../standards/export-spec.md) · [asset policy](../standards/asset-policy.md)
 
 ## Identity

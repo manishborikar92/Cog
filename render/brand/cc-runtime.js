@@ -78,4 +78,38 @@
     if (!beat) return words;
     return words.filter((w) => w.start >= beat.start - 0.05 && w.end <= beat.end + 0.05);
   };
+
+  // Lightweight 2.5D parallax camera helpers (layers = [{ el, depth: 0.2..1.4 }]).
+  CC.camera = {
+    move(tl, layers, state, at, opts) {
+      const dur = (opts && opts.duration) ?? 0.9;
+      const ease = (opts && opts.ease) ?? "power2.inOut";
+      const tx = (state && state.x) || 0;
+      const ty = (state && state.y) || 0;
+      const zoom = (state && state.zoom) ?? 1;
+      (layers || []).forEach((layer) => {
+        if (!layer || !layer.el) return;
+        const d = Number(layer.depth ?? 1);
+        tl.to(
+          layer.el,
+          {
+            x: tx * d,
+            y: ty * d,
+            scale: 1 + (zoom - 1) * d,
+            duration: dur,
+            ease,
+            transformOrigin: (opts && opts.origin) || "50% 42%",
+          },
+          at
+        );
+      });
+      return tl;
+    },
+    push(tl, layers, zoom, at, opts) {
+      return CC.camera.move(tl, layers, { zoom: zoom ?? 1.08 }, at, opts);
+    },
+    pan(tl, layers, dx, dy, at, opts) {
+      return CC.camera.move(tl, layers, { x: dx || 0, y: dy || 0, zoom: (opts && opts.zoom) ?? 1.02 }, at, opts);
+    },
+  };
 })();

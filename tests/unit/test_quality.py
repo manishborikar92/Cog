@@ -62,8 +62,9 @@ def test_story_driven_duration_and_cogscript_storyboard() -> None:
 
 
 def _scripted(tmp_path, *, read: str | None = "pass"):
-    sd = tmp_path / "02_script"
+    sd = tmp_path / "story"
     sd.mkdir(parents=True)
+    (sd / "story.md").write_text("# Story: nozzle trick\n", encoding="utf-8")
     (sd / "script.md").write_text(_script(6, 4, 3.0), encoding="utf-8")
     (sd / "direction.md").write_text("Cool slate lighting transitioning to brass reveal.", encoding="utf-8")
     (sd / "storyboard.json").write_text(json.dumps(cogscript.to_storyboard(cogscript.parse(_script(6, 4, 3.0)))), encoding="utf-8")

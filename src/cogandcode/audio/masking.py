@@ -1,11 +1,11 @@
-r"""cogandcode.audio.masking: does an SFX mask a spoken word? (per-word check, Stage 3 build and Stage 5 QA)
+r"""cogandcode.audio.masking: does an SFX mask a spoken word? (per-word check, audio build and QA)
 
     .venv\Scripts\python.exe -m cogandcode.audio.masking <episode_id>
 
-For every word in 03_audio/voice/words.json (or voice_timeline.json) it compares, over the word's window, the voice
+For every word in audio/voice/words.json (or voice_timeline.json) it compares, over the word's window, the voice
 with the SFX track in two bands: the speech band (300-4000 Hz, where vowels carry intelligibility) and the consonant
 band (2-8 kHz). Both stems are read at mix level: `cog-audio render` writes the pre-master voice and SFX stems to
-03_audio/mix/stems/. Without those stems it runs 03_audio/voice/voice.wav and 03_audio/sfx/sfx.wav through the mixer's
+audio/mix/stems/. Without those stems it runs audio/voice/voice.wav and audio/sfx/sfx.wav through the mixer's
 own voice and SFX chains at the mix report's levels.
 
   masked  (major): speech-band SNR < MASKED_DB and consonant-band SNR < CONSONANT_OK_DB
@@ -14,7 +14,7 @@ Words with no audible SFX under them (speech-band SFX below SFX_FLOOR_DBFS) are 
 from Short #1's QA rounds: "shatters." at -4 to -8.5 dB was masked; "than" at -1 dB with consonants at +6 dB
 read fine (minor); +5 dB was clear.
 
-The stage 8 QA suite should import `check_episode` (or `word_masking`) from here rather than measure it again.
+The QA suite imports `check_episode` (or `word_masking`) from here rather than measure it again.
 """
 from __future__ import annotations
 
@@ -121,7 +121,8 @@ def _resolve_timeline(voice_dir: Path) -> Path:
 def check_episode(d: Path) -> dict | None:
     """The check for an episode folder, on the mix-level stems when present. None when there is nothing to check
     (no voice timeline or no SFX track: wordless or not built yet)."""
-    a = Path(d) / "03_audio"
+    from cogandcode.core.episodes import STAGES
+    a = Path(d) / STAGES[3]
     timeline = _resolve_timeline(a / "voice")
     stems = a / "mix" / "stems"
     if (stems / "voice.wav").exists() and (stems / "sfx.wav").exists() and timeline.exists():

@@ -1,19 +1,19 @@
-r"""cog-audio (cogandcode.audio.build): scaffold and render an episode's SFX, ambience, BGM and master mix (Stage 3).
+"""cog-audio (cogandcode.audio.build): scaffold and render an episode's SFX, ambience, BGM and master mix.
 
     cog-audio scaffold <episode_id> [--force]
     cog-audio render <episode_id> [--no-register]
 
 Inputs (episode folder):
-  02_script/storyboard.json        beats (reconciled against 03_audio/voice/words.json when present)
-  03_audio/cues.json               {"bgm": score_or_library_spec, "sfx": [cue, ...], "ambience": [bed, ...]}
+  story/storyboard.json            beats (reconciled against audio/voice/words.json when present)
+  audio/cues.json                  {"bgm": score_or_library_spec, "sfx": [cue, ...], "ambience": [bed, ...]}
                                    procedural score = {"key", "mode", "tempo", "progression", "instruments", "colour",
                                                        "sections": "auto"|[...], "motif_at"}
                                    library music = {"file": "ytal/...", "bpm": 96, "reveal_t": ...} (sidecar required)
                                    cue = {"name"|"file", "t" | ("beat", "offset"), "seed", "gain_db", "pan", "params"}
-  03_audio/voice/voice.wav         assembled voice stem (cog-voice cast); absent for wordless pieces
+  audio/voice/voice.wav            single narrator voice stem (cog-voice generate); absent for wordless pieces
 Outputs:
-  03_audio/sfx/sfx.wav, 03_audio/bgm/bgm.wav (+ bgm/stems/*.wav), 03_audio/mix/mix.wav, mix/mix_report.json,
-  03_audio/mix/stems/{voice,sfx}.wav
+  audio/sfx/sfx.wav, audio/bgm/bgm.wav (+ bgm/stems/*.wav), audio/mix/mix.wav, mix/mix_report.json,
+  audio/mix/stems/{voice,sfx}.wav
 """
 from __future__ import annotations
 
@@ -35,7 +35,7 @@ from cogandcode.core.paths import repo_root
 
 ARC_ENERGY = {"hook": 0.65, "stakes": 0.45, "obstacle": 0.35, "twist": 0.85, "payoff": 0.72, "loop": 0.5}
 BGM_SKELETON = {
-    "brief": "TODO: one line on what this episode's music should feel like, from 02_script/direction.md",
+    "brief": "TODO: one line on what this episode's music should feel like, from story/direction.md",
     "key": "TODO: tonic, e.g. F#",
     "mode": "TODO: major | minor | dorian | phrygian | lydian | mixolydian | harmonic_minor",
     "tempo": "TODO: BPM 50..180",
@@ -138,7 +138,7 @@ def scaffold(eid: str, force: bool = False) -> Path:
     todo = sum(c.get("name") == "TODO" for c in cues["sfx"])
     print(
         f"wrote {p.relative_to(root)}: a BGM score skeleton and {len(cues['sfx'])} SFX cue(s), {todo} TODO.\n"
-        f"  score: design it from 02_script/direction.md and fill every TODO "
+        f"  score: design it from story/direction.md and fill every TODO "
         f"(.venv\\Scripts\\python.exe -m cogandcode.audio.bgm options; worked examples: ... bgm examples)\n"
         f"  sfx: replace every TODO name with a registry name or licensed library file; then cog-audio render {eid}"
     )
@@ -155,6 +155,10 @@ def check_cues(cues: dict, audio_lib_index: dict | None = None) -> dict:
                 problems.append(f"sfx#{idx}: library file '{c['file']}' lacks a valid sidecar in assets/audio/index.json")
         elif c.get("name") == "TODO" or not c.get("name"):
             problems.append(f"sfx#{idx}: SFX cue still TODO")
+
+    for idx, a in enumerate(cues.get("ambience") or [], 1):
+        if a.get("file") and audio_lib_index is not None and a["file"] not in lib_files:
+            problems.append(f"ambience#{idx}: library file '{a['file']}' lacks a valid sidecar in assets/audio/index.json")
 
     bc = cues.get("bgm")
     if not isinstance(bc, dict):
@@ -218,7 +222,12 @@ def render(eid: str, register: bool = True) -> dict:
     by_id = {b["id"]: b for b in beats}
 
     cues = json.loads((audio_dir / "cues.json").read_text(encoding="utf-8"))
-    bc = check_cues(cues, idx if cues.get("bgm", {}).get("file") or any(c.get("file") for c in cues.get("sfx", [])) else None)
+    needs_idx = bool(
+        cues.get("bgm", {}).get("file")
+        or any(c.get("file") for c in cues.get("sfx", []))
+        or any(a.get("file") for a in cues.get("ambience", []))
+    )
+    bc = check_cues(cues, idx if needs_idx else None)
 
     voice = audio_dir / "voice" / "voice.wav"
     duration = beats[-1]["end"]
@@ -277,6 +286,16 @@ def render(eid: str, register: bool = True) -> dict:
         plan = library.bar_cut_plan(bpm, duration, reveal_t, track_dur)
         bgm_bus = Bus(duration)
         seg = track[int(plan["track_in_s"] * SR):]
+        stretch = float(plan.get("stretch", 1.0) or 1.0)
+        if abs(stretch - 1.0) > 1e-3 and len(seg) > 1:
+            # Apply gentle tempo stretch (<= +-4%) so the library track hits reveal_t on a downbeat.
+            new_len = max(1, int(round(len(seg) / stretch)))
+            old_x = np.linspace(0.0, 1.0, len(seg))
+            new_x = np.linspace(0.0, 1.0, new_len)
+            if seg.ndim == 2:
+                seg = np.column_stack([np.interp(new_x, old_x, seg[:, ch]) for ch in range(seg.shape[1])]).astype(np.float32)
+            else:
+                seg = np.interp(new_x, old_x, seg).astype(np.float32)
         tiled = np.tile(seg, (plan["loops"], 1))[:max(1, int((plan["t_out"] - plan["t_in"]) * SR))]
         bgm_bus.add(fade(tiled, 0.08, 0.25), plan["t_in"], float(bc.get("gain_db", -16)))
         write_wav(audio_dir / "bgm" / "bgm.wav", bgm_bus.x)
@@ -313,7 +332,7 @@ def render(eid: str, register: bool = True) -> dict:
 
     if register:
         cog = cog_cmd()
-        for rel, kind in (("03_audio/sfx/sfx.wav", "sfx"), ("03_audio/bgm/bgm.wav", "bgm"), ("03_audio/mix/mix.wav", "mix")):
+        for rel, kind in ((f"{STAGES[3]}/sfx/sfx.wav", "sfx"), (f"{STAGES[3]}/bgm/bgm.wav", "bgm"), (f"{STAGES[3]}/mix/mix.wav", "mix")):
             subprocess.run(
                 [
                     *cog, "asset", "add", str((d / rel).relative_to(root)),

@@ -12,7 +12,7 @@
 
 ## In the pipeline
 
-The Publisher (Stage 5 prep / Stage 6 upload) drives `cog-yt` through `cog-publish` (`src/cogandcode/cli/publish.py`), using `06_publish/metadata.json` (see [metadata standard](../standards/metadata.md)):
+The Publisher (`publish/`) drives `cog-yt` through `cog-publish` (`src/cogandcode/cli/publish.py`), using `publish/metadata.json` (see [canonical spec](../specs/canonical.md#metadata-schema-publishmetadatajson)):
 
 1. `cog-publish plan <id>` writes the approval packet and `upload_plan.json` (the full `cog-yt` argument list).
 2. `cog-publish dry-run <id>` runs `cog-yt videos upload … --privacy private --publish-at <UTC> --dry-run` and checks the payload. No API call is made.
@@ -23,9 +23,9 @@ The underlying command, for reference:
 
 ```powershell
 .venv\Scripts\cog-yt.exe videos upload --file episodes\<id>\render\final.mp4 `
-  --title "<title>" --description-file episodes\<id>\06_publish\description.txt `
+  --title "<title>" --description-file episodes\<id>\publish\description.txt `
   --tags "<tags>" --privacy private --publish-at "<UTC ISO, e.g. 2026-12-20T13:00:00Z>" `
-  --captions episodes\<id>\03_audio\voice\captions.srt --no-synthetic-media --no-made-for-kids --dry-run
+  --captions episodes\<id>\audio\voice\captions.srt --no-synthetic-media --no-made-for-kids --dry-run
 ```
 
 IST times are converted to UTC by subtracting 5 h 30 min. For example, 18:30 IST is 13:00Z.

@@ -1,4 +1,4 @@
-r"""publish.py: stage 5 packet preparation & stage 6 scheduled YouTube upload.
+"""publish.py: packet preparation and single scheduled private YouTube upload.
 
     cog-publish plan    <episode_id> [--at "YYYY-MM-DD HH:MM"]  # packet + plan
     cog-publish dry-run <episode_id> [--at ...]                 # no API write
@@ -24,7 +24,7 @@ ROOT = repo_root()
 PY = sys.executable
 COG = cog_cmd()
 YT = [PY, "-m", "cogandcode.cli.yt"]
-PUB_DIR = STAGES[6]  # "06_publish"
+PUB_DIR = STAGES[6]  # "publish"
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30), "IST")
 DEFAULT_SLOT = "18:00"
 TITLE_MAX, TAGS_MAX, DESC_MAX = 55, 500, 5000
@@ -170,7 +170,7 @@ def build_plan(eid: str, at: str | None = None) -> dict:
         "thumbnail": str(d / md["thumbnail"]) if md.get("thumbnail") else None,
         "final": str((d / "render" / "final.mp4").relative_to(ROOT)),
     }
-    (d / PUB_DIR / "upload_plan.json").write_text(json.dumps(plan, indent=1), encoding="utf-8", newline="\n")
+    (d / PUB_DIR / "upload_plan.json").write_text(json.dumps(plan, indent=1, ensure_ascii=False), encoding="utf-8", newline="\n")
     (d / PUB_DIR / "approval_packet.md").write_text(packet(ep, st, md, plan, d), encoding="utf-8", newline="\n")
     return plan
 
@@ -178,7 +178,7 @@ def build_plan(eid: str, at: str | None = None) -> dict:
 def packet(ep: dict, st: dict, md: dict, plan: dict, d: Path) -> str:
     gates = {g["gate"]: g["status"] for g in st.get("gates", [])}
     qa_rel = f"{STAGES[5]}/qa_report.md"
-    fr_rel = f"{STAGES[5]}/frame_review.json"
+    vr_rel = f"{STAGES[5]}/video_review.json"
     return f"""# Approval packet: {ep['id']}
 
 | | |
@@ -186,7 +186,7 @@ def packet(ep: dict, st: dict, md: dict, plan: dict, d: Path) -> str:
 | Topic | {(st.get('topic') or {}).get('title', '')} (pillar {ep.get('pillar')}) |
 | Delivery file | `{plan['final']}` |
 | QA report | `{qa_rel}` (present: {(d / qa_rel).exists()}) |
-| Frame review | `{fr_rel}` (present: {(d / fr_rel).exists()}) |
+| Video review | `{vr_rel}` (present: {(d / vr_rel).exists()}) |
 | Title | {md.get('title', '')} ({len(md.get('title', ''))}/{TITLE_MAX}) |
 | Schedule | **Goes public automatically at {plan['slot_ist']} IST** = `{plan['publish_at_utc']}` UTC (private until then) |
 | Thumbnail | `{md.get('thumbnail') or 'MISSING'}` |
@@ -246,7 +246,7 @@ def upload(eid: str) -> dict:
         raise PublishError("metadata problems: " + "; ".join(plan["errors"]))
     receipt = yt(plan["cog_yt"])
     d = ROOT / st["episode"]["folder_path"]
-    (d / PUB_DIR / "upload_receipt.json").write_text(json.dumps(receipt, indent=1), encoding="utf-8", newline="\n")
+    (d / PUB_DIR / "upload_receipt.json").write_text(json.dumps(receipt, indent=1, ensure_ascii=False), encoding="utf-8", newline="\n")
     vid = receipt.get("id") or receipt.get("video_id")
     got = yt(["videos", "get", vid])
     if got.get("privacy") != "private" or (got.get("publish_at") or "").replace(".000", "") != plan["publish_at_utc"]:
@@ -275,7 +275,7 @@ def upload(eid: str) -> dict:
             "error": str(exc)[:400],
             "retry": f".venv\\Scripts\\cog-yt.exe videos thumbnail {vid} --file {plan['thumbnail']}",
         }
-    (d / PUB_DIR / "thumbnail_receipt.json").write_text(json.dumps(thumb, indent=1), encoding="utf-8", newline="\n")
+    (d / PUB_DIR / "thumbnail_receipt.json").write_text(json.dumps(thumb, indent=1, ensure_ascii=False), encoding="utf-8", newline="\n")
     return {"video_id": vid, "publish_at_utc": plan["publish_at_utc"], "verified": True, **thumb}
 
 

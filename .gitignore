@@ -31,6 +31,9 @@ Thumbs.db
 
 # Episodes: renders and heavy intermediates (stems, timelines, scripts and scene code stay tracked)
 episodes/**/render/
+episodes/**/animation/scenes/kit/*
+!episodes/**/animation/scenes/kit/KIT.json
+episodes/**/animation/scenes/assets/audio/*.wav
 episodes/**/04_animation/scenes/kit/*
 !episodes/**/04_animation/scenes/kit/KIT.json
 episodes/**/04_animation/scenes/assets/audio/*.wav

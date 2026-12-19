@@ -1,0 +1,9 @@
+# Creative Direction: `<episode_id>`
+
+- **Visual world & material feel:** ...
+- **Episode `--accent` hex:** `#ffb23f` *(only override `--accent` in `ep/look.css`; `--signal: #ff5b4f` stays fixed for faults/danger)*
+- **Lighting shift at `twist`:** `<before mood>` → `<reveal mood>`
+- **Typography & hierarchy notes:** ...
+- **Non-speaking character staging (optional):** `<who/silhouette, facing, gaze target, expression shifts; zero lip-sync>`
+- **Camera & transition language:** ...
+- **Audio & music brief:** `<key/mode/tempo/feel or licensed library track mood, ambience beds, signature SFX>`

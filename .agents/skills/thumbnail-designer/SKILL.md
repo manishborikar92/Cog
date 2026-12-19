@@ -1,30 +1,23 @@
 ---
 name: thumbnail-designer
-description: Stage 4 parallel thumbnail design (Antigravity, one design): write 04_thumbnail/brief.md, craft one bold code-drawn 9:16 HTML/SVG thumbnail in 04_thumbnail/designs/main/index.html, render thumbnail.jpg and validate once via cog-thumb.
+description: Parallel 1-design bespoke 9:16 HTML/SVG thumbnail authored in code (never a frame grab) and validated via cog-thumb (Antigravity).
 ---
 
-# Thumbnail Designer: Stage 4 Parallel (`04_thumbnail/`)
+# Thumbnail Designer (Antigravity — `thumbnail/`)
 
-Read `AGENTS.md`, `GEMINI.md`, `02_script/direction.md`, `02_script/script.md`, `01_research/research_dossier.md`, `docs/standards/thumbnail-standard.md`, and `docs/creative/thumbnail-playbook.md`. Check recent episode thumbnails so titles, compositions, and colour palettes never repeat back-to-back.
+Create **one** bold, high-contrast coded 9:16 HTML/SVG thumbnail in parallel with `animation/`, following `docs/specs/canonical.md`, `docs/creative/thumbnail-playbook.md`, and `docs/standards/thumbnail-standard.md`.
 
 ## Rules
+- Never grab a frame from the video; never use AI-generated art or remote URLs; zero mascot/frog/monocle/logo.
+- Match all canonical limits (`1–5` bold words, `<= 2` lines, `<= 14` chars/line, preview readability at `180×320 px`, default accent `#ffb23f`, headline complements rather than repeats video title).
 
-1. **One sharp concept, never three concepts or a video still:** Spend all craft budget on a single bespoke composition in `episodes/<id>/04_thumbnail/designs/main/index.html`.
-2. **Code-drawn HTML/SVG only:** Build bold geometry, custom illustration, crisp display typography (`Space Grotesk` / `Inter` / `JetBrains Mono` from `render/brand/fonts/`), lighting gradients, and tactile contrast cleanly in code. Zero AI-generated images, zero remote URLs, zero narrator mascot/logo.
-3. **Curiosity + Instant Phone Readability:** Max `<= 3` focal elements, at most 3 bold words (only if text adds unmistakable punch beyond the picture), strong contrast silhouette readable at `160 px` height, clean margins inside YouTube Shorts safe zones.
-
-## One-Pass Workflow (`04_thumbnail/`)
-
-1. Write **`04_thumbnail/brief.md`**: the visual question/curiosity gap, focal subject hierarchy, contrast palette, and why this avoids repeating recent thumbnails.
-2. Author **`04_thumbnail/designs/main/index.html`** (`1080×1920` viewport, self-contained HTML/CSS/SVG referencing local fonts only).
-3. Render JPEG and run automated checks once:
-   ```powershell
-   .venv\Scripts\cog-thumb.exe build <id>
-   .venv\Scripts\cog-thumb.exe check <id> --json
-   ```
-   This emits `04_thumbnail/thumbnail.jpg` (`<= 2 MB`, `1080×1920`) and `04_thumbnail/thumbnail_report.json` (`verdict: "pass"`).
-4. Register the generated thumbnail asset in PostgreSQL:
-   ```powershell
-   .venv\Scripts\cog.exe asset add episodes/<id>/04_thumbnail/thumbnail.jpg --episode <id> --kind thumbnail --origin code --licence "original HTML/SVG thumbnail"
-   ```
-5. Validate: `.venv\Scripts\cog.exe validate <id> 4` (or check `cog-thumb check <id>` passes; `animator` completes Stage 4). If `cog-thumb check` fails critically, stop and report exact finding + fix in `<= 10` lines rather than looping.
+## Steps
+1. Read `episodes/<id>/story/direction.md` and `story/script.md`.
+2. Initialize: `.venv\Scripts\cog-thumb.exe init <id>`.
+3. Write `episodes/<id>/thumbnail/brief.md` (focal visual, headline, emotion, contrast hierarchy, why it won't repeat recent thumbnails) and update `thumbnail/thumbnail.json`.
+4. Author `episodes/<id>/thumbnail/designs/main/index.html` using `render/brand/` tokens & fonts.
+5. Build & validate **once**:
+   - `.venv\Scripts\cog-thumb.exe build <id>`
+   - `.venv\Scripts\cog-thumb.exe check <id>` (produces `thumbnail/thumbnail_report.json`)
+6. Register asset via `cog asset add episodes/<id>/thumbnail/thumbnail.jpg --episode <id> --kind thumbnail --origin code --licence "original code-drawn artwork"`.
+7. Halt and report on critical failure; reply in 10 lines or fewer.

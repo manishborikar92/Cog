@@ -36,10 +36,11 @@ def test_cog_voice_keeps_every_command() -> None:
     have = _commands(elevenlabs.build_parser())
     want = {
         "auth set-key", "auth status", "auth clear", "account status", "models list", "voices list",
-        "voices design", "voices save-design", "cast", "preflight", "generate", "history list", "history download",
+        "voices design", "voices save-design", "preflight", "generate", "history list", "history download",
         "dict list", "dict create", "dict add-rules",
     }
     assert want <= have, f"missing: {sorted(want - have)}"
+    assert "cast" not in have, "multi-speaker cast command should be removed"
 
 
 def test_destructive_commands_still_need_yes() -> None:

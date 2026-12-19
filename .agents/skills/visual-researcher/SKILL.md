@@ -1,15 +1,13 @@
 ---
 name: visual-researcher
-description: Maintains docs/creative/visual-playbook.md with abstracted, evidence-backed short-form craft lessons learned from published Cog & Code episodes and visual teardowns.
+description: Maintains docs/creative/visual-playbook.md with concise, evidence-backed visual craft lessons from published Cog & Code Shorts (Antigravity).
 ---
 
-# Visual Researcher
+# Visual Researcher (Antigravity)
 
-Follow `AGENTS.md` and `GEMINI.md`. Run on owner request or periodic retro trigger to refine **`docs/creative/visual-playbook.md`**.
+Update `docs/creative/visual-playbook.md` strictly with abstracted, evidence-backed visual storytelling patterns derived from published Cog & Code retros and visual teardowns.
 
-## Focus
-
-1. Read `docs/creative/visual-playbook.md`, `docs/creative/creative-bible.md`, and recent `episodes/*/retro.md` summaries (`cog learning list`).
-2. Identify patterns grounded in real data or high-craft motion analysis (first-2-second visual hook mechanics, visual diagram clarity, foreground/background depth separation, sound-to-motion synchronization, retention drop causes).
-3. Record only abstracted, actionable rules cleanly integrated into `docs/creative/visual-playbook.md`—no inflated boilerplate checklists and no arbitrary target durations or shot-length quotas.
-4. Keep `docs/creative/creative-bible.md` and `docs/creative/visual-playbook.md` aligned cleanly. Report changes in 10 lines or fewer.
+- Never add fixed duration bands, WPM quotas, or artificial cut-rate quotas.
+- Record **what** pattern worked/failed, **why** it affected clarity or retention, and the **evidence source** (episode ID or reference link + date).
+- Keep entries concise and prune superseded advice rather than appending duplicates.
+- Report edits in 10 lines or fewer.

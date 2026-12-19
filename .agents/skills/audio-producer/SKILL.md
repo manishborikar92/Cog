@@ -1,52 +1,30 @@
 ---
 name: audio-producer
-description: Stage 3 audio production (Claude only, one pass): generate paid voice once from locked script, align & verify transcript with cog-align (faster-whisper), author cues.json from direction.md, and render master mix via cog-audio.
+description: Single-pass English narrator synthesis (eleven_v4 with-timestamps), faster-whisper base.en verification, procedural/CC0 SFX & BGM cues, and -14 LUFS mastering (Producer).
 ---
 
-# Audio Producer: Stage 3 (`03_audio/`)
+# Audio Producer (Producer — `audio/`)
 
-**Claude Producer only.** Antigravity never runs audio, ElevenLabs, FFmpeg, or `cogandcode.audio`. Never invoke `sound-effects`, `music`, or `text-to-speech` skills.
+Produce the master English audio track **once** with zero automatic retries, zero retakes, and **no AI audio reviewer**.
 
-Read `02_script/script.md`, `02_script/direction.md`, `02_script/storyboard.json`, and `docs/reference/audio-kit.md`.
+## Strict Rules
+- Verify `script_lock` SHA-256 passes before spending credits.
+- **One narration generation only** via `cog-voice generate`. Never auto-regenerate; `--allow-regenerate --reason` requires explicit owner authorization.
+- Never invoke ElevenLabs `sound-effects`/`music`/`text-to-speech` skills or `media-use`.
 
-## Strict One-Pass Rule
-
-- **ElevenLabs TTS runs ONCE** after `script_lock` (never regenerate to tweak pauses or words—use `cog-voice preflight` at Stage 2 first).
-- If `cog-align` or `cog-audio render` fails (transcript mismatch, master loudness failure, or masked dialogue that cannot be trivially resolved cleanly in the cue design before render), **halt and report to the owner** for explicit direction before retrying paid synthesis.
-
-## Workflow
-
-1. Start Stage 3:
-   ```powershell
-   .venv\Scripts\cog.exe stage start <id> 3
-   ```
-2. **Generate paid voice ONCE** (unless `[wordless]`):
-   ```powershell
-   .venv\Scripts\cog-voice.exe cast <id>
-   ```
-   Writes `03_audio/voice/voice.wav` and `voice_timeline.json`, and records credits in `voice_generations`.
-3. **Align & verify transcript locally (`faster-whisper` via `cog-align`):**
-   ```powershell
-   .venv\Scripts\cog-align.exe <id> --json
-   ```
-   - Confirms spoken audio matches `02_script/script.md` (catches dropped words, truncation, or garbled reads immediately).
-   - Emits canonical **`03_audio/voice/words.json`** (accurate word timestamps + aligned beat windows) and **`03_audio/voice/captions.srt`**.
-   - **If `cog-align` exits non-zero:** stop immediately and report `transcript_check` output + recommended fix to owner.
-4. **Scaffold & design audio cues from `02_script/direction.md`:**
-   ```powershell
-   .venv\Scripts\cog-audio.exe scaffold <id>
-   ```
-   Edit `03_audio/cues.json` thoroughly on the first authoring pass:
-   - **BGM:** design a cohesive custom procedural score (`key`, `mode`, `tempo`, `progression`, `instruments`, `colour`, dynamic beat `sections`) OR point to a verified, sidecar-licensed library file in `assets/audio/` (`bar_cut_plan` aligns reveals on downbeats automatically).
-   - **SFX:** replace all `TODO` cues with verified procedural `sfx.REGISTRY` hits (inspect options via `python -m cogandcode.audio.listening list`) or sidecar-licensed files from `assets/audio/index.json`—avoid stepping heavily on consonant speech bands!
-   - **Ambience (optional):** specify room/environment beds (`{"kind": "day breeze", "t0": ..., "t1": ..., "gain_db": -24}`); `cog-audio` applies automatic J-cuts across scene shifts.
-5. **Render master mix & validate gates:**
-   ```powershell
-   .venv\Scripts\cog-audio.exe render <id>
-   ```
-   Writes `03_audio/sfx/sfx.wav`, `bgm/bgm.wav`, `mix/mix.wav`, `mix/stems/{voice,sfx}.wav`, and `mix/mix_report.json` (`-14.0 LUFS ± 1`, `<= -1.0 dBTP`, stereo width, zero masked words), and registers stems/assets in PostgreSQL.
-6. Validate and finish Stage 3:
-   ```powershell
-   .venv\Scripts\cog.exe validate <id> 3
-   .venv\Scripts\cog.exe stage finish <id> 3
-   ```
+## Steps
+1. **Narrator synthesis (skip if `wordless`):**
+   - Look up active English narrator ID via `cog voice list`.
+   - Extract spoken narrator text: `.venv\Scripts\cog-script.exe episodes/<id>/story/script.md --speech` (save plain lines to `.build/<id>_narration.txt`).
+   - Run **once**:
+     ```powershell
+     .venv\Scripts\cog-voice.exe generate --script .build\<id>_narration.txt --voice-id <id> --out-dir episodes/<id>/audio/voice --basename voice --model eleven_v4 --language en --stability 0.48 --similarity 0.80 --seed <int> --with-timestamps --yes
+     ```
+     (Convert `.mp3` → `voice.wav` 48 kHz mono `pcm_s24le` via `ffmpeg -y -i voice.mp3 -ar 48000 -ac 1 -c:a pcm_s24le voice.wav` if output format is MP3; record via `cog voice record` and `cog asset add`.)
+2. **Primary timing + English `base.en` transcript check:**
+   - `.venv\Scripts\cog-align.exe <id>` (uses ElevenLabs native `with-timestamps` as primary timing and local `faster-whisper` `base.en` to verify English transcript; fails on empty normalization or unexpected non-English scripts).
+   - **Halt immediately** if `cog-align` fails — do not retry TTS.
+3. **Music, SFX, ambience & mix:**
+   - `.venv\Scripts\cog-audio.exe scaffold <id>` → edit `episodes/<id>/audio/cues.json` from `story/direction.md` (custom procedural score or licensed CC0/library track, SFX synced to visual beats, J-cut ambience).
+   - `.venv\Scripts\cog-audio.exe render <id>` → `audio/mix/mix.wav` + `mix_report.json` (loudness, TP, stereo width, per-word masking). Halt on failure.
+4. `cog stage finish <id> 3` → pause at **`audio_listen`** for the **owner** to listen to `audio/mix/mix.wav` before starting `animation/`.

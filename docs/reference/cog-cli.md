@@ -44,11 +44,11 @@ Run it from the repo root (PowerShell):
 
 | Stage | Must exist |
 | --- | --- |
-| 1 research | `01_research/`: `channel_brief.md`, `pillar_decision.md`, `topic_candidates.md`, `research_dossier.md`; pillar set; topic selected; >= 3 sourced claims (>= 2 sources each); `topic_pick` passed |
-| 2 script | `02_script/`: `story.md`, `script.md`, `direction.md`, `storyboard.json`, `viewer_read.json` (1 cold read); `script_lock` passed with matching SHA-256 hash |
-| 3 audio | `script_lock` hash still matches `script.md`; `03_audio/mix/mix.wav`, passing `mix_report.json`; >= 1 audio asset in DB; plus `voice/words.json`, `voice/voice_timeline.json`, `voice/captions.srt`, `voice_generations` row unless wordless |
-| 4 animation & thumbnail | `04_animation/shot_plan.md`, `04_animation/scenes/index.html`, `scenes/data/timeline.js`, `render/final.mp4`, `episode_visuals` row; plus parallel `04_thumbnail/brief.md`, `designs/main/index.html`, `thumbnail.jpg`, passing non-deferred `thumbnail_report.json` & thumbnail asset |
-| 5 QA & packet | `05_qa/qa_report.md`, `checks.json`, `findings.json`, `frame_review.json` (1 cold review), passing `qa_runs` row; plus `06_publish/metadata.json`, `upload_plan.json`, `approval_packet.md` ready for `final_approval` |
+| 1 research | `research/`: `channel_brief.md`, `pillar_decision.md`, `topic_candidates.md`, `research_dossier.md`; pillar set; topic selected; >= 3 sourced claims (>= 2 sources each); `topic_pick` passed |
+| 2 story | `story/`: `story.md`, `script.md`, `direction.md`, `storyboard.json`, `viewer_read.json` (1 cold read); `script_lock` passed with matching SHA-256 hash |
+| 3 audio | `script_lock` hash still matches `script.md`; `audio/mix/mix.wav`, passing `mix_report.json`; >= 1 audio asset in DB; plus `voice/words.json`, `voice/voice_timeline.json`, `voice/captions.srt`, `voice_generations` row unless wordless |
+| 4 animation & thumbnail | `audio_listen` passed (unless wordless); `animation/shot_plan.md`, `animation/scenes/index.html`, `scenes/data/timeline.js`, `render/final.mp4`, `episode_visuals` row; plus parallel `thumbnail/brief.md`, `designs/main/index.html`, `thumbnail.jpg`, passing `thumbnail_report.json` & thumbnail asset |
+| 5 qa & packet | `qa/qa_report.md`, `checks.json`, `findings.json`, `video_review.json` (1 reviewer: `antigravity` OR `claude`), passing `qa_runs` row; plus `publish/metadata.json`, `upload_plan.json`, `approval_packet.md` ready for `final_approval` |
 | 6 publish | `final_approval` gate passed; verified `videos` row (unless `publish=none`) and scheduled private upload |
 | 7 retro (+7 d) | `retro.md` at episode root |
 
@@ -59,17 +59,17 @@ Each tool runs cleanly in one pass (exit 0 on pass, 1 on fail):
 | Command | What it checks / creates |
 | --- | --- |
 | `cog-script <script.md> [--write-storyboard storyboard.json]` | Validates beat timings (`<= 180 s`, hook `<= 2.0 s`), VISUAL lines, SSML bans, and auto-generates `storyboard.json` |
-| `cog-align <id>` | Runs local `faster-whisper` against `voice.wav` + `script.md`, verifies transcript fidelity, writes canonical `03_audio/voice/words.json` + `captions.srt` |
+| `cog-align <id>` | Uses ElevenLabs native `with-timestamps` timing + local `faster-whisper` `base.en` transcript check; writes `audio/voice/words.json` + `captions.srt` |
 | `cog-audio scaffold\|render <id>` | Scaffolds/renders SFX, J-cut ambience, custom BGM score or licensed library tracks, masters `-14 LUFS`, checks word masking (`mix_report.json`) |
-| `cog-scene scaffold\|timeline <id> [--three]` | Creates `04_animation/scenes/` synced to `words.json` + `mix.wav` with `render/brand/` & `render/vendor/`, plus starter `shot_plan.md` |
+| `cog-scene scaffold\|timeline <id> [--three]` | Creates `animation/scenes/` synced to `words.json` + `mix.wav` with `render/brand/` (incl. `characters.js`) & `render/vendor/`, plus starter `shot_plan.md` |
 | `cog-qa --episode <id> \| --file <video>` | Full QA suite: export spec, dead frames, silence gaps, caption sync, `hf check`, provenance, `max_hold`, `motion_density`, `sfx_visual_sync`, `thumbnail_spec`, `word_masking` |
 
 ## Gates
 
-`gate pass|reject|status <id> [topic_pick|script_lock|final_approval] [--by user|auto] [--note]`
+`gate pass|reject|status <id> [topic_pick|script_lock|audio_listen|final_approval] [--by user|auto] [--note]`
 
 - `--by auto` is refused on a gate in pause mode, so only you can pass those.
-- `script_lock` stores the SHA-256 of `script.md`. Stage 4 validation and voice generation check it.
+- `script_lock` stores the SHA-256 of `script.md`. Audio generation and validation check it.
 
 ## Research, topics and decisions
 

@@ -14,7 +14,8 @@ def test_script_lock_hash_validation(root_dir, db_conn, tmp_path) -> None:
     src = root_dir / "tests" / "fixtures" / "lock_episode" / "02_script"
     assert (src / "script.md").exists(), f"fixture missing: {src}"
 
-    shutil.copytree(src, tmp_path / "02_script")
+    shutil.copytree(src, tmp_path / "story")
+    (tmp_path / "story" / "story.md").write_text("# Story: lock fixture\n", encoding="utf-8")
     eid = "1999-03-01-dry990-lock-fixture"
     with db_conn.cursor() as cur:
         cur.execute(
@@ -32,7 +33,7 @@ def test_script_lock_hash_validation(root_dir, db_conn, tmp_path) -> None:
         assert not errs(2)
         assert any("script_lock gate has not passed" in e for e in errs(3))
 
-        h = cog.sha256_file(tmp_path / "02_script" / "script.md")
+        h = cog.sha256_file(tmp_path / "story" / "script.md")
         cur.execute(
             "UPDATE gates SET status='passed', decided_by='user', script_hash=%s WHERE episode_id=%s AND gate='script_lock'",
             (h, eid),
@@ -40,7 +41,7 @@ def test_script_lock_hash_validation(root_dir, db_conn, tmp_path) -> None:
         assert not errs(2)
         assert not any("script_lock" in e or "changed after the lock" in e for e in errs(3))
 
-        with open(tmp_path / "02_script" / "script.md", "a", encoding="utf-8") as f:
+        with open(tmp_path / "story" / "script.md", "a", encoding="utf-8") as f:
             f.write("\n<!-- edited after lock -->\n")
 
         assert any("changed after" in e for e in errs(2))

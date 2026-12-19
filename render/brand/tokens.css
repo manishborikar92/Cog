@@ -1,6 +1,5 @@
 /* Cog & Code house style: colour tokens, self-hosted OFL fonts, type ramp, safe zones.
-   Spec: docs/creative/creative-bible.md, section 4. The house palette is shared by every Short; an episode sets
-   only --accent (the thing to watch) in its own stylesheet. The safe zones and the caption size are fixed. */
+   Spec: docs/specs/canonical.md. Shared by every Short; an episode sets only --accent. Safe zones and captions are fixed. */
 
 @font-face { font-family: "Space Grotesk"; font-weight: 400; src: url("fonts/space-grotesk-400.woff2") format("woff2"); }
 @font-face { font-family: "Space Grotesk"; font-weight: 500; src: url("fonts/space-grotesk-500.woff2") format("woff2"); }
@@ -32,7 +31,7 @@
   --accent: #ffb23f;           /* the thing to watch: the hero part, "you". The episode sets it. */
   --accent-glow: color-mix(in srgb, var(--accent) 45%, transparent);
 
-  /* aliases kept for older kit code and episodes */
+  /* compatibility aliases */
   --navy: var(--ink-1);
   --ink: var(--ink-0);
   --chalk: var(--paper);
@@ -40,8 +39,6 @@
   --brass: var(--accent);
   --brass-deep: var(--accent);
   --code-cyan: var(--rim);
-  --frog-emerald: #22c55e;
-  --frog-emerald-deep: #10b981;
 
   /* type */
   --font-display: "Space Grotesk", "Inter", sans-serif;   /* callouts and titles, 700, tight */

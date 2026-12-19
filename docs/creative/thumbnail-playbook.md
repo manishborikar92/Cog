@@ -1,7 +1,7 @@
 # Thumbnail playbook
 
-**Status:** researched design knowledge behind Stage 4 parallel thumbnail craft. [Thumbnail standard](../standards/thumbnail-standard.md) makes it binding; [thumbnail-designer](../../.agents/skills/thumbnail-designer/SKILL.md) applies it.
-**Maintained by:** the Stage 7 `+7 d` retro adds what click-through data teaches (section 7).
+**Status:** design guidance for parallel `thumbnail/` craft. All limits live in [docs/specs/canonical.md](../specs/canonical.md#thumbnail-spec); [thumbnail-designer](../../.agents/skills/thumbnail-designer/SKILL.md) applies it.
+**Maintained by:** the `+7d` retro (`retro.md`) adds what click-through data teaches (section 7).
 
 ## 1. What a thumbnail is for
 
@@ -13,7 +13,7 @@ Evidence quality, stated honestly: most published guidance comes from creators a
 
 1. **One dominant subject.** A single large image with a clear focal point beats a collage of several ([vidIQ, 10 thumbnail tips](https://vidiq.com/blog/post/10-reasons-custom-thumbnails-work/); [Snappa](https://snappa.com/blog/youtube-thumbnail-best-practices/)). The subject fills the card (our rule: its box covers ≥ 18 % of the frame, usually far more). Ask: *what is the one thing the eye lands on?*
 2. **A curiosity gap, not an answer.** The click is driven by the gap between what the viewer knows and what they want to know ([Aprilynne Alter, via StarNow](https://www.starnow.com/magazine/article/how-to-make-an-effective-youtube-thumbnail-80388/)). Show the *question* (the impossible object, the moment before it fails, the absurd scale); keep the answer for the video.
-3. **Thumbnail and title work together and never repeat.** Use 3–5 words that add to the title rather than restate it ([StarNow](https://www.starnow.com/magazine/article/how-to-make-an-effective-youtube-thumbnail-80388/); [Descript](https://www.descript.com/blog/article/5-tips-for-creating-a-click-worthy-youtube-thumbnail); [Streamlabs](https://streamlabs.com/content-hub/post/how-to-make-clickworthy-thumbnails-and-titles); [Thomas Frank](https://thomasjfrank.com/creator/youtube-thumbnail-design-the-ultimate-guide/)). The title carries the searchable words; the thumbnail carries the emotion.
+3. **Thumbnail and title work together and never repeat.** Use 1–5 bold words (`docs/specs/canonical.md`) that add to the title rather than restate it ([StarNow](https://www.starnow.com/magazine/article/how-to-make-an-effective-youtube-thumbnail-80388/); [Descript](https://www.descript.com/blog/article/5-tips-for-creating-a-click-worthy-youtube-thumbnail); [Streamlabs](https://streamlabs.com/content-hub/post/how-to-make-clickworthy-thumbnails-and-titles); [Thomas Frank](https://thomasjfrank.com/creator/youtube-thumbnail-design-the-ultimate-guide/)). The title carries the searchable words; the thumbnail carries the emotion.
 4. **Contrast that survives a phone.** Contrasting colours and values make the subject and text noticeable at small sizes ([Snappa](https://snappa.com/blog/youtube-thumbnail-best-practices/)). Design for the small mobile card first ([vidIQ design tips](https://vidiq.com/blog/post/youtube-thumbnail-design-tips/); [Descript](https://www.descript.com/blog/article/5-tips-for-creating-a-click-worthy-youtube-thumbnail)). Our tests: readable at 180 px wide, and the composition still reads as shapes when blurred to 27×48 px (the squint test).
 5. **Emotion is the hook.** Pick one feeling and push it: awe at scale, dread before a failure, disbelief at an impossible object, delight at a clever trick. Faces and expressive characters carry emotion fastest; in our style they are code-drawn people (the narrator is never seen).
 6. **Clear the overlays.** Shelves put the view count and title over the bottom of a Shorts card, and players put the duration in a bottom corner ([Hello Thematic](https://hellothematic.com/youtube-thumbnails-playbook/)). Keep text in y 6–80 % and the subject's key detail out of the bottom 20 %.
@@ -29,7 +29,7 @@ Evidence quality, stated honestly: most published guidance comes from creators a
 ## 4. Typography
 
 - 1–5 words, at most 2 lines of 14 characters; heavy display weight (Space Grotesk 700, the brand display face) in capitals or tight title case.
-- One accent word in a hero colour (brass `#fbbf24` by default) carries the twist.
+- One accent word in a hero colour (`--accent: #ffb23f` by default) carries the twist.
 - A dark stroke or a soft dark plate behind the type keeps it readable over any picture; never thin type over detail.
 - Type is part of the composition: place it where the subject is not, and keep it out of the bottom 20 %.
 - The headline is never the title and never a full sentence. Good forms: a contradiction ("ICE THAT WON'T BREAK"), a stake ("IT WAS MEANT TO SINK U-BOATS"), a number with a jolt ("600 METRES OF ICE"), an open question ("WHY DIDN'T IT MELT?").
@@ -43,7 +43,7 @@ Evidence quality, stated honestly: most published guidance comes from creators a
 
 ## 6. Concept patterns (starting points, never templates)
 
-Every episode starts from its own story (`04_thumbnail/brief.md`) and picks the single strongest lens from these patterns for its `designs/main/index.html` composition:
+Every episode starts from its own story (`thumbnail/brief.md`) and picks the single strongest lens from these patterns for its `designs/main/index.html` composition:
 
 | Pattern | The question it plants | Example |
 | --- | --- | --- |

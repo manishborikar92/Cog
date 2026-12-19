@@ -1,47 +1,29 @@
 ---
 name: writer
-description: Stage 2 storytelling & creative direction (Claude Producer): write story.md, script.md, direction.md, auto-generate storyboard.json, pass automated checks + 1 cold viewer read, and lock script hash once.
+description: English single-narrator storytelling, timed scriptwriting, ElevenLabs v4 performance formatting, and creative direction for Cog & Code (Producer).
 ---
 
-# Writer: Stage 2 (`02_script/`)
+# Writer (Producer — `story/`)
 
-Read `01_research/research_dossier.md`, `01_research/pillar_decision.md`, and `docs/creative/creative-bible.md`. All Stage 2 files go in `episodes/<id>/02_script/` and run in **one deliberate pass**.
+Turn `research/research_dossier.md` into a vivid, tight, plain-English **single-narrator** explainer story ready for `eleven_v4` voice synthesis and visual animation.
 
-## Core Storytelling Principles
+## Inputs
+- `episodes/<id>/research/research_dossier.md` (exact integer claim IDs + verified facts/hedges)
+- `docs/templates/{story.md,script.md,direction.md}`
+- `docs/specs/canonical.md` & `docs/creative/creative-bible.md`
 
-- **Story-Driven Duration (No Arbitrary Target):** Let the narrative dictate length. Trim every filler syllable so every sentence pulls viewers forward—typically tighter than verbose Scripts (often 20–55 s), never stretched or compressed to hit an artificial `40–60 s` band. Maximum hard platform ceiling is `180 s`.
-- **Single-Stream Readability:** Write for an inquisitive adult with no specialist background. Introduce at most one technical concept, grounded immediately with a crisp visual metaphor.
-- **No A/B Quotas:** Never distort script pacing or headers for legacy pacing tests.
-- **Facts Rule:** Every factual claim on screen or spoken must trace to `01_research/research_dossier.md` (`CLAIMS: claim_slug_1, claim_slug_2`). Hedge where sources differ. Never invent a stat.
+## Deliverables (`episodes/<id>/story/`)
+1. **`story.md`** (required): core insight in one sentence, why a curious adult cares, emotional arc across the 6 beats (`hook`, `stakes`, `obstacle`, `twist`, `payoff`, `loop`), and visual metaphor.
+2. **`script.md`** — exact syntax parsed by `cog-script`:
+   - Beat heading: `## B01 · hook · 2.0 s` (arcs: `hook | stakes | obstacle | twist | payoff | loop`; `B01 <= 2.0 s`; total story-driven `<= 180 s`).
+   - Speaker line: **`NARRATOR:`** or **`NONE:`** only (no `CHARACTER:` dialogue voices).
+   - Directions: `VISUAL:` (required per beat; describe concrete action, lighting, non-speaking character poses/gaze if used), `ON-SCREEN:`, `SFX:`, `CAMERA:`, `CLAIMS:` (integer DB claim IDs, e.g., `CLAIMS: 1, 2`).
+   - **Natural English + `eleven_v4` pacing:** short active sentences, concrete verbs, contractions, punctuation pauses (`—`, `...`, `,`), sparse natural-language `[audio tags]` (`[curious]`, `[quietly]`, `[amazed]`) only on earned turns, **zero SSML `<break>` tags**. Spell out ambiguous abbreviations/symbols/numbers for speech where needed.
+3. **`direction.md`**: visual mood, single `--accent` hex, lighting shift at `twist`, typography rhythm, non-speaking character staging notes (if any), and procedural/CC0 BGM mood brief.
+4. **`storyboard.json`**: `.venv\Scripts\cog-script.exe episodes/<id>/story/script.md --write-storyboard episodes/<id>/story/storyboard.json --episode <id>`.
 
-## Deliverables in `episodes/<id>/02_script/`
-
-1. **`story.md`**: 5-beat emotional spine (hook `<= 2.0 s` -> stakes -> obstacle -> twist -> payoff/loop), why the twist delights, key numbers to show, and exact claim slugs used.
-2. **`script.md`**: Beat-structured script parsed cleanly by `cog-script`:
-   - Header metadata line (`topic: ... · pillar: ...`)
-   - Beats (`## B01 · hook · 1.8 s`, `## B02 · stakes · ...`)
-   - Spoken lines (`NARRATOR: ...` or `CHARACTER:<Name>: ...`, or `NONE:` for wordless visual beats) with `[pause 0.4]` (never `<break>`)
-   - `VISUAL:` on every beat describing concrete staging, foreground focus, camera action, and motion change
-   - `ON-SCREEN:` exact numbers/labels shown in world or graphic plates (numbers only from dossier table!)
-   - `SFX:` concise cue hints (`latch_click`, `reveal_hit`, `footstep`, ambience shift)
-   - `CLAIMS:` linked dossier claim slugs
-3. **`direction.md`**: Concrete creative bible for audio + animation in one place:
-   - Visual aesthetic & bespoke art direction (palette hex codes, typography pairing using `render/brand/tokens.css`, tactile finish—no default navy-only template!)
-   - Scene composition, transitions, lighting shifts (2+ distinct lighting/mood states carrying the turn), and signature hero visual moment
-   - Music mood, key/mode/tempo/instrumentation (for Stage 3 `cues.json`), SFX character, and emotional arc
-4. **`storyboard.json`**: Auto-generated directly from `script.md` (zero redundant hand-authoring):
-   ```powershell
-   .venv\Scripts\cog-script.exe episodes/<id>/02_script/script.md --write-storyboard episodes/<id>/02_script/storyboard.json --json
-   ```
-
-## Stage 2 Gate Checks (Strict One-Pass)
-
-1. `.venv\Scripts\cog-script.exe episodes/<id>/02_script/script.md --check-storyboard episodes/<id>/02_script/storyboard.json --json`
-2. `.venv\Scripts\cog-voice.exe preflight episodes/<id>/02_script/script.md` (0 credits)
-3. `.venv\Scripts\cog.exe claim list <id>`
-4. Launch `viewer` subagent **once** (`episodes/<id>/02_script/viewer_read.json`).
-   - If `viewer` returns `fail`, **stop and present `viewer_read.json` + recommended fix to the owner** before editing & retrying.
-5. Pass **Gate ★2 (`script_lock`)**:
-   `.venv\Scripts\cog.exe gate pass <id> script_lock`
-   Record Stage 2 complete: `.venv\Scripts\cog.exe stage finish <id> 2`.
-   **After `script_lock`, `script.md` is immutable** unless the owner explicitly authorizes an unlock.
+## Validation
+1. `.venv\Scripts\cog-voice.exe preflight --script episodes/<id>/story/script.md --cog-script` (0 credits).
+2. `cog claim list <id>` — verify every factual line maps to an integer claim ID.
+3. Invoke `.claude/agents/viewer.md` **once** → `story/viewer_read.json`. Halt on `fail`.
+4. Wait for owner **`script_lock`** (`cog gate pass <id> script_lock --by user`).
