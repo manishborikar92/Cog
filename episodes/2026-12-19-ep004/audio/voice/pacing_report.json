@@ -1,0 +1,274 @@
+{
+ "version": 1,
+ "targets_s": {
+  "turn": 0.9,
+  "beat": 0.75,
+  "question": 0.5,
+  "sentence": 0.45,
+  "ellipsis": 0.35
+ },
+ "max_gap_s": 1.25,
+ "max_added_fraction": 0.12,
+ "matched_pause_points": 24,
+ "inserts": [
+  {
+   "word": "mail.",
+   "beat": "B01",
+   "kind": "beat",
+   "before_s": 0.41,
+   "target_s": 0.75,
+   "at_s": 2.615,
+   "add_s": 0.34,
+   "after_s": 0.75
+  },
+  {
+   "word": "Utah.",
+   "beat": "B02",
+   "kind": "sentence",
+   "before_s": 0.29,
+   "target_s": 0.45,
+   "at_s": 3.975,
+   "add_s": 0.16,
+   "after_s": 0.45
+  },
+  {
+   "word": "bank.",
+   "beat": "B02",
+   "kind": "sentence",
+   "before_s": 0.4,
+   "target_s": 0.45,
+   "at_s": 9.88,
+   "add_s": 0.05,
+   "after_s": 0.45
+  },
+  {
+   "word": "City.",
+   "beat": "B02",
+   "kind": "beat",
+   "before_s": 0.38,
+   "target_s": 0.75,
+   "at_s": 13.65,
+   "add_s": 0.37,
+   "after_s": 0.75
+  },
+  {
+   "word": "mountains.",
+   "beat": "B03",
+   "kind": "sentence",
+   "before_s": 0.32,
+   "target_s": 0.45,
+   "at_s": 16.36,
+   "add_s": 0.13,
+   "after_s": 0.45
+  },
+  {
+   "word": "do.",
+   "beat": "B03",
+   "kind": "turn",
+   "before_s": 0.36,
+   "target_s": 0.9,
+   "at_s": 20.23,
+   "add_s": 0.54,
+   "after_s": 0.9
+  },
+  {
+   "word": "service.",
+   "beat": "B04",
+   "kind": "sentence",
+   "before_s": 0.35,
+   "target_s": 0.45,
+   "at_s": 24.855,
+   "add_s": 0.1,
+   "after_s": 0.45
+  },
+  {
+   "word": "pounds...",
+   "beat": "B04",
+   "kind": "ellipsis",
+   "before_s": 0.19,
+   "target_s": 0.35,
+   "at_s": 26.785,
+   "add_s": 0.16,
+   "after_s": 0.35
+  },
+  {
+   "word": "is.",
+   "beat": "B04",
+   "kind": "sentence",
+   "before_s": 0.33,
+   "target_s": 0.45,
+   "at_s": 30.325,
+   "add_s": 0.12,
+   "after_s": 0.45
+  },
+  {
+   "word": "them.",
+   "beat": "B04",
+   "kind": "sentence",
+   "before_s": 0.39,
+   "target_s": 0.45,
+   "at_s": 31.875,
+   "add_s": 0.06,
+   "after_s": 0.45
+  },
+  {
+   "word": "crate.",
+   "beat": "B04",
+   "kind": "sentence",
+   "before_s": 0.29,
+   "target_s": 0.45,
+   "at_s": 33.195,
+   "add_s": 0.16,
+   "after_s": 0.45
+  },
+  {
+   "word": "paper.",
+   "beat": "B04",
+   "kind": "turn",
+   "before_s": 0.37,
+   "target_s": 0.9,
+   "at_s": 34.855,
+   "add_s": 0.53,
+   "after_s": 0.9
+  },
+  {
+   "word": "roads.",
+   "beat": "B05",
+   "kind": "sentence",
+   "before_s": 0.23,
+   "target_s": 0.45,
+   "at_s": 39.215,
+   "add_s": 0.22,
+   "after_s": 0.45
+  },
+  {
+   "word": "road...",
+   "beat": "B05",
+   "kind": "ellipsis",
+   "before_s": 0.23,
+   "target_s": 0.35,
+   "at_s": 41.775,
+   "add_s": 0.12,
+   "after_s": 0.35
+  },
+  {
+   "word": "twenty-five.",
+   "beat": "B05",
+   "kind": "sentence",
+   "before_s": 0.39,
+   "target_s": 0.45,
+   "at_s": 43.795,
+   "add_s": 0.06,
+   "after_s": 0.45
+  },
+  {
+   "word": "postage?",
+   "beat": "B05",
+   "kind": "question",
+   "before_s": 0.32,
+   "target_s": 0.5,
+   "at_s": 44.92,
+   "add_s": 0.18,
+   "after_s": 0.5
+  },
+  {
+   "word": "bill.",
+   "beat": "B05",
+   "kind": "beat",
+   "before_s": 0.37,
+   "target_s": 0.75,
+   "at_s": 46.875,
+   "add_s": 0.38,
+   "after_s": 0.75
+  },
+  {
+   "word": "permission.",
+   "beat": "B06",
+   "kind": "sentence",
+   "before_s": 0.36,
+   "target_s": 0.45,
+   "at_s": 54.73,
+   "add_s": 0.09,
+   "after_s": 0.45
+  },
+  {
+   "word": "late.",
+   "beat": "B06",
+   "kind": "sentence",
+   "before_s": 0.36,
+   "target_s": 0.45,
+   "at_s": 55.655,
+   "add_s": 0.09,
+   "after_s": 0.45
+  },
+  {
+   "word": "wall.",
+   "beat": "B06",
+   "kind": "turn",
+   "before_s": 0.34,
+   "target_s": 0.9,
+   "at_s": 57.68,
+   "add_s": 0.56,
+   "after_s": 0.9
+  },
+  {
+   "word": "front...",
+   "beat": "B07",
+   "kind": "ellipsis",
+   "before_s": 0.29,
+   "target_s": 0.35,
+   "at_s": 61.225,
+   "add_s": 0.06,
+   "after_s": 0.35
+  }
+ ],
+ "skipped": [
+  {
+   "word": "sixteen.",
+   "beat": "B02",
+   "kind": "sentence",
+   "before_s": 0.44,
+   "target_s": 0.45,
+   "reason": "already long enough"
+  },
+  {
+   "word": "problem...",
+   "beat": "B02",
+   "kind": "ellipsis",
+   "before_s": 0.39,
+   "target_s": 0.35,
+   "reason": "already long enough"
+  },
+  {
+   "word": "Street.",
+   "beat": "B07",
+   "kind": "sentence",
+   "before_s": 0.53,
+   "target_s": 0.45,
+   "reason": "already long enough"
+  }
+ ],
+ "added_s": 4.48,
+ "duration_before_s": 62.24,
+ "duration_after_s": 66.72,
+ "wpm_before": 175.7,
+ "wpm_after": 163.9,
+ "note": "voice.mp3 stays the untouched ElevenLabs take; voice.wav is the paced narration used downstream.",
+ "shifted": [
+  "voice_timeline.json",
+  "words.json",
+  "cues.json"
+ ],
+ "raw": {
+  "voice.wav": "voice.raw.wav",
+  "voice_timeline.json": "voice_timeline.raw.json",
+  "words.json": "words.raw.json",
+  "cues.json": "cues.raw.json"
+ },
+ "outputs": {
+  "voice.wav": "473deefcd5c8b826d6b09c13823ed695bc76d10106d54f65fd76d9216c20acf6",
+  "voice_timeline.json": "41ef543d1de82dca44b7d05b0daa549b9353a18fc3866d858e90c9665188d93d",
+  "words.json": "7d5c72292a35648211183b420de391fc4a7b16172a7cffdd628d5013c377a067",
+  "cues.json": "3d5214f592e51eee6e972dad03f0fc144f90add7adb165c93d321b4de0925871"
+ }
+}

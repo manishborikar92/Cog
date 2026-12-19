@@ -11,37 +11,37 @@
  },
  "master": {
   "raw": {
-   "I": -16.02,
-   "TP": -1.36,
-   "LRA": 2.4
+   "I": -16.03,
+   "TP": -1.38,
+   "LRA": 2.2
   },
-  "makeup_db": 2.02,
-  "trim_db": 0.13,
+  "makeup_db": 2.18,
+  "trim_db": 0.02,
   "final": {
-   "I": -14.01,
-   "TP": -3.05,
-   "LRA": 2.4
+   "I": -14.0,
+   "TP": -3.16,
+   "LRA": 2.5
   },
   "pass": true
  },
  "stereo": {
   "master": {
-   "side_mid_db": -21.12,
-   "correlation": 0.985,
-   "mono_fold_db": -0.03
+   "side_mid_db": -20.46,
+   "correlation": 0.982,
+   "mono_fold_db": -0.04
   },
   "beds": {
    "bgm": {
     "before": {
-     "side_mid_db": -9.47,
-     "correlation": 0.797,
+     "side_mid_db": -9.39,
+     "correlation": 0.794,
      "mono_fold_db": -0.47
     },
     "gain": 0.8,
     "after": {
-     "side_mid_db": -8.11,
-     "correlation": 0.733,
-     "mono_fold_db": -0.62
+     "side_mid_db": -8.06,
+     "correlation": 0.731,
+     "mono_fold_db": -0.63
     }
    },
    "sfx": {
@@ -62,17 +62,17 @@
   "bgm_width_ducking": "gentle",
   "passes": 1,
   "probe_kbps_by_pass": [
-   358.7
+   357.0
   ],
-  "aac_probe_kbps": 358.7,
+  "aac_probe_kbps": 357.0,
   "aac_floor_kbps": 340,
   "aac_target_kbps": 352,
   "pass": true
  },
  "ducking": {
-  "during_voice_db": 10.16,
-  "between_lines_db": 2.93,
-  "voiced_fraction": 0.824
+  "during_voice_db": 10.18,
+  "between_lines_db": 0.77,
+  "voiced_fraction": 0.774
  },
  "out": "/home/claude/cog/episodes/2026-12-19-ep004/audio/mix/mix.wav",
  "bgm": {
@@ -100,7 +100,7 @@
    "reverb": 1.5
   },
   "seed": 4,
-  "motif_at": 61.42,
+  "motif_at": 65.89999999999999,
   "beat_s": 0.6122448979591837,
   "bar_s": 2.4489795918367347,
   "sections": [
@@ -109,27 +109,27 @@
     "energy": 0.65
    },
    {
-    "start": 2.88,
+    "start": 3.22,
     "energy": 0.45
    },
    {
-    "start": 13.84,
+    "start": 14.76,
     "energy": 0.35
    },
    {
-    "start": 20.48,
+    "start": 22.07,
     "energy": 0.85
    },
    {
-    "start": 35.04,
+    "start": 37.76,
     "energy": 0.72
    },
    {
-    "start": 47.12,
+    "start": 50.8,
     "energy": 0.72
    },
    {
-    "start": 57.98,
+    "start": 62.4,
     "energy": 0.5
    }
   ]

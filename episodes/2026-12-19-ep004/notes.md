@@ -17,11 +17,18 @@
 - Transcript check: faster-whisper base.en could not be downloaded here (huggingface.co not reachable), so words.json's check
   used the Scribe transcript, which followed the script word for word. That is not independent: re-run `cog-align` on a machine
   with base.en before animation.
-- Delivery (take 2): pass, 2 minors (pause CV 0.21, phrase loudness std 1.36 dB); phrase pitch spread 2.89 st vs 2.28 for take 1.
-- Mix: D mixolydian 98 BPM procedural score, 16 procedural SFX retimed to take 2; -14.0 LUFS, -3.1 dBTP, masking pass.
-- Stage 3 validated; stopped after stage 3 as planned. Waits on `audio_listen` (owner listens to audio/mix/mix.wav; WAVs are
-  gitignored, rebuild with `cog-audio render 2026-12-19-ep004`).
-- Fast tests: 80 pass, 2 fail. test_install_permissions_dry_run_and_merge fails on main too; test_clean_episode_id_creation_*
+- Delivery (take 2, as generated): 2 minors before the pacing measures existed (pause CV 0.21, phrase loudness std 1.36 dB);
+  phrase pitch spread 2.89 st vs 2.28 for take 1. The owner judged it acceptable but rushed.
+- Pacing (2026-12-19, 0 credits): `python -m cogandcode.audio.pacing --episode 2026-12-19-ep004` opened 21 pauses
+  (+4.48 s): 62.2 s -> 66.7 s, 176 -> 164 words/min, median beat pause 0.37 -> 0.83 s, sentence pause 0.36 -> 0.45 s.
+  voice.mp3 is the untouched take; voice.wav is paced; originals kept as voice.raw.wav and *.raw.json.
+- Delivery (paced take 2): pass, 1 minor (phrase loudness std 1.35 dB); pause CV 0.43.
+- Mix: D mixolydian 98 BPM procedural score, 16 procedural SFX retimed to take 2 and shifted with the pauses; rebuilt on
+  the paced voice: -14 LUFS, -3.2 dBTP, masking pass.
+- Stage 3 validated; stopped after stage 3 as planned. Waits on `audio_listen` (owner listens to audio/mix/mix.wav). WAVs are
+  gitignored: rebuild voice.wav from voice.mp3 (48 kHz mono pcm_s24le), run the pacing step (it restores the raw
+  timings and reproduces the same paced files), then `cog-audio render 2026-12-19-ep004`.
+- Fast tests (after pacing): 81 pass, 2 fail. test_install_permissions_dry_run_and_merge fails on main too; test_clean_episode_id_creation_*
   expects the next new Short to be ep004, so it fails once a real ep004 exists in the catalog.
 - To continue later: `cog gate pass 2026-12-19-ep004 audio_listen --by user`, then
   `cog episode set 2026-12-19-ep004 --options '{"stop_after": null}'` and start stage 4.

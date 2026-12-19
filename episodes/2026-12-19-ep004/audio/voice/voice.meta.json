@@ -1,29 +1,36 @@
 {
-  "schema_version": 1,
-  "generated_at_utc": "2026-12-19T18:05:53Z",
-  "model_id": "eleven_v4",
-  "voice_id": "u4HtmbcjVZVpiJLQ2GZn",
-  "request_id": null,
-  "output_format": "mp3_44100 (connector default)",
-  "generated_via": "ElevenLabs connector creative_generate_speech, 1 take (flow 9zUmNKTXQ5nNGTK9VXiJ, generation tWI2jdtcNZMtYSli2xTv)",
-  "character_count": 1161,
-  "credits_charged": 580,
-  "word_count": 194,
-  "text_sha256": "48b60c3ed12177e59b84b48d766400732d1a9762cb888a0038eb6c3caa5b60a0",
-  "voice_settings": {
-    "stability": 0.3,
-    "similarity_boost": 0.8
-  },
-  "files": {
-    "audio": "voice.mp3",
-    "timings_json": "voice_timeline.json"
-  },
-  "regeneration_history": [
-    {
-      "previous_generation": "5onT59dsmlmK93RIAw9l",
-      "previous_voice": "Jason - Warm American Storyteller",
-      "reason": "owner judged take 1 robotic; script re-directed and narrator re-cast after excerpt tests",
-      "regenerated_at_utc": "2026-12-19T18:05:53Z"
-    }
-  ]
+ "schema_version": 1,
+ "generated_at_utc": "2026-12-19T18:05:53Z",
+ "model_id": "eleven_v4",
+ "voice_id": "u4HtmbcjVZVpiJLQ2GZn",
+ "request_id": null,
+ "output_format": "mp3_44100 (connector default)",
+ "generated_via": "ElevenLabs connector creative_generate_speech, 1 take (flow 9zUmNKTXQ5nNGTK9VXiJ, generation tWI2jdtcNZMtYSli2xTv)",
+ "character_count": 1161,
+ "credits_charged": 580,
+ "word_count": 194,
+ "text_sha256": "48b60c3ed12177e59b84b48d766400732d1a9762cb888a0038eb6c3caa5b60a0",
+ "voice_settings": {
+  "stability": 0.3,
+  "similarity_boost": 0.8
+ },
+ "files": {
+  "audio": "voice.mp3",
+  "timings_json": "voice_timeline.json"
+ },
+ "regeneration_history": [
+  {
+   "previous_generation": "5onT59dsmlmK93RIAw9l",
+   "previous_voice": "Jason - Warm American Storyteller",
+   "reason": "owner judged take 1 robotic; script re-directed and narrator re-cast after excerpt tests",
+   "regenerated_at_utc": "2026-12-19T18:05:53Z"
+  }
+ ],
+ "pacing": {
+  "by": "cogandcode.audio.pacing",
+  "report": "pacing_report.json",
+  "added_s": 4.48,
+  "duration_s": 66.72,
+  "note": "voice.mp3 is the untouched ElevenLabs take; voice.wav is the paced narration used downstream; voice.raw.wav is the unpaced WAV"
+ }
 }

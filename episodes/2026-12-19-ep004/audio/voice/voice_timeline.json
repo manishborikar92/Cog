@@ -1,1888 +1,1888 @@
 {
-  "version": 1,
-  "kind": "narrator",
-  "model_id": "eleven_v4",
-  "voice_id": "u4HtmbcjVZVpiJLQ2GZn",
-  "request_id": null,
-  "timing_source": "ElevenLabs speech-to-text (eleven_scribe_v1) word timings on the generated take; the connector's speech tool returns no with-timestamps alignment",
-  "words": [
-    {
-      "word": "Every",
-      "start": 0.16,
-      "end": 0.56
-    },
-    {
-      "word": "brick",
-      "start": 0.64,
-      "end": 0.88
-    },
-    {
-      "word": "here",
-      "start": 0.96,
-      "end": 1.28
-    },
-    {
-      "word": "came",
-      "start": 1.4,
-      "end": 1.52
-    },
-    {
-      "word": "by",
-      "start": 1.6,
-      "end": 1.84
-    },
-    {
-      "word": "mail.",
-      "start": 2.08,
-      "end": 2.56
-    },
-    {
-      "word": "Vernal,",
-      "start": 2.88,
-      "end": 3.28
-    },
-    {
-      "word": "Utah.",
-      "start": 3.36,
-      "end": 3.96
-    },
-    {
-      "word": "Nineteen",
-      "start": 4.16,
-      "end": 4.48
-    },
-    {
-      "word": "sixteen.",
-      "start": 4.64,
-      "end": 5.4
-    },
-    {
-      "word": "Bank",
-      "start": 5.68,
-      "end": 5.84
-    },
-    {
-      "word": "director",
-      "start": 5.92,
-      "end": 6.24
-    },
-    {
-      "word": "William",
-      "start": 6.4,
-      "end": 6.64
-    },
-    {
-      "word": "Coltharp",
-      "start": 6.72,
-      "end": 7.28
-    },
-    {
-      "word": "wants",
-      "start": 7.32,
-      "end": 7.52
-    },
-    {
-      "word": "a",
-      "start": 7.6,
-      "end": 7.68
-    },
-    {
-      "word": "handsome",
-      "start": 7.76,
-      "end": 8.08
-    },
-    {
-      "word": "brick",
-      "start": 8.24,
-      "end": 8.48
-    },
-    {
-      "word": "front",
-      "start": 8.56,
-      "end": 8.8
-    },
-    {
-      "word": "for",
-      "start": 8.84,
-      "end": 8.88
-    },
-    {
-      "word": "his",
-      "start": 8.96,
-      "end": 9.04
-    },
-    {
-      "word": "new",
-      "start": 9.12,
-      "end": 9.28
-    },
-    {
-      "word": "bank.",
-      "start": 9.44,
-      "end": 10.0
-    },
-    {
-      "word": "There's",
-      "start": 10.08,
-      "end": 10.32
-    },
-    {
-      "word": "just",
-      "start": 10.4,
-      "end": 10.64
-    },
-    {
-      "word": "one",
-      "start": 10.72,
-      "end": 10.88
-    },
-    {
-      "word": "problem...",
-      "start": 11.32,
-      "end": 11.8
-    },
-    {
-      "word": "the",
-      "start": 11.84,
-      "end": 11.92
-    },
-    {
-      "word": "bricks",
-      "start": 11.96,
-      "end": 12.16
-    },
-    {
-      "word": "are",
-      "start": 12.24,
-      "end": 12.32
-    },
-    {
-      "word": "made",
-      "start": 12.4,
-      "end": 12.48
-    },
-    {
-      "word": "in",
-      "start": 12.56,
-      "end": 12.64
-    },
-    {
-      "word": "Salt",
-      "start": 12.72,
-      "end": 12.8
-    },
-    {
-      "word": "Lake",
-      "start": 12.88,
-      "end": 12.96
-    },
-    {
-      "word": "City.",
-      "start": 13.12,
-      "end": 13.76
-    },
-    {
-      "word": "And",
-      "start": 13.84,
-      "end": 14.0
-    },
-    {
-      "word": "Vernal",
-      "start": 14.04,
-      "end": 14.48
-    },
-    {
-      "word": "sits",
-      "start": 14.533,
-      "end": 14.64
-    },
-    {
-      "word": "on",
-      "start": 14.72,
-      "end": 14.8
-    },
-    {
-      "word": "the",
-      "start": 14.88,
-      "end": 14.96
-    },
-    {
-      "word": "far",
-      "start": 15.04,
-      "end": 15.12
-    },
-    {
-      "word": "side",
-      "start": 15.28,
-      "end": 15.44
-    },
-    {
-      "word": "of",
-      "start": 15.48,
-      "end": 15.52
-    },
-    {
-      "word": "the",
-      "start": 15.56,
-      "end": 15.6
-    },
-    {
-      "word": "mountains.",
-      "start": 15.68,
-      "end": 16.507
-    },
-    {
-      "word": "Haul",
-      "start": 16.533,
-      "end": 16.64
-    },
-    {
-      "word": "them",
-      "start": 16.72,
-      "end": 16.8
-    },
-    {
-      "word": "by",
-      "start": 16.88,
-      "end": 17.04
-    },
-    {
-      "word": "freight,",
-      "start": 17.12,
-      "end": 17.48
-    },
-    {
-      "word": "and",
-      "start": 17.52,
-      "end": 17.6
-    },
-    {
-      "word": "the",
-      "start": 17.64,
-      "end": 17.68
-    },
-    {
-      "word": "shipping",
-      "start": 17.76,
-      "end": 18.0
-    },
-    {
-      "word": "costs",
-      "start": 18.08,
-      "end": 18.48
-    },
-    {
-      "word": "FOUR",
-      "start": 18.52,
-      "end": 18.8
-    },
-    {
-      "word": "times",
-      "start": 19.0,
-      "end": 19.2
-    },
-    {
-      "word": "what",
-      "start": 19.28,
-      "end": 19.36
-    },
-    {
-      "word": "the",
-      "start": 19.44,
-      "end": 19.52
-    },
-    {
-      "word": "bricks",
-      "start": 19.56,
-      "end": 19.84
-    },
-    {
-      "word": "do.",
-      "start": 19.92,
-      "end": 20.4
-    },
-    {
-      "word": "So",
-      "start": 20.48,
-      "end": 20.56
-    },
-    {
-      "word": "Coltharp",
-      "start": 20.64,
-      "end": 21.04
-    },
-    {
-      "word": "reads",
-      "start": 21.12,
-      "end": 21.36
-    },
-    {
-      "word": "the",
-      "start": 21.44,
-      "end": 21.52
-    },
-    {
-      "word": "fine",
-      "start": 21.68,
-      "end": 21.84
-    },
-    {
-      "word": "print",
-      "start": 21.96,
-      "end": 22.08
-    },
-    {
-      "word": "on",
-      "start": 22.16,
-      "end": 22.24
-    },
-    {
-      "word": "the",
-      "start": 22.28,
-      "end": 22.32
-    },
-    {
-      "word": "post",
-      "start": 22.4,
-      "end": 22.64
-    },
-    {
-      "word": "office's",
-      "start": 22.72,
-      "end": 23.2
-    },
-    {
-      "word": "brand-new",
-      "start": 23.36,
-      "end": 23.76
-    },
-    {
-      "word": "parcel",
-      "start": 23.92,
-      "end": 24.08
-    },
-    {
-      "word": "service.",
-      "start": 24.16,
-      "end": 24.96
-    },
-    {
-      "word": "Packages",
-      "start": 25.2,
-      "end": 25.44
-    },
-    {
-      "word": "up",
-      "start": 25.52,
-      "end": 25.6
-    },
-    {
-      "word": "to",
-      "start": 25.72,
-      "end": 25.84
-    },
-    {
-      "word": "fifty",
-      "start": 25.92,
-      "end": 26.08
-    },
-    {
-      "word": "pounds...",
-      "start": 26.24,
-      "end": 26.88
-    },
-    {
-      "word": "priced",
-      "start": 26.92,
-      "end": 27.12
-    },
-    {
-      "word": "by",
-      "start": 27.2,
-      "end": 27.36
-    },
-    {
-      "word": "straight-line",
-      "start": 27.52,
-      "end": 27.92
-    },
-    {
-      "word": "distance,",
-      "start": 28.0,
-      "end": 28.72
-    },
-    {
-      "word": "not",
-      "start": 28.84,
-      "end": 28.96
-    },
-    {
-      "word": "by",
-      "start": 29.0,
-      "end": 29.04
-    },
-    {
-      "word": "how",
-      "start": 29.12,
-      "end": 29.28
-    },
-    {
-      "word": "rough",
-      "start": 29.4,
-      "end": 29.52
-    },
-    {
-      "word": "the",
-      "start": 29.56,
-      "end": 29.6
-    },
-    {
-      "word": "road",
-      "start": 29.72,
-      "end": 29.84
-    },
-    {
-      "word": "is.",
-      "start": 29.92,
-      "end": 30.48
-    },
-    {
-      "word": "So",
-      "start": 30.64,
-      "end": 30.88
-    },
-    {
-      "word": "he",
-      "start": 30.96,
-      "end": 31.12
-    },
-    {
-      "word": "mails",
-      "start": 31.24,
-      "end": 31.44
-    },
-    {
-      "word": "them.",
-      "start": 31.52,
-      "end": 32.0
-    },
-    {
-      "word": "Ten",
-      "start": 32.08,
-      "end": 32.24
-    },
-    {
-      "word": "bricks",
-      "start": 32.32,
-      "end": 32.56
-    },
-    {
-      "word": "a",
-      "start": 32.6,
-      "end": 32.64
-    },
-    {
-      "word": "crate.",
-      "start": 32.72,
-      "end": 33.36
-    },
-    {
-      "word": "Each",
-      "start": 33.48,
-      "end": 33.6
-    },
-    {
-      "word": "one",
-      "start": 33.72,
-      "end": 33.84
-    },
-    {
-      "word": "wrapped",
-      "start": 33.96,
-      "end": 34.08
-    },
-    {
-      "word": "in",
-      "start": 34.16,
-      "end": 34.24
-    },
-    {
-      "word": "paper.",
-      "start": 34.32,
-      "end": 34.96
-    },
-    {
-      "word": "About",
-      "start": 35.04,
-      "end": 35.36
-    },
-    {
-      "word": "fifteen",
-      "start": 35.44,
-      "end": 35.92
-    },
-    {
-      "word": "thousand",
-      "start": 36.16,
-      "end": 36.56
-    },
-    {
-      "word": "bricks",
-      "start": 36.64,
-      "end": 36.96
-    },
-    {
-      "word": "ride",
-      "start": 37.04,
-      "end": 37.28
-    },
-    {
-      "word": "two",
-      "start": 37.36,
-      "end": 37.52
-    },
-    {
-      "word": "railways",
-      "start": 37.6,
-      "end": 38.08
-    },
-    {
-      "word": "and",
-      "start": 38.16,
-      "end": 38.32
-    },
-    {
-      "word": "the",
-      "start": 38.4,
-      "end": 38.48
-    },
-    {
-      "word": "back",
-      "start": 38.6,
-      "end": 38.72
-    },
-    {
-      "word": "roads.",
-      "start": 38.88,
-      "end": 39.44
-    },
-    {
-      "word": "Four",
-      "start": 39.56,
-      "end": 39.68
-    },
-    {
-      "word": "hundred",
-      "start": 39.84,
-      "end": 40.16
-    },
-    {
-      "word": "miles",
-      "start": 40.32,
-      "end": 40.64
-    },
-    {
-      "word": "of",
-      "start": 40.72,
-      "end": 40.8
-    },
-    {
-      "word": "track",
-      "start": 40.88,
-      "end": 41.12
-    },
-    {
-      "word": "and",
-      "start": 41.16,
-      "end": 41.2
-    },
-    {
-      "word": "road...",
-      "start": 41.28,
-      "end": 41.893
-    },
-    {
-      "word": "priced",
-      "start": 41.947,
-      "end": 42.16
-    },
-    {
-      "word": "like",
-      "start": 42.24,
-      "end": 42.32
-    },
-    {
-      "word": "a",
-      "start": 42.36,
-      "end": 42.4
-    },
-    {
-      "word": "hundred",
-      "start": 42.48,
-      "end": 42.72
-    },
-    {
-      "word": "and",
-      "start": 42.8,
-      "end": 42.88
-    },
-    {
-      "word": "twenty-five.",
-      "start": 43.0,
-      "end": 43.92
-    },
-    {
-      "word": "And",
-      "start": 44.0,
-      "end": 44.08
-    },
-    {
-      "word": "the",
-      "start": 44.12,
-      "end": 44.16
-    },
-    {
-      "word": "postage?",
-      "start": 44.24,
-      "end": 45.04
-    },
-    {
-      "word": "Less",
-      "start": 45.12,
-      "end": 45.36
-    },
-    {
-      "word": "than",
-      "start": 45.48,
-      "end": 45.6
-    },
-    {
-      "word": "HALF",
-      "start": 45.68,
-      "end": 46.0
-    },
-    {
-      "word": "the",
-      "start": 46.08,
-      "end": 46.16
-    },
-    {
-      "word": "freight",
-      "start": 46.2,
-      "end": 46.4
-    },
-    {
-      "word": "bill.",
-      "start": 46.48,
-      "end": 47.04
-    },
-    {
-      "word": "That",
-      "start": 47.12,
-      "end": 47.28
-    },
-    {
-      "word": "November,",
-      "start": 47.52,
-      "end": 47.92
-    },
-    {
-      "word": "the",
-      "start": 48.0,
-      "end": 48.08
-    },
-    {
-      "word": "Post",
-      "start": 48.2,
-      "end": 48.32
-    },
-    {
-      "word": "Office",
-      "start": 48.4,
-      "end": 48.72
-    },
-    {
-      "word": "drew",
-      "start": 48.8,
-      "end": 48.96
-    },
-    {
-      "word": "a",
-      "start": 49.04,
-      "end": 49.08
-    },
-    {
-      "word": "line:",
-      "start": 49.12,
-      "end": 49.76
-    },
-    {
-      "word": "no",
-      "start": 49.84,
-      "end": 50.0
-    },
-    {
-      "word": "more",
-      "start": 50.08,
-      "end": 50.16
-    },
-    {
-      "word": "than",
-      "start": 50.24,
-      "end": 50.48
-    },
-    {
-      "word": "two",
-      "start": 50.56,
-      "end": 50.64
-    },
-    {
-      "word": "hundred",
-      "start": 50.72,
-      "end": 50.96
-    },
-    {
-      "word": "pounds",
-      "start": 51.0,
-      "end": 51.2
-    },
-    {
-      "word": "a",
-      "start": 51.28,
-      "end": 51.36
-    },
-    {
-      "word": "day,",
-      "start": 51.56,
-      "end": 51.84
-    },
-    {
-      "word": "from",
-      "start": 51.92,
-      "end": 52.0
-    },
-    {
-      "word": "one",
-      "start": 52.08,
-      "end": 52.16
-    },
-    {
-      "word": "sender",
-      "start": 52.32,
-      "end": 52.72
-    },
-    {
-      "word": "to",
-      "start": 52.8,
-      "end": 52.88
-    },
-    {
-      "word": "one",
-      "start": 52.96,
-      "end": 53.04
-    },
-    {
-      "word": "address,",
-      "start": 53.32,
-      "end": 53.64
-    },
-    {
-      "word": "without",
-      "start": 53.68,
-      "end": 54.0
-    },
-    {
-      "word": "permission.",
-      "start": 54.44,
-      "end": 54.903
-    },
-    {
-      "word": "Too",
-      "start": 55.04,
-      "end": 55.2
-    },
-    {
-      "word": "late.",
-      "start": 55.28,
-      "end": 55.933
-    },
-    {
-      "word": "The",
-      "start": 56.0,
-      "end": 56.08
-    },
-    {
-      "word": "bricks",
-      "start": 56.12,
-      "end": 56.32
-    },
-    {
-      "word": "were",
-      "start": 56.4,
-      "end": 56.48
-    },
-    {
-      "word": "already",
-      "start": 56.56,
-      "end": 56.88
-    },
-    {
-      "word": "in",
-      "start": 56.92,
-      "end": 56.96
-    },
-    {
-      "word": "the",
-      "start": 57.04,
-      "end": 57.12
-    },
-    {
-      "word": "wall.",
-      "start": 57.48,
-      "end": 57.86
-    },
-    {
-      "word": "It",
-      "start": 57.98,
-      "end": 58.0
-    },
-    {
-      "word": "still",
-      "start": 58.08,
-      "end": 58.24
-    },
-    {
-      "word": "stands",
-      "start": 58.32,
-      "end": 58.64
-    },
-    {
-      "word": "on",
-      "start": 58.72,
-      "end": 58.8
-    },
-    {
-      "word": "Main",
-      "start": 58.88,
-      "end": 58.96
-    },
-    {
-      "word": "Street.",
-      "start": 59.04,
-      "end": 59.68
-    },
-    {
-      "word": "And",
-      "start": 59.76,
-      "end": 59.84
-    },
-    {
-      "word": "every",
-      "start": 59.92,
-      "end": 60.24
-    },
-    {
-      "word": "brick",
-      "start": 60.32,
-      "end": 60.4
-    },
-    {
-      "word": "on",
-      "start": 60.48,
-      "end": 60.56
-    },
-    {
-      "word": "its",
-      "start": 60.64,
-      "end": 60.72
-    },
-    {
-      "word": "front...",
-      "start": 60.8,
-      "end": 61.36
-    },
-    {
-      "word": "came",
-      "start": 61.48,
-      "end": 61.6
-    },
-    {
-      "word": "by",
-      "start": 61.68,
-      "end": 61.76
-    },
-    {
-      "word": "mail.",
-      "start": 61.92,
-      "end": 62.32
+ "version": 1,
+ "kind": "narrator",
+ "model_id": "eleven_v4",
+ "voice_id": "u4HtmbcjVZVpiJLQ2GZn",
+ "request_id": null,
+ "timing_source": "ElevenLabs speech-to-text (eleven_scribe_v1) word timings on the generated take; the connector's speech tool returns no with-timestamps alignment",
+ "words": [
+  {
+   "word": "Every",
+   "start": 0.16,
+   "end": 0.56
+  },
+  {
+   "word": "brick",
+   "start": 0.64,
+   "end": 0.88
+  },
+  {
+   "word": "here",
+   "start": 0.96,
+   "end": 1.28
+  },
+  {
+   "word": "came",
+   "start": 1.4,
+   "end": 1.52
+  },
+  {
+   "word": "by",
+   "start": 1.6,
+   "end": 1.84
+  },
+  {
+   "word": "mail.",
+   "start": 2.08,
+   "end": 2.56
+  },
+  {
+   "word": "Vernal,",
+   "start": 3.22,
+   "end": 3.62
+  },
+  {
+   "word": "Utah.",
+   "start": 3.7,
+   "end": 4.3
+  },
+  {
+   "word": "Nineteen",
+   "start": 4.66,
+   "end": 4.98
+  },
+  {
+   "word": "sixteen.",
+   "start": 5.14,
+   "end": 5.9
+  },
+  {
+   "word": "Bank",
+   "start": 6.18,
+   "end": 6.34
+  },
+  {
+   "word": "director",
+   "start": 6.42,
+   "end": 6.74
+  },
+  {
+   "word": "William",
+   "start": 6.9,
+   "end": 7.14
+  },
+  {
+   "word": "Coltharp",
+   "start": 7.22,
+   "end": 7.78
+  },
+  {
+   "word": "wants",
+   "start": 7.82,
+   "end": 8.02
+  },
+  {
+   "word": "a",
+   "start": 8.1,
+   "end": 8.18
+  },
+  {
+   "word": "handsome",
+   "start": 8.26,
+   "end": 8.58
+  },
+  {
+   "word": "brick",
+   "start": 8.74,
+   "end": 8.98
+  },
+  {
+   "word": "front",
+   "start": 9.06,
+   "end": 9.3
+  },
+  {
+   "word": "for",
+   "start": 9.34,
+   "end": 9.38
+  },
+  {
+   "word": "his",
+   "start": 9.46,
+   "end": 9.54
+  },
+  {
+   "word": "new",
+   "start": 9.62,
+   "end": 9.78
+  },
+  {
+   "word": "bank.",
+   "start": 9.94,
+   "end": 10.38
+  },
+  {
+   "word": "There's",
+   "start": 10.63,
+   "end": 10.87
+  },
+  {
+   "word": "just",
+   "start": 10.95,
+   "end": 11.19
+  },
+  {
+   "word": "one",
+   "start": 11.27,
+   "end": 11.43
+  },
+  {
+   "word": "problem...",
+   "start": 11.87,
+   "end": 12.35
+  },
+  {
+   "word": "the",
+   "start": 12.39,
+   "end": 12.47
+  },
+  {
+   "word": "bricks",
+   "start": 12.51,
+   "end": 12.71
+  },
+  {
+   "word": "are",
+   "start": 12.79,
+   "end": 12.87
+  },
+  {
+   "word": "made",
+   "start": 12.95,
+   "end": 13.03
+  },
+  {
+   "word": "in",
+   "start": 13.11,
+   "end": 13.19
+  },
+  {
+   "word": "Salt",
+   "start": 13.27,
+   "end": 13.35
+  },
+  {
+   "word": "Lake",
+   "start": 13.43,
+   "end": 13.51
+  },
+  {
+   "word": "City.",
+   "start": 13.67,
+   "end": 14.2
+  },
+  {
+   "word": "And",
+   "start": 14.76,
+   "end": 14.92
+  },
+  {
+   "word": "Vernal",
+   "start": 14.96,
+   "end": 15.4
+  },
+  {
+   "word": "sits",
+   "start": 15.453,
+   "end": 15.56
+  },
+  {
+   "word": "on",
+   "start": 15.64,
+   "end": 15.72
+  },
+  {
+   "word": "the",
+   "start": 15.8,
+   "end": 15.88
+  },
+  {
+   "word": "far",
+   "start": 15.96,
+   "end": 16.04
+  },
+  {
+   "word": "side",
+   "start": 16.2,
+   "end": 16.36
+  },
+  {
+   "word": "of",
+   "start": 16.4,
+   "end": 16.44
+  },
+  {
+   "word": "the",
+   "start": 16.48,
+   "end": 16.52
+  },
+  {
+   "word": "mountains.",
+   "start": 16.6,
+   "end": 17.28
+  },
+  {
+   "word": "Haul",
+   "start": 17.583,
+   "end": 17.69
+  },
+  {
+   "word": "them",
+   "start": 17.77,
+   "end": 17.85
+  },
+  {
+   "word": "by",
+   "start": 17.93,
+   "end": 18.09
+  },
+  {
+   "word": "freight,",
+   "start": 18.17,
+   "end": 18.53
+  },
+  {
+   "word": "and",
+   "start": 18.57,
+   "end": 18.65
+  },
+  {
+   "word": "the",
+   "start": 18.69,
+   "end": 18.73
+  },
+  {
+   "word": "shipping",
+   "start": 18.81,
+   "end": 19.05
+  },
+  {
+   "word": "costs",
+   "start": 19.13,
+   "end": 19.53
+  },
+  {
+   "word": "FOUR",
+   "start": 19.57,
+   "end": 19.85
+  },
+  {
+   "word": "times",
+   "start": 20.05,
+   "end": 20.25
+  },
+  {
+   "word": "what",
+   "start": 20.33,
+   "end": 20.41
+  },
+  {
+   "word": "the",
+   "start": 20.49,
+   "end": 20.57
+  },
+  {
+   "word": "bricks",
+   "start": 20.61,
+   "end": 20.89
+  },
+  {
+   "word": "do.",
+   "start": 20.97,
+   "end": 21.28
+  },
+  {
+   "word": "So",
+   "start": 22.07,
+   "end": 22.15
+  },
+  {
+   "word": "Coltharp",
+   "start": 22.23,
+   "end": 22.63
+  },
+  {
+   "word": "reads",
+   "start": 22.71,
+   "end": 22.95
+  },
+  {
+   "word": "the",
+   "start": 23.03,
+   "end": 23.11
+  },
+  {
+   "word": "fine",
+   "start": 23.27,
+   "end": 23.43
+  },
+  {
+   "word": "print",
+   "start": 23.55,
+   "end": 23.67
+  },
+  {
+   "word": "on",
+   "start": 23.75,
+   "end": 23.83
+  },
+  {
+   "word": "the",
+   "start": 23.87,
+   "end": 23.91
+  },
+  {
+   "word": "post",
+   "start": 23.99,
+   "end": 24.23
+  },
+  {
+   "word": "office's",
+   "start": 24.31,
+   "end": 24.79
+  },
+  {
+   "word": "brand-new",
+   "start": 24.95,
+   "end": 25.35
+  },
+  {
+   "word": "parcel",
+   "start": 25.51,
+   "end": 25.67
+  },
+  {
+   "word": "service.",
+   "start": 25.75,
+   "end": 26.445
+  },
+  {
+   "word": "Packages",
+   "start": 26.89,
+   "end": 27.13
+  },
+  {
+   "word": "up",
+   "start": 27.21,
+   "end": 27.29
+  },
+  {
+   "word": "to",
+   "start": 27.41,
+   "end": 27.53
+  },
+  {
+   "word": "fifty",
+   "start": 27.61,
+   "end": 27.77
+  },
+  {
+   "word": "pounds...",
+   "start": 27.93,
+   "end": 28.475
+  },
+  {
+   "word": "priced",
+   "start": 28.77,
+   "end": 28.97
+  },
+  {
+   "word": "by",
+   "start": 29.05,
+   "end": 29.21
+  },
+  {
+   "word": "straight-line",
+   "start": 29.37,
+   "end": 29.77
+  },
+  {
+   "word": "distance,",
+   "start": 29.85,
+   "end": 30.57
+  },
+  {
+   "word": "not",
+   "start": 30.69,
+   "end": 30.81
+  },
+  {
+   "word": "by",
+   "start": 30.85,
+   "end": 30.89
+  },
+  {
+   "word": "how",
+   "start": 30.97,
+   "end": 31.13
+  },
+  {
+   "word": "rough",
+   "start": 31.25,
+   "end": 31.37
+  },
+  {
+   "word": "the",
+   "start": 31.41,
+   "end": 31.45
+  },
+  {
+   "word": "road",
+   "start": 31.57,
+   "end": 31.69
+  },
+  {
+   "word": "is.",
+   "start": 31.77,
+   "end": 32.175
+  },
+  {
+   "word": "So",
+   "start": 32.61,
+   "end": 32.85
+  },
+  {
+   "word": "he",
+   "start": 32.93,
+   "end": 33.09
+  },
+  {
+   "word": "mails",
+   "start": 33.21,
+   "end": 33.41
+  },
+  {
+   "word": "them.",
+   "start": 33.49,
+   "end": 33.845
+  },
+  {
+   "word": "Ten",
+   "start": 34.11,
+   "end": 34.27
+  },
+  {
+   "word": "bricks",
+   "start": 34.35,
+   "end": 34.59
+  },
+  {
+   "word": "a",
+   "start": 34.63,
+   "end": 34.67
+  },
+  {
+   "word": "crate.",
+   "start": 34.75,
+   "end": 35.225
+  },
+  {
+   "word": "Each",
+   "start": 35.67,
+   "end": 35.79
+  },
+  {
+   "word": "one",
+   "start": 35.91,
+   "end": 36.03
+  },
+  {
+   "word": "wrapped",
+   "start": 36.15,
+   "end": 36.27
+  },
+  {
+   "word": "in",
+   "start": 36.35,
+   "end": 36.43
+  },
+  {
+   "word": "paper.",
+   "start": 36.51,
+   "end": 37.045
+  },
+  {
+   "word": "About",
+   "start": 37.76,
+   "end": 38.08
+  },
+  {
+   "word": "fifteen",
+   "start": 38.16,
+   "end": 38.64
+  },
+  {
+   "word": "thousand",
+   "start": 38.88,
+   "end": 39.28
+  },
+  {
+   "word": "bricks",
+   "start": 39.36,
+   "end": 39.68
+  },
+  {
+   "word": "ride",
+   "start": 39.76,
+   "end": 40.0
+  },
+  {
+   "word": "two",
+   "start": 40.08,
+   "end": 40.24
+  },
+  {
+   "word": "railways",
+   "start": 40.32,
+   "end": 40.8
+  },
+  {
+   "word": "and",
+   "start": 40.88,
+   "end": 41.04
+  },
+  {
+   "word": "the",
+   "start": 41.12,
+   "end": 41.2
+  },
+  {
+   "word": "back",
+   "start": 41.32,
+   "end": 41.44
+  },
+  {
+   "word": "roads.",
+   "start": 41.6,
+   "end": 41.935
+  },
+  {
+   "word": "Four",
+   "start": 42.5,
+   "end": 42.62
+  },
+  {
+   "word": "hundred",
+   "start": 42.78,
+   "end": 43.1
+  },
+  {
+   "word": "miles",
+   "start": 43.26,
+   "end": 43.58
+  },
+  {
+   "word": "of",
+   "start": 43.66,
+   "end": 43.74
+  },
+  {
+   "word": "track",
+   "start": 43.82,
+   "end": 44.06
+  },
+  {
+   "word": "and",
+   "start": 44.1,
+   "end": 44.14
+  },
+  {
+   "word": "road...",
+   "start": 44.22,
+   "end": 44.715
+  },
+  {
+   "word": "priced",
+   "start": 45.007,
+   "end": 45.22
+  },
+  {
+   "word": "like",
+   "start": 45.3,
+   "end": 45.38
+  },
+  {
+   "word": "a",
+   "start": 45.42,
+   "end": 45.46
+  },
+  {
+   "word": "hundred",
+   "start": 45.54,
+   "end": 45.78
+  },
+  {
+   "word": "and",
+   "start": 45.86,
+   "end": 45.94
+  },
+  {
+   "word": "twenty-five.",
+   "start": 46.06,
+   "end": 46.855
+  },
+  {
+   "word": "And",
+   "start": 47.12,
+   "end": 47.2
+  },
+  {
+   "word": "the",
+   "start": 47.24,
+   "end": 47.28
+  },
+  {
+   "word": "postage?",
+   "start": 47.36,
+   "end": 48.04
+  },
+  {
+   "word": "Less",
+   "start": 48.42,
+   "end": 48.66
+  },
+  {
+   "word": "than",
+   "start": 48.78,
+   "end": 48.9
+  },
+  {
+   "word": "HALF",
+   "start": 48.98,
+   "end": 49.3
+  },
+  {
+   "word": "the",
+   "start": 49.38,
+   "end": 49.46
+  },
+  {
+   "word": "freight",
+   "start": 49.5,
+   "end": 49.7
+  },
+  {
+   "word": "bill.",
+   "start": 49.78,
+   "end": 50.175
+  },
+  {
+   "word": "That",
+   "start": 50.8,
+   "end": 50.96
+  },
+  {
+   "word": "November,",
+   "start": 51.2,
+   "end": 51.6
+  },
+  {
+   "word": "the",
+   "start": 51.68,
+   "end": 51.76
+  },
+  {
+   "word": "Post",
+   "start": 51.88,
+   "end": 52.0
+  },
+  {
+   "word": "Office",
+   "start": 52.08,
+   "end": 52.4
+  },
+  {
+   "word": "drew",
+   "start": 52.48,
+   "end": 52.64
+  },
+  {
+   "word": "a",
+   "start": 52.72,
+   "end": 52.76
+  },
+  {
+   "word": "line:",
+   "start": 52.8,
+   "end": 53.44
+  },
+  {
+   "word": "no",
+   "start": 53.52,
+   "end": 53.68
+  },
+  {
+   "word": "more",
+   "start": 53.76,
+   "end": 53.84
+  },
+  {
+   "word": "than",
+   "start": 53.92,
+   "end": 54.16
+  },
+  {
+   "word": "two",
+   "start": 54.24,
+   "end": 54.32
+  },
+  {
+   "word": "hundred",
+   "start": 54.4,
+   "end": 54.64
+  },
+  {
+   "word": "pounds",
+   "start": 54.68,
+   "end": 54.88
+  },
+  {
+   "word": "a",
+   "start": 54.96,
+   "end": 55.04
+  },
+  {
+   "word": "day,",
+   "start": 55.24,
+   "end": 55.52
+  },
+  {
+   "word": "from",
+   "start": 55.6,
+   "end": 55.68
+  },
+  {
+   "word": "one",
+   "start": 55.76,
+   "end": 55.84
+  },
+  {
+   "word": "sender",
+   "start": 56.0,
+   "end": 56.4
+  },
+  {
+   "word": "to",
+   "start": 56.48,
+   "end": 56.56
+  },
+  {
+   "word": "one",
+   "start": 56.64,
+   "end": 56.72
+  },
+  {
+   "word": "address,",
+   "start": 57.0,
+   "end": 57.32
+  },
+  {
+   "word": "without",
+   "start": 57.36,
+   "end": 57.68
+  },
+  {
+   "word": "permission.",
+   "start": 58.12,
+   "end": 58.41
+  },
+  {
+   "word": "Too",
+   "start": 58.81,
+   "end": 58.97
+  },
+  {
+   "word": "late.",
+   "start": 59.05,
+   "end": 59.425
+  },
+  {
+   "word": "The",
+   "start": 59.86,
+   "end": 59.94
+  },
+  {
+   "word": "bricks",
+   "start": 59.98,
+   "end": 60.18
+  },
+  {
+   "word": "were",
+   "start": 60.26,
+   "end": 60.34
+  },
+  {
+   "word": "already",
+   "start": 60.42,
+   "end": 60.74
+  },
+  {
+   "word": "in",
+   "start": 60.78,
+   "end": 60.82
+  },
+  {
+   "word": "the",
+   "start": 60.9,
+   "end": 60.98
+  },
+  {
+   "word": "wall.",
+   "start": 61.34,
+   "end": 61.54
+  },
+  {
+   "word": "It",
+   "start": 62.4,
+   "end": 62.42
+  },
+  {
+   "word": "still",
+   "start": 62.5,
+   "end": 62.66
+  },
+  {
+   "word": "stands",
+   "start": 62.74,
+   "end": 63.06
+  },
+  {
+   "word": "on",
+   "start": 63.14,
+   "end": 63.22
+  },
+  {
+   "word": "Main",
+   "start": 63.3,
+   "end": 63.38
+  },
+  {
+   "word": "Street.",
+   "start": 63.46,
+   "end": 64.1
+  },
+  {
+   "word": "And",
+   "start": 64.18,
+   "end": 64.26
+  },
+  {
+   "word": "every",
+   "start": 64.34,
+   "end": 64.66
+  },
+  {
+   "word": "brick",
+   "start": 64.74,
+   "end": 64.82
+  },
+  {
+   "word": "on",
+   "start": 64.9,
+   "end": 64.98
+  },
+  {
+   "word": "its",
+   "start": 65.06,
+   "end": 65.14
+  },
+  {
+   "word": "front...",
+   "start": 65.22,
+   "end": 65.645
+  },
+  {
+   "word": "came",
+   "start": 65.96,
+   "end": 66.08
+  },
+  {
+   "word": "by",
+   "start": 66.16,
+   "end": 66.24
+  },
+  {
+   "word": "mail.",
+   "start": 66.4,
+   "end": 66.8
+  }
+ ],
+ "segments": [
+  {
+   "beat": "B01",
+   "start": 0.16,
+   "end": 2.56,
+   "text": "Every brick here came by mail.",
+   "words": [
+    {
+     "word": "Every",
+     "start": 0.16,
+     "end": 0.56
+    },
+    {
+     "word": "brick",
+     "start": 0.64,
+     "end": 0.88
+    },
+    {
+     "word": "here",
+     "start": 0.96,
+     "end": 1.28
+    },
+    {
+     "word": "came",
+     "start": 1.4,
+     "end": 1.52
+    },
+    {
+     "word": "by",
+     "start": 1.6,
+     "end": 1.84
+    },
+    {
+     "word": "mail.",
+     "start": 2.08,
+     "end": 2.56
     }
-  ],
-  "segments": [
+   ]
+  },
+  {
+   "beat": "B02",
+   "start": 3.22,
+   "end": 14.2,
+   "text": "Vernal, Utah. Nineteen sixteen. Bank director William Coltharp wants a handsome brick front for his new bank. There's just one problem... the bricks are made in Salt Lake City.",
+   "words": [
     {
-      "beat": "B01",
-      "start": 0.16,
-      "end": 2.56,
-      "text": "Every brick here came by mail.",
-      "words": [
-        {
-          "word": "Every",
-          "start": 0.16,
-          "end": 0.56
-        },
-        {
-          "word": "brick",
-          "start": 0.64,
-          "end": 0.88
-        },
-        {
-          "word": "here",
-          "start": 0.96,
-          "end": 1.28
-        },
-        {
-          "word": "came",
-          "start": 1.4,
-          "end": 1.52
-        },
-        {
-          "word": "by",
-          "start": 1.6,
-          "end": 1.84
-        },
-        {
-          "word": "mail.",
-          "start": 2.08,
-          "end": 2.56
-        }
-      ]
+     "word": "Vernal,",
+     "start": 3.22,
+     "end": 3.62
     },
     {
-      "beat": "B02",
-      "start": 2.88,
-      "end": 13.76,
-      "text": "Vernal, Utah. Nineteen sixteen. Bank director William Coltharp wants a handsome brick front for his new bank. There's just one problem... the bricks are made in Salt Lake City.",
-      "words": [
-        {
-          "word": "Vernal,",
-          "start": 2.88,
-          "end": 3.28
-        },
-        {
-          "word": "Utah.",
-          "start": 3.36,
-          "end": 3.96
-        },
-        {
-          "word": "Nineteen",
-          "start": 4.16,
-          "end": 4.48
-        },
-        {
-          "word": "sixteen.",
-          "start": 4.64,
-          "end": 5.4
-        },
-        {
-          "word": "Bank",
-          "start": 5.68,
-          "end": 5.84
-        },
-        {
-          "word": "director",
-          "start": 5.92,
-          "end": 6.24
-        },
-        {
-          "word": "William",
-          "start": 6.4,
-          "end": 6.64
-        },
-        {
-          "word": "Coltharp",
-          "start": 6.72,
-          "end": 7.28
-        },
-        {
-          "word": "wants",
-          "start": 7.32,
-          "end": 7.52
-        },
-        {
-          "word": "a",
-          "start": 7.6,
-          "end": 7.68
-        },
-        {
-          "word": "handsome",
-          "start": 7.76,
-          "end": 8.08
-        },
-        {
-          "word": "brick",
-          "start": 8.24,
-          "end": 8.48
-        },
-        {
-          "word": "front",
-          "start": 8.56,
-          "end": 8.8
-        },
-        {
-          "word": "for",
-          "start": 8.84,
-          "end": 8.88
-        },
-        {
-          "word": "his",
-          "start": 8.96,
-          "end": 9.04
-        },
-        {
-          "word": "new",
-          "start": 9.12,
-          "end": 9.28
-        },
-        {
-          "word": "bank.",
-          "start": 9.44,
-          "end": 10.0
-        },
-        {
-          "word": "There's",
-          "start": 10.08,
-          "end": 10.32
-        },
-        {
-          "word": "just",
-          "start": 10.4,
-          "end": 10.64
-        },
-        {
-          "word": "one",
-          "start": 10.72,
-          "end": 10.88
-        },
-        {
-          "word": "problem...",
-          "start": 11.32,
-          "end": 11.8
-        },
-        {
-          "word": "the",
-          "start": 11.84,
-          "end": 11.92
-        },
-        {
-          "word": "bricks",
-          "start": 11.96,
-          "end": 12.16
-        },
-        {
-          "word": "are",
-          "start": 12.24,
-          "end": 12.32
-        },
-        {
-          "word": "made",
-          "start": 12.4,
-          "end": 12.48
-        },
-        {
-          "word": "in",
-          "start": 12.56,
-          "end": 12.64
-        },
-        {
-          "word": "Salt",
-          "start": 12.72,
-          "end": 12.8
-        },
-        {
-          "word": "Lake",
-          "start": 12.88,
-          "end": 12.96
-        },
-        {
-          "word": "City.",
-          "start": 13.12,
-          "end": 13.76
-        }
-      ]
+     "word": "Utah.",
+     "start": 3.7,
+     "end": 4.3
     },
     {
-      "beat": "B03",
-      "start": 13.84,
-      "end": 20.4,
-      "text": "And Vernal sits on the far side of the mountains. Haul them by freight, and the shipping costs FOUR times what the bricks do.",
-      "words": [
-        {
-          "word": "And",
-          "start": 13.84,
-          "end": 14.0
-        },
-        {
-          "word": "Vernal",
-          "start": 14.04,
-          "end": 14.48
-        },
-        {
-          "word": "sits",
-          "start": 14.533,
-          "end": 14.64
-        },
-        {
-          "word": "on",
-          "start": 14.72,
-          "end": 14.8
-        },
-        {
-          "word": "the",
-          "start": 14.88,
-          "end": 14.96
-        },
-        {
-          "word": "far",
-          "start": 15.04,
-          "end": 15.12
-        },
-        {
-          "word": "side",
-          "start": 15.28,
-          "end": 15.44
-        },
-        {
-          "word": "of",
-          "start": 15.48,
-          "end": 15.52
-        },
-        {
-          "word": "the",
-          "start": 15.56,
-          "end": 15.6
-        },
-        {
-          "word": "mountains.",
-          "start": 15.68,
-          "end": 16.507
-        },
-        {
-          "word": "Haul",
-          "start": 16.533,
-          "end": 16.64
-        },
-        {
-          "word": "them",
-          "start": 16.72,
-          "end": 16.8
-        },
-        {
-          "word": "by",
-          "start": 16.88,
-          "end": 17.04
-        },
-        {
-          "word": "freight,",
-          "start": 17.12,
-          "end": 17.48
-        },
-        {
-          "word": "and",
-          "start": 17.52,
-          "end": 17.6
-        },
-        {
-          "word": "the",
-          "start": 17.64,
-          "end": 17.68
-        },
-        {
-          "word": "shipping",
-          "start": 17.76,
-          "end": 18.0
-        },
-        {
-          "word": "costs",
-          "start": 18.08,
-          "end": 18.48
-        },
-        {
-          "word": "FOUR",
-          "start": 18.52,
-          "end": 18.8
-        },
-        {
-          "word": "times",
-          "start": 19.0,
-          "end": 19.2
-        },
-        {
-          "word": "what",
-          "start": 19.28,
-          "end": 19.36
-        },
-        {
-          "word": "the",
-          "start": 19.44,
-          "end": 19.52
-        },
-        {
-          "word": "bricks",
-          "start": 19.56,
-          "end": 19.84
-        },
-        {
-          "word": "do.",
-          "start": 19.92,
-          "end": 20.4
-        }
-      ]
+     "word": "Nineteen",
+     "start": 4.66,
+     "end": 4.98
     },
     {
-      "beat": "B04",
-      "start": 20.48,
-      "end": 34.96,
-      "text": "So Coltharp reads the fine print on the post office's brand-new parcel service. Packages up to fifty pounds... priced by straight-line distance, not by how rough the road is. So he mails them. Ten bricks a crate. Each one wrapped in paper.",
-      "words": [
-        {
-          "word": "So",
-          "start": 20.48,
-          "end": 20.56
-        },
-        {
-          "word": "Coltharp",
-          "start": 20.64,
-          "end": 21.04
-        },
-        {
-          "word": "reads",
-          "start": 21.12,
-          "end": 21.36
-        },
-        {
-          "word": "the",
-          "start": 21.44,
-          "end": 21.52
-        },
-        {
-          "word": "fine",
-          "start": 21.68,
-          "end": 21.84
-        },
-        {
-          "word": "print",
-          "start": 21.96,
-          "end": 22.08
-        },
-        {
-          "word": "on",
-          "start": 22.16,
-          "end": 22.24
-        },
-        {
-          "word": "the",
-          "start": 22.28,
-          "end": 22.32
-        },
-        {
-          "word": "post",
-          "start": 22.4,
-          "end": 22.64
-        },
-        {
-          "word": "office's",
-          "start": 22.72,
-          "end": 23.2
-        },
-        {
-          "word": "brand-new",
-          "start": 23.36,
-          "end": 23.76
-        },
-        {
-          "word": "parcel",
-          "start": 23.92,
-          "end": 24.08
-        },
-        {
-          "word": "service.",
-          "start": 24.16,
-          "end": 24.96
-        },
-        {
-          "word": "Packages",
-          "start": 25.2,
-          "end": 25.44
-        },
-        {
-          "word": "up",
-          "start": 25.52,
-          "end": 25.6
-        },
-        {
-          "word": "to",
-          "start": 25.72,
-          "end": 25.84
-        },
-        {
-          "word": "fifty",
-          "start": 25.92,
-          "end": 26.08
-        },
-        {
-          "word": "pounds...",
-          "start": 26.24,
-          "end": 26.88
-        },
-        {
-          "word": "priced",
-          "start": 26.92,
-          "end": 27.12
-        },
-        {
-          "word": "by",
-          "start": 27.2,
-          "end": 27.36
-        },
-        {
-          "word": "straight-line",
-          "start": 27.52,
-          "end": 27.92
-        },
-        {
-          "word": "distance,",
-          "start": 28.0,
-          "end": 28.72
-        },
-        {
-          "word": "not",
-          "start": 28.84,
-          "end": 28.96
-        },
-        {
-          "word": "by",
-          "start": 29.0,
-          "end": 29.04
-        },
-        {
-          "word": "how",
-          "start": 29.12,
-          "end": 29.28
-        },
-        {
-          "word": "rough",
-          "start": 29.4,
-          "end": 29.52
-        },
-        {
-          "word": "the",
-          "start": 29.56,
-          "end": 29.6
-        },
-        {
-          "word": "road",
-          "start": 29.72,
-          "end": 29.84
-        },
-        {
-          "word": "is.",
-          "start": 29.92,
-          "end": 30.48
-        },
-        {
-          "word": "So",
-          "start": 30.64,
-          "end": 30.88
-        },
-        {
-          "word": "he",
-          "start": 30.96,
-          "end": 31.12
-        },
-        {
-          "word": "mails",
-          "start": 31.24,
-          "end": 31.44
-        },
-        {
-          "word": "them.",
-          "start": 31.52,
-          "end": 32.0
-        },
-        {
-          "word": "Ten",
-          "start": 32.08,
-          "end": 32.24
-        },
-        {
-          "word": "bricks",
-          "start": 32.32,
-          "end": 32.56
-        },
-        {
-          "word": "a",
-          "start": 32.6,
-          "end": 32.64
-        },
-        {
-          "word": "crate.",
-          "start": 32.72,
-          "end": 33.36
-        },
-        {
-          "word": "Each",
-          "start": 33.48,
-          "end": 33.6
-        },
-        {
-          "word": "one",
-          "start": 33.72,
-          "end": 33.84
-        },
-        {
-          "word": "wrapped",
-          "start": 33.96,
-          "end": 34.08
-        },
-        {
-          "word": "in",
-          "start": 34.16,
-          "end": 34.24
-        },
-        {
-          "word": "paper.",
-          "start": 34.32,
-          "end": 34.96
-        }
-      ]
+     "word": "sixteen.",
+     "start": 5.14,
+     "end": 5.9
     },
     {
-      "beat": "B05",
-      "start": 35.04,
-      "end": 47.04,
-      "text": "About fifteen thousand bricks ride two railways and the back roads. Four hundred miles of track and road... priced like a hundred and twenty-five. And the postage? Less than HALF the freight bill.",
-      "words": [
-        {
-          "word": "About",
-          "start": 35.04,
-          "end": 35.36
-        },
-        {
-          "word": "fifteen",
-          "start": 35.44,
-          "end": 35.92
-        },
-        {
-          "word": "thousand",
-          "start": 36.16,
-          "end": 36.56
-        },
-        {
-          "word": "bricks",
-          "start": 36.64,
-          "end": 36.96
-        },
-        {
-          "word": "ride",
-          "start": 37.04,
-          "end": 37.28
-        },
-        {
-          "word": "two",
-          "start": 37.36,
-          "end": 37.52
-        },
-        {
-          "word": "railways",
-          "start": 37.6,
-          "end": 38.08
-        },
-        {
-          "word": "and",
-          "start": 38.16,
-          "end": 38.32
-        },
-        {
-          "word": "the",
-          "start": 38.4,
-          "end": 38.48
-        },
-        {
-          "word": "back",
-          "start": 38.6,
-          "end": 38.72
-        },
-        {
-          "word": "roads.",
-          "start": 38.88,
-          "end": 39.44
-        },
-        {
-          "word": "Four",
-          "start": 39.56,
-          "end": 39.68
-        },
-        {
-          "word": "hundred",
-          "start": 39.84,
-          "end": 40.16
-        },
-        {
-          "word": "miles",
-          "start": 40.32,
-          "end": 40.64
-        },
-        {
-          "word": "of",
-          "start": 40.72,
-          "end": 40.8
-        },
-        {
-          "word": "track",
-          "start": 40.88,
-          "end": 41.12
-        },
-        {
-          "word": "and",
-          "start": 41.16,
-          "end": 41.2
-        },
-        {
-          "word": "road...",
-          "start": 41.28,
-          "end": 41.893
-        },
-        {
-          "word": "priced",
-          "start": 41.947,
-          "end": 42.16
-        },
-        {
-          "word": "like",
-          "start": 42.24,
-          "end": 42.32
-        },
-        {
-          "word": "a",
-          "start": 42.36,
-          "end": 42.4
-        },
-        {
-          "word": "hundred",
-          "start": 42.48,
-          "end": 42.72
-        },
-        {
-          "word": "and",
-          "start": 42.8,
-          "end": 42.88
-        },
-        {
-          "word": "twenty-five.",
-          "start": 43.0,
-          "end": 43.92
-        },
-        {
-          "word": "And",
-          "start": 44.0,
-          "end": 44.08
-        },
-        {
-          "word": "the",
-          "start": 44.12,
-          "end": 44.16
-        },
-        {
-          "word": "postage?",
-          "start": 44.24,
-          "end": 45.04
-        },
-        {
-          "word": "Less",
-          "start": 45.12,
-          "end": 45.36
-        },
-        {
-          "word": "than",
-          "start": 45.48,
-          "end": 45.6
-        },
-        {
-          "word": "HALF",
-          "start": 45.68,
-          "end": 46.0
-        },
-        {
-          "word": "the",
-          "start": 46.08,
-          "end": 46.16
-        },
-        {
-          "word": "freight",
-          "start": 46.2,
-          "end": 46.4
-        },
-        {
-          "word": "bill.",
-          "start": 46.48,
-          "end": 47.04
-        }
-      ]
+     "word": "Bank",
+     "start": 6.18,
+     "end": 6.34
     },
     {
-      "beat": "B06",
-      "start": 47.12,
-      "end": 57.86,
-      "text": "That November, the Post Office drew a line: no more than two hundred pounds a day, from one sender to one address, without permission. Too late. The bricks were already in the wall.",
-      "words": [
-        {
-          "word": "That",
-          "start": 47.12,
-          "end": 47.28
-        },
-        {
-          "word": "November,",
-          "start": 47.52,
-          "end": 47.92
-        },
-        {
-          "word": "the",
-          "start": 48.0,
-          "end": 48.08
-        },
-        {
-          "word": "Post",
-          "start": 48.2,
-          "end": 48.32
-        },
-        {
-          "word": "Office",
-          "start": 48.4,
-          "end": 48.72
-        },
-        {
-          "word": "drew",
-          "start": 48.8,
-          "end": 48.96
-        },
-        {
-          "word": "a",
-          "start": 49.04,
-          "end": 49.08
-        },
-        {
-          "word": "line:",
-          "start": 49.12,
-          "end": 49.76
-        },
-        {
-          "word": "no",
-          "start": 49.84,
-          "end": 50.0
-        },
-        {
-          "word": "more",
-          "start": 50.08,
-          "end": 50.16
-        },
-        {
-          "word": "than",
-          "start": 50.24,
-          "end": 50.48
-        },
-        {
-          "word": "two",
-          "start": 50.56,
-          "end": 50.64
-        },
-        {
-          "word": "hundred",
-          "start": 50.72,
-          "end": 50.96
-        },
-        {
-          "word": "pounds",
-          "start": 51.0,
-          "end": 51.2
-        },
-        {
-          "word": "a",
-          "start": 51.28,
-          "end": 51.36
-        },
-        {
-          "word": "day,",
-          "start": 51.56,
-          "end": 51.84
-        },
-        {
-          "word": "from",
-          "start": 51.92,
-          "end": 52.0
-        },
-        {
-          "word": "one",
-          "start": 52.08,
-          "end": 52.16
-        },
-        {
-          "word": "sender",
-          "start": 52.32,
-          "end": 52.72
-        },
-        {
-          "word": "to",
-          "start": 52.8,
-          "end": 52.88
-        },
-        {
-          "word": "one",
-          "start": 52.96,
-          "end": 53.04
-        },
-        {
-          "word": "address,",
-          "start": 53.32,
-          "end": 53.64
-        },
-        {
-          "word": "without",
-          "start": 53.68,
-          "end": 54.0
-        },
-        {
-          "word": "permission.",
-          "start": 54.44,
-          "end": 54.903
-        },
-        {
-          "word": "Too",
-          "start": 55.04,
-          "end": 55.2
-        },
-        {
-          "word": "late.",
-          "start": 55.28,
-          "end": 55.933
-        },
-        {
-          "word": "The",
-          "start": 56.0,
-          "end": 56.08
-        },
-        {
-          "word": "bricks",
-          "start": 56.12,
-          "end": 56.32
-        },
-        {
-          "word": "were",
-          "start": 56.4,
-          "end": 56.48
-        },
-        {
-          "word": "already",
-          "start": 56.56,
-          "end": 56.88
-        },
-        {
-          "word": "in",
-          "start": 56.92,
-          "end": 56.96
-        },
-        {
-          "word": "the",
-          "start": 57.04,
-          "end": 57.12
-        },
-        {
-          "word": "wall.",
-          "start": 57.48,
-          "end": 57.86
-        }
-      ]
+     "word": "director",
+     "start": 6.42,
+     "end": 6.74
     },
     {
-      "beat": "B07",
-      "start": 57.98,
-      "end": 62.32,
-      "text": "It still stands on Main Street. And every brick on its front... came by mail.",
-      "words": [
-        {
-          "word": "It",
-          "start": 57.98,
-          "end": 58.0
-        },
-        {
-          "word": "still",
-          "start": 58.08,
-          "end": 58.24
-        },
-        {
-          "word": "stands",
-          "start": 58.32,
-          "end": 58.64
-        },
-        {
-          "word": "on",
-          "start": 58.72,
-          "end": 58.8
-        },
-        {
-          "word": "Main",
-          "start": 58.88,
-          "end": 58.96
-        },
-        {
-          "word": "Street.",
-          "start": 59.04,
-          "end": 59.68
-        },
-        {
-          "word": "And",
-          "start": 59.76,
-          "end": 59.84
-        },
-        {
-          "word": "every",
-          "start": 59.92,
-          "end": 60.24
-        },
-        {
-          "word": "brick",
-          "start": 60.32,
-          "end": 60.4
-        },
-        {
-          "word": "on",
-          "start": 60.48,
-          "end": 60.56
-        },
-        {
-          "word": "its",
-          "start": 60.64,
-          "end": 60.72
-        },
-        {
-          "word": "front...",
-          "start": 60.8,
-          "end": 61.36
-        },
-        {
-          "word": "came",
-          "start": 61.48,
-          "end": 61.6
-        },
-        {
-          "word": "by",
-          "start": 61.68,
-          "end": 61.76
-        },
-        {
-          "word": "mail.",
-          "start": 61.92,
-          "end": 62.32
-        }
-      ]
+     "word": "William",
+     "start": 6.9,
+     "end": 7.14
+    },
+    {
+     "word": "Coltharp",
+     "start": 7.22,
+     "end": 7.78
+    },
+    {
+     "word": "wants",
+     "start": 7.82,
+     "end": 8.02
+    },
+    {
+     "word": "a",
+     "start": 8.1,
+     "end": 8.18
+    },
+    {
+     "word": "handsome",
+     "start": 8.26,
+     "end": 8.58
+    },
+    {
+     "word": "brick",
+     "start": 8.74,
+     "end": 8.98
+    },
+    {
+     "word": "front",
+     "start": 9.06,
+     "end": 9.3
+    },
+    {
+     "word": "for",
+     "start": 9.34,
+     "end": 9.38
+    },
+    {
+     "word": "his",
+     "start": 9.46,
+     "end": 9.54
+    },
+    {
+     "word": "new",
+     "start": 9.62,
+     "end": 9.78
+    },
+    {
+     "word": "bank.",
+     "start": 9.94,
+     "end": 10.38
+    },
+    {
+     "word": "There's",
+     "start": 10.63,
+     "end": 10.87
+    },
+    {
+     "word": "just",
+     "start": 10.95,
+     "end": 11.19
+    },
+    {
+     "word": "one",
+     "start": 11.27,
+     "end": 11.43
+    },
+    {
+     "word": "problem...",
+     "start": 11.87,
+     "end": 12.35
+    },
+    {
+     "word": "the",
+     "start": 12.39,
+     "end": 12.47
+    },
+    {
+     "word": "bricks",
+     "start": 12.51,
+     "end": 12.71
+    },
+    {
+     "word": "are",
+     "start": 12.79,
+     "end": 12.87
+    },
+    {
+     "word": "made",
+     "start": 12.95,
+     "end": 13.03
+    },
+    {
+     "word": "in",
+     "start": 13.11,
+     "end": 13.19
+    },
+    {
+     "word": "Salt",
+     "start": 13.27,
+     "end": 13.35
+    },
+    {
+     "word": "Lake",
+     "start": 13.43,
+     "end": 13.51
+    },
+    {
+     "word": "City.",
+     "start": 13.67,
+     "end": 14.2
     }
-  ]
+   ]
+  },
+  {
+   "beat": "B03",
+   "start": 14.76,
+   "end": 21.28,
+   "text": "And Vernal sits on the far side of the mountains. Haul them by freight, and the shipping costs FOUR times what the bricks do.",
+   "words": [
+    {
+     "word": "And",
+     "start": 14.76,
+     "end": 14.92
+    },
+    {
+     "word": "Vernal",
+     "start": 14.96,
+     "end": 15.4
+    },
+    {
+     "word": "sits",
+     "start": 15.453,
+     "end": 15.56
+    },
+    {
+     "word": "on",
+     "start": 15.64,
+     "end": 15.72
+    },
+    {
+     "word": "the",
+     "start": 15.8,
+     "end": 15.88
+    },
+    {
+     "word": "far",
+     "start": 15.96,
+     "end": 16.04
+    },
+    {
+     "word": "side",
+     "start": 16.2,
+     "end": 16.36
+    },
+    {
+     "word": "of",
+     "start": 16.4,
+     "end": 16.44
+    },
+    {
+     "word": "the",
+     "start": 16.48,
+     "end": 16.52
+    },
+    {
+     "word": "mountains.",
+     "start": 16.6,
+     "end": 17.28
+    },
+    {
+     "word": "Haul",
+     "start": 17.583,
+     "end": 17.69
+    },
+    {
+     "word": "them",
+     "start": 17.77,
+     "end": 17.85
+    },
+    {
+     "word": "by",
+     "start": 17.93,
+     "end": 18.09
+    },
+    {
+     "word": "freight,",
+     "start": 18.17,
+     "end": 18.53
+    },
+    {
+     "word": "and",
+     "start": 18.57,
+     "end": 18.65
+    },
+    {
+     "word": "the",
+     "start": 18.69,
+     "end": 18.73
+    },
+    {
+     "word": "shipping",
+     "start": 18.81,
+     "end": 19.05
+    },
+    {
+     "word": "costs",
+     "start": 19.13,
+     "end": 19.53
+    },
+    {
+     "word": "FOUR",
+     "start": 19.57,
+     "end": 19.85
+    },
+    {
+     "word": "times",
+     "start": 20.05,
+     "end": 20.25
+    },
+    {
+     "word": "what",
+     "start": 20.33,
+     "end": 20.41
+    },
+    {
+     "word": "the",
+     "start": 20.49,
+     "end": 20.57
+    },
+    {
+     "word": "bricks",
+     "start": 20.61,
+     "end": 20.89
+    },
+    {
+     "word": "do.",
+     "start": 20.97,
+     "end": 21.28
+    }
+   ]
+  },
+  {
+   "beat": "B04",
+   "start": 22.07,
+   "end": 37.045,
+   "text": "So Coltharp reads the fine print on the post office's brand-new parcel service. Packages up to fifty pounds... priced by straight-line distance, not by how rough the road is. So he mails them. Ten bricks a crate. Each one wrapped in paper.",
+   "words": [
+    {
+     "word": "So",
+     "start": 22.07,
+     "end": 22.15
+    },
+    {
+     "word": "Coltharp",
+     "start": 22.23,
+     "end": 22.63
+    },
+    {
+     "word": "reads",
+     "start": 22.71,
+     "end": 22.95
+    },
+    {
+     "word": "the",
+     "start": 23.03,
+     "end": 23.11
+    },
+    {
+     "word": "fine",
+     "start": 23.27,
+     "end": 23.43
+    },
+    {
+     "word": "print",
+     "start": 23.55,
+     "end": 23.67
+    },
+    {
+     "word": "on",
+     "start": 23.75,
+     "end": 23.83
+    },
+    {
+     "word": "the",
+     "start": 23.87,
+     "end": 23.91
+    },
+    {
+     "word": "post",
+     "start": 23.99,
+     "end": 24.23
+    },
+    {
+     "word": "office's",
+     "start": 24.31,
+     "end": 24.79
+    },
+    {
+     "word": "brand-new",
+     "start": 24.95,
+     "end": 25.35
+    },
+    {
+     "word": "parcel",
+     "start": 25.51,
+     "end": 25.67
+    },
+    {
+     "word": "service.",
+     "start": 25.75,
+     "end": 26.445
+    },
+    {
+     "word": "Packages",
+     "start": 26.89,
+     "end": 27.13
+    },
+    {
+     "word": "up",
+     "start": 27.21,
+     "end": 27.29
+    },
+    {
+     "word": "to",
+     "start": 27.41,
+     "end": 27.53
+    },
+    {
+     "word": "fifty",
+     "start": 27.61,
+     "end": 27.77
+    },
+    {
+     "word": "pounds...",
+     "start": 27.93,
+     "end": 28.475
+    },
+    {
+     "word": "priced",
+     "start": 28.77,
+     "end": 28.97
+    },
+    {
+     "word": "by",
+     "start": 29.05,
+     "end": 29.21
+    },
+    {
+     "word": "straight-line",
+     "start": 29.37,
+     "end": 29.77
+    },
+    {
+     "word": "distance,",
+     "start": 29.85,
+     "end": 30.57
+    },
+    {
+     "word": "not",
+     "start": 30.69,
+     "end": 30.81
+    },
+    {
+     "word": "by",
+     "start": 30.85,
+     "end": 30.89
+    },
+    {
+     "word": "how",
+     "start": 30.97,
+     "end": 31.13
+    },
+    {
+     "word": "rough",
+     "start": 31.25,
+     "end": 31.37
+    },
+    {
+     "word": "the",
+     "start": 31.41,
+     "end": 31.45
+    },
+    {
+     "word": "road",
+     "start": 31.57,
+     "end": 31.69
+    },
+    {
+     "word": "is.",
+     "start": 31.77,
+     "end": 32.175
+    },
+    {
+     "word": "So",
+     "start": 32.61,
+     "end": 32.85
+    },
+    {
+     "word": "he",
+     "start": 32.93,
+     "end": 33.09
+    },
+    {
+     "word": "mails",
+     "start": 33.21,
+     "end": 33.41
+    },
+    {
+     "word": "them.",
+     "start": 33.49,
+     "end": 33.845
+    },
+    {
+     "word": "Ten",
+     "start": 34.11,
+     "end": 34.27
+    },
+    {
+     "word": "bricks",
+     "start": 34.35,
+     "end": 34.59
+    },
+    {
+     "word": "a",
+     "start": 34.63,
+     "end": 34.67
+    },
+    {
+     "word": "crate.",
+     "start": 34.75,
+     "end": 35.225
+    },
+    {
+     "word": "Each",
+     "start": 35.67,
+     "end": 35.79
+    },
+    {
+     "word": "one",
+     "start": 35.91,
+     "end": 36.03
+    },
+    {
+     "word": "wrapped",
+     "start": 36.15,
+     "end": 36.27
+    },
+    {
+     "word": "in",
+     "start": 36.35,
+     "end": 36.43
+    },
+    {
+     "word": "paper.",
+     "start": 36.51,
+     "end": 37.045
+    }
+   ]
+  },
+  {
+   "beat": "B05",
+   "start": 37.76,
+   "end": 50.175,
+   "text": "About fifteen thousand bricks ride two railways and the back roads. Four hundred miles of track and road... priced like a hundred and twenty-five. And the postage? Less than HALF the freight bill.",
+   "words": [
+    {
+     "word": "About",
+     "start": 37.76,
+     "end": 38.08
+    },
+    {
+     "word": "fifteen",
+     "start": 38.16,
+     "end": 38.64
+    },
+    {
+     "word": "thousand",
+     "start": 38.88,
+     "end": 39.28
+    },
+    {
+     "word": "bricks",
+     "start": 39.36,
+     "end": 39.68
+    },
+    {
+     "word": "ride",
+     "start": 39.76,
+     "end": 40.0
+    },
+    {
+     "word": "two",
+     "start": 40.08,
+     "end": 40.24
+    },
+    {
+     "word": "railways",
+     "start": 40.32,
+     "end": 40.8
+    },
+    {
+     "word": "and",
+     "start": 40.88,
+     "end": 41.04
+    },
+    {
+     "word": "the",
+     "start": 41.12,
+     "end": 41.2
+    },
+    {
+     "word": "back",
+     "start": 41.32,
+     "end": 41.44
+    },
+    {
+     "word": "roads.",
+     "start": 41.6,
+     "end": 41.935
+    },
+    {
+     "word": "Four",
+     "start": 42.5,
+     "end": 42.62
+    },
+    {
+     "word": "hundred",
+     "start": 42.78,
+     "end": 43.1
+    },
+    {
+     "word": "miles",
+     "start": 43.26,
+     "end": 43.58
+    },
+    {
+     "word": "of",
+     "start": 43.66,
+     "end": 43.74
+    },
+    {
+     "word": "track",
+     "start": 43.82,
+     "end": 44.06
+    },
+    {
+     "word": "and",
+     "start": 44.1,
+     "end": 44.14
+    },
+    {
+     "word": "road...",
+     "start": 44.22,
+     "end": 44.715
+    },
+    {
+     "word": "priced",
+     "start": 45.007,
+     "end": 45.22
+    },
+    {
+     "word": "like",
+     "start": 45.3,
+     "end": 45.38
+    },
+    {
+     "word": "a",
+     "start": 45.42,
+     "end": 45.46
+    },
+    {
+     "word": "hundred",
+     "start": 45.54,
+     "end": 45.78
+    },
+    {
+     "word": "and",
+     "start": 45.86,
+     "end": 45.94
+    },
+    {
+     "word": "twenty-five.",
+     "start": 46.06,
+     "end": 46.855
+    },
+    {
+     "word": "And",
+     "start": 47.12,
+     "end": 47.2
+    },
+    {
+     "word": "the",
+     "start": 47.24,
+     "end": 47.28
+    },
+    {
+     "word": "postage?",
+     "start": 47.36,
+     "end": 48.04
+    },
+    {
+     "word": "Less",
+     "start": 48.42,
+     "end": 48.66
+    },
+    {
+     "word": "than",
+     "start": 48.78,
+     "end": 48.9
+    },
+    {
+     "word": "HALF",
+     "start": 48.98,
+     "end": 49.3
+    },
+    {
+     "word": "the",
+     "start": 49.38,
+     "end": 49.46
+    },
+    {
+     "word": "freight",
+     "start": 49.5,
+     "end": 49.7
+    },
+    {
+     "word": "bill.",
+     "start": 49.78,
+     "end": 50.175
+    }
+   ]
+  },
+  {
+   "beat": "B06",
+   "start": 50.8,
+   "end": 61.54,
+   "text": "That November, the Post Office drew a line: no more than two hundred pounds a day, from one sender to one address, without permission. Too late. The bricks were already in the wall.",
+   "words": [
+    {
+     "word": "That",
+     "start": 50.8,
+     "end": 50.96
+    },
+    {
+     "word": "November,",
+     "start": 51.2,
+     "end": 51.6
+    },
+    {
+     "word": "the",
+     "start": 51.68,
+     "end": 51.76
+    },
+    {
+     "word": "Post",
+     "start": 51.88,
+     "end": 52.0
+    },
+    {
+     "word": "Office",
+     "start": 52.08,
+     "end": 52.4
+    },
+    {
+     "word": "drew",
+     "start": 52.48,
+     "end": 52.64
+    },
+    {
+     "word": "a",
+     "start": 52.72,
+     "end": 52.76
+    },
+    {
+     "word": "line:",
+     "start": 52.8,
+     "end": 53.44
+    },
+    {
+     "word": "no",
+     "start": 53.52,
+     "end": 53.68
+    },
+    {
+     "word": "more",
+     "start": 53.76,
+     "end": 53.84
+    },
+    {
+     "word": "than",
+     "start": 53.92,
+     "end": 54.16
+    },
+    {
+     "word": "two",
+     "start": 54.24,
+     "end": 54.32
+    },
+    {
+     "word": "hundred",
+     "start": 54.4,
+     "end": 54.64
+    },
+    {
+     "word": "pounds",
+     "start": 54.68,
+     "end": 54.88
+    },
+    {
+     "word": "a",
+     "start": 54.96,
+     "end": 55.04
+    },
+    {
+     "word": "day,",
+     "start": 55.24,
+     "end": 55.52
+    },
+    {
+     "word": "from",
+     "start": 55.6,
+     "end": 55.68
+    },
+    {
+     "word": "one",
+     "start": 55.76,
+     "end": 55.84
+    },
+    {
+     "word": "sender",
+     "start": 56.0,
+     "end": 56.4
+    },
+    {
+     "word": "to",
+     "start": 56.48,
+     "end": 56.56
+    },
+    {
+     "word": "one",
+     "start": 56.64,
+     "end": 56.72
+    },
+    {
+     "word": "address,",
+     "start": 57.0,
+     "end": 57.32
+    },
+    {
+     "word": "without",
+     "start": 57.36,
+     "end": 57.68
+    },
+    {
+     "word": "permission.",
+     "start": 58.12,
+     "end": 58.41
+    },
+    {
+     "word": "Too",
+     "start": 58.81,
+     "end": 58.97
+    },
+    {
+     "word": "late.",
+     "start": 59.05,
+     "end": 59.425
+    },
+    {
+     "word": "The",
+     "start": 59.86,
+     "end": 59.94
+    },
+    {
+     "word": "bricks",
+     "start": 59.98,
+     "end": 60.18
+    },
+    {
+     "word": "were",
+     "start": 60.26,
+     "end": 60.34
+    },
+    {
+     "word": "already",
+     "start": 60.42,
+     "end": 60.74
+    },
+    {
+     "word": "in",
+     "start": 60.78,
+     "end": 60.82
+    },
+    {
+     "word": "the",
+     "start": 60.9,
+     "end": 60.98
+    },
+    {
+     "word": "wall.",
+     "start": 61.34,
+     "end": 61.54
+    }
+   ]
+  },
+  {
+   "beat": "B07",
+   "start": 62.4,
+   "end": 66.8,
+   "text": "It still stands on Main Street. And every brick on its front... came by mail.",
+   "words": [
+    {
+     "word": "It",
+     "start": 62.4,
+     "end": 62.42
+    },
+    {
+     "word": "still",
+     "start": 62.5,
+     "end": 62.66
+    },
+    {
+     "word": "stands",
+     "start": 62.74,
+     "end": 63.06
+    },
+    {
+     "word": "on",
+     "start": 63.14,
+     "end": 63.22
+    },
+    {
+     "word": "Main",
+     "start": 63.3,
+     "end": 63.38
+    },
+    {
+     "word": "Street.",
+     "start": 63.46,
+     "end": 64.1
+    },
+    {
+     "word": "And",
+     "start": 64.18,
+     "end": 64.26
+    },
+    {
+     "word": "every",
+     "start": 64.34,
+     "end": 64.66
+    },
+    {
+     "word": "brick",
+     "start": 64.74,
+     "end": 64.82
+    },
+    {
+     "word": "on",
+     "start": 64.9,
+     "end": 64.98
+    },
+    {
+     "word": "its",
+     "start": 65.06,
+     "end": 65.14
+    },
+    {
+     "word": "front...",
+     "start": 65.22,
+     "end": 65.645
+    },
+    {
+     "word": "came",
+     "start": 65.96,
+     "end": 66.08
+    },
+    {
+     "word": "by",
+     "start": 66.16,
+     "end": 66.24
+    },
+    {
+     "word": "mail.",
+     "start": 66.4,
+     "end": 66.8
+    }
+   ]
+  }
+ ]
 }

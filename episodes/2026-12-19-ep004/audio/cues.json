@@ -45,7 +45,7 @@
   },
   {
    "name": "rustle",
-   "t": 8.4,
+   "t": 8.9,
    "gain_db": -14,
    "pan": -0.3,
    "seed": 3,
@@ -53,46 +53,46 @@
   },
   {
    "name": "creak",
-   "t": 14.3,
+   "t": 15.22,
    "gain_db": -12,
    "pan": 0.3,
    "note": "freight wagon stalls at the ridge"
   },
   {
    "name": "notify_chime",
-   "t": 18.5,
+   "t": 19.55,
    "gain_db": -14,
    "note": "price tag swells"
   },
   {
    "name": "reveal_hit",
-   "t": 27.6,
+   "t": 29.45,
    "gain_db": -4,
    "note": "straight-line zone stamp"
   },
   {
    "name": "latch_click",
-   "t": 32.9,
+   "t": 34.93,
    "gain_db": -10,
    "note": "crate latch"
   },
   {
    "name": "rustle",
-   "t": 34.4,
+   "t": 36.59,
    "gain_db": -14,
    "seed": 7,
    "note": "bricks wrapped in paper"
   },
   {
    "name": "piston_thunk",
-   "t": 37.7,
+   "t": 40.42,
    "gain_db": -14,
    "pan": -0.2,
    "note": "train under the route"
   },
   {
    "name": "whoosh",
-   "t": 39.6,
+   "t": 42.54,
    "gain_db": -14,
    "pan": 0.3,
    "params": {
@@ -103,41 +103,41 @@
   },
   {
    "name": "thud",
-   "t": 43.95,
+   "t": 47.07,
    "gain_db": -11,
    "note": "crate lands on the stack"
   },
   {
    "name": "thud",
-   "t": 47.06,
+   "t": 50.74,
    "gain_db": -10,
    "seed": 11,
    "note": "last crate on the stack"
   },
   {
    "name": "thud",
-   "t": 49.8,
+   "t": 53.48,
    "gain_db": -8,
    "seed": 12,
    "note": "rubber stamp on the 200 lb notice"
   },
   {
    "name": "wood_knock",
-   "t": 56.5,
+   "t": 60.36,
    "gain_db": -12,
    "seed": 13,
    "note": "bricks clicking into rows"
   },
   {
    "name": "wood_knock",
-   "t": 57.9,
+   "t": 62.32,
    "gain_db": -11,
    "seed": 14,
    "note": "last brick locks into the wall"
   },
   {
    "name": "rustle",
-   "t": 62.35,
+   "t": 66.83,
    "gain_db": -14,
    "seed": 15,
    "note": "paper rustle that seams into the opening"
